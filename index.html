@@ -46,7 +46,7 @@ nav{display:flex;gap:18px;flex-wrap:wrap}nav a{text-decoration:none;font-weight:
 .game img{width:96px;height:96px;border-radius:22px}
 .game h3{font-size:24px}
 .game p{margin:6px 0 12px;color:var(--soft)}
-.tag{display:inline-block;font:600 13px Fredoka,sans-serif;background:var(--butter);color:var(--plum);padding:3px 12px;border-radius:999px}
+.tag{display:inline-block;text-decoration:none;font:600 13px Fredoka,sans-serif;background:var(--butter);color:var(--plum);padding:3px 12px;border-radius:999px}
 .game ul{margin:0 0 12px;padding-left:18px;color:var(--soft)}
 .about{background:var(--plum);color:#f8e9f0}
 .about .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}
@@ -62,7 +62,7 @@ footer{padding:26px 0 40px;color:var(--soft);font-size:14px;display:flex;justify
 <section class="hero">
   <div>
     <h1>Small games, <span>sweet</span> moments.</h1>
-    <p>Sidekin Labs is the game studio of SIDEKIN LLC. We make short, cheerful mobile games that are easy to pick up and hard to put down.</p>
+    <p>Sidekin Labs is the game studio of SIDEKIN LLC. We make small mobile games that are easy to pick up and hard to put down.</p>
     <a class="btn" href="#games">See our games</a>
   </div>
   <div class="jar" aria-hidden="true">
@@ -78,24 +78,110 @@ footer{padding:26px 0 40px;color:var(--soft);font-size:14px;display:flex;justify
 
 <section class="band" id="games"><div class="wrap">
   <h2>Our games</h2>
-  <p class="lead">Both games are free to play on Android, with optional in-game purchases.</p>
+  <p class="lead">All our games are free to play on Android. They show ads, and each one offers optional in-game purchases.</p>
   <div class="games">
     <article class="game">
-      <img src="sugar-rush-jump.png" alt="Sugar Rush Jump icon">
+      <img src="icons/lost-and-found.jpg" alt="Lost &amp; Found: Travel Desk icon" width="96" height="96" loading="lazy">
       <div>
-        <h3>Sugar Rush Jump</h3>
-        <p>You're a little sugar cube trapped in a jar and the liquid is rising. Hop from treat to treat and climb as high as you can before you melt.</p>
-        <ul><li>4 zones with their own rules</li><li>Escape through the lid, then go endless</li><li>Leaderboards with friends and rivals</li></ul>
-        <span class="tag">Google Play · in testing</span>
+        <h3>Lost &amp; Found: Travel Desk</h3>
+        <p>Search the pile, follow the clues and return every lost item to its owner.</p>
+        <a class="tag" href="https://play.google.com/store/apps/details?id=com.sidekinlabs.achadoseperdidos">Free on Google Play</a>
       </div>
     </article>
     <article class="game">
-      <img src="slide-out.png" alt="Slide Out icon">
+      <img src="sugar-rush-jump.png" alt="Sugar Rush Jump icon" width="96" height="96" loading="lazy">
+      <div>
+        <h3>Sugar Rush Jump</h3>
+        <p>Jump in a sugar pot, dodge the sour lemon and climb as high as you can.</p>
+        <a class="tag" href="https://play.google.com/store/apps/details?id=com.sidekin.docefuga">Free on Google Play</a>
+      </div>
+    </article>
+    <article class="game">
+      <img src="slide-out.png" alt="Slide Out icon" width="96" height="96" loading="lazy">
       <div>
         <h3>Slide Out</h3>
-        <p>A clever arrow puzzle: slide each piece out of the board in the right order and clear every level.</p>
-        <ul><li>Hand-made levels that ramp up</li><li>Play against a friendly bot</li><li>No ads</li></ul>
-        <span class="tag">Google Play · in testing</span>
+        <p>Moody critters stuck in a jam. Slide them all out before your hearts run out!</p>
+        <a class="tag" href="https://play.google.com/store/apps/details?id=com.sidekin.slideout">Free on Google Play</a>
+      </div>
+    </article>
+    <article class="game">
+      <img src="icons/last-mechanic.jpg" alt="The Last Mechanic icon" width="96" height="96" loading="lazy">
+      <div>
+        <h3>The Last Mechanic</h3>
+        <p>Restore machines, solve puzzles and uncover Lume&#x27;s memories.</p>
+        <a class="tag" href="https://play.google.com/store/apps/details?id=com.sidekinlabs.ultimomecanico">Free on Google Play</a>
+      </div>
+    </article>
+    <article class="game">
+      <img src="icons/por-um-fio.jpg" alt="Por um Fio: Crane Master icon" width="96" height="96" loading="lazy">
+      <div>
+        <h3>Por um Fio: Crane Master</h3>
+        <p>Swing cargo past obstacles and land on moving decks in 48 crane challenges.</p>
+        <a class="tag" href="https://play.google.com/store/apps/details?id=com.sidekin.porumfio">Free on Google Play</a>
+      </div>
+    </article>
+    <article class="game">
+      <img src="icons/spark.jpg" alt="Spark: Don&#x27;t Let Go icon" width="96" height="96" loading="lazy">
+      <div>
+        <h3>Spark: Don&#x27;t Let Go</h3>
+        <p>Hold your finger, guide the spark through the circuit and relight the city.</p>
+        <a class="tag" href="https://play.google.com/store/apps/details?id=com.sidekinlabs.faisca">Free on Google Play</a>
+      </div>
+    </article>
+    <article class="game">
+      <img src="icons/iron-islands.jpg" alt="Faísca: Iron Islands icon" width="96" height="96" loading="lazy">
+      <div>
+        <h3>Faísca: Iron Islands</h3>
+        <p>Jump across 12 islands and find the secret passages to relight the Lighthouse.</p>
+        <a class="tag" href="https://play.google.com/store/apps/details?id=com.sidekinlabs.faiscailhasdeferro">Free on Google Play</a>
+      </div>
+    </article>
+    <article class="game">
+      <img src="icons/ruptura.jpg" alt="Ruptura: Terra Zero icon" width="96" height="96" loading="lazy">
+      <div>
+        <h3>Ruptura: Terra Zero</h3>
+        <p>Follow your father&#x27;s signal, build a shelter and survive the infected city.</p>
+        <a class="tag" href="https://play.google.com/store/apps/details?id=com.sidekinlabs.rupt17">Free on Google Play</a>
+      </div>
+    </article>
+    <article class="game">
+      <img src="icons/formigada.jpg" alt="Formigada! The Picnic Heist icon" width="96" height="96" loading="lazy">
+      <div>
+        <h3>Formigada! The Picnic Heist</h3>
+        <p>Lead a line of ants, dodge raindrops and bring the treat back to the nest.</p>
+        <a class="tag" href="https://play.google.com/store/apps/details?id=com.sidekin.formigada">Free on Google Play</a>
+      </div>
+    </article>
+    <article class="game">
+      <img src="icons/rules.jpg" alt="Rules That Change icon" width="96" height="96" loading="lazy">
+      <div>
+        <h3>Rules That Change</h3>
+        <p>The rule changes every 18 seconds. Grab orbs, dodge, survive. Can you adapt?</p>
+        <a class="tag" href="https://play.google.com/store/apps/details?id=com.sidekinlabs.regrasquemudam">Free on Google Play</a>
+      </div>
+    </article>
+    <article class="game">
+      <img src="icons/vaga-lume.jpg" alt="Vaga-lume: Firefly Night icon" width="96" height="96" loading="lazy">
+      <div>
+        <h3>Vaga-lume: Firefly Night</h3>
+        <p>Guide a firefly through the night forest and bring back the dawn.</p>
+        <a class="tag" href="https://play.google.com/store/apps/details?id=com.sidekinlabs.vagalume">Free on Google Play</a>
+      </div>
+    </article>
+    <article class="game">
+      <img src="icons/last-drop.jpg" alt="Last Drop: Paint Trail icon" width="96" height="96" loading="lazy">
+      <div>
+        <h3>Last Drop: Paint Trail</h3>
+        <p>You&#x27;re a square of paint. Every step paints the paper and wears you down.</p>
+        <a class="tag" href="https://play.google.com/store/apps/details?id=com.sidekinlabs.ultimagota">Free on Google Play</a>
+      </div>
+    </article>
+    <article class="game">
+      <img src="icons/eu-contra-eu.jpg" alt="Eu Contra Eu: Me vs. Me icon" width="96" height="96" loading="lazy">
+      <div>
+        <h3>Eu Contra Eu: Me vs. Me</h3>
+        <p>Reach the bell in 10 seconds. Each delivery adds another copy of you.</p>
+        <a class="tag" href="https://play.google.com/store/apps/details?id=com.sidekin.eucontraeu">Free on Google Play</a>
       </div>
     </article>
   </div>
