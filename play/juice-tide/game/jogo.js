@@ -901,7 +901,7 @@ function loop(ms){
 }
 async function boot(){
  try{
- await Promise.all(sheets.map(a=>a.decode?a.decode():new Promise((ok,fail)=>{
+ await Promise.all(sheets.map(a=>a.decode?Promise.race([a.decode(),new Promise(ok=>{const t=setInterval(()=>{if(a.complete&&a.naturalWidth){clearInterval(t);setTimeout(ok,1200)}},150)})]):new Promise((ok,fail)=>{
   if(a.complete)return a.naturalWidth?ok():fail(new Error('Imagem indisponível'));
   a.onload=ok;a.onerror=fail
  })));

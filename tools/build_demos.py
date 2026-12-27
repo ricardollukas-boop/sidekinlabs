@@ -17,7 +17,8 @@ G=[
   keys='Drag back with the mouse, aim and release. Or use the arrow keys and Space.',desc='Aim, bounce and blend fruit at your beach juice stand. Play the free demo in your browser.',lock='[data-do^="go-"]',
   more=dict(en='New beaches, new fruit, two- and three-fruit recipes and 12 days per beach are waiting.',pt='Faltam novas praias, novas frutas, receitas de duas e três frutas e 12 dias por praia.',es='Faltan nuevas playas, nuevas frutas, recetas de dos y tres frutas y 12 días por playa.'),
   hide='',
-  sub=[('jogo.js',"if(k==='next'||k==='again'){","if(k==='next'&&game.s.won&&game.s.day>=3)return SKDEMO.end();\n if(k==='next'||k==='again'){")]),
+  sub=[('jogo.js',"sheets.map(a=>a.decode?a.decode():new Promise(","sheets.map(a=>a.decode?Promise.race([a.decode(),new Promise(ok=>{const t=setInterval(()=>{if(a.complete&&a.naturalWidth){clearInterval(t);setTimeout(ok,1200)}},150)})]):new Promise("),
+       ('jogo.js',"if(k==='next'||k==='again'){","if(k==='next'&&game.s.won&&game.s.day>=3)return SKDEMO.end();\n if(k==='next'||k==='again'){")]),
  dict(slug='lost-and-found',name='Lost & Found',id='com.sidekinlabs.achadoseperdidos',src='achados-e-perdidos-android/app/src/main/assets',icon='../../icons/lost-and-found.jpg',
   keys='Use the mouse to dig through the pile. H for a hint, Z to zoom, M for the hand.',desc='Dig through the pile and return every lost item. Play the free demo in your browser.',lock='[data-op="stories"],[data-op="modes"]',
   more=dict(en='Six more levels, stories, daily challenges and rush hour are waiting.',pt='Faltam mais seis fases, as histórias, os desafios diários e o horário de pico.',es='Faltan seis niveles más, las historias, los desafíos diarios y la hora pico.'),
@@ -33,7 +34,7 @@ PAGE='''<!DOCTYPE html>
 <link rel="icon" href="{icon}"><link rel="stylesheet" href="../play.css"></head><body>
 <header><a class="home" href="../../">Sidekin Labs</a><img src="{icon}" alt="" width="36" height="36"><h1>{name}</h1><span class="tag">Demo</span>
 <button id="fs" type="button">Full screen</button><a class="get" href="{store}" target="_blank" rel="noopener">Get it on Google Play</a></header>
-<iframe id="g" src="game/index.html" title="{name}" allow="fullscreen; autoplay; vibrate; accelerometer; gyroscope" allowfullscreen></iframe>
+<iframe id="g" src="game/index.html" title="{name}" allow="fullscreen; autoplay; accelerometer; gyroscope"></iframe>
 <p class="keys">{keys}</p>
 <script>var g=document.getElementById('g'),b=document.getElementById('fs');
 if(!document.fullscreenEnabled)b.hidden=true;
