@@ -1,0 +1,1 @@
+window.SKDEMO_CFG={"id": "com.sidekin.docefuga", "lock": "", "more": {"en": "More drinks to climb through, the exit at the lid, Endless Mode and the leaderboard are waiting.", "pt": "Faltam outros líquidos, a saída pela tampa, o Modo Infinito e o ranking.", "es": "Faltan otros líquidos, la salida por la tapa, el Modo Infinito y el ranking."}};

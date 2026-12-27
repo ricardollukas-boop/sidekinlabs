@@ -47,6 +47,8 @@ nav{display:flex;gap:18px;flex-wrap:wrap}nav a{text-decoration:none;font-weight:
 .game h3{font-size:24px}
 .game p{margin:6px 0 12px;color:var(--soft)}
 .tag{display:inline-block;text-decoration:none;font:600 13px Fredoka,sans-serif;background:var(--butter);color:var(--plum);padding:3px 12px;border-radius:999px}
+.tag.demo{background:#c92f6e;color:#fff;margin-right:6px}
+.demos{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 28px}.demos a{display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px 18px 10px 10px;font:600 17px Fredoka,sans-serif;text-decoration:none}.demos a:hover{border-color:var(--pink)}.demos img{width:48px;height:48px;border-radius:12px}
 .game ul{margin:0 0 12px;padding-left:18px;color:var(--soft)}
 .about{background:var(--plum);color:#f8e9f0}
 .about .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}
@@ -79,6 +81,12 @@ footer{padding:26px 0 40px;color:var(--soft);font-size:14px;display:flex;justify
 <section class="band" id="games"><div class="wrap">
   <h2>Our games</h2>
   <p class="lead">All our games are free to play on Android. They show ads, and each one offers optional in-game purchases.</p>
+  <h3 style="font-size:22px;margin-bottom:12px">Play in your browser, no download</h3>
+  <div class="demos">
+    <a href="play/sugar-rush-jump/"><img src="sugar-rush-jump.png" alt="">Sugar Rush Jump</a>
+    <a href="play/juice-tide/"><img src="icons/juice-tide.jpg" alt="">Juice Tide</a>
+    <a href="play/lost-and-found/"><img src="icons/lost-and-found.jpg" alt="">Lost &amp; Found</a>
+  </div>
   <div class="games">
     <article class="game">
       <img src="icons/bone-sleuth.jpg" alt="Bone Sleuth: Dog Logic Puzzle icon" width="96" height="96" loading="lazy">
@@ -181,6 +189,7 @@ footer{padding:26px 0 40px;color:var(--soft);font-size:14px;display:flex;justify
       <div>
         <h3>Juice Tide: Beach Juice Stand</h3>
         <p>Aim, bounce and blend fruit to serve every customer at your beach juice stand.</p>
+        <a class="tag demo" href="play/juice-tide/">Play the demo</a>
         <a class="tag" href="https://play.google.com/store/apps/details?id=com.sidekinlabs.maredesucos">Free on Google Play</a>
       </div>
     </article>
@@ -229,6 +238,7 @@ footer{padding:26px 0 40px;color:var(--soft);font-size:14px;display:flex;justify
       <div>
         <h3>Lost &amp; Found: Travel Desk</h3>
         <p>Search the pile, follow the clues and return every lost item to its owner.</p>
+        <a class="tag demo" href="play/lost-and-found/">Play the demo</a>
         <a class="tag" href="https://play.google.com/store/apps/details?id=com.sidekinlabs.achadoseperdidos">Free on Google Play</a>
       </div>
     </article>
@@ -237,6 +247,7 @@ footer{padding:26px 0 40px;color:var(--soft);font-size:14px;display:flex;justify
       <div>
         <h3>Sugar Rush Jump</h3>
         <p>Jump in a sugar pot, dodge the sour lemon and climb as high as you can.</p>
+        <a class="tag demo" href="play/sugar-rush-jump/">Play the demo</a>
         <a class="tag" href="https://play.google.com/store/apps/details?id=com.sidekin.docefuga">Free on Google Play</a>
       </div>
     </article>

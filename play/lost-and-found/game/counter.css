@@ -1,0 +1,60 @@
+#play.searching #depot{visibility:hidden}
+.rewardStar{width:clamp(24px,7vw,40px);aspect-ratio:1;filter:drop-shadow(0 2px 2px #b45b0c) drop-shadow(0 0 6px #fff077)}
+.rewardStar svg{width:100%;height:100%;display:block}
+.slot.ready{outline:3px solid #fff5b9;background:radial-gradient(#ffe578,#d89837 70%);box-shadow:0 0 15px #ffdd63}
+.slot.ready img{animation:liftReady .7s ease-in-out both}
+@keyframes liftReady{65%,100%{transform:translateY(-15%) scale(1.09) rotate(6deg)}}
+.caseBar button[data-op=pourPocket]{background:linear-gradient(#85e9d5,#35bea5 45%,#128070 60%,#115c57);border:2px solid #ffe9ab;color:white;text-shadow:0 1px 1px #113834}
+@media(max-width:440px){
+ .caseBar{gap:5px;inset-inline:7px}
+ .caseBar b{font-size:clamp(12px,3.5vw,15px)}
+ .caseBar button{padding:7px;font-size:clamp(12px,3.6vw,16px)}
+ .caseBar img{width:10%;object-fit:contain}
+ .caseBar button svg{display:none}
+}
+@media (max-width:345px){.caseBar img{display:none}}
+@media (min-aspect-ratio:11/10) and (max-height:610px){
+ .hasDepot #badge{font-size:18px;padding:5px 14px}
+}
+@media(prefers-reduced-motion:reduce){.slot.ready img{animation:none}}
+
+/* Keep one glove-sized touch target beside the magnifier and leave the
+   rest of the rail free for four or five items, even on the cover screen. */
+.toolRow{display:grid;grid-template-columns:var(--tool) var(--tool) minmax(0,1fr) auto;--tool:max(44px,var(--bsize));gap:clamp(4px,1.55vw,11px);padding-inline:clamp(6px,2.2vw,14px)}
+.toolRow .bins{width:100%}
+#hint{min-width:var(--tool)}
+#hand .round:before{background:linear-gradient(#b485fc,#7950d0 52%,#472569)}
+#hand .round svg{width:73%;height:73%}
+#hand[aria-pressed=true] .round:before{background:linear-gradient(#a8ef64,#35b45e 48%,#116347)}
+#hand[aria-pressed=true] .round{box-shadow:0 0 0 1.5px #fff0ad,0 0 11px #ffcd49,0 3px 0 #532715}
+#hand[aria-pressed=true] .round:after{content:'';position:absolute;width:22%;height:11%;border-bottom:3px solid #fff;border-left:3px solid #fff;bottom:5%;right:-3%;transform:rotate(-45deg);box-shadow:-1px 1px 1px #085341;filter:drop-shadow(0 0 2px #17462a)}
+#hand[aria-pressed=true] b{color:#fff6a9}
+#play.rummaging :is(#heap,#pocket){cursor:grab}
+#play.rummaging :is(#heap,#pocket):active{cursor:grabbing}
+@media(max-width:397px){
+ .toolRow{gap:5px;padding-inline:5px}
+ .toolRow .sideTool b{font-size:clamp(11px,3.45vw,13.5px)}
+ .toolRow #slots{gap:3px;padding-inline:4px}
+ .toolRow #shelfTitle{white-space:nowrap;font-size:11px;padding-inline:9px}
+}
+@media(max-width:344px){
+ .toolRow{--bsize:40px;gap:3px}
+}
+
+/* Three independent preferences also fit the cover screen. */
+.options:has([data-op=feedback]){gap:clamp(3px,1.5vw,9px);flex-wrap:wrap}
+.options:has([data-op=feedback]) .option{flex:1 1 auto;gap:5px;min-height:44px;padding-inline:6px;font-size:clamp(14px,3.9vw,16px)}
+@media(max-width:350px){
+ .options:has([data-op=feedback]) .option:before{width:9px;height:9px}
+ .options:has([data-op=feedback]) .option{gap:4px;padding-inline:3px}
+}
+
+.privacyText{text-align:left;font-size:16px;line-height:1.4;overflow-wrap:anywhere}
+@supports not (translate:1px){.extras{transform:translateX(-50%)}}
+@media(min-aspect-ratio:11/10) and (max-height:610px){
+ .hasDepot #case{inset-inline:3%;--rim:44px}
+ .hasDepot .caseBar button svg{display:none}
+ .hasDepot .caseBar button{padding:6px;min-height:36px}
+ .hasDepot .caseBar img{max-width:32px;object-fit:contain}
+}
+@media(min-aspect-ratio:11/10) and (max-width:620px){.hasDepot .caseBar img{display:none}}

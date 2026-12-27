@@ -1,0 +1,16 @@
+/* Sidekin Labs · Maré de Sucos: o botão automático de idioma não aparece (fica na tela de Pausa) */
+#skLang{display:none!important}
+#modal .skExtras{display:flex;flex-direction:column;gap:inherit;margin-top:.2em}
+#modal .skExtras .action{display:flex;align-items:center;justify-content:center;gap:.45em}
+#modal .skExtras svg,#skBonus svg{width:1.25em;height:1.25em;flex:none}
+#skBonus{display:flex;align-items:center;justify-content:center;gap:.5em}
+#skBonus:disabled{opacity:.5}
+#skBonus.done{opacity:1}
+/* Menu inicial (1.0.1) */
+#modal.home{padding-top:0;overflow-x:hidden}
+#modal.home .homeArt{position:relative;height:150px;margin:0 -18px 12px;border-radius:24px 24px 0 0;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;background:linear-gradient(#20bdd0,#036e83)}
+#modal.home .homeArt:after{content:'';position:absolute;inset:0;background:linear-gradient(#00000000 35%,#00313dbb)}
+#modal.home h1{position:relative;z-index:2;margin:0 0 12px;color:#fff9da;font-size:clamp(30px,8.5vw,40px);letter-spacing:-1px;text-shadow:0 3px #0c5260,0 0 14px #00313d}
+#modal.home .compact .action{flex:1 1 120px}
+@media (max-height:640px){#modal.home .homeArt{height:104px}}
+

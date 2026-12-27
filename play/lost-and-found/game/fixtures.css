@@ -1,0 +1,224 @@
+@supports not (height:100dvh){
+/* All room layers share the loose pile's pan, zoom and footprint. */
+#depot,.hasDepot #heap{position:absolute;inset:0;width:100%;height:100%}
+#depot{pointer-events:none;transform-origin:center;isolation:isolate}
+#depot>.office-room,#depot .fxd,#depot .fxd>svg{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;overflow:visible}
+#depot>.office-room{z-index:-1}
+#depot .fxd:focus-visible{outline:none}
+#play.hasDepot #table{isolation:isolate;background:#f5dfc3;overflow:hidden;box-shadow:none}
+#play.hasDepot #table:before{display:none}
+#play.hasDepot #lip{height:6px;top:-1px;box-shadow:0 2px 5px #4d261f50}
+.hasDepot #tip{top:auto;bottom:3%}
+.hasDepot #badge{top:38%}
+#depot .fxd,.office-prop,.office-suitcase{filter:drop-shadow(1px 2px 1px #39244048)}
+.office-hint{display:none}
+.fxd-focus .office-hint,.fxd:focus-visible .office-hint{display:block}
+.office-jump{animation:officeJump .72s ease-in-out infinite alternate}
+@keyframes officeJump{from{transform:translateY(-24px)}to{transform:translateY(-12px)}}
+.office-depth{transform-origin:6px 10px;transform:scaleY(.01);opacity:0}
+.office-fill{transform:translate(6px,-8px);opacity:0}
+.fxd-pour .office-depth,.fxd-empty .office-depth{transform:scaleY(1);opacity:1;transition:transform .32s cubic-bezier(.24,.7,.3,1),opacity .1s}
+.fxd-pour .office-pull,.fxd-empty .office-pull{transform:translate(-16px,37px);transition:transform .32s cubic-bezier(.24,.7,.3,1.18)}
+.fxd-pour .office-fill{animation:officeFill .33s ease-out forwards}
+@keyframes officeFill{0%{opacity:0}60%{opacity:1}100%{transform:translate(0,7px);opacity:1}}
+.fxd-pour .office-wing,.fxd-empty .office-wing{transform:skewY(45deg) scaleX(-.18);transition:transform .35s cubic-bezier(.3,.6,.3,1)}
+.fxd-pour .office-prop,.fxd-pour .office-cartload>g:first-child{animation:unpackGoods .16s .32s ease-in forwards;transform-origin:center;transform-box:fill-box}
+.fxd-pour .prop1{animation-delay:.43s}.fxd-pour .prop2{animation-delay:.53s}
+@keyframes unpackGoods{to{scale:.36;translate:0 10px;opacity:0}}
+.fxd-empty :is(.office-prop,.office-cartload,.office-shipping),.fxd-pour .office-padlock{visibility:hidden}
+.fxd-cart .office-body{transform-origin:66px 89px}
+.fxd-pour.fxd-cart .office-body{animation:tiltTrolley 1.15s ease-in-out forwards}
+@keyframes tiltTrolley{30%,68%{transform:translate(6px,2px) rotate(27deg)}86%{transform:rotate(-5deg)}100%{transform:rotate(0deg)}}
+.fxd-pour.fxd-shelf .office-basket,.fxd-empty.fxd-shelf .office-basket{transform:translateY(17px);transition:transform .24s}
+.fxd-arrive .office-shipping{animation:rollIn .96s cubic-bezier(.24,.59,.49,1) both}
+.fxd-pour .office-shipping{animation:tipSuitcase 1.42s ease-in-out both}
+.fxd-pour .office-rollers,.fxd-arrive .office-rollers{animation:runBelt .21s linear 5 both}
+.fxd-pour .office-light,.fxd-arrive .office-light{animation:greenLight .22s ease-in-out 6 alternate}
+@keyframes runBelt{to{transform:translateY(10px)}}
+@keyframes greenLight{to{filter:brightness(1.8) drop-shadow(0 0 4px #67ff3c)}}
+@keyframes rollIn{0%{transform:translate(23px,-41px) scale(.72);opacity:0}25%{opacity:1}83%{transform:translate(-3px,5px) scale(1.01)}}
+@keyframes tipSuitcase{
+ 22%{transform:translate(-7px,16px) rotate(2deg)}
+ 43%{transform:translate(-13px,22px) rotate(10deg)}
+ 71%{transform:translate(-10px,23px) rotate(6deg);opacity:1}
+ 100%{transform:translate(33px,-38px) scale(.6);opacity:0}}
+.office-interior{opacity:0}
+.fxd-pour .office-shell{animation:liftShell .24s ease-in both}
+.fxd-pour .office-interior{opacity:1}
+.fxd-pour .office-hinge{animation:flipCover .38s ease-out forwards}
+@keyframes liftShell{to{transform:translate(0,-22px) scaleY(.2);opacity:0}}
+@keyframes flipCover{from{transform:scaleY(.98)}to{transform:skewX(-13deg) scaleY(-.81)}}
+.fxd-pour.fxd-drawer,.fxd.drawing{z-index:2}
+.twin.fxd-empty .office-pull{transform:translate(-2px,5px);transition:transform .35s ease-out}
+.twin.fxd-empty .office-depth{transform:scaleY(.14);transition:transform .35s ease-out}
+.fxd-lower.fxd-empty .office-pull{transform:translate(-8px,18.5px)}
+.fxd-lower.fxd-empty .office-depth{transform:scaleY(.5)}
+.drawing .office-hint{display:none}
+.drawing .office-pull{transform:translate(calc(-16px * var(--pull)),calc(37px * var(--pull)));transition:none}
+.drawing .office-depth{transform:scaleY(var(--pull));opacity:var(--pull);transition:none}
+.drawing .office-fill{transform:translateY(calc(-8px + 15px * var(--pull)));opacity:var(--pull)}
+#play[inert] #depot *{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){#depot *{animation:none!important;transition:none!important}}
+@media(max-aspect-ratio:4/5){
+ #play.hasDepot{--top:calc(var(--safeTop) + clamp(171px,25.8vh,290px))}
+ .hasDepot .bubble{margin-left:2.6%;margin-right:.5%;padding:6px 9px 8px}
+ .hasDepot .bust{width:25%}
+}
+@media(max-height:690px) and (max-aspect-ratio:4/5){
+ #play.hasDepot{--top:calc(var(--safeTop) + max(177px,27vh))}
+ .hasDepot .bubble:has(#sample:not([hidden])){margin-bottom:7px}
+ .hasDepot .bubble #clue,.hasDepot .bubble:has(#sample:not([hidden])) #clue{font-size:12.5px}
+ .hasDepot #stepCue{font-size:11.7px}
+ .hasDepot #hud{top:calc(var(--safeTop) + 5px)}
+ .hasDepot .location{padding:3px 6px 4px}
+}
+/* Give the room its own side on an unfolded phone instead of stretching
+   the drawers across the entire width of the display. */
+@media(min-aspect-ratio:4/5){
+ #play.hasDepot{--side:clamp(32vw,calc(100vw - 82vh),55vw);--top:var(--safeTop);background:#236662}
+ .hasDepot .terminal{inset:0 auto var(--bottom) 0;width:var(--side);height:auto}
+ .hasDepot .terminal img{height:100%;width:100%;top:0;object-fit:cover;object-position:56% 61%}
+ .hasDepot #table{left:var(--side);border-left:4px solid #864521}
+ .hasDepot #customer{left:0;bottom:var(--bottom);height:59vh;width:var(--side);flex-direction:column-reverse;align-items:center;justify-content:start}
+ .hasDepot .bust{width:89%;height:60%;align-self:center}
+ .hasDepot .bubble,.hasDepot .bubble:has(#sample:not([hidden])){width:92%;margin:2% 4% 6%;align-self:center;flex:none;gap:5px;padding:10px}
+ .hasDepot #sample{width:clamp(33px,6vw,67px)}
+ .hasDepot .bubble:before{top:auto;bottom:-10px;left:44%;transform:rotate(-45deg)}
+ .hasDepot #hud{width:calc(var(--side) - 22px);left:11px;--bsize:clamp(34px,5.7vw,55px)}
+ .hasDepot .tally{min-width:0;padding:3px 7px}
+ .hasDepot .location{top:calc(var(--bsize) + 2.9vh);min-width:85%;left:50%}
+ .hasDepot .location b{font-size:clamp(16px,2.9vw,25px)}
+ .hasDepot .location span{font-size:clamp(9px,1.43vw,13px)}
+ .hasDepot .bubble #clue,.hasDepot .bubble:has(#sample:not([hidden])) #clue{font-size:clamp(13.5px,2.13vw,19px)}
+ .hasDepot #stepCue{font-size:clamp(12px,1.9vw,17px)}
+ .hasDepot .caseBar{gap:3px;inset-inline:5px}
+ .hasDepot .caseBar b,.hasDepot .caseBar button{font-size:clamp(12px,1.8vw,15px)}
+}
+@media(min-aspect-ratio:4/5) and (max-height:610px){
+ #play.hasDepot{--side:clamp(34vw,calc(100vw - 82vh),53vw)}
+ .hasDepot #customer{height:40vh;flex-direction:row;align-items:center}
+ .hasDepot .bust{width:26%;height:90%;align-self:end}
+ .hasDepot .bubble:before{bottom:20%;left:-8px;transform:rotate(45deg)}
+ .hasDepot .bubble,.hasDepot .bubble:has(#sample:not([hidden])){width:68%;margin:0 1% 1% 3%;padding:6px;align-self:center}
+ .hasDepot #sample{width:35px}
+ .hasDepot .location{min-width:0;width:max-content;max-width:70%;top:0;padding:4px 8px}
+ .hasDepot .location b{font-size:16px}.hasDepot .location span{font-size:10px}
+ .hasDepot #hud{--bsize:33px}
+ .hasDepot .bubble #clue,.hasDepot .bubble:has(#sample:not([hidden])) #clue{font-size:13px}
+ .hasDepot #stepCue{font-size:12px}
+ .hasDepot .tally{top:47px;right:0}
+ .hasDepot .tally>div:first-child{font-size:14px}
+}
+}
+@supports (height:100dvh){
+/* All room layers share the loose pile's pan, zoom and footprint. */
+#depot,.hasDepot #heap{position:absolute;inset:0;width:100%;height:100%}
+#depot{pointer-events:none;transform-origin:center;isolation:isolate}
+#depot>.office-room,#depot .fxd,#depot .fxd>svg{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;overflow:visible}
+#depot>.office-room{z-index:-1}
+#depot .fxd:focus-visible{outline:none}
+#play.hasDepot #table{isolation:isolate;background:#f5dfc3;overflow:hidden;box-shadow:none}
+#play.hasDepot #table:before{display:none}
+#play.hasDepot #lip{height:6px;top:-1px;box-shadow:0 2px 5px #4d261f50}
+.hasDepot #tip{top:auto;bottom:3%}
+.hasDepot #badge{top:38%}
+#depot .fxd,.office-prop,.office-suitcase{filter:drop-shadow(1px 2px 1px #39244048)}
+.office-hint{display:none}
+.fxd-focus .office-hint,.fxd:focus-visible .office-hint{display:block}
+.office-jump{animation:officeJump .72s ease-in-out infinite alternate}
+@keyframes officeJump{from{transform:translateY(-24px)}to{transform:translateY(-12px)}}
+.office-depth{transform-origin:6px 10px;transform:scaleY(.01);opacity:0}
+.office-fill{transform:translate(6px,-8px);opacity:0}
+.fxd-pour .office-depth,.fxd-empty .office-depth{transform:scaleY(1);opacity:1;transition:transform .32s cubic-bezier(.24,.7,.3,1),opacity .1s}
+.fxd-pour .office-pull,.fxd-empty .office-pull{transform:translate(-16px,37px);transition:transform .32s cubic-bezier(.24,.7,.3,1.18)}
+.fxd-pour .office-fill{animation:officeFill .33s ease-out forwards}
+@keyframes officeFill{0%{opacity:0}60%{opacity:1}100%{transform:translate(0,7px);opacity:1}}
+.fxd-pour .office-wing,.fxd-empty .office-wing{transform:skewY(45deg) scaleX(-.18);transition:transform .35s cubic-bezier(.3,.6,.3,1)}
+.fxd-pour .office-prop,.fxd-pour .office-cartload>g:first-child{animation:unpackGoods .16s .32s ease-in forwards;transform-origin:center;transform-box:fill-box}
+.fxd-pour .prop1{animation-delay:.43s}.fxd-pour .prop2{animation-delay:.53s}
+@keyframes unpackGoods{to{scale:.36;translate:0 10px;opacity:0}}
+.fxd-empty :is(.office-prop,.office-cartload,.office-shipping),.fxd-pour .office-padlock{visibility:hidden}
+.fxd-cart .office-body{transform-origin:66px 89px}
+.fxd-pour.fxd-cart .office-body{animation:tiltTrolley 1.15s ease-in-out forwards}
+@keyframes tiltTrolley{30%,68%{transform:translate(6px,2px) rotate(27deg)}86%{transform:rotate(-5deg)}100%{transform:rotate(0deg)}}
+.fxd-pour.fxd-shelf .office-basket,.fxd-empty.fxd-shelf .office-basket{transform:translateY(17px);transition:transform .24s}
+.fxd-arrive .office-shipping{animation:rollIn .96s cubic-bezier(.24,.59,.49,1) both}
+.fxd-pour .office-shipping{animation:tipSuitcase 1.42s ease-in-out both}
+.fxd-pour .office-rollers,.fxd-arrive .office-rollers{animation:runBelt .21s linear 5 both}
+.fxd-pour .office-light,.fxd-arrive .office-light{animation:greenLight .22s ease-in-out 6 alternate}
+@keyframes runBelt{to{transform:translateY(10px)}}
+@keyframes greenLight{to{filter:brightness(1.8) drop-shadow(0 0 4px #67ff3c)}}
+@keyframes rollIn{0%{transform:translate(23px,-41px) scale(.72);opacity:0}25%{opacity:1}83%{transform:translate(-3px,5px) scale(1.01)}}
+@keyframes tipSuitcase{
+ 22%{transform:translate(-7px,16px) rotate(2deg)}
+ 43%{transform:translate(-13px,22px) rotate(10deg)}
+ 71%{transform:translate(-10px,23px) rotate(6deg);opacity:1}
+ 100%{transform:translate(33px,-38px) scale(.6);opacity:0}}
+.office-interior{opacity:0}
+.fxd-pour .office-shell{animation:liftShell .24s ease-in both}
+.fxd-pour .office-interior{opacity:1}
+.fxd-pour .office-hinge{animation:flipCover .38s ease-out forwards}
+@keyframes liftShell{to{transform:translate(0,-22px) scaleY(.2);opacity:0}}
+@keyframes flipCover{from{transform:scaleY(.98)}to{transform:skewX(-13deg) scaleY(-.81)}}
+.fxd-pour.fxd-drawer,.fxd.drawing{z-index:2}
+.twin.fxd-empty .office-pull{transform:translate(-2px,5px);transition:transform .35s ease-out}
+.twin.fxd-empty .office-depth{transform:scaleY(.14);transition:transform .35s ease-out}
+.fxd-lower.fxd-empty .office-pull{transform:translate(-8px,18.5px)}
+.fxd-lower.fxd-empty .office-depth{transform:scaleY(.5)}
+.drawing .office-hint{display:none}
+.drawing .office-pull{transform:translate(calc(-16px * var(--pull)),calc(37px * var(--pull)));transition:none}
+.drawing .office-depth{transform:scaleY(var(--pull));opacity:var(--pull);transition:none}
+.drawing .office-fill{transform:translateY(calc(-8px + 15px * var(--pull)));opacity:var(--pull)}
+#play[inert] #depot *{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){#depot *{animation:none!important;transition:none!important}}
+@media(max-aspect-ratio:4/5){
+ #play.hasDepot{--top:calc(var(--safeTop) + clamp(171px,25.8dvh,290px))}
+ .hasDepot .bubble{margin-left:2.6%;margin-right:.5%;padding:6px 9px 8px}
+ .hasDepot .bust{width:25%}
+}
+@media(max-height:690px) and (max-aspect-ratio:4/5){
+ #play.hasDepot{--top:calc(var(--safeTop) + max(177px,27dvh))}
+ .hasDepot .bubble:has(#sample:not([hidden])){margin-bottom:7px}
+ .hasDepot .bubble #clue,.hasDepot .bubble:has(#sample:not([hidden])) #clue{font-size:12.5px}
+ .hasDepot #stepCue{font-size:11.7px}
+ .hasDepot #hud{top:calc(var(--safeTop) + 5px)}
+ .hasDepot .location{padding:3px 6px 4px}
+}
+/* Give the room its own side on an unfolded phone instead of stretching
+   the drawers across the entire width of the display. */
+@media(min-aspect-ratio:4/5){
+ #play.hasDepot{--side:clamp(32vw,calc(100vw - 82dvh),55vw);--top:var(--safeTop);background:#236662}
+ .hasDepot .terminal{inset:0 auto var(--bottom) 0;width:var(--side);height:auto}
+ .hasDepot .terminal img{height:100%;width:100%;top:0;object-fit:cover;object-position:56% 61%}
+ .hasDepot #table{left:var(--side);border-left:4px solid #864521}
+ .hasDepot #customer{left:0;bottom:var(--bottom);height:59dvh;width:var(--side);flex-direction:column-reverse;align-items:center;justify-content:start}
+ .hasDepot .bust{width:89%;height:60%;align-self:center}
+ .hasDepot .bubble,.hasDepot .bubble:has(#sample:not([hidden])){width:92%;margin:2% 4% 6%;align-self:center;flex:none;gap:5px;padding:10px}
+ .hasDepot #sample{width:clamp(33px,6vw,67px)}
+ .hasDepot .bubble:before{top:auto;bottom:-10px;left:44%;transform:rotate(-45deg)}
+ .hasDepot #hud{width:calc(var(--side) - 22px);left:11px;--bsize:clamp(34px,5.7vw,55px)}
+ .hasDepot .tally{min-width:0;padding:3px 7px}
+ .hasDepot .location{top:calc(var(--bsize) + 2.9dvh);min-width:85%;left:50%}
+ .hasDepot .location b{font-size:clamp(16px,2.9vw,25px)}
+ .hasDepot .location span{font-size:clamp(9px,1.43vw,13px)}
+ .hasDepot .bubble #clue,.hasDepot .bubble:has(#sample:not([hidden])) #clue{font-size:clamp(13.5px,2.13vw,19px)}
+ .hasDepot #stepCue{font-size:clamp(12px,1.9vw,17px)}
+ .hasDepot .caseBar{gap:3px;inset-inline:5px}
+ .hasDepot .caseBar b,.hasDepot .caseBar button{font-size:clamp(12px,1.8vw,15px)}
+}
+@media(min-aspect-ratio:4/5) and (max-height:610px){
+ #play.hasDepot{--side:clamp(34vw,calc(100vw - 82dvh),53vw)}
+ .hasDepot #customer{height:40dvh;flex-direction:row;align-items:center}
+ .hasDepot .bust{width:26%;height:90%;align-self:end}
+ .hasDepot .bubble:before{bottom:20%;left:-8px;transform:rotate(45deg)}
+ .hasDepot .bubble,.hasDepot .bubble:has(#sample:not([hidden])){width:68%;margin:0 1% 1% 3%;padding:6px;align-self:center}
+ .hasDepot #sample{width:35px}
+ .hasDepot .location{min-width:0;width:max-content;max-width:70%;top:0;padding:4px 8px}
+ .hasDepot .location b{font-size:16px}.hasDepot .location span{font-size:10px}
+ .hasDepot #hud{--bsize:33px}
+ .hasDepot .bubble #clue,.hasDepot .bubble:has(#sample:not([hidden])) #clue{font-size:13px}
+ .hasDepot #stepCue{font-size:12px}
+ .hasDepot .tally{top:47px;right:0}
+ .hasDepot .tally>div:first-child{font-size:14px}
+}
+}

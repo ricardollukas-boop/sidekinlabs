@@ -1,0 +1,75 @@
+/* Register each overlay to the underlying painting, including the narrower
+   side-panel crop when the phone unfolds or the player turns it sideways. */
+.sc-distant{position:absolute;inset:0;overflow:hidden;pointer-events:none;container-type:size;contain:strict}
+.sc-distant>svg{position:absolute;top:58%;left:50%;transform:translate(-50%,-58%);width:100%;height:100%;width:max(100%,var(--sceneW));height:max(100%,var(--sceneH));overflow:hidden}
+@media(min-aspect-ratio:11/10){.sc-distant>svg{width:100%;height:125%;inset:-15% auto auto 0;transform:none}}
+@media(min-aspect-ratio:4/5){
+ .hasDepot .sc-distant>svg{left:56%;top:61%;width:max(100%,var(--sceneW));height:max(100%,var(--sceneH));transform:translate(-56%,-61%)}
+}
+.sc-distant .sc-run{animation:sc-flight 26s 1.3s linear infinite both}
+.sc-distant .sc-landing{animation-name:sc-touchdown;animation-delay:14.3s}
+.sc-distant .sc-arrival{animation-name:sc-arrival;animation-delay:1.5s}
+.sc-distant .sc-express{animation-name:sc-express;animation-delay:1.6s}
+/* Only the silhouette behind the actual panes moves. Both jets vanish
+   behind the foreground fuselage as they meet the distant runway. */
+@keyframes sc-flight{
+ 0%{transform:translate(140px,151px) scale(.72) rotate(-3deg);opacity:0}
+ 4%{opacity:.93}
+ 9%{transform:translate(329px,135px) scale(.87) rotate(-8deg)}
+ 17%{opacity:.94}
+ 22%,100%{transform:translate(721px,67px) scale(.94) rotate(-12deg);opacity:0}
+}
+@keyframes sc-touchdown{
+ 0%{transform:translate(138px,78px) scale(.77) rotate(8deg);opacity:0}
+ 4%{opacity:.95}
+ 10%{transform:translate(414px,106px) scale(.87) rotate(5deg)}
+ 14%{opacity:.94}
+ 18%{transform:translate(601px,134px) scale(.92) rotate(1deg)}
+ 22%,100%{transform:translate(698px,137px) scale(.93) rotate(0);opacity:0}
+}
+@keyframes sc-arrival{
+ 0%{transform:translate(909px,132px) scale(1.16)}
+ 5%{transform:translate(637px,132px) scale(1.16);animation-timing-function:ease-out}
+ 12%,18.8%{transform:translate(348px,132px) scale(1.16);animation-timing-function:ease-in}
+ 31%,100%{transform:translate(-171px,132px) scale(1.16)}
+}
+@keyframes sc-express{
+ 0%{transform:translateX(843px);animation-timing-function:cubic-bezier(.28,.48,.52,1)}
+ 14.6%,25%{transform:translateX(282px);animation-timing-function:cubic-bezier(.44,0,.66,.45)}
+ 42.3%,100%{transform:translateX(-810px)}
+}
+/* Each step covers the same length of floor as the stance phase of the leg. */
+.sc-distant .sc-walk{animation:sc-walk var(--travel) var(--start) linear infinite both}
+.sc-distant .sc-gait{animation:sc-bob calc(var(--step) / 2) ease-in-out infinite}
+.sc-distant .sc-stride{animation:sc-stride var(--step) linear infinite}
+.sc-distant .sc-knee{animation:sc-knee var(--step) ease-in-out infinite}
+.sc-distant .sc-arm{animation:sc-arm var(--step) ease-in-out infinite}
+.sc-distant .sc-opposite{animation-delay:calc(var(--step) * -.5)}
+@keyframes sc-walk{0%{transform:translateX(-78px)}50%,100%{transform:translateX(1038px)}}
+@keyframes sc-bob{0%,100%{transform:translateY(3px)}50%{transform:translateY(0)}}
+@keyframes sc-stride{0%,100%{transform:rotate(-26deg)}25%{transform:rotate(-5deg)}50%{transform:rotate(15deg)}61%{transform:rotate(11deg)}75%{transform:rotate(-17deg)}87%{transform:rotate(-30deg)}}
+@keyframes sc-knee{0%,100%{transform:rotate(6deg)}16%{transform:rotate(14deg)}38%{transform:rotate(5deg)}50%{transform:rotate(10deg)}71%{transform:rotate(55deg)}}
+@keyframes sc-arm{0%,100%{transform:rotate(-19deg)}50%{transform:rotate(36deg)}}
+.sc-distant .sc-puff{animation:sc-steam 5.2s linear infinite}
+@keyframes sc-steam{
+ 0%{transform:translate(0,0) scale(.27);opacity:0}
+ 10%{opacity:.92}
+ 48%{transform:translate(-26px,-16px) scale(1.04);opacity:.58}
+ 100%{transform:translate(-103px,-24px) scale(2.05,1.53);opacity:0}
+}
+.sc-distant .sc-pulse{animation:sc-pulse 4.8s ease-in-out infinite}
+.sc-distant .sc-wheel{animation:sc-wheel 3.52s ease-in-out infinite}
+.sc-distant .sc-nav{animation:sc-nav 2s linear infinite}
+.sc-distant .sc-wave{animation:sc-wave 3.9s ease-in-out infinite}
+.sc-distant .sc-flash{animation:sc-flash 9.5s ease-in-out infinite}
+.sc-distant .sc-flock{animation:sc-birds 27s linear infinite}
+.sc-distant .sc-flap{animation:sc-flap 1.5s ease-in-out infinite}
+@keyframes sc-pulse{0%,100%{opacity:.04}45%{opacity:.72}}
+@keyframes sc-wheel{0%,100%{opacity:.01}25%{opacity:1}50%,92%{opacity:.01}}
+@keyframes sc-nav{0%,15%,100%{opacity:0}8%{opacity:.95}}
+@keyframes sc-wave{0%{opacity:0}35%{opacity:.95}68%,100%{transform:translate(15px,3px);opacity:0}}
+@keyframes sc-flash{0%,7%,100%{opacity:0}1.2%{opacity:1}}
+@keyframes sc-birds{0%{transform:translate(220px,70px);opacity:0}9%,39%{opacity:.95}46%,100%{transform:translate(688px,33px);opacity:0}}
+@keyframes sc-flap{0%,100%{transform:scaleY(1)}60%{transform:scaleY(-.55)}}
+#play[inert] .sc-distant *{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.sc-distant{display:none}}
