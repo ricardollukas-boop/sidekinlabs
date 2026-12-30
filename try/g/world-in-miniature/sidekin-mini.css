@@ -1,0 +1,37 @@
+/* Sidekin Labs · Mundo em Miniatura: Opções, Como jogar, vídeo com prêmio e janelas de compra e saída. */
+.skOverlay{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:12px max(14px,env(safe-area-inset-right)) 12px max(14px,env(safe-area-inset-left));
+ background:#060c17cf;backdrop-filter:blur(6px);overscroll-behavior:contain}
+.skOverlay[hidden]{display:none}
+.skCard{width:min(430px,100%);max-height:100%;padding:clamp(16px,3.4vh,26px);display:flex;flex-direction:column;gap:clamp(10px,1.8vh,16px);
+ color:#fff;background:linear-gradient(130deg,#232e3c,#101821);border:1px solid #ffffff24;border-radius:22px;
+ box-shadow:0 20px 70px #000b;overflow:auto;overscroll-behavior:contain}
+.skTop{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.skTop h2{font-size:clamp(26px,4.6vh,40px);line-height:1}
+.skList{display:flex;flex-direction:column;gap:8px}
+.skList .plain,#skLangHost .plain{width:100%;justify-content:flex-start;gap:12px;text-align:left;min-height:46px;font-size:16px;padding:.5em .95em}
+.skList .plain svg,#skLangHost .plain svg{flex:none;width:22px;height:22px;color:var(--gold);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.skList .plain svg.skFill{fill:currentColor;stroke:none}
+.skList .plain.sk-owned{border-color:#62d98b;color:#bff5cf}
+#skLangHost:empty{display:none}
+.skVersion{font-size:12px;color:#9fb0c3;text-align:center}
+#skHow ol{display:flex;flex-direction:column;gap:9px;padding:0;margin:0;list-style:none;counter-reset:passo;text-align:left}
+#skHow li{counter-increment:passo;display:grid;grid-template-columns:auto 1fr;gap:11px;align-items:start;font-size:15px;line-height:1.38;color:#e6edf6}
+#skHow li:before{content:counter(passo);display:grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;background:var(--gold);color:#191711;font-weight:800;font-size:14px}
+#skHow li strong{color:var(--gold)}
+#skBonus{align-self:center;min-height:42px;gap:9px;border-color:#ffcc31a8;color:#ffe9a3;font-size:15px}
+#skBonus svg{width:1.35em;height:1.35em;color:var(--gold);flex:none}
+#skBonus:disabled{opacity:.62;border-color:#ffffff38;color:#c8d2de}
+#skBonus.done{border-color:#62d98b;color:#bff5cf;opacity:1}
+#finished #skBonus{width:100%}
+.cpRight>#skBonus{align-self:stretch;flex:0 0 auto}
+@media(max-height:480px){
+ .skCard{padding:12px 16px;width:min(620px,100%)}
+ #skOptions .skList{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+ #skLangHost{display:contents}
+ .skList .plain,#skLangHost .plain{min-height:40px;font-size:14px;padding:.35em .7em}
+ #skHow ol{gap:6px}#skHow li{font-size:13.5px}
+ #skBonus{min-height:34px;font-size:13px}
+}
+/* O título da política herdava a inclinação e o sublinhado do logotipo do menu. */
+#privacy article h1{transform:none;filter:none;padding-bottom:0;white-space:normal;pointer-events:auto;letter-spacing:0}
+#privacy article h1:after{content:none}

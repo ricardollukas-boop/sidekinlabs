@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><script>window.SK_TRY_CFG={langKey:'sk_lang',storage:{'mini-controls-1':'{"mode":"buttons","sensitivity":100,"automatic":true,"swap":false}','mini_como_jogar':'1'},start:['#start'],auto:['#skHowClose']}</script><script src="../../sk-try.js?v=3"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0d1119">
+<title>Mundo em Miniatura · Sidekin Labs</title>
+<link rel="preload" as="image" href="./cover.webp" fetchpriority="high">
+<link rel="preload" href="fonts/BarlowCondensed_700Bold_Italic.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="championship.css">
+<link rel="stylesheet" href="atelier.css">
+<link rel="stylesheet" href="pilot.css">
+<link rel="stylesheet" href="padFinish.css">
+<link rel="stylesheet" href="padEditor.css">
+<link rel="stylesheet" href="sidekin-mini.css">
+<script src="sk-config.js"></script>
+
+<script src="sk-en.js"></script>
+<script src="sk-es.js"></script>
+<script src="sidekin-i18n.js"></script>
+</head>
+<body>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg"><defs>
+<linearGradient id="metal" x2=".35" y2="1"><stop stop-color="#fff8a8"/><stop offset=".44" stop-color="#ffcf29"/><stop offset="1" stop-color="#ff9505"/></linearGradient>
+<symbol id="coin" viewBox="0 0 28 28"><circle cx="14" cy="15" r="12.2" fill="#cd6501" stroke="#ad5a06" stroke-width=".8"/><circle cx="14" cy="13" r="12" fill="url(#metal)" stroke="#ffe070" stroke-width="1.2"/><circle cx="14" cy="13" r="9" stroke="#ed920f" stroke-width="1.5"/><path d="M14 5.7 16.2 10.5 21.2 11.2 17.5 14.6 18.5 19.6 14 17 9.6 19.6 10.5 14.6 6.8 11.2 11.8 10.5Z" fill="#ad5e0b" stroke="#ffeb7d" stroke-width=".65"/></symbol>
+<symbol id="wrench" viewBox="0 0 24 24"><path d="M20 4 15.9 8.1 15 5l2-3a6 6 0 0 0-7.5 7.3l-7 7.1a3.3 3.3 0 0 0 4.8 4.5l7-7a6 6 0 0 0 6-9.9Z"/><path d="M5.2 18.2h.1"/></symbol>
+<symbol id="motor" viewBox="0 0 24 24"><path d="M6 9 9 6h5l3 3h2v3h2l1-3v9h-2l-1-3h-2v4h-7l-3-3H4V9zm3-6h6m-3 0v3M1 9v7m0-4h3"/></symbol>
+<symbol id="turbo" viewBox="0 0 24 24"><path d="M4 18a10 10 0 1 1 16 0H4ZM12 15l5-7M5 12h1m12 0h1M8 7l1 1m3-3v1"/><circle cx="12" cy="15" r="1"/></symbol>
+<symbol id="pneus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><path d="m7 9 10 6m0-6L7 15m5 3V6"/></symbol>
+<symbol id="freios" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M4 5Q-2 12 4 19M20 5Q26 12 20 19M12 9v3m0 3h.01"/></symbol>
+<symbol id="logo" viewBox="0 0 44 32"><path fill="currentColor" stroke="none" d="M12 1H44L37 8H13L10 12H32L36 16L25 31H0L6 24H22L25 20H4L1 15Z"/></symbol>
+<symbol id="trophy" viewBox="0 0 24 24"><path d="M6 3H18V7C18 12 15.2 15 12 15S6 12 6 7ZM6 5H2C2 10 4 11 7.2 11.5M18 5H22C22 10 20 11 16.8 11.5M12 15V19M8 21H16M9.5 20H14.5"/></symbol>
+<symbol id="vol" viewBox="0 0 24 24"><path d="M3 9H7L13 4V20L7 15H3ZM16 8Q20 12 16 16M19.5 5Q26 12 19.5 19"/></symbol>
+<symbol id="volOff" viewBox="0 0 24 24"><path d="M3 9H7L13 4V20L7 15H3ZM17 9L22 15M22 9L17 15"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V4H9M15 4H21V9M3 15V20H9M15 20H21V15"/></symbol>
+<symbol id="collapse" viewBox="0 0 24 24"><path d="M3 9H9V4M15 4V9H21M3 15H9V20M15 20V15H21"/></symbol>
+<symbol id="car" viewBox="0 0 32 28"><path d="M3.5 20.5V14L6.5 10L9 5.5Q9.4 4.5 11 4.5H21Q22.6 4.5 23 5.5L25.5 10L28.5 14V20.5ZM6.5 10.5H25.5M6 10L2 9M26 10L30 9M4.5 21V23.5H8V21M24 21V23.5H27.5V21M7 15L11 15.7M21 15.7L25 15M13 18H19"/></symbol>
+<symbol id="route" viewBox="0 0 32 28"><path d="M5 18L10 7Q10.9 4.5 14 4.5H24Q28.5 4.5 28 8Q27.5 11 24 11H20Q17.5 11 17 13.5L16 19Q15.3 23.7 10 23.5H8Q3 23.5 5 18Z"/><path d="M20 19H29M20 23H29M20 19V23M24.5 19V23M29 19V23" stroke-width="2.6"/></symbol>
+<symbol id="flag" viewBox="0 0 32 30"><g transform="skewX(-12) translate(6 0)"><path d="M1 28V3H25V19H1" stroke-width="2.5"/><path stroke="none" fill="currentColor" d="M1 3H7V7H1ZM13 3H19V7H13ZM7 7H13V11H7ZM19 7H25V11H19ZM1 11H7V15H1ZM13 11H19V15H13ZM7 15H13V19H7ZM19 15H25V19H19Z"/></g></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><path d="M5 10H19V21H5ZM8 10V7A4 4 0 0 1 16 7V10M12 14V17"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M4 12L10 18L21 6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M6 6L18 18M6 18L18 6"/></symbol>
+<symbol id="cameraIcon" viewBox="0 0 24 24"><path d="M2 7H7L9 4H15L17 7H22V20H2Z"/><circle cx="12" cy="13" r="4"/></symbol>
+<symbol id="pauseIcon" viewBox="0 0 24 24"><path d="M8 5V19M16 5V19" stroke-width="4"/></symbol>
+<symbol id="resetIcon" viewBox="0 0 24 24"><path d="M3 10A9 9 0 1 1 4.5 17M3 4V10H9"/></symbol>
+<symbol id="left" viewBox="0 0 24 24"><path d="M15 5L8 12L15 19" stroke-width="3.5"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="M9 5L16 12L9 19" stroke-width="3.5"/></symbol>
+<symbol id="customPaint" viewBox="0 0 24 24"><path d="M11 4h6v3h-6zM8 10h12v11H8zM10 10V8h8v2M3 3l3 1M2 6h4M3 9l3-1M12 16l2-3h2l-2 3h2l-3 3"/></symbol>
+<symbol id="kitStripe" viewBox="0 0 28 24"><path stroke="none" fill="currentColor" d="M8 3h7L7 21H0zM17 3h5l-8 18H9zM24 3h3l-8 18h-3z"/></symbol>
+<symbol id="kitWing" viewBox="0 0 28 24"><path d="M2 5l24 2v5L2 9zM2 3v9M26 5v10M8 10l1 8m12-6-1 7M6 18l6 .5M17 19l6 .5"/></symbol>
+<symbol id="kitTag" viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 1 10-10c0 2-2 4-4.2 6.2S14 22 12 22Z"/><path d="M13 22v-4a5 5 0 0 1 5-5h4M7 10l3-4h3l-3 4h3l-5 5"/></symbol>
+<symbol id="splitView" viewBox="0 0 24 24"><path d="M12 2v20M8 5H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h4M16 5h4a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-4"/></symbol>
+<symbol id="rotateCar" viewBox="0 0 24 24"><path d="M9 7C4 7 1 9 1 12s4 5 10 5m4-10c5 0 8 2 8 5s-3 4-7 5M7 3l4 4-4 4M17 13l-4 4 4 4"/></symbol>
+<symbol id="steeringIcon" viewBox="0 0 28 28"><circle cx="14" cy="14" r="11.6"/><circle cx="14" cy="14" r="3"/><path d="M2.6 12Q14 8.4 25.4 12M3 14Q11.3 14 12.5 25M25 14Q16.7 14 15.5 25"/></symbol>
+<symbol id="keysIcon" viewBox="0 0 32 28"><rect x="1" y="6" width="13" height="16" rx="4"/><rect x="18" y="6" width="13" height="16" rx="4"/><path d="M9 11L6 14l3 3M23 11l3 3-3 3"/></symbol>
+<symbol id="slideIcon" viewBox="0 0 32 28"><path d="M10 7H2l4-4M2 7l4 4M22 7h8l-4-4m4 4-4 4M13.5 17V5a2.25 2.25 0 0 1 4.5 0v7l6 1.5q3 .7 2 5.5l-1.5 6h-11L6 17a2 2 0 0 1 3-2.8l4.5 3.4Z"/></symbol>
+<symbol id="tiltIcon" viewBox="0 0 32 28"><g transform="rotate(-18 16 14)"><rect x="5" y="8" width="22" height="12" rx="2.4"/><path d="M23.5 13v2"/></g><path d="M3 9q1.2-4 6-6M3 5v4h4M29 19q-1 4-6 6m6-2v-4h-4"/></symbol>
+</defs></svg>
+<main id="home" class="screen">
+ <header>
+  <div class="brand"><svg><use href="#logo"/></svg><strong>SIDEKIN</strong><span>LABS</span></div>
+  <nav>
+   <button class="glass trophy coins" id="shopBtn" aria-label="Moedas e melhorias"><svg><use href="#coin"/></svg><b class="balance">0</b></button>
+   <button class="glass trophy" id="showWins" aria-label="Ver progresso da carreira"><svg><use href="#trophy"/></svg><b id="wins">0</b></button>
+   <button class="glass pilotOpen" aria-label="Controles" aria-haspopup="dialog" aria-controls="pilot"><svg><use href="#steeringIcon"/></svg><span>Controles</span></button>
+   <button class="glass sound" aria-label="Desligar som"><svg><use href="#vol"/></svg></button>
+   <button class="glass" id="optionsOpen" aria-label="Opções" aria-haspopup="dialog" aria-controls="skOptions"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke-width="2.6"/></svg></button>
+  </nav>
+ </header>
+ <div class="leftPanel">
+ <h1 aria-label="Mundo em Miniatura"><span class="lineTop">MUNDO <small>EM</small></span><span class="lineMain">MINIATURA</span></h1>
+ <div class="modes"><button class="start yellow" id="start"><svg><use href="#flag"/></svg>CORRER<span class="stripes" aria-hidden="true"></span></button>
+ <button id="championshipBtn"><svg><use href="#trophy"/></svg><span>Campeonato<small id="cupResume" hidden></small></span></button></div>
+ <div class="homePicks">
+ <button id="garageBtn" class="choose"><svg><use href="#car"/></svg><span>GARAGEM<small id="chosenCar">Fórmula 45</small></span></button>
+ <button id="tracksBtn" class="choose"><svg><use href="#route"/></svg><span>PISTAS<small id="chosenTrack">Escrivaninha</small></span></button>
+ </div></div>
+</main>
+<section id="cupPanel" class="screen sub" hidden>
+ <div class="subhead">
+  <h2 id="cupHeading">Campeonato</h2>
+  <div class="glass trophy coins"><svg><use href="#coin"/></svg><b class="balance">0</b></div>
+  <button id="cupClose" class="glass" aria-label="Voltar ao menu"><svg><use href="#close"/></svg></button>
+ </div>
+ <div id="cupArea"></div>
+</section>
+<section id="garagePanel" class="screen sub" hidden>
+ <div class="subhead"><h2 id="garageTitle">Garagem</h2><span id="garageCount" class="minor"></span><button id="garageShop" class="glass trophy coins" aria-label="Abrir melhorias"><svg><use href="#coin"/></svg><b class="balance"></b></button><button class="glass back" aria-label="Voltar ao menu"><svg><use href="#close"/></svg></button></div>
+ <div class="garageMain">
+  <div id="platform"><div id="renderCar"></div><div class="garageTools"><button id="customize" class="plain"><svg><use href="#customPaint"/></svg><span>Personalizar</span></button><button id="rev" class="plain"><svg><use href="#vol"/></svg>Ouvir motor</button></div>
+   <div id="kitHeading"><span id="kitCaption"></span><span id="kitContext" hidden></span></div>
+   <div id="kitValues" aria-live="polite" hidden></div>
+   <div id="viewTools">
+    <button class="plain" id="centerLook" aria-label="Centralizar a peça"><svg><use href="#rotateCar"/></svg><span>Centralizar</span></button>
+    <button class="plain" id="compareLook" aria-pressed="false"><svg><use href="#splitView"/></svg><span>Ver atual</span></button>
+   </div>
+   <button id="prevModel" class="glass" aria-label="Carro anterior"><svg><use href="#left"/></svg></button><button id="nextModel" class="glass" aria-label="Carro seguinte"><svg><use href="#right"/></svg></button></div>
+  <div class="properties">
+    <span id="carType" class="eyebrow"></span><h3 id="carName"></h3><p id="carNote"></p>
+    <div id="stats"></div>
+    <div id="paints"></div>
+    <div class="garageActions"><button id="selectCar" class="yellow wide"></button><button id="upgradeCar" class="plain"><svg><use href="#wrench"/></svg>Melhorias</button></div>
+  </div>
+  <section id="atelier" aria-label="Personalização" hidden>
+   <div id="kitTabs" role="group" aria-label="Categorias"></div>
+   <div id="kitList" role="group" aria-label="Peças disponíveis"></div>
+   <button id="kitStock" class="kitPart" data-kit-id="0"><svg><use href="#resetIcon"/></svg>De fábrica<span></span></button>
+   <div id="kitCheckout">
+    <button id="kitAction" class="yellow wide"></button>
+    <p id="kitMessage" aria-live="polite"></p>
+   </div>
+  </section>
+ </div>
+ <div id="modelTabs"  class="modelTabs"></div>
+</section>
+<section id="workshop" class="screen overlay" hidden>
+ <div class="dialog">
+ <div class="subhead"><h2>Melhorias</h2><span class="glass trophy coins"><svg><use href="#coin"/></svg><b class="balance"></b></span><button id="closeShop" class="glass" aria-label="Fechar melhorias"><svg><use href="#close"/></svg></button></div>
+ <div class="shopTitle"><b id="shopName"></b><span id="levels"></span></div>
+ <div id="parts"></div>
+ <p id="shopFeedback" aria-live="polite"></p>
+ <button class="plain" id="viewGarage"><svg><use href="#car"/></svg>Garagem</button>
+ </div></section>
+<section id="trackPanel" class="screen sub" hidden>
+ <div class="subhead"><h2>Pistas</h2><span id="tracksCount" class="minor"></span><button class="glass back" aria-label="Voltar ao menu"><svg><use href="#close"/></svg></button></div>
+ <nav id="areas" aria-label="Ambientes"></nav>
+ <div class="tracks" id="trackGrid"></div>
+ <div class="legend"><span class="cutKey"><i></i>Atalho com nitro</span><span><i></i>Rampa</span></div>
+</section>
+<section id="careerPanel" class="screen overlay" hidden>
+ <div class="dialog"><div class="subhead"><h2>Carreira</h2><button class="glass back" aria-label="Voltar ao menu"><svg><use href="#close"/></svg></button></div>
+ <div id="careerText"></div><button class="yellow wide" id="careerPlay">Correr</button></div>
+</section>
+<div id="hud" class="screen" hidden>
+ <div class="topbar">
+  <div class="hudblock"><span>Posição</span><strong id="pos"></strong></div><div class="hudblock"><span>Volta</span><strong id="lap"></strong></div><div class="hudblock"><span>Velocidade</span><strong id="speed"></strong></div>
+  <div id="flightHud" hidden>
+   <svg viewBox="0 0 36 32" aria-hidden="true">
+    <path class="flightExit" d="M4 12 17 2v6h5q11 0 11 10v11h-8V19q0-4-5-4h-3v7Z" stroke="none" fill="currentColor"/>
+    <path class="flightBolt" d="M19 1 5 19h10l-3 12 18-19H20l6-11Z" stroke="none" fill="currentColor"/>
+    <g class="flightStay"><path d="m10 12 8-8 8 8M18 5v22" stroke-width="4"/><path d="M4 29 8 5M32 29 28 5" stroke-width="2"/></g>
+    <g class="flightJump"><path d="M1 29h19V17z" fill="currentColor" stroke="none"/><path d="M1 24 20 12" stroke-width="2.5"/><path d="M24 10q7-3 11-1" stroke-dasharray="1 4" stroke-width="2.5"/><path d="m9 6 6 1-2 6m2-10 6 1-2 6" stroke-width="2.5"/></g>
+    <g class="flightCheck"><circle cx="18" cy="16" r="13"/><path d="m11 16 5 5 10-11" stroke-width="3.5"/></g>
+    <g class="flightAir"><path d="M2 16Q14-5 30 22" stroke-dasharray="2 4" stroke-width="2.6"/><path d="m22 19 8 4 3-9M18 28h16" stroke-width="3"/></g>
+    <path class="flightClimb" d="m6 18 12-11 12 11M6 28l12-11 12 11" stroke-width="4"/>
+   </svg>
+   <div class="flightData">
+    <div class="flightLine"><strong id="flightTitle" role="status"></strong><b id="flightReadout"></b></div>
+    <div class="flightTrack" aria-hidden="true"><i id="flightFill"></i></div>
+   </div>
+  </div>
+  <nav><button class="glass" id="recover" aria-label="Voltar à pista"><svg><use href="#resetIcon"/></svg></button><button class="glass" id="camera" aria-label="Trocar câmera"><svg><use href="#cameraIcon"/></svg></button><button class="glass sound" aria-label="Desligar som"><svg><use href="#vol"/></svg></button><button class="glass" id="pause" aria-label="Pausar"><svg><use href="#pauseIcon"/></svg></button></nav>
+ </div>
+ <div class="mapbox"><canvas id="map" width="232" height="188"></canvas><time id="timer"></time></div>
+ <div id="coinHud" class="glass trophy coins"><svg><use href="#coin"/></svg><b id="collected">0</b></div>
+ <div id="cupHud" hidden><svg><use href="#trophy"/></svg><b id="cupLap"></b></div>
+ <div id="raceHint" hidden></div>
+ <div id="notification"></div>
+ <div class="controls" id="driving">
+  <div id="steering">
+   <div id="arrows" class="controlgroup">
+    <button class="drive" data-key="left" aria-label="Esquerda"><svg><use href="#left"/></svg></button>
+    <button class="drive" data-key="right" aria-label="Direita"><svg><use href="#right"/></svg></button>
+   </div>
+   <button id="centerTilt" hidden><svg><use href="#tiltIcon"/></svg><span>Centralizar</span></button>
+   <button id="wheelPad" hidden aria-label="Gire o volante ou arraste o centro para os lados"><img src="wheel.svg" alt="" draggable="false"></button>
+   <button id="slidePad" hidden aria-label="Deslize para virar">
+    <span class="slideRail"><svg><use href="#left"/></svg><span class="slideSlot"><i></i></span><svg><use href="#right"/></svg></span>
+   </button>
+  </div>
+ <div class="controlgroup pedals">
+  <button id="nitro" aria-label="Nitro, 0%" aria-keyshortcuts="N Shift">
+   <svg viewBox="0 0 28 34" aria-hidden="true"><path d="M15 1 2 19h10L8 33l18-21H15l6-11Z"/></svg>
+   <span class="charge"><span class="nitroLabel">Nitro <strong id="nitroValue">0%</strong></span><span class="tank"><i id="nitroFill"></i></span></span>
+  </button>
+  <button class="drive brake pedal" data-key="brake"><i></i>Freio</button><button class="drive gas pedal" data-key="gas"><i></i><span id="gasLabel">Acelerar</span></button></div></div>
+</div>
+<section id="paused" class="screen overlay" hidden><div class="dialog"><div class="pauseTitle"><h2>Pausa</h2><button class="glass pilotOpen" aria-label="Controles" aria-haspopup="dialog" aria-controls="pilot"><svg><use href="#steeringIcon"/></svg><span>Controles</span></button></div><div class="hints" id="instructions"></div><button class="yellow wide" id="resume">Continuar</button><button class="plain" id="restart">Reiniciar corrida</button><button class="plain" id="back">Menu principal</button></div></section>
+<section id="finished" class="screen overlay" hidden><div class="dialog"><div id="recordResult" class="eyebrow"></div><h2 id="finishTitle"></h2><div id="finishStat"></div><div id="results"></div><div id="rewards"></div><button class="yellow wide" id="nextTrack"></button><div class="pair"><button class="plain" id="endShop" aria-label="Comprar melhorias"><svg><use href="#wrench"/></svg>Melhorias</button><button class="plain" id="again">Repetir</button><button class="plain" id="finishBack">Menu</button></div></div></section>
+<div id="loading" class="screen overlay" hidden><div class="loadingBox"><div class="eyebrow" id="loadingLabel">Preparando pista</div><h2 id="loadingName"></h2><div class="runner"></div><p id="loadingTip"></p><button class="plain back" hidden id="errorBack">Voltar ao menu</button></div></div>
+<dialog id="pilot" aria-labelledby="pilotTitle">
+ <div class="pilotTop">
+  <h2 id="pilotTitle">Controles</h2>
+  <button id="arrange" aria-haspopup="dialog" aria-controls="padEditor"><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M8.5 5.5 12 2l3.5 3.5M8.5 18.5 12 22l3.5-3.5M5.5 8.5 2 12l3.5 3.5m13-7L22 12l-3.5 3.5"/></svg><span>Tamanho e posição</span></button>
+  <button class="glass" id="pilotClose" aria-label="Fechar sem salvar"><svg><use href="#close"/></svg></button>
+ </div>
+ <div class="pilotGrid">
+  <div class="schemes" role="group" aria-label="Modo de direção">
+   <button data-scheme="buttons"><svg><use href="#keysIcon"/></svg>Botões</button>
+   <button data-scheme="wheel"><svg><use href="#steeringIcon"/></svg>Volante</button>
+   <button data-scheme="slide"><svg><use href="#slideIcon"/></svg>Deslizar</button>
+   <button data-scheme="tilt"><svg><use href="#tiltIcon"/></svg>Inclinação</button>
+  </div>
+  <div class="tryControls">
+   <div class="steeringTest">
+    <div class="meter" aria-hidden="true"><i></i></div>
+    <button class="tryArrow" data-test-dir="left" aria-label="Testar esquerda"><svg><use href="#left"/></svg></button>
+    <div id="tryWheel"><img src="wheel.svg" alt="" draggable="false"></div>
+    <button class="tryArrow" data-test-dir="right" aria-label="Testar direita"><svg><use href="#right"/></svg></button>
+   </div>
+   <div class="pilotTip"><p id="tryText" aria-live="polite"></p>
+    <button id="tryCenter" hidden>Centralizar</button>
+   </div>
+  </div>
+  <div class="pilotOptions">
+   <label class="response" for="sensitivity"><span>Sensibilidade</span><output id="responseLabel" for="sensitivity">100%</output>
+    <input type="range" id="sensitivity" min="60" max="150" step="5" value="100">
+   </label>
+   <label class="pilotRow"><span>Aceleração automática<small id="coastTip" hidden>Segure AUTO para soltar o acelerador</small></span><input id="automatic" type="checkbox" role="switch"></label>
+   <label class="pilotRow"><span>Inverter lados<small id="sides"></small></span><input id="swap" type="checkbox" role="switch"></label>
+  </div>
+ </div>
+ <div class="pilotFooter">
+  <button id="pilotReset"><svg><use href="#resetIcon"/></svg>Restaurar padrão</button>
+  <button class="yellow" id="pilotSave">Salvar</button>
+ </div>
+</dialog>
+<dialog id="padEditor" aria-label="Tamanho e posição dos controles">
+ <div id="editBounds" aria-hidden="true"></div>
+ <div id="toolbox">
+  <div class="toolsTop">
+   <button id="leaveEdit" title="Voltar sem salvar" aria-label="Voltar sem salvar"><svg><use href="#left"/></svg></button>
+   <div id="grip" title="Arraste para mover este painel"><svg viewBox="0 0 12 22"><path stroke-width="3" d="M3 4h.1M3 11h.1M3 18h.1M9 4h.1M9 11h.1M9 18h.1"/></svg><strong>Arraste os controles</strong></div>
+   <button id="undoPad" title="Desfazer" aria-label="Desfazer"><svg viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M4 11h10c5 0 7 2 7 8"/></svg></button>
+   <button id="resetPads" title="Posições e tamanhos originais"><svg><use href="#resetIcon"/></svg>Padrão</button>
+   <button id="keepPads" class="yellow">Salvar</button>
+  </div>
+  <div class="toolsScale">
+   <label for="padSize" id="piece">Volante</label>
+   <button id="smaller" aria-label="Diminuir tamanho"><svg viewBox="0 0 20 20"><path d="M4 10h12"/></svg></button>
+   <input type="range" id="padSize" min="65" max="170" value="100" step="5" aria-label="Tamanho do controle selecionado">
+   <button id="bigger" aria-label="Aumentar tamanho"><svg viewBox="0 0 20 20"><path d="M4 10h12M10 4v12"/></svg></button>
+   <output for="padSize" id="sizeLabel">100%</output>
+  </div>
+ </div>
+ <div id="outline" aria-hidden="true"></div>
+ <button id="stretch" aria-label="Arraste para redimensionar" title="Arraste para redimensionar"><svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 11v7h7M11 6h7v7"/></svg></button>
+ <div id="editFeedback" role="status" hidden></div>
+</dialog>
+<div id="skOptions" class="skOverlay" hidden><div class="skCard" role="dialog" aria-modal="true" aria-labelledby="skOptionsTitle">
+ <div class="skTop"><h2 id="skOptionsTitle">Opções</h2><button class="glass" id="skOptionsClose" aria-label="Fechar"><svg><use href="#close"/></svg></button></div>
+ <div class="skList">
+  <div id="skLangHost"></div>
+  <button class="plain" id="skHowOpen"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 1 1 3.9 2.3c-.9.5-1.4 1-1.4 2M12 17h.01"/></svg><span>Como jogar</span></button>
+  <button class="plain" id="skMoreGames" hidden><svg viewBox="0 0 24 24" class="skFill"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><path d="M17.25 13.5a1 1 0 0 1 1 1v1.75H20a1 1 0 1 1 0 2h-1.75V20a1 1 0 1 1-2 0v-1.75H14.5a1 1 0 1 1 0-2h1.75V14.5a1 1 0 0 1 1-1z"/></svg><span>Mais jogos</span></button>
+  <button class="plain" id="skNoAds" data-sk-extra="ads" hidden><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.7 5.7 18.3 18.3"/></svg><span data-sk-label>Remover anúncios</span></button>
+  <button class="plain" id="skAdPrivacy" hidden><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg><span>Opções de privacidade dos anúncios</span></button>
+  <button class="plain" id="privacyOpen" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M12 2 3.8 5.5v6c0 5.4 5.8 9 8.2 10.5 2.4-1.5 8.2-5.1 8.2-10.5v-6Z"/><path d="m8 12 3 3 5-6"/></svg><span>Política de privacidade</span></button>
+  <button class="plain" id="skExit" data-sk-extra="exit" hidden><svg viewBox="0 0 24 24"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/></svg><span>Sair do jogo</span></button>
+ </div>
+ <p class="skVersion">Mundo em Miniatura · 1.1.1 · Sidekin Labs</p>
+</div></div>
+<div id="skHow" class="skOverlay" hidden><div class="skCard" role="dialog" aria-modal="true" aria-labelledby="skHowTitle">
+ <div class="skTop"><h2 id="skHowTitle">Como jogar</h2></div>
+ <ol>
+  <li><span><strong>Acelere e vire.</strong> Segure Acelerar para andar e use as setas para fazer as curvas. Freio também dá ré.</span></li>
+  <li><span><strong>Encha o nitro.</strong> Drifts nas curvas e saltos nas rampas carregam a barra. Toque no raio para ganhar velocidade.</span></li>
+  <li><span><strong>Pegue o atalho.</strong> Com nitro, a rampa roxa leva você por um caminho mais curto.</span></li>
+  <li><span><strong>Vença e evolua.</strong> As vitórias liberam pistas e carros. As moedas pagam melhorias e peças.</span></li>
+ </ol>
+ <p class="skVersion">Em Controles você pode trocar para volante, deslize ou inclinação.</p>
+ <button class="yellow wide" id="skHowClose">Entendi</button>
+</div></div>
+<dialog id="privacy" aria-label="Política de privacidade">
+<button class="glass" aria-label="Fechar" id="privacyClose"><svg><use href="#close"/></svg></button>
+<article><h1>Política de privacidade</h1>
+<p><strong>Mundo em Miniatura · Sidekin Labs</strong><br>Atualizada em 24 de dezembro de 2026</p>
+<p>Esta política se aplica ao jogo Mundo em Miniatura para Android. O jogo é gratuito, funciona sem cadastro e mostra anúncios. Uma compra única e opcional remove os anúncios de tela cheia.</p>
+<h2>Como o jogo usa dados</h2>
+<p>A Sidekin Labs não recebe nem guarda dados pessoais seus. O jogo não solicita localização precisa, câmera, microfone ou contatos. A carreira e as preferências ficam somente no aparelho.</p>
+<h2>Anúncios</h2>
+<p>O jogo usa o Google AdMob para mostrar vídeos com prêmio, que são opcionais, e anúncios de tela cheia entre as corridas. Para exibir e medir os anúncios e prevenir fraudes, o Google pode coletar e usar o identificador de publicidade do aparelho, o endereço IP, a localização aproximada e dados de uso e de diagnóstico do aplicativo.</p>
+<p>Os anúncios são limitados a conteúdo de classificação livre. Onde a lei exige, o jogo pede a sua escolha antes de mostrar anúncios, e você pode alterá-la em Opções, em Opções de privacidade dos anúncios. Você também pode redefinir ou apagar o identificador de publicidade nas configurações do Android. Saiba como o Google usa esses dados em policies.google.com/technologies/partner-sites.</p>
+<h2>Compras</h2>
+<p>A compra Remover anúncios é processada pelo Google Play. A Sidekin Labs não recebe os dados do seu pagamento. O jogo guarda no aparelho apenas a informação de que a compra está ativa. Para restaurá-la em outro aparelho, use a mesma conta do Google Play.</p>
+<h2>Play Store</h2>
+<p>O botão Mais jogos abre a página da Sidekin Labs na Play Store. O pedido de avaliação usa a janela do próprio Google Play. O jogo não recebe a sua nota nem o seu comentário.</p>
+<h2>Progresso e controles</h2>
+<p>O aparelho guarda a carreira, os recordes, os resultados das copas, as moedas virtuais, a garagem, o idioma, as preferências e a posição dos controles no armazenamento local do aplicativo. Esses dados servem para continuar o jogo. Não há conta ou sincronização em nuvem.</p>
+<p>Se você escolher a direção por inclinação, o jogo usa a orientação do aparelho em tempo real para virar o carro. Essas leituras não são gravadas nem enviadas. É possível voltar aos botões, ao volante ou ao controle por deslize em Controles.</p>
+<h2>Retenção e exclusão</h2>
+<p>Os dados do jogo ficam no aparelho até você apagar os dados do aplicativo ou desinstalá-lo. Para removê-los, abra as configurações do Android, escolha Aplicativos, Mundo em Miniatura, Armazenamento e depois Limpar dados. Isso apaga a carreira local. A compra continua vinculada à sua conta do Google Play.</p>
+<h2>Contato</h2>
+<p>Para dúvidas ou solicitações sobre privacidade, escreva para a Sidekin Labs pelo e-mail <strong>hello@sidekinpets.com</strong>. Se você enviar um e-mail, receberemos seu endereço e o conteúdo que decidir informar. Usaremos essas informações para responder e as manteremos apenas pelo tempo necessário ao atendimento e ao cumprimento de obrigações aplicáveis.</p></article></dialog>
+<div id="startup" hidden role="alert"><strong>Não foi possível abrir o jogo.</strong><p>Atualize o Android System WebView e o Chrome e tente novamente. Este jogo precisa de WebGL 2.</p><button id="againLoad" class="yellow">Tentar de novo</button></div>
+<script src="sidekin-extras.js"></script>
+<script src="sidekin-promo.js"></script>
+<script src="sidekin-mini.js"></script>
+<script src="./boot.js"></script>
+</body></html>

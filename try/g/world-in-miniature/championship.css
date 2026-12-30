@@ -1,0 +1,337 @@
+/* Both race modes remain available directly on the title screen. */
+.modes{width:100%;display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(8px,1vw,16px);align-items:stretch;container-type:inline-size}
+.modes .start,#championshipBtn{font:700 clamp(18px,8.35cqw,54px)/1 Race,sans-serif;min-height:max(43px,17.3cqw);height:auto;gap:.24em;border-radius:clamp(8px,2.7cqw,14px);padding:.14em .16em;white-space:nowrap}
+.modes .start{font-size:clamp(18px,8.25cqw,60px)}
+.modes .start .stripes{display:none}
+#championshipBtn{display:flex;align-items:center;justify-content:center;position:relative;isolation:isolate;transform:skew(-10deg);text-transform:uppercase;color:#f6ffff;background:linear-gradient(160deg,#175a7e,#084566 50%,#082540);border:1px solid #66f5ffb0;box-shadow:inset 0 2px 0 #afffff59,0 4px 0 #041a32,0 8px 20px #0006;overflow:hidden;text-shadow:0 2px 3px #041924}
+#championshipBtn:after{content:'';position:absolute;inset:0 0 0 62%;background:repeating-conic-gradient(#b3e6ff24 0 25%,transparent 0 50%) 0 0/1em 1em;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000)}
+#championshipBtn svg{color:#ffdb59;transform:skew(9deg);width:1.03em;height:1.03em;stroke-width:2.35}
+#cupResume{display:block;margin-top:.32em;color:#8df7f6;font:700 clamp(10px,3.1cqw,16px)/1 Inter;letter-spacing:.045em}
+@media(max-aspect-ratio:4/3) and (min-aspect-ratio:3/4){
+ .leftPanel{grid-template-columns:1.18fr 1fr;gap:1.7vw}
+ .modes .start,#championshipBtn{min-height:max(42px,14cqw);font-size:max(17px,7.95cqw)}
+}
+@media(max-aspect-ratio:3/4){
+ .modes{flex:none;gap:2.7vw}
+ .modes .start,#championshipBtn{min-height:clamp(47px,8.1vh,92px)}
+}
+@media(max-width:580px) and (min-aspect-ratio:3/4){
+ .modes .start svg,#championshipBtn svg{display:none}
+ .modes .start,#championshipBtn{font-size:8.6cqw}
+}
+@media(max-height:420px) and (min-aspect-ratio:4/3){
+ .modes .start,#championshipBtn{min-height:40px}
+}
+#cupHud{display:flex;align-items:center;gap:.36em;margin-top:6px;border-radius:8px;padding:.3em .55em;background:#09101ee6;width:max-content;font:700 clamp(16px,2.5vh,24px)/1 Race;text-transform:uppercase}
+#cupHud svg{height:.9em;width:.9em}
+#cupPanel{--ink:#49e5d1;--inkLow:color-mix(in srgb,var(--ink) 14%,transparent);--stroke:#cadcff26;--gap:clamp(11px,1.9vh,24px);padding:var(--space) var(--pad);gap:var(--gap);background:radial-gradient(ellipse at 12% 24%,var(--inkLow),transparent 56%),linear-gradient(150deg,#162336,#0d1626 48%,#0a111d);font-variant-numeric:tabular-nums}
+#cupPanel .subhead,#cupArea{width:min(100%,1130px);margin-inline:auto}
+#cupPanel .subhead{gap:12px}
+#cupPanel .subhead .coins{margin-left:auto;background:#070d17ab}
+#cupPanel .subhead button{margin-left:0}
+#cupArea{margin-block:auto;display:flex;flex-direction:column;gap:var(--gap);flex:none}
+.cupTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(5px,1vw,18px)}
+.cupTabs button,.cpReturn,.cpCar,.cpRecord,.cpRun,.cpActions,.cpActions .plain,.cpLocked,.cpCar button,.cpCaption,.cpPay,.cpMedal,.cpPay b,.prizeTable b,.prizePay b{display:flex;align-items:center;justify-content:center;gap:.4em}
+.cupTabs button,.cpReturn,.cpRecord{font:700 clamp(19px,3vh,30px)/1 Race;text-transform:uppercase}
+.cupTabs button{position:relative;color:#b2c2d4;min-height:clamp(46px,6vh,70px);background:#1e3044a3;border:1px solid var(--stroke);border-radius:11px}
+.cupTabs button[aria-pressed=true]{background:color-mix(in srgb,var(--ink) 11%,#101e2d);color:#fff;box-shadow:inset 0 -3px var(--ink);border-color:color-mix(in srgb,var(--ink) 80%,transparent)}
+.cupTabs button>b,.cupTabs button>svg{color:var(--ink);font-size:.82em}
+.medal{color:var(--gold);font-size:.8em}.medal.m2{color:#dceaff}.medal.m3{color:#e5985c}
+.cpReturn{align-self:flex-start;padding:.25em .54em .25em .28em;color:#dbeaff;background:#223547;border-radius:8px}
+.cupGrid{display:grid;grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr);align-items:stretch;gap:clamp(20px,3.4vw,48px)}
+.cpLeft,.cpRight{min-width:0;display:flex;flex-direction:column;gap:var(--gap);justify-content:center}
+.cpHero{position:relative;text-align:center;background:radial-gradient(ellipse at 50% 41%,color-mix(in srgb,var(--ink) 27%,#192131),#101b2b 75%);border:1px solid var(--stroke);border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;isolation:isolate;overflow:hidden;padding:14px}
+.cpHero:before,.cpHero:after{content:'';position:absolute;z-index:-1}
+.cpHero:before{inset:0;background:repeating-conic-gradient(from -13deg at 50% 45%,#d0eeff08 0deg 8deg,transparent 8deg 20deg)}
+.cpHero:after{inset:15% -10%;height:25%;background:repeating-conic-gradient(#fff1 0 25%,transparent 0 50%) 0 0/40px 40px;transform:rotate(-11deg);mask-image:linear-gradient(to right,#000,transparent 46%,#000)}
+.cpStand{width:min(100%,33vh,350px);margin-block:-.5em 0}
+svg.cupArt{width:100%;height:auto;stroke:none;filter:drop-shadow(0 7px 10px #0007)}
+.cpKicker,.cupLegs li small,.cpCaption b,.cpPay small,.prizePay small{font:700 clamp(11px,1.44vh,15px)/1.2 Inter;letter-spacing:.05em;color:#c7d4e3;text-transform:uppercase}
+.cpKicker{color:var(--ink)}
+.cpHero h3,.cpMedal h3,.cpCaption h3{font:700 clamp(28px,min(4vw,5.5vh),62px)/1 Race;margin:.1em 0;letter-spacing:.003em}
+.cpHero p,.cpMessage,.cpNotice,.cpLocked,.cpRules{font:400 clamp(13px,1.86vh,17px)/1.32 Inter;color:#c6d6e7;text-wrap:pretty}
+.cpHero p{margin-top:5px}
+.cupLegs{display:grid;list-style:none;padding:0;margin:0;gap:7px}
+.cupLegs li{display:grid;grid-template-columns:auto 18% minmax(0,1fr) auto;align-items:center;gap:.52em;border:1px solid var(--stroke);background:linear-gradient(102deg,#26394b8a,#0c1422aa);border-radius:12px;padding:.25em .68em .25em .55em;font:700 clamp(19px,min(2.37vw,3.42vh),32px)/1.06 Race}
+.cupLegs li.legOn{border-color:var(--ink);background:linear-gradient(90deg,var(--inkLow),#0d192a);box-shadow:inset 3px 0 var(--ink)}
+.cupLegs li b{color:#899cb3;font-size:.93em}
+.cupLegs li.legOn b,.cupLegs li.legOn svg{color:var(--ink)}
+.cupLegs li svg{width:1.26em;height:1.26em}
+.cupLegs canvas{max-width:100%;max-height:min(8.3vh,72px);width:100%;aspect-ratio:480/335;object-fit:contain}
+.cupLegs li small{display:block;font-size:clamp(10px,1.4vh,13px);margin-bottom:4px}
+.cupLegs li strong{text-align:center;color:#ffdf74}
+.cupLegs li strong small{margin-bottom:0;color:#c4e8f7}
+.prizeTable,.totals{width:100%;border-collapse:collapse;font:700 clamp(17px,2.37vh,25px)/1.1 Race;text-align:center}
+#cupArea thead th{color:#bfcdde;font:700 clamp(10px,1.57vh,15px) Inter;text-transform:uppercase;letter-spacing:.03em}
+#cupArea th,#cupArea td{padding:.31em .25em;border-bottom:1px solid var(--stroke)}
+#cupArea th:first-child{text-align:left}
+#cupArea :is(th,td):last-child{text-align:right}
+.prizeTable b,.prizePay b{justify-content:flex-end;gap:.2em}
+#cupArea .prizeTable tbody tr:first-child,.prizePay b,.cpPay b:last-child{color:var(--gold)}
+.cpLocked,.cpNotice{color:#ffe092}
+.cpNotice{font-weight:700}
+.cpRecord{font-size:clamp(18px,2.6vh,25px);color:var(--gold);padding:.55em .28em;border:1px solid #ffcf343b;border-radius:9px;background:#ffd84f0e}
+.cpCar{justify-content:flex-start;font-weight:700;font-size:clamp(14px,2vh,19px);gap:.54em}
+.cpCar svg,.cpActions svg{color:var(--gold);width:1.32em;height:1.32em}
+.cpCar button{margin-left:auto;background:#ffffff0c;color:#e0e9f3;border-radius:8px;font-size:.92em;padding:.48em .72em}
+.cpCar button svg{color:inherit;width:.86em;height:.86em}
+.cpRules summary{cursor:pointer;font-weight:700;color:#d7e7f8;width:max-content;padding:4px 0}
+.cpRules p{margin-top:6px;font-size:.96em}
+.cpActions{gap:10px}
+.cpActions .plain{align-self:stretch;flex:0 0 auto;font-size:clamp(13px,1.83vh,17px);padding:0 .78em;border-radius:10px}
+.cpRun{flex:1 0 auto;min-height:clamp(50px,7.8vh,76px);border-radius:10px;font-size:clamp(19px,min(3.45vh,2.3vw),38px)}
+.cpRun svg{color:inherit;width:1.14em;height:1.14em}
+.cpRight>.cpRun{flex:0 0 auto}
+.cpCaption{justify-content:space-between}
+.cpCaption h3{font-size:clamp(25px,min(3.8vw,4.6vh),46px)}
+.cpCaption b{color:var(--ink)}
+.totals{font-size:clamp(18px,min(2.15vw,3.1vh),31px)}
+.totals th:first-child{white-space:nowrap}
+.totals th b{display:inline-block;width:1.48em}
+.totals th i{display:inline-block;width:.26em;height:.79em;margin:0 .32em 0 0;transform:skewX(-12deg);background:var(--car);border-radius:1px}
+.totals td{color:#9cb1c9}
+.totals .recent,.totals .mine td,.totals .mine th{color:#ecffff}
+.totals .mine{background:var(--inkLow);box-shadow:inset 3px 0 var(--ink)}
+.totals strong{font-size:1.16em;color:var(--ink)}
+.cpPay,.cpMedal{gap:.58em;padding:.42em .64em;border-radius:12px;border:1px solid var(--stroke);background:linear-gradient(115deg,#243951,#141b2c);font:700 clamp(19px,min(2.55vw,3.2vh),32px)/1 Race}
+.cpPay b{gap:.2em}
+.cpPay b:first-of-type{color:var(--ink);margin-left:auto}
+.cpPay small,.prizePay small{display:block;margin-bottom:.28em}
+.cpFinal{display:flex;flex-direction:column;gap:var(--gap)}
+#podium{width:100%;aspect-ratio:2.12;isolation:isolate;overflow:hidden;border:1px solid var(--stroke);border-radius:18px;background:linear-gradient(#162941,#122239)}
+#podiumCanvas{display:block;width:100%;height:100%;position:static}
+.cpMedal{background:linear-gradient(120deg,var(--inkLow),#121e30);padding:.38em .56em;justify-content:flex-start;gap:.38em}
+.cpMedal svg.cupArt{width:clamp(60px,8vw,105px)}
+.cpMedal h3{font-size:clamp(25px,min(3.2vw,4.8vh),52px)}
+.prizePay{margin-left:auto;text-align:right;font-size:1.15em}
+.prizePay small{letter-spacing:0}
+@media(max-height:750px),(max-width:900px){
+ #cupPanel{--gap:clamp(7px,1.52vh,12px);padding-block:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-bottom))}
+ .cpHero{flex-direction:row;text-align:left;padding:8px;gap:10px}
+ .cpStand{width:min(17vw,23vh);margin:0}
+ .cpHero h3{font-size:clamp(25px,min(3.45vw,5vh),44px)}
+ .cpHero p{font-size:13px}
+ .cupLegs li{font-size:clamp(17px,min(2.3vw,3.5vh),28px)}
+ .cupLegs canvas{max-height:6.7vh}
+ .cupGrid{gap:2.6vw}
+ .cpRun{min-width:0;flex:1 1 auto}
+ .cpMedal .cpKicker{letter-spacing:0}
+ .cpActions .plain:has(svg) span{display:none}
+ .cpActions .plain:has(svg){width:50px}
+ .cpActions .plain svg{width:1.6em;height:1.6em}
+}
+@media(min-width:610px) and (max-height:540px){
+ #cupPanel{--gap:6px;padding:8px var(--pad) max(12px,env(safe-area-inset-bottom));--btn:34px}
+ #cupPanel .subhead h2{font-size:25px}
+ #cupPanel .subhead .coins{font-size:17px}
+ .cupTabs button,.cpReturn,.cpRecord{min-height:32px;font-size:17px;padding-block:.14em}
+ .cpHero{padding:4px}
+ .cpHero h3{font-size:25px}
+ .cpStand{width:min(13.6vw,25vh)}
+ .cpHero p,.cpRules,.cpMessage,.cpNotice,.cpLocked{font-size:12px}
+ .cupLegs{gap:4px}
+ .cupLegs li{font-size:16px;padding:.14em .52em;grid-template-columns:auto 16% minmax(0,1fr) auto;border-radius:7px}
+ .cupLegs li small{font-size:9px;margin-bottom:1px}
+ .cupLegs canvas{max-height:8.65vh}
+ #cupArea th,#cupArea td{padding:.17em .23em}
+ .cpCar button,.cpRules summary{padding-block:3px}
+ .cpActions .plain,.cpRun{min-height:36px}
+ .cpMedal svg.cupArt{width:51px}
+ .cpPay,.cpMedal{font-size:18px;padding:.25em .45em}
+ .cpCaption h3{font-size:22px}
+ .cpPay small{font-size:10px}
+ .cpReturn{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:1}
+}
+@media(max-width:609px){
+ #cupPanel{--gap:clamp(7px,1.26vh,13px);padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right));--btn:38px}
+ #cupPanel .subhead{gap:7px}
+ #cupPanel h2{font-size:clamp(21px,6.65vw,36px)}
+ #cupPanel .coins{font-size:17px}
+ .cupTabs button{min-height:39px;font-size:clamp(15px,4.53vw,23px);border-radius:8px;gap:.25em}
+ .cupGrid{grid-template-columns:minmax(0,1fr);gap:var(--gap)}
+ .cpHero{flex-direction:row;text-align:left;border-radius:12px;gap:3vw;padding:2px 8px}
+ .cpStand{width:clamp(78px,min(26vw,13.3vh),135px)}
+ .cpHero h3{font-size:clamp(24px,7vw,37px)}
+ .cpHero p{font-size:clamp(11px,3.25vw,16px);margin-top:2px}
+ .prizeTable{display:grid;grid-template-columns:1.63fr repeat(4,1fr);font-size:clamp(15px,4.35vw,21px);border-bottom:1px solid var(--stroke);padding-bottom:6px}
+ .prizeTable :is(tbody,thead){display:contents}
+ .prizeTable tr{display:grid;grid-template-rows:repeat(3,1.28em);align-items:center}
+ #cupArea .prizeTable :is(td,th){padding:0;border:none;text-align:center}
+ #cupArea .prizeTable thead th{font-size:clamp(9px,2.64vw,13px);text-align:left}
+ .prizeTable b{justify-content:center;gap:.12em}
+ .prizeTable b svg{width:.85em;height:.85em}
+ .cupLegs{gap:5px}
+ .cupLegs li{font-size:clamp(17px,4.6vw,22px);border-radius:8px;padding:4px .64em;gap:.65em}
+ .cupLegs canvas{max-height:clamp(33px,5.15vh,53px)}
+ .cupLegs li small{font-size:10px;margin-bottom:2px}
+ .cpMessage,.cpLocked,.cpRules,.cpNotice{font-size:clamp(12px,3.4vw,16px)}
+ .cpRecord{padding:.32em;font-size:17px}
+ .cpCar{font-size:14px}
+ .cpRun{font-size:clamp(18px,5.3vw,26px);min-height:47px}
+ .cpRanking .cpHero{display:none}
+ .cpReturn{font-size:18px}
+ .cpCaption h3{font-size:24px}
+ .totals{font-size:clamp(17px,4.94vw,22px)}
+ .cpPay,.cpMedal{font-size:clamp(17px,4.94vw,24px)}
+ .cpMedal h3{font-size:clamp(23px,6vw,31px)}
+ .cpMedal svg.cupArt{width:16vw}
+ .cpMedal small,.cpPay small{font-size:clamp(9px,2.8vw,13px)}
+ .cpActions{gap:7px}
+ .cpActions .plain{font-size:13px;padding:0 .6em}
+ .cpActions .plain:has(svg){width:47px}
+ .cpActions .plain:has(svg) span{display:none}
+ #cupArea th,#cupArea td{padding:.22em .23em}
+}
+@media(max-width:370px){
+ #cupPanel .subhead .coins{padding-inline:6px}
+ .cupTabs button .medal{display:none}
+ .cpActions .cpRun{font-size:17px}
+ .cpActions .cpRun svg{display:none}
+ .cpMedal,.cpPay{padding:.35em .45em;font-size:16px}
+}
+.cpOptions{display:flex;flex-direction:column;gap:var(--gap)}
+@media(min-width:610px) and (max-height:460px){
+ #cupPanel{--gap:5px}
+ .cpOptions:has(.cpCar):not(:has([open])){flex-direction:row-reverse;align-items:center;justify-content:space-between}
+ .cpOptions .cpCar{font-size:12px}
+ .cpOptions .cpRules summary{font-size:11px}
+ .cpOptions .cpCar button{padding-inline:.42em}
+ .cpCaption h3{font-size:20px;margin:0}
+ .totals{font-size:17px}
+ #cupArea .totals th,#cupArea .totals td{padding:.11em .28em}
+ .cpPay{padding:.22em .42em}
+ .cpNotice{line-height:1.21}
+ .cupLegs canvas{max-height:7.4vh}
+ .cpPreview:has(.cpRecord) .cupLegs li{grid-template-columns:auto 14% minmax(0,1fr) auto}
+ .cpPreview:has(.cpRecord) .cupLegs li small{display:inline-block;margin-right:6px}
+ .cpPreview:has(.cpRecord) .cupLegs canvas{max-height:6vh}
+ .cpPreview:has(.cpRecord) .cupLegs li span{display:flex;align-items:center}
+}
+@media(min-width:610px) and (max-height:365px){
+ #cupPanel{--gap:4px}
+ .cpHero p{margin-top:0}
+ .cpStand{width:clamp(61px,20vh,82px)}
+ .cpHero h3{font-size:22px}
+ .cupLegs li{padding:.09em .5em}
+ .cpNotice{font-size:11px}
+ .cpRanking .cpOptions,.cpPodium .cpOptions{display:none}
+ .cpPodium .cpMessage{display:none}
+}
+/* V9 – new environments, trophy garage and room prizes */
+.cupTabs{grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(4px,.68vw,12px)}
+.cupTabs button{font-size:clamp(15px,min(2.08vw,3.1vh),29px);gap:.3em}
+.cupTabs button[data-tab="3"],.cupTabs button[data-tab="4"],.cupTabs button[data-tab="5"],.cupTabs button[data-tab="6"],.cupTabs button[data-tab="7"]{background:linear-gradient(125deg,color-mix(in srgb,var(--ink) 15%,#192839),#172233)}
+.cupTabs button[aria-pressed=true]{background:linear-gradient(125deg,color-mix(in srgb,var(--ink) 30%,#102232),#162c3e)}
+.cpPrize{display:flex;align-items:center;gap:clamp(8px,1.05vw,16px);min-height:clamp(62px,9.7vh,110px);border-radius:13px;padding:3px 4% 3px 2%;text-align:left;color:#fff;background:linear-gradient(105deg,color-mix(in srgb,var(--ink) 30%,#0f1a29),#0d1828 73%);border:1px solid color-mix(in srgb,var(--ink) 59%,transparent);overflow:hidden;position:relative;isolation:isolate}
+.cpPrize:after{content:'';position:absolute;inset:0 0 0 64%;background:repeating-conic-gradient(#ffffff16 0 25%,transparent 0 50%) 0 0/32px 32px;mask-image:linear-gradient(90deg,transparent,#000);z-index:-1}
+.cpPrize canvas{width:35%;max-height:clamp(57px,10vh,116px);object-fit:contain;filter:drop-shadow(1px 4px 4px #010717af)}
+.cpPrize b{font:700 clamp(25px,4vh,41px)/1 Race;text-transform:uppercase}
+.cpPrize small{display:block;font:700 clamp(10px,1.5vh,15px)/1.1 Inter;color:var(--ink);text-transform:uppercase;letter-spacing:.045em;margin-bottom:.3em}
+.cpPrize svg{color:var(--ink);font-size:clamp(18px,3vh,35px)}
+.cpPrize svg:last-child{margin-left:auto}
+.cpPodium .cpPrize{min-height:54px;padding:.4em 4%}
+.cpPodium .cpPrize b{font-size:clamp(22px,3.3vh,32px)}
+.cupLegs li small.cpDesc{margin:4px 0 0;color:#bdcde3;letter-spacing:0;text-transform:none;font-size:clamp(12px,1.67vh,17px);font-weight:400}
+.cpRoom .legOn .cpDesc{color:#d8e2ed}
+#areas{grid-template-columns:1.45fr 1fr 1fr .87fr .74fr .87fr 1fr .67fr .84fr;gap:clamp(5px,.7vw,12px)}
+#areas button{font-size:clamp(13px,1.77vw,29px);gap:.28em}
+#modelTabs{grid-template-columns:repeat(10,minmax(0,1fr));gap:.55vw}
+#modelTabs button{font-size:clamp(13px,1.5vw,26px);letter-spacing:0;gap:.3em;padding-inline:.14em}
+#modelTabs button:nth-child(n+7){background:linear-gradient(120deg,color-mix(in srgb,var(--carHue,#776649) 20%,#182330),#142033);color:#fff}
+#modelTabs button:nth-child(n+7) svg{color:var(--gold)}
+#modelTabs button.active{color:var(--gold)}
+#selectCar.winCar{font-size:clamp(15px,2.4vh,25px)}
+#paints:has(button:nth-child(7)){gap:clamp(6px,1.9vw,19px)}
+#paints:has(button:nth-child(7)) button{width:clamp(22px,min(3.7vh,6.3vw),36px)}
+#paints button:disabled{cursor:default}
+#careerText .record{padding:.45em 0}
+@media(max-width:960px){
+ #modelTabs button i{display:none}
+ #modelTabs button{font-size:clamp(12px,1.74vw,17px);gap:.15em}
+ .cpPrize small{font-size:clamp(9px,1.38vw,13px)}
+}
+@media(max-width:740px){
+ #areas{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #areas button{font-size:clamp(13px,3.54vw,18px);height:clamp(34px,5.3vh,44px)}
+ #modelTabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ #modelTabs button{gap:5px;font-size:clamp(14px,4.1vw,19px);padding:7px 2px}
+ #modelTabs button i{display:block}
+ #areas button:first-child{letter-spacing:-.04em}
+}
+@media(max-width:609px){
+ .cupTabs{grid-template-columns:repeat(12,minmax(0,1fr));gap:5px}
+ .cupTabs button{grid-column:span 3;padding-inline:1px}
+ .cupTabs button b{display:none}
+ .cupTabs button{min-height:clamp(32px,4.7vh,44px);font-size:clamp(15px,4.5vw,22px)}
+ .cpRoom .cupLegs li{font-size:clamp(17px,5.18vw,23px);gap:.48em}
+ .cupLegs li small.cpDesc{font-size:clamp(10px,2.92vw,15px);margin-top:2px}
+ .cpPrize{min-height:54px;border-radius:10px}
+ .cpPrize b{font-size:clamp(22px,6.1vw,32px)}
+ .cpPrize small{font-size:clamp(9px,2.73vw,14px)}
+ .cpPrize canvas{max-height:clamp(50px,7.85vh,82px)}
+ #cupPanel:has(.cpPreview){--gap:clamp(6px,1.05vh,12px)}
+}
+@media(max-height:540px) and (min-width:610px){
+ .cpPrize,.cpPodium .cpPrize{min-height:36px;padding:1px 3%}
+ .cpPrize b,.cpPodium .cpPrize b{font-size:18px}
+ .cpPrize small{font-size:10px;margin:0}
+ .cpPrize canvas{max-height:clamp(34px,10vh,55px);width:25%}
+ .cupLegs li small.cpDesc{font-size:10px;margin-top:1px}
+ .cpPreview:has(.cpRecord) .cupLegs li .cpDesc{display:none}
+ #modelTabs{grid-template-columns:repeat(10,minmax(0,1fr))}
+ #modelTabs button{font-size:clamp(11px,1.63vw,16px);padding-block:6px}
+ #modelTabs button i{display:none}
+ .cpRoom.cpPodium .cpOptions{display:none}
+}
+@media(max-height:420px) and (min-width:610px){
+ .cupTabs button{font-size:clamp(13px,2vw,19px)}
+ .cpRoom.cpPodium .cpPay{font-size:16px}
+ .cpRoom.cpPodium .cpNotice{font-size:11px}
+ #cupArea .cpRoom.cpPodium .totals :is(td,th){padding:.08em .26em}
+}
+@media(max-width:355px){
+ #modelTabs button i{display:none}
+ #areas button{font-size:12px}
+ .cpPrize small{letter-spacing:0}
+}
+/* Keep the countdown above the championship lettering at the start. */
+#cupHud:not([hidden])~#notification:not(.small){top:23%}
+@media(max-aspect-ratio:4/5){#cupHud:not([hidden])~#notification:not(.small){top:26%}}
+
+@media(min-width:610px){
+ .cupTabs button{padding-inline:.07em;font-size:clamp(12px,min(1.92vw,3.1vh),27px)}
+ #modelTabs button{padding-inline:1px;gap:.18em;font-size:clamp(10.5px,1.49vw,26px)}
+}
+@media(max-width:740px) and (min-height:541px),(max-width:609px){
+ #modelTabs button:last-child{grid-column:1/-1}
+}
+@media(max-width:380px){
+ .cupTabs button{font-size:4.2vw}
+}
+
+/* Landing cue, shortcuts and ramps have separate keys on the course map. */
+.altitudes .courseNo{letter-spacing:.025em}
+.altitudes .landingKey i{height:.65em;background:repeating-linear-gradient(115deg,#ff8a39 0 4px,#ffdea5 4px 6px)}
+.cpFlight>svg{fill:none;stroke:none;flex:none;width:30%;height:auto;max-height:clamp(38px,9vh,100px);filter:drop-shadow(0 3px 4px #070e19aa)}
+.cpFlight b{font-size:clamp(16px,min(2.18vw,3.45vh),32px)}
+.cpFlight small{letter-spacing:.02em}
+#paused .dialog{max-height:calc(100dvh - var(--space)*2)}
+#paused .dialog>button{flex-shrink:0}
+#instructions{min-height:0;overflow:auto;overscroll-behavior:contain;text-align:left;padding:0 .6em .2em .1em;scrollbar-width:thin}
+#instructions p+p{margin-top:.48em}
+#instructions .landingGuide strong{color:#ffae62}
+@media(max-width:960px){
+ .cupTabs button>b{display:none}
+}
+@media(max-width:609px){
+ .cpFlight b{font-size:clamp(16px,5.4vw,28px)}
+}
+@media(max-width:500px){
+ .altitudes .legend{gap:clamp(7px,2.5vw,14px);font-size:clamp(10px,3vw,14px)}
+ .altitudes .legend span{gap:.36em}
+ .altitudes .legend span:last-child{padding-left:2.5vw}
+}
+@media(min-width:610px) and (max-width:740px) and (max-height:540px){
+ #areas{grid-template-columns:1.45fr 1fr 1fr .87fr .74fr .87fr 1fr .67fr .84fr;gap:3px}
+ #areas button{font-size:1.72vw;padding-inline:1px}
+}

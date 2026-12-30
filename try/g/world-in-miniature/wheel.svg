@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 240 240" width="240" height="240">
+ <defs>
+  <radialGradient id="rim" gradientUnits="userSpaceOnUse" cx="120" cy="120" r="117">
+   <stop offset=".74" stop-color="#05080f"/>
+   <stop offset=".79" stop-color="#101520"/>
+   <stop offset=".84" stop-color="#282e3a"/>
+   <stop offset=".91" stop-color="#4d5762"/>
+   <stop offset=".938" stop-color="#505964"/>
+   <stop offset=".98" stop-color="#262f3b"/>
+   <stop offset="1" stop-color="#0c121b"/>
+  </radialGradient>
+  <linearGradient id="glare" x1=".3" y1="0" x2=".7" y2="1">
+   <stop stop-color="#c9def1" stop-opacity=".3"/>
+   <stop offset=".34" stop-color="#637584" stop-opacity=".13"/>
+   <stop offset=".87" stop-color="#05091a" stop-opacity=".62"/>
+   <stop offset="1" stop-color="#0a0c16" stop-opacity=".34"/>
+  </linearGradient>
+  <linearGradient id="alloy" x1="0" y1="0" x2=".2" y2="1">
+   <stop stop-color="#f8fcff"/>
+   <stop offset=".07" stop-color="#99a7ba"/>
+   <stop offset=".31" stop-color="#485565"/>
+   <stop offset=".46" stop-color="#9faebe"/>
+   <stop offset=".73" stop-color="#d5dbe3"/>
+   <stop offset=".96" stop-color="#505d74"/>
+   <stop offset="1" stop-color="#303846"/>
+  </linearGradient>
+  <linearGradient id="silver" x1="0" y1="0" x2=".38" y2="1">
+   <stop stop-color="#ecf4ff"/><stop offset=".5" stop-color="#596575"/>
+   <stop offset=".53" stop-color="#262e3a"/><stop offset="1" stop-color="#c1cccf"/>
+  </linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+   <stop stop-color="#ffae00"/><stop offset=".26" stop-color="#fff387"/>
+   <stop offset=".55" stop-color="#ffce22"/><stop offset="1" stop-color="#eb8100"/>
+  </linearGradient>
+  <linearGradient id="grip" x1="0" y1="0" x2=".94" y2=".12">
+   <stop stop-color="#090f1a"/><stop offset=".22" stop-color="#47525f"/>
+   <stop offset=".58" stop-color="#202839"/><stop offset="1" stop-color="#10141d"/>
+  </linearGradient>
+  <radialGradient id="button" cx=".39" cy=".28" r=".76">
+   <stop stop-color="#ffb58a"/><stop offset=".21" stop-color="#ff5238"/>
+   <stop offset=".68" stop-color="#e12318"/><stop offset="1" stop-color="#660f10"/>
+  </radialGradient>
+  <linearGradient id="hub" x1=".1" y1="0" x2=".6" y2="1">
+   <stop stop-color="#536072"/><stop offset=".46" stop-color="#232c3e"/>
+   <stop offset=".65" stop-color="#131b28"/><stop offset="1" stop-color="#090d14"/>
+  </linearGradient>
+  <pattern id="brush" width="7" height="3" patternUnits="userSpaceOnUse">
+   <path d="M0 .5h7" stroke="#e1f1ff" stroke-opacity=".23"/>
+   <path d="M0 2h7" stroke="#1b2534" stroke-width=".6" stroke-opacity=".3"/>
+  </pattern>
+  <pattern id="punch" width="6" height="6" patternUnits="userSpaceOnUse">
+   <path d="M1 2h.1m2.9 3h.1" stroke="#ccd8e2" stroke-opacity=".3" stroke-linecap="round" stroke-width="2"/>
+   <path d="M1 1.3h.1m2.9 3h.1" stroke="#080c16" stroke-linecap="round" stroke-width="2"/>
+  </pattern>
+  <path id="spokes" fill-rule="evenodd" d="M21 92 82 94 Q120 87 158 94 L219 92 219 124 175 129 Q136 138 136 179 L138 220 H102 L104 179 Q104 138 65 129 L21 124Z M53 104 Q47 104 47 111 Q47 117 53 117 L77 115 A5 5 0 0 0 77 105Z M187 104 Q193 104 193 111 Q193 117 187 117 L163 115 A5 5 0 0 1 163 105Z M114 169 A6 6 0 0 1 126 169 L127 194 A7 7 0 0 1 113 194Z"/>
+  <path id="pad" d="M16 66 Q23 75 41 76 C43 77 39 85 46 91 Q50 95 48 105 L42 130 C38 141 38 152 43 166 Q31 168 20 180 A116 116 0 0 1 16 66Z"/>
+  <g id="side">
+   <use xlink:href="#pad" fill="url(#grip)" stroke="#090e15" stroke-width="2"/>
+   <use xlink:href="#pad" fill="url(#punch)" opacity=".62"/>
+   <path d="M15 68Q24 78 40 78M20 177Q31 166 43 164" fill="none" stroke="#869bac" stroke-width="1.6"/>
+   <path d="M33 79C40 95 29 130 35 160" fill="none" stroke="#070b14" stroke-width="4"/>
+   <path d="M33 80C40 95 29 130 35 160" fill="none" stroke="#f6ae31" stroke-width="2" stroke-dasharray="4 3"/>
+   <path d="M14 77 Q1 122 14 158" stroke="#fff" stroke-opacity=".16" stroke-width="2" fill="none"/>
+   <path d="M41 86C41 94 47 93 47 99L41 132Q39 140 37 151Q32 124 41 86" fill="#080c14"/>
+   <circle cx="39" cy="105" r="11" fill="#141b25" stroke="url(#silver)" stroke-width="1.5"/>
+   <circle cx="39" cy="105" r="7.6" fill="url(#button)" stroke="#030506" stroke-width="1.5"/>
+   <path d="M35 102q3-5 8-1" fill="none" stroke="#fff4e9" stroke-opacity=".65" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+  <g id="bolt">
+   <circle cx="120" cy="89" r="3.45" fill="#0c111a"/>
+   <circle cx="120" cy="89" r="2.68" fill="url(#silver)"/>
+   <path d="m120 87.4 1.4.8v1.6l-1.4.8-1.4-.8v-1.6z" fill="#131723"/>
+  </g>
+ </defs>
+ <g stroke-linejoin="round">
+  <use xlink:href="#spokes" fill="#0a0e17" stroke="#0a0e17" stroke-width="7" y="2"/>
+  <use xlink:href="#spokes" fill="url(#alloy)" stroke="#bbc4cd" stroke-width="1.8"/>
+  <use xlink:href="#spokes" fill="url(#brush)"/>
+  <path d="M62 97h17m82 0h17" stroke="#f4f9ff" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>
+  <circle cx="120" cy="120" r="102.5" fill="none" stroke="#050913" stroke-width="32"/>
+  <circle cx="120" cy="120" r="102.5" fill="none" stroke="url(#rim)" stroke-width="29"/>
+  <circle cx="120" cy="120" r="102.5" fill="none" stroke="url(#glare)" stroke-width="29"/>
+  <circle cx="120" cy="120" r="117" fill="none" stroke="url(#silver)" stroke-width="1.5"/>
+  <circle cx="120" cy="120" r="93" fill="none" stroke="#090e17" stroke-width="3.8"/>
+  <circle cx="120" cy="120" r="93" fill="none" stroke="#f3b945" stroke-dasharray="4.4 3" stroke-width="1.5"/>
+  <path d="M48 38A109 109 0 0 1 186 33M76 220A109 109 0 0 0 175 214" stroke="#fff" opacity=".19" fill="none" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M109 2.8Q120 1.8 131 2.8L128 33Q120 32 112 33Z" stroke="#121923" stroke-width="2" fill="url(#gold)"/>
+  <path d="M111 9.5Q120 8 129 9.5" fill="none" stroke="#fff8bc" stroke-width="2"/>
+  <use xlink:href="#side"/>
+  <use xlink:href="#side" transform="translate(240 0) scale(-1 1)"/>
+  <circle cx="120" cy="121" r="38.7" fill="#080c13"/>
+  <circle cx="120" cy="120" r="37" fill="url(#hub)" stroke="url(#silver)" stroke-width="2.4"/>
+  <use xlink:href="#bolt"/><use xlink:href="#bolt" transform="rotate(60 120 120)"/>
+  <use xlink:href="#bolt" transform="rotate(120 120 120)"/><use xlink:href="#bolt" transform="rotate(180 120 120)"/>
+  <use xlink:href="#bolt" transform="rotate(240 120 120)"/><use xlink:href="#bolt" transform="rotate(300 120 120)"/>
+  <circle cx="120" cy="120" r="25.5" fill="#0b111d" stroke="#050813" stroke-width="2"/>
+  <circle cx="120" cy="120" r="24.4" fill="url(#hub)" stroke="url(#gold)" stroke-width="2"/>
+  <path transform="translate(101 106) scale(.866)" d="M12 1H44L37 8H13L10 12H32L36 16L25 31H0L6 24H22L25 20H4L1 15Z" fill="url(#gold)"/>
+ </g>
+</svg>

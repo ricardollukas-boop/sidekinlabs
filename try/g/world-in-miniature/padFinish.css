@@ -1,0 +1,79 @@
+/* The same painted faces appear on the grid and in the layout editor.
+   The surrounding layout owns all geometry and hit testing. */
+.drive[data-key],.slideRail{
+ --lip:#070e18b8;
+ --rim:#ffffff4f;
+ --grip:repeating-linear-gradient(132deg,transparent 0 3px,#eaf6ff09 3px 4px,transparent 4px 6px);
+ border-color:var(--rim);
+ box-shadow:inset 0 2px 1px #ffffff30,inset 0 0 0 3px #08111c33,inset 0 -4px 4px #010a181c,0 3px 0 var(--lip),0 5px 9px #04091445
+}
+.drive[data-key]:not(.pedal),.slideRail{
+ background:linear-gradient(156deg,#ffffff1c,transparent 47%),var(--grip),linear-gradient(166deg,#1d2f45bf,#080e19c7);
+ color:#f6fbff
+}
+.drive[data-key]:not(.pedal) svg,.slideRail svg{filter:drop-shadow(0 2px 1px #010713b3)}
+.drive[data-key]:not(.pedal).pressed{
+ border-color:#ffed99;
+ background:radial-gradient(ellipse at 50% 15%,#fff8c5,#ffdb55 48%,#ffa610);
+ color:#211b11
+}
+.drive[data-key]:not(.pedal).pressed svg{filter:drop-shadow(0 1px #fff3b0)}
+
+/* Two fasteners hold a grooved metal insert above each pedal label. */
+.drive.pedal{
+ --screw:radial-gradient(circle,#252835b3 0 1px,#ffffffe0 1.3px,transparent 2.1px);
+ --mounts:var(--screw) left 11% top 13%/6px 6px no-repeat,var(--screw) right 11% top 13%/6px 6px no-repeat;
+ --lip:#8e5405;--rim:#ffea8d;
+ --channels:repeating-linear-gradient(90deg,#151d29 0 14%,#485160 14% 17%,#f5f5ea 18% 21%,transparent 21% 28%);
+ background:var(--mounts),linear-gradient(116deg,#ffed9c65,transparent 55%),linear-gradient(#ffdf50,#ffb508);
+ text-shadow:0 1px #fff1a894;color:#151d28
+}
+.drive.pedal.brake{
+ --lip:#5d1821;--rim:#ffb2a1c7;
+ --channels:repeating-linear-gradient(180deg,#1a2231 0 20%,#515667 20% 23%,#ffffff 24% 28%,transparent 28% 40%);
+ background:var(--mounts),linear-gradient(118deg,#ffaf9a33,transparent 56%),linear-gradient(#ce4438ee,#91251fde);
+ text-shadow:0 1px 2px #58100d;color:#fff
+}
+.drive.pedal i{
+ background:var(--channels) center/79% 76% no-repeat,linear-gradient(118deg,#fafcf9,#a9b5c1 43%,#e1e9f1 72%,#99a9b8);
+ box-shadow:0 1px 0 1px #131b25cc,0 3px 3px #1017254d,inset 0 1px 0 #fff9
+}
+.drive.pedal.gas.pressed{background:var(--mounts),linear-gradient(#ffd130,#ffe883 60%,#ffc215)}
+.drive.pedal.brake.pressed{background:var(--mounts),linear-gradient(#fa3e2d,#cb251b);border-color:#ffe0cf}
+.auto .drive.gas i{box-shadow:none;background:linear-gradient(90deg,currentColor 0 31%,transparent 31% 69%,currentColor 69%)}
+.auto .drive.gas:not(.pressed){background:#0c1729de;--lip:#0c1320;--rim:#c1cfdf;color:white;text-shadow:none}
+.auto .drive.gas:not(.pressed) i{background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+.drive[data-key].pressed{
+ --glow:#ffc01e96;
+ filter:none;
+ box-shadow:inset 0 3px 5px #1b202349,inset 0 -1px 0 #ffffff70,0 1px 0 var(--lip),0 0 12px var(--glow)
+}
+.drive[data-key="brake"].pressed{--glow:#ff331ea1}
+
+/* Three charge sections are separated by the original meter dividers. */
+:is(#nitro,button[data-copy="nitro"]){
+ --flash:#98e3fa7a;
+ background:linear-gradient(130deg,#3776a650,transparent 49%),linear-gradient(155deg,#16324cf5,#071523ec);
+ box-shadow:inset 0 2px 0 #ffffff24,inset 0 0 0 3px #0a182740,0 3px 0 #05131eaa,0 5px 9px #04091444
+}
+:is(#nitro,button[data-copy="nitro"]) .tank{
+ background:repeating-linear-gradient(90deg,#07132144 0 1px,transparent 1px 8px),#374e68;
+ box-shadow:inset 0 2px 3px #07101fc9,0 1px #c2f6ff36
+}
+:is(#nitro,button[data-copy="nitro"]) .tank i{
+ background:repeating-linear-gradient(90deg,#000c1933 0 1px,transparent 1px 8px),linear-gradient(#e9ffff,#42faff 35%,#07aeff);
+ box-shadow:inset -2px 0 1px #ebffff
+}
+:is(#nitro,button[data-copy="nitro"]).ready{
+ --flash:#3cf4ff;
+ background:radial-gradient(ellipse at 12% 56%,#17d8ff36,transparent 48%),linear-gradient(145deg,#095682,#04253e);
+ border-color:var(--flash);
+ box-shadow:inset 0 2px #adf6ff56,inset 0 0 12px #1dc2f54f,0 3px 0 #03203cbd,0 0 9px #00d7ff57
+}
+:is(#nitro,button[data-copy="nitro"]).drifting .tank{box-shadow:0 0 7px #47f3ff}
+:is(#nitro,button[data-copy="nitro"]).firing{
+ color:white;
+ border-color:#caffff;
+ background:linear-gradient(104deg,#10cadb,#006193 58%,#094b88);
+ box-shadow:inset 0 2px #dbffff99,inset 0 0 9px #91edffad,0 0 14px #15dfffd1
+}

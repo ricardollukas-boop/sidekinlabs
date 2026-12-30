@@ -1,0 +1,88 @@
+#arrange{margin-left:auto;margin-right:clamp(8px,1.8vw,19px);display:flex;align-items:center;justify-content:center;gap:.52em;min-height:clamp(36px,5.4vh,48px);border-radius:11px;border:1px solid #ffd25580;padding:0 .85em;background:linear-gradient(154deg,#58452987,#191f2a);color:#ffda5d;font:700 clamp(16px,2.3vh,21px)/1 Race;text-transform:uppercase}
+#arrange svg{width:1.18em;height:1.18em}
+@media(max-width:450px){
+ #arrange{font-size:clamp(13px,4vw,17px);gap:.38em;padding:.4em .59em}
+ .pilotTop #pilotTitle{font-size:clamp(22px,6.5vw,28px)}
+}
+@media(max-width:400px){.pilotTop #pilotTitle:before{display:none}}
+@media(max-width:335px){#arrange svg{display:none}}
+#hud .topbar{position:relative;z-index:3}
+#hud nav{flex:none}
+#hud [data-pad]{touch-action:none}
+#hud #slidePad{touch-action:none}
+#hud #slidePad .slideRail{touch-action:none}
+#pilot.placing,#pilot.placing::backdrop{opacity:0;backdrop-filter:none;pointer-events:none}
+body.placing #paused,body.placing #home>*{visibility:hidden}
+body.placing #paused{backdrop-filter:none}
+#padEditor{position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;padding:0;overflow:hidden;border:none;outline:none;color:white;user-select:none;touch-action:none;background:transparent;isolation:isolate}
+#padEditor::backdrop{background:#09142668}
+#padEditor::before{content:'';position:absolute;inset:0;background:
+ radial-gradient(ellipse at center,transparent,#09121c44),
+ linear-gradient(#b1c7dc1a 1px,transparent 1px) center /32px 32px,
+ linear-gradient(90deg,#b1c7dc1a 1px,transparent 1px) center /32px 32px}
+#editBounds{position:fixed;inset:max(6px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));pointer-events:none}
+#padEditor #hud{z-index:1}
+#padEditor #hud :is(#notification,#raceHint,#flightHud,#cupHud){visibility:hidden}
+#padEditor #hud :is(.hudblock,.mapbox,#coinHud){opacity:.72}
+#padEditor #hud button{cursor:grab;-webkit-touch-callout:none}
+#padEditor #hud #slidePad{pointer-events:none}
+#padEditor #hud .slideRail{pointer-events:auto;cursor:grab}
+#padEditor #hud button:not(#slidePad),#padEditor #hud .slideRail{outline:1px dashed #f6fbffd0;outline-offset:3px}
+#padEditor #hud button:active{cursor:grabbing;filter:none}
+#padEditor #hud button:focus-visible{outline:2px solid #ffda40}
+#toolbox{--focus:#ffce3c;--hit:clamp(34px,5.2vh,45px);position:fixed;top:0;left:0;z-index:5;width:min(500px,calc(100vw - 24px));font:700 16px/1 Race,Arial,sans-serif;
+ padding:9px 12px;background:linear-gradient(115deg,#23364afa,#101a28fc 72%);border:1px solid #c2dcf457;border-radius:16px;
+ box-shadow:inset 0 1px 0 #c3e4ff24,0 4px 18px #02070f66,0 14px 38px #01061338}
+#toolbox button,#stretch{touch-action:none;display:flex;align-items:center;justify-content:center;height:var(--hit);min-width:var(--hit);font:inherit;flex:none}
+#toolbox button:disabled{opacity:.4}
+#toolbox button:not(.yellow){border-radius:10px;background:#04101f82;border:1px solid #a2bed734}
+#toolbox svg{font-size:1.22em}
+.toolsTop,.toolsScale,#grip{display:flex;align-items:center;gap:7px}
+#grip{margin-right:auto;flex:1;cursor:move;touch-action:none;align-self:stretch;gap:8px}
+#grip svg{width:10px;height:23px;color:#b1c5d8}
+#grip strong{font-size:clamp(17px,2.65vh,22px);text-transform:uppercase;letter-spacing:.01em}
+#toolbox #resetPads{padding:0 9px;gap:4px;text-transform:uppercase}
+#resetPads svg{font-size:.99em}
+#toolbox #keepPads{border-radius:9px;padding:0 .94em;font-size:1.18em;box-shadow:inset 0 1px #fff9ae,0 2px #ad6207}
+.toolsScale{border-top:1px solid #c3d9ee24;padding-top:7px;margin-top:9px}
+#piece{width:6.6em;text-transform:uppercase;letter-spacing:.02em;color:white}
+#sizeLabel{color:var(--focus);min-width:3em;text-align:right;font:700 15px Inter,sans-serif;font-variant-numeric:tabular-nums}
+#padSize{margin:0;appearance:none;-webkit-appearance:none;flex:1;min-width:46px;width:100%;height:var(--hit);cursor:pointer;touch-action:none;
+ background:linear-gradient(90deg,var(--focus) var(--at),#627288 var(--at)) center/100% 6px no-repeat}
+#padSize::-webkit-slider-thumb{appearance:none;width:22px;height:22px;background:white;border-radius:50%;border:4px solid var(--focus);box-shadow:0 1px 4px #070c16b0}
+#padSize::-moz-range-thumb{width:15px;height:15px;background:white;border-radius:50%;border:4px solid var(--focus)}
+#outline{position:fixed;z-index:2;border:2px solid #ffda51;border-radius:16px;box-shadow:0 0 0 2px #261e11cc,0 0 16px #ffbe2080;pointer-events:none}
+#outline.round{border-radius:50%}
+#outline.clash{border-color:#ff7252;box-shadow:0 0 0 2px #571609,0 0 16px #ff511da6}
+#stretch{position:fixed;z-index:3;cursor:nwse-resize;transform:translate(-50%,-50%);color:#121e29;border-radius:50%;width:30px;height:30px;background:#ffcf37;border:2px solid #fff1a5;box-shadow:0 2px 6px #000b}
+#stretch svg{width:23px;height:23px;stroke-width:2.3}
+#padEditor.dragging #toolbox{opacity:.09;pointer-events:none}
+#padEditor.dragging #hud button{cursor:grabbing}
+#editFeedback{position:fixed;z-index:4;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;padding:7px 13px;border-radius:9px;background:#061321eb;color:var(--gold);font:700 18px Race;text-align:center}
+@media(max-width:520px),(max-height:500px){
+ #toolbox{font-size:15px;padding:7px 9px}
+ #grip strong{font-size:17px}
+ .toolsScale{margin-top:7px;padding-top:5px}
+}
+@media(max-height:500px) and (min-width:521px){
+ #toolbox{width:min(462px,calc(100vw - 194px))}
+}
+@media(max-width:407px),(max-height:500px) and (max-width:600px){
+ #toolbox{font-size:14px;width:min(366px,calc(100vw - 16px))}
+ .toolsTop,.toolsScale,#grip{gap:5px}
+ #grip strong{font-size:15px}
+ #toolbox #resetPads{padding:0 6px}
+ #resetPads svg{display:none}
+ #toolbox #keepPads{padding:0 .7em}
+ #piece{width:5em}
+ #sizeLabel{font-size:13px}
+}
+#hud.measuring button{transform:none!important}
+@media(max-width:325px){
+ #toolbox{padding-inline:6px}
+ #grip strong{font-size:13px}
+ #grip svg{display:none}
+ #toolbox #resetPads{padding-inline:4px}
+ #toolbox #keepPads{padding-inline:.48em}
+ #piece{font-size:12px}
+}

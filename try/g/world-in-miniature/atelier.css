@@ -1,0 +1,193 @@
+/* Keep the workshop controls outside the draggable turntable. */
+.garageTools,#viewTools{position:absolute;inset:auto 0 1%;display:flex;gap:clamp(8px,1vw,15px);align-items:center;justify-content:center;pointer-events:none}
+.garageTools button,#viewTools button{pointer-events:auto;white-space:nowrap}
+.garageTools #rev,#customize,#viewTools button{position:static;transform:none;min-height:43px;border-radius:13px;font:700 15px Inter,sans-serif;padding:10px 18px;gap:9px}
+#customize{border-color:#fec42da6;color:var(--gold);background:linear-gradient(165deg,#493b20,#271e11);box-shadow:inset 0 1px 0 #ffdf6a34,0 3px 10px #0003}
+#customize svg,#viewTools svg{width:1.33em;height:1.33em}
+#viewTools,#kitCaption{display:none}
+#garagePanel.styling{background:radial-gradient(ellipse at 28% 45%,#414f62 0%,#202c3d 37%,transparent 71%),linear-gradient(145deg,#141c26,#080d14)}
+.styling #modelTabs,.styling .garageTools,.styling .properties,.styling #prevModel,.styling #nextModel{display:none}
+.styling #garageCount{max-width:none;color:#ffcf4e;font-size:clamp(15px,1.5vw,22px)}
+.styling #garageShop{opacity:1;cursor:default}
+.styling .garageMain{grid-template-columns:minmax(0,1.32fr) minmax(374px,1fr);gap:3vw;min-height:490px}
+.styling #renderCar{top:40px;bottom:58px;cursor:grab}
+.styling #renderCar:active{cursor:grabbing}
+.styling #viewTools{display:flex;bottom:0}
+#kitHeading{display:none}
+.styling #kitHeading{display:grid;position:absolute;inset:1% 0 auto;gap:5px;pointer-events:none;text-align:center}
+.styling #kitCaption{display:flex;align-items:center;justify-content:center;gap:.62em;font:700 clamp(17px,2.6vh,24px)/1 Race,sans-serif;text-transform:uppercase;letter-spacing:.055em}
+#kitCaption:before,#kitCaption:after{content:"";width:18px;height:.7em;transform:skew(-21deg);background:linear-gradient(to right,#f4ba25 33%,transparent 33% 48%,#f4ba2588 48% 76%,transparent 76% 85%,#f4ba2550 85%)}
+#kitCaption:before{transform:skew(-21deg) scaleX(-1)}
+#viewTools button{color:#d5e2ef;border-color:#9ab4d65c;background:#0a142478}
+#viewTools button[aria-pressed=true]{color:#ffcc31;border-color:currentColor}
+#atelier{align-self:center;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:clamp(9px,1.75vh,21px);height:100%;max-height:min(80vh,790px);width:100%;max-width:710px;justify-self:center;min-width:0}
+#kitTabs{display:grid;grid-template-columns:.85fr 1.04fr .86fr 1.18fr;background:#070e1785;border-radius:16px;border:1px solid #a7bfe52e;padding:4px;gap:3px}
+#kitTabs button{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.34em;color:#c3d0e1;border-radius:11px;min-width:0;padding:clamp(6px,1vh,12px) 0;font:700 clamp(13px,1.14vw,18px) Inter,sans-serif}
+#kitTabs svg{width:1.62em;height:1.62em}
+#kitTabs button[aria-pressed=true]{color:#192131;background:linear-gradient(145deg,#ffdd64,#ffbc16);box-shadow:inset 0 1px 0 #fff5a4,0 3px 8px #04081180}
+#kitList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:clamp(8px,1.15vw,17px)}
+.kitPart{position:relative;min-width:0;border-radius:15px;border:1.5px solid #bcd8fd40;color:#f7fbff;box-shadow:inset 0 1px 0 #ffffff0a,0 6px 14px #060a132e;overflow:hidden;background:radial-gradient(ellipse 82% 92% at 50% 25%,#364457 0%,#182230 76%,#131c28 100%)}
+#kitList button{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr) auto;align-items:center;gap:4px;padding:clamp(7px,1.15vh,14px) clamp(8px,1.25vw,19px);text-align:left}
+#kitList button i{display:block;position:relative;height:100%;grid-column:1/-1;min-height:0}
+#kitList img,#kitList canvas{display:block;position:absolute;inset:0;width:100%;height:100%;max-height:172px;margin:auto;object-fit:contain;filter:drop-shadow(0 6px 6px #0007);pointer-events:none}
+#kitList[data-slot="decal"] canvas{padding:3%}
+.kitPart strong{font:700 clamp(21px,2.4vw,34px)/1.1 Race,sans-serif;text-transform:uppercase}
+.kitPart span,#kitAction b{display:flex;align-items:center;justify-content:center;gap:.27em;font:700 clamp(14px,1.24vw,19px) Inter,sans-serif;white-space:nowrap}
+.kitPart span svg,#kitAction svg{width:1.35em;height:1.35em}
+.kitPart span{color:#ffda71}
+.kitPart.installed span{color:#7de9be}
+.kitPart[aria-pressed=true]{background:radial-gradient(ellipse at 50% 28%,#4c5052,#302e26 80%);border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold),inset 0 0 24px #e9a31e1c}
+#kitStock{display:flex;align-items:center;gap:.7em;min-height:clamp(43px,6vh,58px);padding:5px clamp(9px,1.25vw,18px);font-weight:700;font-size:clamp(14px,1.3vw,19px);border-radius:12px}
+#kitStock>svg{width:1.3em;height:1.3em}
+#kitStock span{margin-left:auto}
+#kitCheckout{display:flex;flex-direction:column;gap:clamp(8px,1.4vh,16px);justify-content:flex-end}
+#kitAction{min-height:clamp(46px,7vh,68px);width:100%;gap:.62em;font-size:clamp(21px,min(2.45vw,3.4vh),34px);padding:.28em .3em;line-height:1}
+#kitAction b{font-size:.78em;gap:.2em;background:#1c1c238c;color:#fff;padding:.16em .47em;border-radius:1em}
+#kitAction:disabled{background:#202c3b;border:1px solid #9fb8ce38;box-shadow:none;color:#d5deed}
+#kitAction.equipped{color:#85ecc4}
+#kitAction.equipped svg{width:1em;height:1em}
+#kitMessage{text-align:center;min-height:1.28em;font-size:clamp(14px,1.12vw,18px);line-height:1.28;color:#cbd7e6;text-wrap:balance}
+#kitMessage.ok{color:#88ecc6}
+@media(hover:hover){.kitPart:hover{border-color:#ffe098b0}}
+@media(max-width:1000px),(max-height:675px){
+ .garageTools #rev,#customize,#viewTools button{font-size:14px;gap:6px;min-height:37px;padding:6px 12px}
+ .styling .garageMain{grid-template-columns:minmax(0,1fr) minmax(340px,45%);gap:2vw;min-height:400px}
+ #atelier{gap:8px;max-height:100%}
+ #kitTabs button{gap:4px;font-size:14px}
+ #kitList{gap:8px}
+ #kitList button{padding:7px 10px}
+ #kitList button strong{font-size:21px}
+ .kitPart span{font-size:14px}
+ #kitStock{min-height:40px}
+ #kitAction{font-size:22px;min-height:44px}
+ #kitMessage{min-height:2.56em}
+ .styling #renderCar{top:31px;bottom:42px}
+}
+@media(max-width:720px),(max-height:540px){
+ .garageTools #rev,#customize,#viewTools button{font-size:13px;min-height:34px;padding:6px 10px;gap:6px}
+ .garageTools,#viewTools{gap:7px;bottom:0}
+ .garageTools #rev svg,#customize svg,#viewTools svg{width:1.22em;height:1.22em}
+ #garagePanel:not(.styling) #renderCar{bottom:28px}
+ #garagePanel.styling{padding-top:max(10px,env(safe-area-inset-top));padding-bottom:max(10px,env(safe-area-inset-bottom));padding-inline:max(14px,env(safe-area-inset-left),env(safe-area-inset-right));gap:10px}
+ #garagePanel.styling .subhead{gap:10px}
+ #garagePanel.styling .subhead h2{font-size:clamp(25px,4.25vw,32px)}
+ .styling .garageMain{min-height:278px;grid-template-columns:minmax(0,1fr) minmax(317px,49%)}
+ #atelier{gap:6px}
+ #kitTabs{border-radius:12px;padding:3px}
+ #kitTabs button{padding:5px 0;border-radius:9px;gap:2px;font-size:13px}
+ #kitTabs svg{width:18px;height:18px}
+ #kitList{gap:6px}
+ #kitList button{grid-template-columns:46% minmax(0,1fr);grid-template-rows:1fr 1fr;gap:2px 4%;border-radius:10px;padding:5px 6px}
+ #kitList button i{grid-column:1;grid-row:1/3}
+ #kitList button strong{align-self:end;font-size:19px}
+ #kitList button span{align-self:start;justify-content:flex-start}
+ #kitList button span,#kitStock span{font-size:13px}
+ #kitStock{min-height:35px;padding:4px 10px;border-radius:9px}
+ #kitCheckout{gap:7px}
+ #kitAction{min-height:38px;font-size:20px;border-radius:9px}
+ #kitMessage{font-size:13px}
+}
+@media(max-height:450px) and (min-width:660px){
+ #kitMessage{min-height:1.28em}
+ #atelier{gap:6px}
+ #garagePanel.styling{gap:6px;padding-block:max(7px,env(safe-area-inset-top)) max(7px,env(safe-area-inset-bottom))}
+ .styling .garageMain{min-height:259px}
+}
+@media(max-width:650px) and (min-height:520px),(max-aspect-ratio:4/5){
+ .styling .garageMain{grid-template-columns:100%;grid-template-rows:minmax(190px,1fr) clamp(304px,45vh,484px);gap:1.6vh;min-height:calc(196px + clamp(304px,45vh,484px))}
+ .styling #garageCount{white-space:nowrap;font-size:clamp(14px,3.9vw,21px);font-family:Race,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+ .styling #renderCar{top:26px;bottom:36px}
+ #kitMessage{min-height:1.28em}
+ #kitTabs button{padding:6px 0;gap:4px}
+ #kitTabs svg{width:1.54em;height:1.54em}
+ #kitList button i{min-width:0}
+ #kitAction{min-height:42px}
+}
+@media(max-width:400px) and (min-height:520px){
+ #garagePanel.styling .subhead{gap:6px}
+ #garagePanel.styling .subhead h2{font-size:23px}
+ .styling .subhead #garageShop{font-size:15px}
+ #kitList button strong{font-size:18px}
+ #kitList button span{font-size:12px}
+ #kitMessage{font-size:12px}
+}
+@media(max-width:360px){
+ #garagePanel.styling #garageCount{white-space:normal;max-width:66px}
+ #kitList button{grid-template-columns:40% minmax(0,1fr);padding:5px;gap:2px 4%}
+ #kitList button strong{font-size:17px}
+ #kitList button span{font-size:11px}
+ #kitTabs button,.garageTools #rev,#customize,#viewTools button{font-size:12px}
+ .garageTools #rev,#customize,#viewTools button{padding-inline:7px}
+}
+@media(max-height:390px){
+ #kitTabs button{padding:3px 0}
+ #kitList button{padding-block:3px}
+ #kitAction{min-height:35px}
+ #kitStock{min-height:32px}
+}
+
+/* Show the performance change next to the actual part being previewed. */
+#kitValues{position:absolute;left:0;right:0;text-align:center;pointer-events:none;color:#d0dce7}
+#kitContext{color:#d7e2ee;font-size:clamp(14px,1.22vw,20px);line-height:1.25}
+#kitValues{display:flex;justify-content:center;bottom:60px;align-items:center;font-size:clamp(14px,1.24vw,20px);gap:1em}
+#kitValues span{display:flex;align-items:center;gap:.52em;font-weight:700}
+#kitValues span+span{border-left:1px solid #adcbe855;padding-left:1em}
+#kitValues b{font:700 1.55em/1 Race,sans-serif;color:#ecf3fa;font-variant-numeric:tabular-nums}
+#kitValues b.base{font:700 .97em Inter,sans-serif;color:#f7fbff}
+#kitValues .gain{color:#7fecca}
+#kitValues .loss{color:#ff9c7d}
+.cpCar button[data-go=setup]{color:var(--gold);border:1px solid #ffda7545;font-size:14px;padding:.41em .84em}
+@media (min-width:610px) and (max-height:365px){
+ .cpRanking .cpOptions{display:flex}
+ .cpRanking .cpOptions .cpRules{display:none}
+ .cpRanking .cpCar{width:100%}
+ .cpRanking .cpCar button[data-go=setup]{min-height:29px;padding:3px 11px}
+}
+.performance #renderCar{top:68px;bottom:98px}
+.kitPart strong small{display:block;font:700 clamp(13px,1vw,16px)/1.21 Inter,sans-serif;text-transform:none;color:#c2d1df;letter-spacing:0}
+.kitPart[aria-pressed=true] small{color:#ffda73}
+#kitList button:has(small) span{align-self:end;padding-bottom:2px}
+#kitList .recommended small{color:#87efce}
+#kitList .recommended small:after{content:' ★';font-size:.97em}
+.lapStamp{position:absolute;left:4%;top:6%;padding:.25em .57em;border-radius:.48em;background:#0a1522eb;border:1px solid #b0d0f23d;color:#edf5fc;font:700 clamp(13px,1.15vw,19px) Inter,sans-serif;line-height:1.1}
+.course.active .lapStamp,.tyreKey svg{color:var(--gold)}
+.tyreKey svg{width:1.3em;height:1.3em}
+@media(max-height:675px),(max-width:1000px){
+ #kitContext{font-size:14px}
+ #kitValues{bottom:48px;font-size:14px;gap:.72em}
+ .performance #renderCar{top:52px;bottom:76px}
+ #kitValues span+span{padding-left:.72em}
+}
+@media(max-width:720px),(max-height:540px){
+ #kitList button:has(small){grid-template-columns:39% minmax(0,1fr);grid-template-rows:1.6fr 1fr;gap:0 4%}
+ #kitList button:has(small) strong{line-height:1.02}
+ #kitList button:has(small) span{align-self:center;padding:0}
+ .kitPart strong small{font-size:12px;line-height:1.23}
+ #kitContext{font-size:13px}
+ #kitValues{bottom:43px;font-size:13px}
+ .performance #renderCar{top:49px;bottom:65px}
+ .lapStamp{font-size:12px}
+}
+@media(max-height:396px),(max-width:360px){
+ #kitList button:has(small) strong{font-size:16px}
+ .kitPart strong small{font-size:11px}
+ #kitValues{font-size:12px;bottom:40px}
+ .performance #renderCar{bottom:60px}
+}
+@media(max-aspect-ratio:9/10),(max-width:560px) and (min-height:510px){
+ .lapStamp{top:5%;left:7%;font-size:clamp(11px,3vw,17px)}
+ .board canvas{height:86%;top:11%}
+}
+@media(min-width:721px) and (min-height:541px) and (max-width:915px){
+ #kitValues{font-size:13px}
+ #kitList button:has(small) strong{font-size:18px}
+ #kitList button:has(small) span{font-size:12px}
+}
+@media(max-width:660px) and (max-height:509px){
+ #kitList button:has(small) strong{font-size:16px}
+ #kitContext{font-size:12px}
+ #kitValues{gap:6px;font-size:12px}
+ #kitValues span{gap:4px}
+ #kitValues span+span{padding-left:6px}
+ #viewTools button{padding-inline:6px;font-size:12px}
+}

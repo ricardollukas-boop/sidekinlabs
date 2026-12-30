@@ -1313,10 +1313,7 @@ window.SK_TRY_GAMES = [
    "pt": "Arraste para guiar as formigas",
    "es": "Arrastra para guiar a las hormigas"
   }
- }
-];
-/* ainda sem comercial + demo: vão direto para a Google Play */
-window.SK_TRY_MORE = [
+ },
  {
   "id": "world-in-miniature",
   "pkg": "com.sidekinlabs.mundoemminiatura",
@@ -1330,6 +1327,77 @@ window.SK_TRY_MORE = [
    "en": "Tiny cars racing through a giant house.",
    "pt": "Carrinhos correndo numa casa gigante.",
    "es": "Autitos corriendo por una casa gigante."
+  },
+  "caps": {
+   "en": [
+    [
+     0,
+     "Tiny cars in a giant house: get ready!"
+    ],
+    [
+     4.5,
+     "Race across the desk and grab the coins"
+    ],
+    [
+     10,
+     "Drift and jump to charge the nitro"
+    ],
+    [
+     15.5,
+     "Take the shortcuts and finish first"
+    ]
+   ],
+   "pt": [
+    [
+     0,
+     "Carrinhos numa casa gigante: prepare-se!"
+    ],
+    [
+     4.5,
+     "Corra pela escrivaninha e pegue as moedas"
+    ],
+    [
+     10,
+     "Faça drift e salte para carregar o nitro"
+    ],
+    [
+     15.5,
+     "Pegue os atalhos e chegue em primeiro"
+    ]
+   ],
+   "es": [
+    [
+     0,
+     "Autitos en una casa gigante: ¡prepárate!"
+    ],
+    [
+     4.5,
+     "Corre por el escritorio y junta las monedas"
+    ],
+    [
+     10,
+     "Derrapa y salta para cargar el nitro"
+    ],
+    [
+     15.5,
+     "Toma los atajos y llega primero"
+    ]
+   ]
+  },
+  "more": {
+   "en": "The full game has races all over the house, a championship, and cars to unlock and upgrade.",
+   "pt": "O jogo completo tem corridas pela casa inteira, campeonato e carros para liberar e melhorar.",
+   "es": "El juego completo tiene carreras por toda la casa, campeonato y autos para desbloquear y mejorar."
+  },
+  "game": "g/world-in-miniature/index.html",
+  "video": "media/world-in-miniature-{lang}.mp4",
+  "poster": "media/world-in-miniature.jpg",
+  "how": {
+   "en": "Use the arrows to steer. The car accelerates by itself",
+   "pt": "Use as setas para virar. O carro acelera sozinho",
+   "es": "Usa las flechas para girar. El auto acelera solo"
   }
  }
 ];
+/* ainda sem comercial + demo: vão direto para a Google Play */
+window.SK_TRY_MORE = [];
