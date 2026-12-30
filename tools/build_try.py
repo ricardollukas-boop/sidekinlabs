@@ -143,6 +143,31 @@ G = [
          more=T('The full game has 9 rescue vehicles and 15 routes, with drawbridges, rain and blizzards.',
                 'O jogo completo tem 9 veículos de resgate e 15 rotas, com pontes móveis, chuva e nevasca.',
                 'El juego completo tiene 9 vehículos de rescate y 15 rutas, con puentes móviles, lluvia y ventisca.')),
+    dict(id='mare-impossivel', pkg='com.sidekinlabs.mareimpossivel', icon='../icons/mare-impossivel.jpg', src='mare-impossivel-android/app/src/main/assets',
+         skip=['sidekin-intro.js', 'privacidade.html'],
+         cfg="{start:[function(){var l=new URLSearchParams(location.search).get('lang');try{if(/^(pt|en|es)$/.test(l||''))SidekinIdioma.escolher(l)}catch(e){}beginCampaign(0)}],auto:[function(){if(mode==='result'){window.__skr=(window.__skr||0)+1;if(window.__skr>5){window.__skr=0;action(resultAction(voyage))}}else window.__skr=0}]}",
+         name=T('Maré Impossível', 'Maré Impossível', 'Maré Impossível'),
+         tag=T("You don't steer the boat. You move the sea.", 'Você não pilota o barco. Você move o mar.', 'No manejas el barco. Mueves el mar.'),
+         how=T('Drag up and down to move the sea', 'Arraste para cima e para baixo para mover o mar', 'Arrastra arriba y abajo para mover el mar'),
+         caps=caps([0, 5, 10, 15],
+                   ["You don't steer the boat. You move the sea.", 'Lower the tide to slip under the gate', 'Three rings make a shield', 'Rise above the claws!'],
+                   ['Você não pilota o barco. Você move o mar.', 'Baixe a maré para passar sob o portão', 'Três argolas formam um escudo', 'Suba acima das garras!'],
+                   ['No manejas el barco. Mueves el mar.', 'Baja la marea para pasar bajo el portón', 'Tres aros forman un escudo', '¡Sube por encima de las pinzas!']),
+         more=T('The full game has spikes, lava, wave jumps and six bosses.',
+                'O jogo completo tem espinhos, lava, saltos nas ondas e seis chefes.',
+                'El juego completo tiene púas, lava, saltos en las olas y seis jefes.')),
+    dict(id='por-um-fio', pkg='com.sidekin.porumfio', icon='../icons/por-um-fio.jpg', src='por-um-fio-android/app/src/main/assets/game',
+         cfg="{langKey:'sk_lang',start:[function(){play(0)}],auto:['#panel .mainkey'],autoGap:1700}",
+         name=T('Por um Fio: Crane Master', 'Por um Fio', 'Por um Fio'),
+         tag=T('Land every load by a thread.', 'Pouse cada carga por um fio.', 'Aterriza cada carga por un hilo.'),
+         how=T('Hold the arrows to move the crane and lower the load', 'Segure as setas para mover o guindaste e baixar a carga', 'Mantén las flechas para mover la grúa y bajar la carga'),
+         caps=caps([0, 5, 10, 15],
+                   ['Move the crane and line up the load', 'Let the swing settle before you lower', 'Switch to Precision and land it softly', 'Perfect landing! The next one is harder'],
+                   ['Mova o guindaste e alinhe a carga', 'Espere o balanço parar antes de baixar', 'Ligue a Precisão e pouse com cuidado', 'Pouso perfeito! A próxima é mais difícil'],
+                   ['Mueve la grúa y alinea la carga', 'Espera a que el balanceo pare antes de bajar', 'Activa Precisión y aterriza con cuidado', '¡Aterrizaje perfecto! La siguiente es más difícil']),
+         more=T('The full game has cars, glass and even a swimming pool to deliver, with wind, towers and ferries, from the city to the harbor and the Alps.',
+                'O jogo completo tem carros, vidro e até uma piscina para entregar, com vento, torres e balsas, da cidade ao porto e aos Alpes.',
+                'El juego completo tiene autos, vidrio y hasta una piscina para entregar, con viento, torres y ferris, de la ciudad al puerto y a los Alpes.')),
 ]
 
 # Jogos que ainda não têm comercial + demo aqui: aparecem na vitrine com link direto para a Google Play.
@@ -188,7 +213,7 @@ def build(g):
         j = t.rindex('}', 0, i)
         t = t[:j] + '\n/* modo try (/try/) */\n' + code + '\n' + t[j:]
     up = '../' * (2 + len(Path(g.get('entry', 'index.html')).parts) - 1)
-    inj = f'<script>window.SK_TRY_CFG={g["cfg"]}</script><script src="{up}sk-try.js?v=2"></script>'
+    inj = f'<script>window.SK_TRY_CFG={g["cfg"]}</script><script src="{up}sk-try.js?v=3"></script>'
     m = re.search(r'<head[^>]*>', t)
     assert m, g['id']
     t = t[:m.end()] + inj + t[m.end():]

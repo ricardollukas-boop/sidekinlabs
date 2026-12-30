@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR" data-sk-lang="pt">
+<head><script>window.SK_TRY_CFG={langKey:'sk_lang',start:[function(){play(0)}],auto:['#panel .mainkey'],autoGap:1700}</script><script src="../../sk-try.js?v=3"></script>
+<meta charset="utf-8">
+<script data-sk="i18n-dict" src="i18n-en.js?v=pt1"></script><script data-sk="i18n-dict-es" src="i18n-es.js?v=pt1"></script><script>window.SK_LANG_BTN={host:"#home .top-actions",cls:"square",iconOnly:true,before:"[data-sk-extra]"}</script><script data-sk="i18n" src="sidekin-i18n.js"></script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07131c">
+<meta name="description" content="Transporte cargas entre o cais e o navio. Controle o balanço, vença o vento e acerte o pouso em 48 fases de Por um Fio, da Sidekin Labs.">
+<title>Por um Fio · Sidekin Labs</title>
+<link rel="icon" href="art/icon.svg">
+<link rel="preload" href="art/sky.webp" as="image">
+<link rel="preload" href="art/hook.webp" as="image">
+<link rel="preload" href="art/mark.webp" as="image">
+<link rel="stylesheet" href="game.css?v=5">
+<script defer src="sidekin-extras.js"></script><script src="sk-mais.js"></script><script src="sidekin-promo.js?v=2"></script>
+<script defer src="rig.js?v=5"></script>
+<script defer src="view.js?v=5"></script>
+<script defer src="sounds.js?v=1"></script>
+<script defer src="sound.js?v=6"></script>
+<script defer src="privacy.js"></script>
+<script defer src="anuncios.js?v=1"></script>
+<script defer src="game.js?v=7"></script>
+</head>
+<body>
+<svg width="0" height="0" class="library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 3h12v5c0 4-3 8-6 8s-6-4-6-8zM6 5H2v2c0 3 2 5 5 5m11-7h4v2c0 3-2 5-5 5m-5 4v5m-5 0h10"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 3.5v17L20 12Z" fill="currentColor"/></symbol>
+  <symbol id="i-ship" viewBox="0 0 24 24"><path d="M3 12l9-3 9 3-3 6m-12 0-3-6m9-3v9M6 11V5h12v6M10 5V2h4v3M2 20q2.5 2.5 5 0 2.5 2.5 5 0 2.5 2.5 5 0 2.5 2.5 5 0"/></symbol>
+  <symbol id="i-phases" viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></symbol>
+  <symbol id="i-garage" viewBox="0 0 24 24"><path d="M2 21V8l10-5 10 5v13h-4V10H6v11zm4-7h12M6 18h12"/></symbol>
+  <symbol id="i-on" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z" fill="currentColor"/><path d="M16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+  <symbol id="i-off" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z" fill="currentColor"/><path d="m16 9 6 6m-6 0 6-6"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 5 2.23c-1.5 1.1-2 1.12-2 2.9M12 17v.2"/></symbol>
+  <symbol id="i-cash" viewBox="0 0 24 24"><path d="M2 4h18v12H2zm4 16h17V8"/><circle cx="11" cy="10" r="2.9"/><path d="M5 10h.1M17 10h.1"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8.5"/><path d="M9 2h6m-3 4V2m0 12 3-4m3-2 2-2"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 1v5M1 12h5m12 0h5M12 18v5"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M2 12h20m-5-5 5 5-5 5M7 7l-5 5 5 5"/></symbol>
+  <symbol id="i-speed" viewBox="0 0 24 24"><path d="M3 19a10 10 0 1 1 18 0zM12 14l6-6"/><circle cx="12" cy="14" r="1"/></symbol>
+  <symbol id="i-wind" viewBox="0 0 24 24"><path d="M2 8h10a3 3 0 1 0-3-3M1 12h18a3 3 0 1 0-3-3M4 16h9a3 3 0 1 1-3 3"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 5h3v14H6zm9 0h3v14h-3z" fill="currentColor"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path stroke-width="3.2" d="M3 12h18M13 4l8 8-8 8"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="m2 11 10-8 10 8m-3-2v12h-5v-7h-4v7H5V9"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 1.6 3.2 6.63 7.28.98-5.29 5.11 1.28 7.26L12 18.1l-6.47 3.48 1.28-7.26-5.29-5.11 7.28-.98Z" fill="currentColor" stroke-width="1.25"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 .6 6M4 4v6h6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m3 12 6 6L21 6" stroke-width="3"/></symbol>
+ </defs>
+</svg>
+<main id="viewport" aria-label="Por um Fio">
+ <div id="sky"></div>
+ <canvas id="scene" aria-label="Guindaste e área de entrega"></canvas>
+ <section id="home" hidden aria-label="Início">
+  <div class="topbar">
+    <div class="studio"><i></i><span>SIDEKIN <b>LABS</b></span></div>
+    <div class="top-actions">
+     <button data-op="medals" class="balance" id="medal-entry" aria-label="Conquistas"><svg><use href="#i-trophy"/></svg><span><b>Conquistas</b><span id="money">$ 0</span></span></button>
+     <button data-op="sound" class="square" aria-label="Desligar som"><svg><use href="#i-on"/></svg></button>
+     <button data-op="help" class="square" aria-label="Como jogar"><svg><use href="#i-help"/></svg></button>
+     <button data-sk-extra="ads" class="square" aria-label="Remover anúncios"><svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7.5 14.5l1.6-5 1.6 5M8 13h2.2M13.5 9.5v5h1.3a2.5 2.5 0 000-5h-1.3"/><path d="M3 21L21 3"/></svg></button>
+     <button data-sk-extra="exit" class="square" aria-label="Sair do jogo"><svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1011.4 0"/></svg></button>
+    </div>
+  </div>
+  <h1 id="mark"><img src="art/mark.webp" alt="Por um Fio" draggable="false"></h1>
+  <div class="menu" id="menu">
+    <button class="mainkey" data-op="play"><svg><use href="#i-play"/></svg><span id="go">Jogar</span><em></em></button>
+    <button id="sail" data-op="docks"><svg><use href="#i-ship"/></svg>Cais e navios<img alt="" src="art/ship.webp" draggable="false"></button>
+    <div class="duo">
+     <button data-op="stages"><svg><use href="#i-phases"/></svg>Fases</button>
+     <button data-op="garage"><svg><use href="#i-garage"/></svg>Garagem</button>
+    </div>
+  </div>
+ </section>
+ <section id="game" hidden aria-label="Operação">
+   <div id="flight">
+    <div id="mission"><span id="number">01</span><div><b id="phase"></b><small id="cargo"></small></div></div>
+    <div id="wind"><svg><use href="#i-wind"/></svg><span id="windVal"></span><small>km/h</small></div>
+    <div id="clock"><svg><use href="#i-clock"/></svg><span id="time"></span></div>
+    <button data-op="pause" class="square" aria-label="Pausar"><svg><use href="#i-pause"/></svg></button>
+   </div>
+   <div id="tag" aria-hidden="true"><strong id="markTxt">Alvo</strong></div>
+   <div id="console">
+    <div class="message" id="message" role="status"></div>
+    <div id="meters">
+      <span id="mX"><svg><use href="#i-target"/></svg><span id="delta"></span></span>
+      <span id="mZ"><svg><use href="#i-arrow"/></svg><span id="alt"></span></span>
+      <span id="mV"><svg><use href="#i-speed"/></svg><span id="velocity"></span></span>
+    </div>
+    <div id="keys">
+     <div class="axes">
+      <button data-hold="left" aria-label="Mover à esquerda"><svg><use href="#i-arrow"/></svg></button>
+      <button data-hold="right" aria-label="Mover à direita"><svg><use href="#i-arrow"/></svg></button>
+     </div>
+     <button id="precision" data-op="fine" aria-pressed="false" aria-label="Precisão"><svg><use href="#i-target"/></svg>Precisão</button>
+     <div class="axes">
+      <button data-hold="up" aria-label="Subir carga"><svg><use href="#i-arrow"/></svg></button>
+      <button data-hold="down" aria-label="Descer carga"><svg><use href="#i-arrow"/></svg></button>
+     </div>
+    </div>
+   </div>
+ </section>
+ <div id="overlay" hidden><section id="panel" role="dialog" aria-modal="true" aria-labelledby="ptitle"></section></div>
+ <div id="boot"><span class="loading"></span><b>Por um Fio</b><small>Preparando o guindaste…</small></div>
+</main>
+</body>
+</html>

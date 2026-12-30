@@ -809,6 +809,174 @@ window.SK_TRY_GAMES = [
    "pt": "Arraste os carros para fora da faixa do meio",
    "es": "Desliza los autos fuera del carril central"
   }
+ },
+ {
+  "id": "mare-impossivel",
+  "pkg": "com.sidekinlabs.mareimpossivel",
+  "icon": "../icons/mare-impossivel.jpg",
+  "name": {
+   "en": "Maré Impossível",
+   "pt": "Maré Impossível",
+   "es": "Maré Impossível"
+  },
+  "tag": {
+   "en": "You don't steer the boat. You move the sea.",
+   "pt": "Você não pilota o barco. Você move o mar.",
+   "es": "No manejas el barco. Mueves el mar."
+  },
+  "caps": {
+   "en": [
+    [
+     0,
+     "You don't steer the boat. You move the sea."
+    ],
+    [
+     5,
+     "Lower the tide to slip under the gate"
+    ],
+    [
+     10,
+     "Three rings make a shield"
+    ],
+    [
+     15,
+     "Rise above the claws!"
+    ]
+   ],
+   "pt": [
+    [
+     0,
+     "Você não pilota o barco. Você move o mar."
+    ],
+    [
+     5,
+     "Baixe a maré para passar sob o portão"
+    ],
+    [
+     10,
+     "Três argolas formam um escudo"
+    ],
+    [
+     15,
+     "Suba acima das garras!"
+    ]
+   ],
+   "es": [
+    [
+     0,
+     "No manejas el barco. Mueves el mar."
+    ],
+    [
+     5,
+     "Baja la marea para pasar bajo el portón"
+    ],
+    [
+     10,
+     "Tres aros forman un escudo"
+    ],
+    [
+     15,
+     "¡Sube por encima de las pinzas!"
+    ]
+   ]
+  },
+  "more": {
+   "en": "The full game has spikes, lava, wave jumps and six bosses.",
+   "pt": "O jogo completo tem espinhos, lava, saltos nas ondas e seis chefes.",
+   "es": "El juego completo tiene púas, lava, saltos en las olas y seis jefes."
+  },
+  "game": "g/mare-impossivel/index.html",
+  "video": "media/mare-impossivel-{lang}.mp4",
+  "poster": "media/mare-impossivel.jpg",
+  "how": {
+   "en": "Drag up and down to move the sea",
+   "pt": "Arraste para cima e para baixo para mover o mar",
+   "es": "Arrastra arriba y abajo para mover el mar"
+  }
+ },
+ {
+  "id": "por-um-fio",
+  "pkg": "com.sidekin.porumfio",
+  "icon": "../icons/por-um-fio.jpg",
+  "name": {
+   "en": "Por um Fio: Crane Master",
+   "pt": "Por um Fio",
+   "es": "Por um Fio"
+  },
+  "tag": {
+   "en": "Land every load by a thread.",
+   "pt": "Pouse cada carga por um fio.",
+   "es": "Aterriza cada carga por un hilo."
+  },
+  "caps": {
+   "en": [
+    [
+     0,
+     "Move the crane and line up the load"
+    ],
+    [
+     5,
+     "Let the swing settle before you lower"
+    ],
+    [
+     10,
+     "Switch to Precision and land it softly"
+    ],
+    [
+     15,
+     "Perfect landing! The next one is harder"
+    ]
+   ],
+   "pt": [
+    [
+     0,
+     "Mova o guindaste e alinhe a carga"
+    ],
+    [
+     5,
+     "Espere o balanço parar antes de baixar"
+    ],
+    [
+     10,
+     "Ligue a Precisão e pouse com cuidado"
+    ],
+    [
+     15,
+     "Pouso perfeito! A próxima é mais difícil"
+    ]
+   ],
+   "es": [
+    [
+     0,
+     "Mueve la grúa y alinea la carga"
+    ],
+    [
+     5,
+     "Espera a que el balanceo pare antes de bajar"
+    ],
+    [
+     10,
+     "Activa Precisión y aterriza con cuidado"
+    ],
+    [
+     15,
+     "¡Aterrizaje perfecto! La siguiente es más difícil"
+    ]
+   ]
+  },
+  "more": {
+   "en": "The full game has cars, glass and even a swimming pool to deliver, with wind, towers and ferries, from the city to the harbor and the Alps.",
+   "pt": "O jogo completo tem carros, vidro e até uma piscina para entregar, com vento, torres e balsas, da cidade ao porto e aos Alpes.",
+   "es": "El juego completo tiene autos, vidrio y hasta una piscina para entregar, con viento, torres y ferris, de la ciudad al puerto y a los Alpes."
+  },
+  "game": "g/por-um-fio/index.html",
+  "video": "media/por-um-fio-{lang}.mp4",
+  "poster": "media/por-um-fio.jpg",
+  "how": {
+   "en": "Hold the arrows to move the crane and lower the load",
+   "pt": "Segure as setas para mover o guindaste e baixar a carga",
+   "es": "Mantén las flechas para mover la grúa y bajar la carga"
+  }
  }
 ];
 /* ainda sem comercial + demo: vão direto para a Google Play */
@@ -829,21 +997,6 @@ window.SK_TRY_MORE = [
   }
  },
  {
-  "id": "por-um-fio",
-  "pkg": "com.sidekin.porumfio",
-  "icon": "../icons/por-um-fio.jpg",
-  "name": {
-   "en": "Por um Fio: Crane Master",
-   "pt": "Por um Fio",
-   "es": "Por um Fio"
-  },
-  "tag": {
-   "en": "Land every load by a thread.",
-   "pt": "Pouse cada carga por um fio.",
-   "es": "Aterriza cada carga por un hilo."
-  }
- },
- {
   "id": "world-in-miniature",
   "pkg": "com.sidekinlabs.mundoemminiatura",
   "icon": "../icons/world-in-miniature.jpg",
@@ -856,21 +1009,6 @@ window.SK_TRY_MORE = [
    "en": "Tiny cars racing through a giant house.",
    "pt": "Carrinhos correndo numa casa gigante.",
    "es": "Autitos corriendo por una casa gigante."
-  }
- },
- {
-  "id": "mare-impossivel",
-  "pkg": "com.sidekinlabs.mareimpossivel",
-  "icon": "../icons/mare-impossivel.jpg",
-  "name": {
-   "en": "Maré Impossível",
-   "pt": "Maré Impossível",
-   "es": "Maré Impossível"
-  },
-  "tag": {
-   "en": "You don't steer the boat. You move the sea.",
-   "pt": "Você não pilota o barco. Você move o mar.",
-   "es": "No manejas el barco. Mueves el mar."
   }
  },
  {

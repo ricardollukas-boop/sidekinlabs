@@ -33,7 +33,7 @@
   }
   function auto() {
     if (done || !C.auto) return; var now = Date.now();
-    C.auto.forEach(function (s) { var el = q(s); if (vis(el) && now - (last[s] || 0) > (C.autoGap || 900)) { last[s] = now; el.click(); } });
+    C.auto.forEach(function (s) { if (typeof s === 'function') { try { s(); } catch (e) {} return; } var el = q(s); if (vis(el) && now - (last[s] || 0) > (C.autoGap || 900)) { last[s] = now; el.click(); } });
   }
   W.SK_TRY = {
     unlock: function () { acs.forEach(function (c) { try { c.resume(); } catch (e) {} }); },
