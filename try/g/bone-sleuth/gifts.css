@@ -1,0 +1,63 @@
+.gift-panel{
+ margin:0 auto 14px;
+ padding:9px 10px 8px;
+ border:2px solid #b8a1d9;
+ border-radius:20px;
+ color:#39295e;
+ background:radial-gradient(ellipse 75% 85% at 99% 0%,#fff5de 0%,transparent 92%),linear-gradient(145deg,#f7efff,#eaddfc);
+ box-shadow:inset 0 2px #fffbff,inset 0 -3px #dac8f3;
+ line-height:1.15;
+}
+.gift-top{display:flex;align-items:center;justify-content:space-between;gap:4px;text-align:left}
+.gift-top strong{display:block;letter-spacing:-.025em;font-size:clamp(14px,4vw,17px)}
+.gift-top span{display:block;margin-top:3px;font-size:13px;color:#674782}
+#takeGift{
+ min-height:42px;min-width:114px;gap:4px;
+ padding:3px 13px 5px;
+ border:2px solid #774419;border-radius:14px;color:#522e15;
+ background:linear-gradient(#fff185,#ffc437);
+ box-shadow:inset 0 2px #fff9c8,inset 0 -3px #ed9626,0 2px #774419;
+ font-size:15px;white-space:nowrap
+}
+#takeGift:disabled{background:#d8f6e5;color:#155d48;border-color:#68ae95;box-shadow:inset 0 2px #f6fffa;cursor:default}
+#takeGift svg{width:18px}
+.gift-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));list-style:none;gap:4px;padding:0;margin:9px 0 6px}
+.gift-days li{
+ display:grid;justify-items:center;align-content:center;gap:2px;min-height:47px;
+ color:#573c76;background:#fffcffbd;border:1px solid #ccbbe3;border-radius:10px;
+ box-shadow:0 1px #c8b7da
+}
+.gift-days li span{width:min(86%,22px);display:grid;place-items:center;aspect-ratio:1}
+.gift-days li b{font-size:14px;font-variant-numeric:tabular-nums;line-height:1.06}
+.gift-days .gift-past{color:#1c6756;background:#d2f3e2;border-color:#90cbb6;box-shadow:0 1px #90cbb6}
+.gift-days .gift-now{border:2px solid #bb691b;color:#67360e;background:linear-gradient(#ffef95,#ffd459);box-shadow:0 2px #bc731e,inset 0 2px #fffcbd;transform:translateY(-2px)}
+.gift-days .gift-now svg{filter:drop-shadow(0 1px 1px #9447104d)}
+.gift-note{color:#583f72;font-size:12px;line-height:1.25;text-wrap:balance}
+@media(max-width:365px){
+ .gift-panel{padding-inline:6px;margin-inline:-6px}
+ .gift-days{gap:2px}
+ #takeGift{min-width:0;font-size:14px;padding-inline:8px}
+ .gift-top strong{font-size:14px}
+}
+@media(max-height:720px){
+ .gift-panel{margin-bottom:10px;padding-block:6px}
+ .gift-days{margin:6px 0 5px}
+ .gift-days li{min-height:41px}
+ .gift-days li span{width:min(86%,19px)}
+}
+.calendar .week{margin-top:17px}
+.calendar h3{margin:3px 0}
+.calendar p{margin:6px 0;line-height:1.25}
+.calendar .ribbon{margin-bottom:4px;padding:5px 14px}
+@media(max-height:715px){
+ .calendar{padding:13px 13px 15px}
+ .calendar h2{font-size:24px;margin-bottom:8px}
+ .calendar h3{font-size:17px}
+ .calendar .ribbon{font-size:14px}
+ .calendar p{font-size:15px}
+ .calendar .week{margin-top:13px}
+ .calendar .week span{width:10%;font-size:14px}
+ .calendar .next{min-height:43px;margin-top:4px;font-size:17px}
+ .calendar small{margin-bottom:0}
+}
+@media(max-height:455px) and (min-aspect-ratio:1.45){.calendar{width:min(96vw,692px);columns:2;column-gap:24px}.calendar h2{column-span:all}.calendar .gift-panel{break-after:column;break-inside:avoid}.calendar p{font-size:14px;margin-top:0}.calendar .week{display:none}.calendar .alt{font-size:14px;padding-top:6px}}

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR" data-sk-lang="pt"><head><script>window.SK_TRY_CFG={langKey:'sk_lang',start:['#start'],auto:['#sheet #again'],autoGap:1600}</script><script src="../../sk-try.js?v=2"></script>
+<meta charset="utf-8">
+<script data-sk="i18n-dict" src="i18n-en.js"></script>
+<script src="i18n-es.js?v=1"></script><script>window.SK_LANG_BTN={host:"#quick",before:"#settings",iconOnly:true,cls:"utility"}</script><style>#skLang svg{width:52%;height:52%}</style><script data-sk="i18n" src="sidekin-i18n.js?v=es1"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<script data-sk="sound-guard">/* Sidekin Labs: proteção de som para celular — área de áudio maior (sem cortes/chiado), corte de graves que o alto-falante não toca e limitador contra distorção. */(function(){var A=window.AudioContext||window.webkitAudioContext;if(!A||A.__skGuard)return;function G(o){o=Object.assign({},o||{});o.latencyHint='playback';var c;try{c=new A(o)}catch(e){c=new A()}try{var hp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=110;hp.Q.value=.5;var lim=c.createDynamicsCompressor();lim.threshold.value=-2;lim.knee.value=0;lim.ratio.value=20;lim.attack.value=.002;lim.release.value=.12;hp.connect(lim);lim.connect(c.destination);Object.defineProperty(c,'destination',{value:hp,configurable:true})}catch(e){}return c}G.prototype=A.prototype;G.__skGuard=1;try{Object.setPrototypeOf(G,A)}catch(e){}window.AudioContext=G;if(window.webkitAudioContext)window.webkitAudioContext=G})();</script>
+
+<script src="sidekin-extras.js"></script><script src="sidekin-promo.js?v=2"></script>
+
+<meta name="theme-color" content="#040b18">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="description" content="Escolha entre nove veículos de emergência e abra passagem em 15 rotas com curvas. Mova motos e carros, pare o trânsito nos cruzamentos e abaixe as pontes. Um jogo da Sidekin Labs.">
+<title>Abre Caminho! • Sidekin Labs</title>
+<link rel="icon" href="pulso.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/BebasNeue_400Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="art/capa.webp" as="image">
+<link rel="stylesheet" href="plantao.css?v=6">
+</head>
+<body><main id="app">
+<canvas id="city" aria-label="Avenida vista de cima. Mova os veículos para liberar a faixa central."></canvas>
+<section id="loading">
+ <img src="pulso.svg" width="78" alt="">
+ <div id="loadingTitle">Preparando o plantão</div>
+ <div class="track"><em id="fill"></em></div>
+ <button id="reload" class="action" hidden onclick="location.reload()">Tentar de novo</button>
+</section>
+<section id="menu" hidden aria-label="Menu inicial">
+ <div id="studio"><img src="pulso.svg" alt="">SIDEKIN <span>LABS</span></div>
+ <div id="quick">
+  <button id="audio" class="utility" aria-label="Silenciar"><i data-i="sound"></i></button>
+  <button id="settings" class="utility" aria-label="Ajustes"><i data-i="gear"></i></button>
+  <button id="full" class="utility" aria-label="Tela cheia"><i data-i="full"></i></button>
+ </div>
+ <div id="intro">
+  <h1>Abre<br><span>Caminho<span class="bang">!</span></span></h1>
+  <svg class="pulse" viewBox="0 0 398 24" aria-hidden="true"><path d="M0 14 H44l7-8 7 14 12-19 8 21 8-8H398" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>
+  <div id="next"><span id="stamp">Rota 01</span><strong id="chapter">Primeira sirene</strong></div>
+  <button id="garage" class="unitBar">
+   <i data-i="garage"></i><strong>Garagem</strong><span id="equipped"></span><canvas width="184" height="88" id="unitMini" aria-hidden="true"></canvas>
+  </button>
+  <button id="start" class="action"><i data-i="siren"></i><span id="startText">Iniciar plantão</span></button>
+  <div class="row">
+   <button id="choose" class="second"><i data-i="map"></i> Rotas e modos</button>
+   <button id="how" class="second"><i data-i="help"></i> Como jogar</button>
+  </div>
+  <div class="row">
+   <button class="second" data-sk-extra="ads"><span data-sk-label>Sem anúncios</span></button>
+   <button class="second" data-sk-extra="exit">Sair do jogo</button>
+  </div>
+ </div>
+</section>
+<section id="hud" hidden aria-label="Painel do veículo">
+ <div class="top">
+   <div id="vital"><span class="small" id="routeNum">Rota 01</span><div id="hearts"><i data-i="heart"></i><i data-i="heart"></i><i data-i="heart"></i></div></div>
+   <div id="trip"><div class="small" id="distance"></div><div id="routeTrack" class="track"><em></em></div><i data-i="hospital"></i></div>
+   <div id="display"><span class="small">Pontos</span><div id="score">00000</div><span id="series"></span></div>
+   <button id="pause" class="utility" aria-label="Pausar"><i data-i="pause"></i></button>
+ </div>
+ <div class="lower">
+  <button id="focus" aria-label="Foco para desacelerar o trânsito"><i data-i="clock"></i><span><strong>Foco</strong><small id="power">55%</small></span><em></em></button>
+  <div id="speed">
+   <div class="drive"><div id="rev" aria-hidden="true"><i></i><i></i><i></i></div><b id="km">0</b> km/h</div>
+   <div id="turbo" hidden>Adrenalina <strong>+50% pts</strong></div>
+  </div>
+ </div>
+ <div id="tip" role="status"></div>
+ <div id="caution" hidden><em></em></div>
+</section>
+<section id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="heading"><article id="panel"></article></section>
+</main>
+<script src="trajeto.js?v=7"></script><script src="cidade.js?v=6"></script>
+<script src="trechos.js?v=6"></script><script src="som.js?v=6"></script><script src="anuncios.js?v=8"></script><script src="plantao.js?v=8"></script>
+</body></html>

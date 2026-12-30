@@ -1,0 +1,41 @@
+/* Menu do jogo e avisos da camada Sidekin */
+.menuTiles{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:4px 0 16px}
+.menuTiles.one{grid-template-columns:1fr}
+.menuTile{min-height:56px;padding:8px;gap:7px;justify-content:flex-start;text-align:left;font-size:15px;line-height:1.15;color:#1b4a5c;background:linear-gradient(#fff,#fff1d2);border:2.5px solid #24576a;border-radius:16px;box-shadow:inset 0 -3px #eed8af,0 3px #24576a;min-width:0}
+.menuTile svg{width:25px;flex:none}.menuTile span{min-width:0;overflow-wrap:break-word}
+.menuTiles.one .menuTile{font-size:18px;justify-content:space-between;padding:8px 18px}
+.menuTile.chosen{background:linear-gradient(#ffe66a,#ffb732);border-color:#9d521c;box-shadow:inset 0 -3px #e78c25,0 3px #9d521c;color:#572d1b}
+.menuTiles:not(.one) #menuExit:nth-child(odd){grid-column:1/3;justify-content:center}
+.mainMenu h3{margin:4px 0 0;font-size:20px;text-align:center}
+.policyUrl{font-size:14px;color:#335271;user-select:text;-webkit-user-select:text}
+#skToast{position:fixed;inset:auto 0 max(26px,env(safe-area-inset-bottom)) 0;margin:0 auto;width:max-content;max-width:min(88vw,420px);border:3px solid #24476a;border-radius:18px;background:#203854;color:#fff;padding:12px 18px;font:700 16px/1.3 Nunito,system-ui,sans-serif;text-align:center}
+@media(max-width:370px){.menuTiles{gap:7px;margin-inline:-5px}.menuTile{font-size:14px;padding:7px}.menuTile svg{width:21px}}
+@media(max-width:345px){.menuTile{font-size:12.5px}}
+@media(min-height:521px){html[lang=es] #undo{font-size:clamp(11px,3.1cqw,15px);letter-spacing:-.02em}}
+
+/* Tela inicial */
+#home{position:relative;height:100svh;overflow-y:auto;overscroll-behavior:contain;display:grid;padding:var(--pad) max(14px,env(safe-area-inset-right)) var(--base) max(14px,env(safe-area-inset-left));animation:homeIn .35s ease-out}
+#home[hidden]{display:none}
+@keyframes homeIn{from{opacity:0}}
+.homeBox{margin:auto;width:min(100%,430px);display:flex;flex-direction:column;align-items:center;gap:clamp(8px,2svh,20px)}
+.homeLogo{margin:0;width:min(100%,390px);filter:drop-shadow(0 4px 0 #fff7)}
+.homeDogs{display:flex;align-items:flex-end;justify-content:center;width:100%}
+.homeDogs i{display:block;width:min(27%,16svh);margin:0 -2%}
+.homeDogs .lead{width:min(40%,24svh);z-index:1}
+.homeDogs svg{width:100%;height:auto}
+.homeMain{width:100%;display:grid;gap:clamp(9px,1.7svh,15px)}
+#homePlay{width:100%;min-height:clamp(62px,10svh,84px);margin:0;flex-direction:column;gap:1px;line-height:1.05}
+#homePlay b{font-size:clamp(27px,4.4svh,36px)}#homePlay small{font-size:17px;margin:0;color:inherit}
+.homeActs,.homeRow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.homeTool{position:relative;flex-direction:column;gap:3px;min-width:0;min-height:62px;padding:7px 3px 8px;font-size:14px;line-height:1.1;color:#1b4a5c;background:linear-gradient(#fff,#fff1d2);border:3px solid #24576a;border-radius:18px;box-shadow:inset 0 -4px #eed8af,0 4px #24576a}
+.homeActs .homeTool{min-height:78px}
+.homeActs svg{width:auto;height:40px}.homeRow svg{width:auto;height:27px}
+.homeTool span{max-width:100%;overflow-wrap:anywhere}
+.homeTool.off{color:#71828b;background:linear-gradient(#eef1f1,#dfe3e1);box-shadow:inset 0 -4px #c5ccca,0 4px #24576a}
+.homeTool.off::after{content:"";position:absolute;width:36px;height:4px;border-radius:4px;background:#d0444c;top:20px;left:50%;margin-left:-18px;transform:rotate(-38deg)}
+.homeTool.hasNew::before{content:"";position:absolute;right:3px;top:3px;width:15px;height:17px;border-radius:50%;background:#f04b56;border:3px solid #fff}
+#homeSound.off::after{display:none}
+.homeSign{margin:0;padding:2px 13px 3px;font-size:13px;color:#164566;background:#fffceacc;border-radius:20px}
+@media(max-width:345px){.homeTool{font-size:12px}.homeActs,.homeRow{gap:6px}}
+@media(max-height:480px){.homeBox{width:min(100%,820px);display:grid;grid-template-columns:1fr 1.15fr;align-items:center}.homeMain{grid-column:2;grid-row:1/4}.homeDogs i{width:min(27%,26svh)}.homeDogs .lead{width:min(40%,38svh)}.homeSign{justify-self:center}}
+@media(prefers-reduced-motion:reduce){#home{animation:none}}

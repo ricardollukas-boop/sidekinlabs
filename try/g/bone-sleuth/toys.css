@@ -1,0 +1,13 @@
+.ff-toy-icon{display:block;width:100%;height:auto;overflow:visible}
+.ff-toy-layer{position:absolute;inset:0;z-index:4090;overflow:hidden;pointer-events:none;contain:layout paint}
+.ff-toy-bit{position:absolute;display:block;top:0;left:0;opacity:0;aspect-ratio:1;transform-origin:center;pointer-events:none}
+.ff-toy-bit svg.ff-toy-flight{display:block;width:100%;height:100%;overflow:visible}
+.ff-toy-main{z-index:3;will-change:transform}
+.ff-toy-shadow{background:#233a3a40;border-radius:50%;z-index:0}
+.ff-orb,.ff-wisp{z-index:2}
+.ff-wisp{border-radius:50%;background:#fff3a1;box-shadow:0 0 3px #ffd643}
+.ff-wisp:nth-child(3n){background:#ff8690}
+.ff-wisp:nth-child(3n+1){background:#80f7fc}
+.ff-toy-star{z-index:4;background:#fffaaa;clip-path:polygon(50% 0,62% 36%,100% 50%,63% 62%,50% 100%,36% 63%,0 50%,36% 36%)}
+.ff-toy-star:nth-child(2n){background:#fff}
+.holding-disc .ffr-tongue{display:none}

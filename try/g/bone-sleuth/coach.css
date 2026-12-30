@@ -1,0 +1,78 @@
+/* Shared surface for the next clue and the reason behind the last move. */
+#coach{background:linear-gradient(120deg,#fafff4,#fffff3);box-shadow:0 4px #213e4999;border:2.5px solid #194d50;border-radius:20px;margin-top:3px;padding:4px 11px 9px;color:#203854}
+.coachBar,.coachBody{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.coachBar{font-size:clamp(13px,3.65cqw,16px);line-height:1.1}
+#coachLabel{color:#00695e;letter-spacing:.005em}
+#coachOff{min-height:27px;line-height:1;font-size:.96em;color:#456079;text-decoration:underline;text-underline-offset:2px}
+#coachText{font-size:clamp(14px,4.15cqw,18px);line-height:1.19;text-wrap:pretty}
+#coachText b,.lessonEnd b{color:#056b5b}
+#coachAction{max-width:25%;min-width:22%;min-height:43px;line-height:1.06;font-size:clamp(13px,3.75cqw,17px);border:2px solid #00594e;box-shadow:inset 0 2px #72dfbc,0 2px #034a47;background:linear-gradient(#11a282,#007662);color:white;text-shadow:0 1px #104d4b;border-radius:14px;padding:6px 4px}
+#grid .tile.lookHere,#grid .tile.putHere{z-index:4}
+#grid .tile.lookHere::before,#grid .tile.putHere::before{content:"";position:absolute;inset:3px;border-radius:inherit;border:3px solid white;box-shadow:0 0 0 2px #067365,inset 0 0 0 3px #079276;animation:focusRing .85s ease-in-out infinite alternate;z-index:2;pointer-events:none}
+#grid .tile.lookHere .num{z-index:3;background:#056960}
+@keyframes focusRing{to{box-shadow:0 0 0 3px #035e53,inset 0 0 0 6px #0caa82;inset:5px}}
+#grid .tile.putHere .stepCount{z-index:4}
+#grid .tile.putHere .trail{color:#075e59}
+.tracePath{position:absolute;pointer-events:none;inset:0;z-index:5;animation:drawArrows .36s ease-out}
+@keyframes drawArrows{from{opacity:0;transform:scale(.95)}}
+.lessonEnd{margin:8px auto;padding:10px 12px;font-size:16px;background:#dbf7e5;border-radius:14px;text-align:left}
+.lessonEnd>b:first-child{display:block;margin-bottom:3px}
+.lost .outPup{width:min(38%,17svh);margin:3px auto}
+.lost .lifeRow{margin-bottom:14px}
+.lost .lifeRow i{width:43px}
+.lost .lifeRow i:last-child{animation:heartFall .45s ease-out}
+@keyframes heartFall{from{transform:translateY(-10px) scale(1.3);--berry:#fc435f}to{transform:none}}
+.lost .ribbon{background:#ffe1c9;color:#883f1a}
+.lost #title{margin:0 0 9px;color:#753223}
+.lost p{margin:9px auto;line-height:1.3}
+.lastMistake{color:#873723;background:#ffe9cd;padding:11px;border-radius:14px}
+@media(max-height:740px){
+ #coach{padding:1px 8px 7px}
+ #coachText{font-size:14px}
+ .coachBar{font-size:13px}
+ .coachBody{gap:5px}
+ #coachAction{min-height:40px;font-size:13px}
+ .win .lessonEnd{font-size:14px}
+ .win .pup{max-height:15svh}
+ .win,.lost{padding:14px 15px 17px}
+ .win .next,.lost .next{min-height:45px}
+ .win .watch{font-size:14px}
+}
+@media(min-height:521px) and (max-height:685px){
+ #game.learning{width:min(93vw,max(243px,100svh - 332px));gap:7px}
+ #game.learning header{height:40px}
+ #game.learning .tools>button,#game.learning #mode{height:47px}
+ #game.learning #activities button{min-height:40px}
+ .lost .outPup{max-width:80px}
+ #coachLabel{font-size:12px}
+}
+@media(min-height:521px) and (max-height:580px){#game.learning{width:min(93vw,100svh - 297px)}#coachText{font-size:13px}#game.learning .tools>button,#game.learning #mode{height:41px}}
+@media(max-height:520px) and (min-aspect-ratio:1.35){
+ #coach{grid-column:2;margin:0}
+ #coachText{font-size:clamp(13px,3.7svh,16px)}
+ #coachAction{min-width:23%;font-size:13px}
+ #game.learning{row-gap:6px}
+ .lost .outPup,.lost .ribbon{display:none}
+ .lost .lifeRow{margin:2px}
+ .lost .lifeRow i{width:30px}
+ .lost p,.lost .lastMistake{font-size:14px;margin:4px}
+ .lost .lastMistake{padding:5px 8px}
+ .lost .next{margin-top:2px;padding:4px}
+ .lost .alt{font-size:14px}
+}
+@media(min-height:686px) and (max-height:900px){
+ #game.learning{width:min(93vw,520px,100svh - 359px)}
+}
+
+.tracePath svg>g{animation:hopArrow .34s ease-out both}
+@keyframes hopArrow{from{opacity:0}to{opacity:1}}
+#game.learning #tip{min-height:89px}
+#game.learning #tip.alert{font-size:clamp(14px,3.9cqw,17px);gap:6px;padding:6px 9px}
+#game.learning #tip.alert .cost{font-size:16px;gap:0}
+#game.learning #tip.alert .hp{width:18px}
+#guideBack{padding:5px;border-radius:12px;background:#dbf3dd;border:2px solid #116f66;color:#114f44;font-size:14px;min-height:40px}
+#coachLabel{max-width:70%}
+#coachOff{white-space:nowrap}
+@media(max-height:740px){#game.learning #tip{min-height:81px}}
+@media(min-width:351px) and (max-height:680px){#coachText{font-size:14px}}
+@container(max-width:310px){#coachAction{font-size:12px}#coachOff{font-size:12px}#coachLabel{font-size:12px}}

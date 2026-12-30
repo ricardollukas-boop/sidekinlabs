@@ -1,0 +1,51 @@
+.tutor{container-type:inline-size;padding:20px 16px 15px;width:min(95vw,435px);overflow-x:hidden}
+.tutor h2{padding:0 22px;margin:0 auto 8px;font-size:clamp(19px,6.15cqw,26px);line-height:1.2}
+.tutor .close{top:9px;right:3px}
+.tutor .close svg{width:20px}
+.lessonDots{display:flex;justify-content:center;gap:5px;margin-bottom:14px}
+.lessonDots i{height:7px;background:#eddebf;width:7%;border-radius:9px}
+.lessonDots .pass{background:#1cb894}
+.example{isolation:isolate;--n:3;position:relative;background:#5d372a;box-shadow:0 0 0 5px #e7a650,0 4px 0 5px #76432a;gap:3px;border:3px solid #5d372a;border-radius:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));margin:0 auto;width:min(94%,max(184px,100svh - 322px),346px);aspect-ratio:1;container-type:inline-size}
+.example .tile{border-radius:9px}
+.example .tile:focus:not(:focus-visible),.example .tile.goal:focus-visible{outline:0}
+.example .goal:after{content:'';position:absolute;inset:3px;border:4px solid white;box-shadow:0 0 0 3px #078e79,0 0 0 3px #079679 inset;border-radius:9px;animation:guideRing .85s ease infinite alternate}
+@keyframes guideRing{to{box-shadow:0 0 0 2px #057c72,0 0 0 6px #079679 inset;inset:6px}}
+.example .goal.dog .num{z-index:4;background:#047d6d}
+.example .num{font-size:28cqw}
+.example .route,.lessonIcon{position:absolute;pointer-events:none;inset:0;z-index:5}
+.lessonIcon{display:grid;place-items:center}
+.example .lessonIcon .bone{width:70%}
+.lessonIcon i{font-size:30cqw;font-style:normal;display:grid;place-items:center;border-radius:50%;background:#047e72;color:white;box-shadow:0 2px 0 #125350;width:45%;aspect-ratio:1;border:3px solid white}
+.lessonIcon .discard{background:#b75337;font-size:35cqw}
+.explain{margin-top:19px;font-size:clamp(15px,4.65cqw,18px)}
+.explain p{min-height:4.1em;margin:0 0 9px;line-height:1.32;display:block;align-content:center}
+.explain b{color:#0e6e66}
+#ask{border:2px solid #86d4af;border-radius:16px;color:#0d574d;background:#d7f6df;padding:8px 10px;min-height:3.45em;display:grid;place-items:center}
+#ask.again{color:#854503;background:#ffe5ba;border-color:#ffa649}
+.lessonNav{display:flex;align-items:center;gap:16px;justify-content:space-between;margin:7px 3px 1px}
+.lessonNav .alt{min-height:39px;padding:0 4px}
+.lessonNav .alt:disabled{opacity:.45}
+.lessonNav .next{width:auto;flex:1;margin:1px 0;min-height:45px;padding:6px;font-size:17px}
+@media(max-height:655px){.tutor{padding-block:14px 10px}.lessonDots{margin-bottom:10px}.explain{font-size:15px;margin-top:15px}.explain p{margin-bottom:4px;min-height:3.9em}.lessonNav{margin-block:3px}.example{width:min(94%,max(178px,100svh - 292px),324px)}}
+@media(max-height:510px) and (min-aspect-ratio:1.4){.tutor[open]{width:min(96vw,760px);display:grid;grid-template-columns:min(42%,100svh - 80px) 1fr;align-items:center;column-gap:15px;padding:14px}.example{grid-row:1/5;grid-column:1;width:95%;max-width:100%}.explain,.lessonDots,.tutor h2{margin-block:3px}.tutor h2{font-size:20px}.explain{font-size:14px}.lessonNav .alt{font-size:14px}.lessonNav .next{font-size:14px}.explain p{min-height:auto}}
+
+#hearts,.lifeRow,.cost{display:flex;align-items:center;justify-content:center}
+#hearts{height:100%;gap:0;min-width:0}
+#hearts i{width:clamp(13px,4.9cqw,23px);margin-inline:-.5px;filter:drop-shadow(0 1px #915324)}
+#hearts .empty,.lifeRow .empty{--berry:#b27b56;--rim:#88522a}
+#hearts .empty{opacity:.7}
+.lifeRow i{width:42px}
+.cost{color:#ac2b36;gap:1px;font-size:18px;white-space:nowrap}
+.cost svg{width:23px}
+.deck{gap:2px}
+#meter,#middle{padding-inline:4px}
+#middle.wallet{max-width:29%}
+#middle.wallet svg{min-width:19px}
+.stepCount{position:absolute;right:6%;bottom:7%;min-width:25%;padding:.02em .15em;background:#fffef5e8;color:#425063;font-size:clamp(11px,17cqw,23px);border-radius:30%;line-height:1.1;z-index:3}
+.focused .stepCount{background:#0c6861;color:white}
+.tooClose .stepCount{background:#913c36;color:white}
+.large .stepCount{font-size:clamp(10px,22cqw,15px);bottom:4%;right:4%}
+.large .trail{margin-top:-10%;margin-left:-12%}
+@container(max-width:350px){.deck{font-size:14px}#middle.detective{font-size:12px;gap:1px;padding:0 4px}#middle.detective svg{max-width:16px}#meter,#middle{padding-inline:3px;font-size:12px;gap:2px}#phase{font-size:14px;gap:2px}}
+@media(max-height:375px) and (min-aspect-ratio:1.35){#hearts i{width:12px}#middle.detective svg,#phase svg{display:none}#middle.wallet,#phase{font-size:12px}#meter{gap:0}}
+.win .alt+.alt{margin-left:12px}

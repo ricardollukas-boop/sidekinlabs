@@ -1,0 +1,61 @@
+/* Animação anatômica independente da escala e da rotação do SVG inteiro. */
+.pup .ff-eye,.pup .ff-gaze,.pup .ff-brow,.pup .ff-head,.pup .ff-nose,.pup .ff-snout,
+.pup .ff-leftEar,.pup .ff-rightEar,.pup .ff-tail,.pup .ff-foot,.pup .ff-medal,
+.pup .ff-tongue,.pup .ff-breath,.pup .ff-tuft{transform-box:fill-box;transform-origin:center}
+.ff-squint{display:none}
+.pup .ff-eye{animation:ffBlink var(--ff-tempo) var(--ff-phase) infinite ease-in-out}
+.pup .ff-gaze{animation:ffLook 8s var(--ff-phase) infinite ease-in-out}
+.pup .ff-ear-up{transform-origin:65% 80%;animation:ffPrick 5.8s var(--ff-phase) infinite ease-in-out}
+.pup .ff-ear-down{transform-origin:74% 15%;animation:ffDrop 6.4s var(--ff-phase) infinite ease-in-out}
+.pup .ff-rightEar{animation-delay:calc(var(--ff-phase) - .26s)}
+.pup .ff-tongue{transform-origin:50% 0;animation:ffPant var(--ff-tempo) var(--ff-phase) infinite ease-in-out}
+.pup .ff-head{transform-origin:50% 86%}
+.pup.ff-body .ff-tail{transform-origin:7% 82%;animation:ffWag .47s var(--ff-phase) ease-in-out alternate infinite}
+.pup.ff-body .ff-medal{transform-origin:50% 8%;animation:ffTag 2.15s var(--ff-phase) infinite ease-in-out}
+.pup.ff-body .ff-breath{transform-origin:50% 100%;animation:ffBreathe 2.2s var(--ff-phase) infinite ease-in-out}
+.pup.ff-body .ff-head{animation:ffTilt 6.4s var(--ff-phase) infinite ease-in-out}
+.pup.ff-body .ff-tuft{transform-origin:50% 100%;animation:ffTuft 2.1s var(--ff-phase) infinite ease-in-out}
+.dog.selected .pup.ff-face,.win .pup.ff-body,.win .pup.ff-face{animation:none}
+:is(.happy,.win) .pup .ff-eye{display:none}
+:is(.happy,.win) .pup .ff-squint{display:inline}
+:is(.happy,.win) .pup .ff-head{animation:ffJoy 1.45s var(--ff-phase) infinite ease-in-out}
+:is(.happy,.win) .pup .ff-tongue{animation:ffLick .47s infinite ease-in-out}
+:is(.happy,.win) .pup .ff-tail{animation-duration:.19s}
+:is(.happy,.win) .pup .ff-ear-down{animation:ffBounce .72s ease-in-out infinite}
+:is(.happy,.win) .pup .ff-ear-up{animation:ffWave 1.45s infinite ease-in-out}
+:is(.happy,.win) .pup .ff-foot{transform-origin:50% 5%;animation:ffFeet .7s ease-in-out infinite}
+:is(.happy,.win) .pup .ff-medal{animation-duration:.9s}
+.selected .pup .ff-head{animation:ffSearch 1.7s infinite ease-in-out}
+.selected .pup .ff-snout{animation:ffSniff .78s infinite ease-in-out}
+.selected .pup .ff-tongue{animation:none;transform:scaleY(.42)}
+.selected .pup .ff-nose{animation:ffNose .39s infinite ease-in-out}
+.selected .pup .ff-brow{animation:ffBrow 1.56s infinite ease-in-out}
+.selected .pup .ff-ear-down{animation:ffBounce .85s ease-in-out infinite}
+.selected .pup .ff-ear-up{animation:ffWave 1.7s ease-in-out infinite}
+.pup.ff-body .ff-hiPaw{transform-origin:48px 131px}
+:is(.selected,.win) .pup.ff-body .ff-hiPaw{animation:ffPawLift 2.1s ease-in-out infinite}
+@keyframes ffPawLift{
+  0%,82%,100%{transform:none}
+  22%,50%{transform:rotate(45deg) translate(-1px,-4px)}
+  34%,63%{transform:rotate(34deg) translate(-1px,-3px)}
+}
+@keyframes ffBlink{0%,9%,15%,100%{transform:scaleY(1)}12%{transform:scaleY(.06)}}
+@keyframes ffLook{0%,46%,69%,100%{transform:none}50%,54%{transform:translateX(-1.5px)}59%,64%{transform:translateX(1.4px)}}
+@keyframes ffPrick{0%,47%,61%,100%{transform:none}50%,56%{transform:rotate(6deg)}53%{transform:rotate(-2deg)}}
+@keyframes ffDrop{0%,56%,68%,100%{transform:none}60%{transform:rotate(4deg)}64%{transform:rotate(-3deg)}}
+@keyframes ffPant{0%,33%,50%,67%,84%,100%{transform:scaleY(.78)}41%,58%,75%{transform:scaleY(1.1)}}
+@keyframes ffWag{from{transform:rotate(-22deg)}to{transform:rotate(12deg)}}
+@keyframes ffTag{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+@keyframes ffBreathe{0%,100%{transform:none}50%{transform:scale(1.025,1.04)}}
+@keyframes ffTilt{0%,32%,68%,100%{transform:none}15%{transform:translateY(-2px) rotate(2deg)}44%,52%{transform:translateY(-2px) rotate(-6deg)}84%{transform:translateY(-2px) rotate(4deg)}}
+@keyframes ffTuft{50%{transform:rotate(4deg)}}
+@keyframes ffJoy{0%,100%{transform:rotate(-3deg)}25%{transform:translateY(-3px)}50%{transform:rotate(3deg)}75%{transform:translateY(-3px)}}
+@keyframes ffLick{0%,100%{transform:scaleY(.85)}50%{transform:scaleY(1.22)}}
+@keyframes ffBounce{0%,100%{transform:rotate(-3deg)}44%{transform:rotate(6deg)}}
+@keyframes ffWave{0%,100%{transform:rotate(-2deg)}25%,75%{transform:rotate(3deg)}50%{transform:none}}
+@keyframes ffFeet{50%{transform:translateY(-2px) rotate(-2deg)}}
+@keyframes ffSearch{0%,100%{transform:rotate(-5deg)}26%,74%{transform:translateY(4px)}50%{transform:rotate(5deg)}}
+@keyframes ffSniff{0%,45%,100%{transform:none}15%,66%{transform:translateY(2px) scale(1.09)}}
+@keyframes ffNose{45%{transform:scale(1.16,1.14)}}
+@keyframes ffBrow{45%,54%{transform:translateY(-4px)}}
+@media(prefers-reduced-motion:reduce){.pup,.pup *{animation:none!important}}

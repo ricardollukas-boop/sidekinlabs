@@ -1,0 +1,193 @@
+/* Park controls and rewards */
+#controls{grid-template-columns:.93fr 1fr 1.08fr 1.16fr .93fr;gap:clamp(3px,1.1vw,7px);width:min(96%,540px)}
+#controls .treat{position:relative;min-width:0;min-height:62px;border-radius:17px;font-size:clamp(14px,3.72vw,17px);line-height:1.15}
+#controls .throw{min-height:70px}
+#controls .nurture{background:linear-gradient(#e0fff6,#80e4cf);box-shadow:inset 0 -4px #45bbaa,0 4px #204454}
+#controls .quests{background:linear-gradient(#fffaff,#e0d4ff);box-shadow:inset 0 -4px #bda1f0,0 4px #204454}
+#questCount{font-size:13px;letter-spacing:0;background:#b73260;color:white;border:2px solid #fffced;padding:2px 5px;position:absolute;top:-12px;right:-4px;border-radius:22px;box-shadow:0 1px 3px #353c65aa}
+.allDone #questCount{background:#147565}
+#carePrize{position:absolute;z-index:3;top:max(102px,calc(env(safe-area-inset-top) + 92px));margin:auto;left:0;right:0;max-width:94%;width:max-content;padding:7px 15px;gap:9px;background:linear-gradient(white,#fff2cd);color:#673920;box-shadow:inset 0 -4px #c47e2e55,0 4px #214959;border-radius:22px;border:2px solid #244960;animation:pop .28s both}
+#carePrize>svg{width:42px}
+#carePrize>span{display:grid;gap:2px;text-align:left;line-height:1.16;font-size:15px}
+#carePrize>span b{color:#087566;font-size:18px}
+.careLink{color:#0a706a;font-size:16px;padding:5px;min-height:44px;margin:7px 0 0;gap:6px;display:inline-flex}
+.careLink svg{flex:none;width:30px}
+:is(.careHouse,.careAction,.careResult,.questBoard){width:min(94vw,420px);padding:15px 15px 11px;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;background:linear-gradient(#fffcf0,#fff6da)}
+:is(.careHouse,.careAction,.careResult,.questBoard) .close{background:#ffefc4;top:9px;right:9px;width:38px;height:38px;border-radius:50%;color:#53371e}
+:is(.careHouse,.careAction,.careResult,.questBoard) #title{font-size:clamp(21px,5.9vw,26px);padding:0 28px;min-height:30px;display:flex;align-items:center;justify-content:center;line-height:1.12;margin:0 auto 12px;color:#243953}
+.careCoins{display:inline-flex;align-items:center;gap:4px;color:#723a13;font-size:17px}
+.careCoins svg{width:26px}
+.careTick{display:grid;place-items:center;width:29px;height:29px;border-radius:50%;background:#0a8069;border:2px solid #fff;box-shadow:0 1px 3px #162b4140}
+.careTick svg{color:#fff;width:84%}
+.questDate{font-size:15px;color:#5b4973;margin-bottom:9px;line-height:1.2}
+.goal{display:grid;width:100%;grid-template-columns:16% 1fr auto;gap:10px;align-items:center;min-height:62px;margin:0 0 9px;text-align:left;border:2px solid #b57639;box-shadow:inset 0 -3px 0 #ffecbf,0 2px 0 #b57639;padding:5px 10px 6px 6px;border-radius:18px;background:linear-gradient(white,#fffbef)}
+.goal i{display:grid;place-items:center;aspect-ratio:1;border-radius:14px;background:#fff2cd;width:min(100%,50px)}
+.goal i svg{max-width:46px}
+.goal.paid{background:#ddf6dc;border-color:#58a486;box-shadow:none;color:#246357}
+.goal.paid i{background:#ffffff69}
+.goal .careCoins{background:#ffedaf;padding:4px 7px 4px 4px;border-radius:20px}
+.goal .careTick{margin:0 7px}
+.toyRail{margin-top:15px;border-radius:20px;padding:10px 9px 1px;background:linear-gradient(145deg,#e9e4ff,#d1c5f6);box-shadow:inset 0 2px #967bd457;color:#433266}
+.toyTitle{display:flex;justify-content:space-between;align-items:center;gap:4px;padding:0 4px}
+.toyTitle strong{font-size:19px;letter-spacing:-.02em}
+.toyTitle span{background:#56448b;color:white;padding:3px 10px;border-radius:16px;font-size:14px}
+.toyLine{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:9px 0 7px}
+.toyTile{display:grid;grid-template-rows:auto 1fr auto;gap:3px;padding:5px 2px 7px;background:#ffffff94;border-radius:15px;place-items:center;font-size:14px;line-height:1.1;color:#46375f}
+.toyTile .ff-toy-icon{width:min(54px,14vw)}
+.toyTile b{display:flex;align-items:center;justify-content:center;gap:4px;background:#e3dcf5;border-radius:12px;min-height:25px;width:min(95%,76px)}
+.toyTile b svg{width:16px}
+.toyTile.ready{background:linear-gradient(#fffce7,#ffecbb);box-shadow:inset 0 0 0 2px #fcbd45}
+.toyTile.ready b{background:#0c7864;color:white;box-shadow:0 2px #055345}
+.toyRail small{font-size:14px;color:#453763;line-height:1.25;padding:1px 2px 3px}
+.careView,.careFoot{min-width:0}
+.careScene{position:relative;isolation:isolate;display:block;width:100%;overflow:hidden;border:2px solid #277e88;background:linear-gradient(#68cff8 0%,#c7f4ff 58%,#81ce68 60%);border-radius:20px;aspect-ratio:400/270;container-type:inline-size;touch-action:manipulation}
+button.careScene{touch-action:none;cursor:grab}
+button.careScene:active:not(:disabled){transform:none}
+.careHill,.closeUp,.washTool,.bathTub,.bowlCare,.shineCare,.careHearts,.suds{position:absolute;pointer-events:none}
+.careHill{inset:0;z-index:-1;height:100%}
+.closeUp{height:88%;bottom:5%;left:50%;transform:translateX(-45%);aspect-ratio:164/190;filter:drop-shadow(0 3px 0 #6c451f16)}
+.closeUp .pup{width:100%;height:100%;overflow:visible}
+.careScene .circle{position:absolute;top:calc(50% - 21px);width:44px;z-index:2;border-width:2px}
+#prevDog{left:3%}
+#nextDog{right:3%}
+.careName{display:flex;justify-content:center;align-items:center;gap:8px;margin:8px 0 2px}
+.careName strong{font-size:23px;color:#213857}
+.careName span{font-size:14px;line-height:1.12;background:#f7dfb1;color:#744724;padding:4px 9px;border-radius:16px}
+#careTalk{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;font-size:16px;line-height:1.25;color:#335271;margin:5px auto;text-wrap:balance}
+.careChoices{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:18px 0 7px}
+.pickCare{position:relative;color:#643515;display:flex;flex-direction:column;gap:3px;border-radius:18px;background:linear-gradient(#fff8cc,#ffd475);box-shadow:0 3px #a66325,inset 0 -3px #ffa925;border:2px solid #aa6725;min-height:88px;padding:6px 1px 8px}
+.pickCare.bath{border-color:#276689;background:linear-gradient(#e1fbff,#82dbff);box-shadow:0 3px #276689,inset 0 -3px #59b8fa;color:#1e4868}
+.pickCare.pet{border-color:#9a4168;background:linear-gradient(#ffeff7,#ffb8d3);box-shadow:0 3px #9a4168,inset 0 -3px #ef85a9;color:#7e254e}
+.pickCare>svg{width:55%;max-width:54px}
+.pickCare .careCoins,.pickCare .careTick{position:absolute;right:-4px;top:-11px}
+.pickCare .careCoins{font-size:14px;gap:1px;padding:1px 4px 1px 1px;border:2px solid #b35615;background:#ffed9d;border-radius:16px}
+.pickCare .careCoins svg{width:19px}
+.pickCare .careTick{height:25px;width:25px}
+.careGo{display:flex;gap:8px;justify-content:space-evenly;flex-wrap:wrap}
+.careGo .careLink{font-size:15px;gap:4px}
+.careGo .careLink svg{width:27px}
+.careMeter{display:flex;align-items:center;gap:4px;margin:15px auto 6px;padding-inline:4px}
+.careMeter i{height:12px;flex:1;background:#ecd7ad;border-radius:20px;box-shadow:inset 0 2px #af81583d}
+.careMeter .lit{background:#35c49a;box-shadow:inset 0 -2px #198b72}
+.careMeter span{margin-left:6px;font-size:14px;color:#665332}
+#careStep{gap:8px;padding:4px 8px 7px}
+#careStep svg{width:40px}
+#careStep:disabled{filter:saturate(.72)}
+.careResult .careScene{max-width:min(100%,46svh);margin:auto}
+.careResult #careTalk{font-size:19px;margin:10px 0 5px;color:#215778}
+.paidCare,.unlockToy{display:flex;align-items:center;justify-content:center;gap:10px}
+.paidCare{margin:3px auto 7px;color:#72431f;font-size:14px}
+.paidCare b{padding:4px 9px;background:#ffe096;border-radius:25px;font-size:19px}
+.unlockToy{padding:4px 8px 6px;background:#e3dbff;color:#60468d;border-radius:18px;margin:5px auto;font-size:14px}
+.unlockToy strong{font-size:20px;display:block}
+.unlockToy svg{width:60px}
+/* Feeding and bath interactions. Only the head and jaw dip toward the food. */
+.bowlCare{width:45%;bottom:1.5%;left:27.5%;transform-origin:50% 100%;transition:transform .25s}
+.bathTub{width:76%;bottom:1%;left:12%}
+.bath .closeUp{bottom:3%;height:94%}
+.bath .careDuck{transform-box:fill-box;transform-origin:50% 95%;animation:duckRock 1.9s ease-in-out alternate infinite}
+@keyframes duckRock{from{transform:rotate(-6deg)}to{transform:rotate(7deg) translateY(-3px)}}
+.bowlCare :is(.bite1,.bite2,.bite3){transition:opacity .26s .14s}
+.food:not(.act0) .bite1,.food:is(.act2,.act3) .bite2,.food.act3 .bite3{opacity:0}
+.food.working .pup .ff-head{animation:nibble .68s ease-in-out both}
+.food.working .pup .ff-tongue{animation:ffLick .21s ease-in-out infinite}
+.food.working .pup .ff-snout{animation:chew .16s ease-in-out infinite}
+.working .ff-eye{display:none}
+.working .ff-squint{display:inline}
+.food.working .bowlCare{animation:foodLift .68s ease-in-out both}
+@keyframes nibble{0%,100%{transform:none}31%,66%{transform:translateY(34px) scale(1.03,.96) rotate(-4deg)}50%{transform:translateY(28px) rotate(3deg)}}
+@keyframes chew{50%{transform:scaleY(.78) translateY(-1px)}}
+@keyframes foodLift{36%,69%{transform:translateY(-7%) rotate(2deg)}}
+.suds,.shineCare,.careHearts{inset:0}
+.suds i{display:block;position:absolute;background:radial-gradient(circle at 25% 22%,white 10%,#d9faff 27%,#abdcf8 85%);border:1px solid white;border-radius:50%;aspect-ratio:1;animation:freshFoam 1.65s alternate infinite ease-in-out}
+.suds{opacity:0;transition:opacity .32s}
+.bath.act1 .suds{opacity:.97}
+.bath.act2 .suds{transition:opacity .52s .1s}
+.bath.act2 .suds i{animation:washOff .66s both}
+@keyframes washOff{from{transform:translateY(0)}to{transform:translateY(12cqw) scale(.4)}}
+@keyframes freshFoam{to{transform:translateY(-8%) scale(1.15)}}
+.washTool{width:28%;left:36%;top:16%;opacity:0;transform-origin:center;filter:drop-shadow(0 3px 1px #07567b38);z-index:3}
+.bath.working .washTool{animation:soapRub .69s both}
+.bath.working.act2 .washTool{animation:rinseCoat .68s both}
+.bath.working.act3 .washTool{animation:dryCoat .76s both}
+.bath.working.act3 .ff-head{animation:dryFluff .19s 3 ease-in-out}
+.bath.working.act3 .ff-ear-down{animation:ffBounce .16s 4}
+@keyframes soapRub{0%,100%{opacity:0;transform:translate(88%,-12%)}18%,55%{opacity:1;transform:translate(-62%,22%) rotate(-10deg)}38%,77%{opacity:1;transform:translate(53%,-17%) rotate(7deg)}}
+@keyframes rinseCoat{0%,100%{opacity:0;transform:translate(145%,-32%) rotate(-5deg)}25%,80%{opacity:1;transform:translate(80%,-32%) rotate(7deg)}56%{opacity:1;transform:translate(-34%,-32%) rotate(-10deg)}}
+@keyframes dryCoat{0%,100%{opacity:0;transform:translate(-111%,80%) rotate(-16deg)}20%,67%{opacity:1;transform:translate(63%,55%) rotate(17deg)}40%,85%{opacity:1;transform:translate(-67%,34%) rotate(-13deg)}}
+@keyframes dryFluff{25%{transform:rotate(7deg)}75%{transform:rotate(-7deg)}}
+.dragging .washTool,.dragging .bowlCare{left:var(--px);top:var(--py);bottom:auto;opacity:1;transform:translate(-50%,-50%) rotate(8deg);transition:none}
+.dragging .bowlCare{width:36%}
+.careHearts svg,.shineCare svg{position:absolute;display:none;width:9%;height:auto}
+.shineCare svg{display:block;animation:shineBlink 1.2s alternate infinite ease-in-out}
+.shineCare .shine0{left:20%;top:16%}
+.shineCare .shine1{right:16%;top:47%;animation-delay:-1.4s;width:8%}
+.shineCare .shine2{left:22%;top:57%;animation-delay:-.9s;width:6%}
+.shineCare .shine3{right:20%;top:14%;animation-delay:-.52s;width:6.8%}
+.careScene:is(.food,.bath):not(.act3) .shineCare{display:none}
+.careScene.happy .careHearts svg,.careScene.act3 .careHearts svg{display:block;animation:riseLove 1.65s infinite ease-out;right:17%;top:36%}
+.careScene .careHearts svg:nth-child(2){right:auto;left:19%;top:30%;animation-delay:-.8s;width:8%}
+.careScene .careHearts svg:nth-child(3){right:24%;top:40%;animation-delay:-.45s;width:7%}
+@keyframes riseLove{0%{opacity:0;transform:scale(.3)}25%,60%{opacity:1}100%{transform:translate(18%,-195%) scale(.87) rotate(11deg);opacity:0}}
+@keyframes shineBlink{from{transform:scale(.27) rotate(-28deg);opacity:.62}to{transform:scale(1.1) rotate(22deg);opacity:1}}
+@media (max-width:360px){
+ #controls .treat{border-radius:14px;font-size:13px;letter-spacing:-.025em}
+ :is(.careHouse,.careAction,.careResult,.questBoard){padding-inline:10px}
+ .goal{gap:6px;font-size:15px;padding:5px 6px}
+ .goal .careCoins{font-size:15px}
+ .toyRail{padding-inline:5px}
+ .toyTile{font-size:13px}
+ .careGo{gap:2px}
+ .careGo .careLink{font-size:14px;padding-inline:1px}
+}
+@media (max-height:680px){
+ .careChoices{margin:15px 0 4px}
+ .goal{min-height:50px;margin-bottom:7px}
+ .goal i{max-width:38px}
+ .toyLine{margin:5px 0}
+ .toyTile .ff-toy-icon{width:42px}
+ .toyRail{margin-top:11px}
+ .pickCare{min-height:74px;padding:5px 0 6px}
+ .pickCare>svg{max-width:42px}
+ .careResult .careScene{max-width:37svh}
+ .careResult #careTalk{font-size:16px}
+ .careLink{margin:4px 0 0;min-height:40px}
+}
+@media (max-height:520px) and (min-aspect-ratio:1.29){
+ #controls{width:min(96%,625px);bottom:max(7px,env(safe-area-inset-bottom))}
+ #controls .treat,#controls .throw{min-height:44px;flex-direction:row;gap:4px;border-radius:14px;font-size:14px}
+ #controls svg,#controls .throw svg{width:25px;height:25px}
+ #questCount{right:-5px;top:-16px}
+ #carePrize{top:76px;padding:2px 10px}
+ :is(.careHouse,.careAction,.careResult,.questBoard)[open]{display:grid;grid-template-columns:48% 1fr;align-items:center;column-gap:14px;width:min(96vw,710px);padding:11px 12px 9px}
+ :is(.careHouse,.careAction,.careResult,.questBoard) #title{grid-column:1/-1;margin:0 auto 7px;font-size:21px;min-height:25px}
+ .questBoard .careLink{grid-column:1/-1}
+ .toyRail{margin:0}
+ .goal{min-height:45px;margin:6px 0;font-size:14px}
+ .goal i{max-width:36px}
+ .goal .careCoins{font-size:14px;padding:2px 4px}
+ .goal .careCoins svg{width:22px}
+ .toyTile .ff-toy-icon{width:35px}
+ .toyTile{font-size:13px}
+ .toyRail small{margin:3px auto}
+ .careScene,.careResult .careScene{max-width:min(100%,95svh);margin:auto}
+ .careName{margin-top:4px}
+ .careName strong{font-size:19px}
+ .careHouse .careScene{max-width:min(100%,89svh)}
+ .careMeter{margin-top:0}
+ .careGo .careLink{font-size:14px;padding-inline:0}
+ .careLink{margin:2px auto;min-height:38px}
+ .careResult #careTalk{margin:0 auto}
+ .unlockToy{padding-block:2px;margin:2px auto}
+ .unlockToy svg{width:40px}
+ .careResult .next{margin:3px auto;min-height:43px}
+}
+@media (max-height:520px) and (max-width:560px){
+ #controls .treat,#controls .throw{flex-direction:column;font-size:13px;gap:1px;padding:2px 0 4px}
+ .careChoices .pickCare{font-size:14px}
+}
+/* Today's clean coat stays visible outside the care scene, too. */
+.freshCoat::after,.freshCoat::before{content:"";position:absolute;top:12%;left:15%;width:15%;aspect-ratio:1;background:#fffbe1;clip-path:polygon(50% 0,62% 37%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 37%);animation:coatGlow 4.2s infinite both;pointer-events:none}
+.freshCoat::after{left:36%;top:2%;animation-delay:-.43s;width:12%}
+@keyframes coatGlow{0%,50%,92%,100%{opacity:0;transform:scale(.25)}74%{opacity:1;transform:scale(1.16) rotate(12deg)}}
+@media(prefers-reduced-motion:reduce){.freshCoat::after,.freshCoat::before{opacity:.85}}

@@ -478,5 +478,336 @@ window.SK_TRY_GAMES = [
   "game": "g/juice-tide/index.html",
   "video": "media/juice-tide-{lang}.mp4",
   "poster": "media/juice-tide.jpg"
+ },
+ {
+  "id": "lost-and-found",
+  "pkg": "com.sidekinlabs.achadoseperdidos",
+  "icon": "../icons/lost-and-found.jpg",
+  "name": {
+   "en": "Lost & Found: Travel Desk",
+   "pt": "Achados e Perdidos",
+   "es": "Objetos Perdidos"
+  },
+  "tag": {
+   "en": "Dig through the pile and return every lost item.",
+   "pt": "Vasculhe a pilha e devolva cada objeto perdido.",
+   "es": "Busca en la pila y devuelve cada objeto perdido."
+  },
+  "caps": {
+   "en": [
+    [
+     0,
+     "Read the request and find what was lost"
+    ],
+    [
+     5,
+     "Dig through the pile and hand it over"
+    ],
+    [
+     10,
+     "Chain your finds for combo coins"
+    ],
+    [
+     15,
+     "New rooms, luggage, keys and surprises"
+    ]
+   ],
+   "pt": [
+    [
+     0,
+     "Leia o pedido e ache o que foi perdido"
+    ],
+    [
+     5,
+     "Vasculhe a pilha e entregue ao dono"
+    ],
+    [
+     10,
+     "Acerte em sequência e ganhe moedas de combo"
+    ],
+    [
+     15,
+     "Salas novas, bagagens, chaves e surpresas"
+    ]
+   ],
+   "es": [
+    [
+     0,
+     "Lee el pedido y encuentra lo perdido"
+    ],
+    [
+     5,
+     "Busca en la pila y entrégalo"
+    ],
+    [
+     10,
+     "Acierta seguido y gana monedas de combo"
+    ],
+    [
+     15,
+     "Salas nuevas, equipaje, llaves y sorpresas"
+    ]
+   ]
+  },
+  "more": {
+   "en": "The full game has six more levels, stories, daily challenges and rush hour.",
+   "pt": "O jogo completo tem mais seis fases, as histórias, os desafios diários e o horário de pico.",
+   "es": "El juego completo tiene seis niveles más, las historias, los desafíos diarios y la hora pico."
+  },
+  "game": "g/lost-and-found/index.html",
+  "video": "media/lost-and-found-{lang}.mp4",
+  "poster": "media/lost-and-found.jpg",
+  "how": {
+   "en": "Read the request, find the item and tap it",
+   "pt": "Leia o pedido, ache o objeto e toque nele",
+   "es": "Lee el pedido, encuentra el objeto y tócalo"
+  }
+ },
+ {
+  "id": "harbor-beam",
+  "pkg": "com.sidekinlabs.fiodeluz",
+  "icon": "../icons/harbor-beam.jpg",
+  "name": {
+   "en": "Harbor Beam",
+   "pt": "Fio de Luz",
+   "es": "Hilo de Luz"
+  },
+  "tag": {
+   "en": "Wake every lighthouse with a single beam.",
+   "pt": "Acenda todos os faróis com um só feixe.",
+   "es": "Enciende todos los faros con un solo haz."
+  },
+  "caps": {
+   "en": [
+    [
+     0,
+     "Aim the beam and light the lighthouse"
+    ],
+    [
+     5.5,
+     "Turn the mirrors: two beacons, one beam"
+    ],
+    [
+     11.5,
+     "Split the light and catch the crystals"
+    ],
+    [
+     16.5,
+     "60 islands waiting to wake up"
+    ]
+   ],
+   "pt": [
+    [
+     0,
+     "Mire o feixe e acenda o farol"
+    ],
+    [
+     5.5,
+     "Gire os espelhos: dois faróis, um feixe"
+    ],
+    [
+     11.5,
+     "Divida a luz e pegue os cristais"
+    ],
+    [
+     16.5,
+     "60 ilhas esperando para acordar"
+    ]
+   ],
+   "es": [
+    [
+     0,
+     "Apunta el haz y enciende el faro"
+    ],
+    [
+     5.5,
+     "Gira los espejos: dos faros, un haz"
+    ],
+    [
+     11.5,
+     "Divide la luz y atrapa los cristales"
+    ],
+    [
+     16.5,
+     "60 islas esperando despertar"
+    ]
+   ]
+  },
+  "more": {
+   "en": "The full game has 60 islands, crystals to collect and golden routes to find.",
+   "pt": "O jogo completo tem 60 ilhas, cristais para pegar e rotas de ouro para descobrir.",
+   "es": "El juego completo tiene 60 islas, cristales por atrapar y rutas de oro por descubrir."
+  },
+  "game": "g/harbor-beam/index.html",
+  "video": "media/harbor-beam-{lang}.mp4",
+  "poster": "media/harbor-beam.jpg",
+  "how": {
+   "en": "Tap a mirror to turn it, then drag the sun to fire",
+   "pt": "Toque no espelho para girar e arraste o sol para disparar",
+   "es": "Toca el espejo para girarlo y arrastra el sol para disparar"
+  }
+ },
+ {
+  "id": "bone-sleuth",
+  "pkg": "com.sidekinlabs.farofino",
+  "icon": "../icons/bone-sleuth.jpg",
+  "name": {
+   "en": "Bone Sleuth",
+   "pt": "Faro Fino",
+   "es": "Buen Olfato"
+  },
+  "tag": {
+   "en": "Every dog smells a hidden bone. Find them all.",
+   "pt": "Cada cão fareja um osso escondido. Ache todos.",
+   "es": "Cada perro huele un hueso escondido. Encuéntralos."
+  },
+  "caps": {
+   "en": [
+    [
+     0,
+     "Every dog smells a hidden bone"
+    ],
+    [
+     5,
+     "The number shows how many steps away it is"
+    ],
+    [
+     10,
+     "One bone per color: use your logic"
+    ],
+    [
+     15,
+     "Every level adds a new pup to your park"
+    ]
+   ],
+   "pt": [
+    [
+     0,
+     "Cada cão fareja um osso escondido"
+    ],
+    [
+     5,
+     "O número mostra a quantos passos ele está"
+    ],
+    [
+     10,
+     "Um osso por cor: use a lógica"
+    ],
+    [
+     15,
+     "Cada fase leva um filhote novo para o parque"
+    ]
+   ],
+   "es": [
+    [
+     0,
+     "Cada perro huele un hueso escondido"
+    ],
+    [
+     5,
+     "El número muestra a cuántos pasos está"
+    ],
+    [
+     10,
+     "Un hueso por color: usa la lógica"
+    ],
+    [
+     15,
+     "Cada nivel lleva un cachorro nuevo al parque"
+    ]
+   ]
+  },
+  "more": {
+   "en": "The full game has many more levels, a daily puzzle, mystery cases and a park full of dogs.",
+   "pt": "O jogo completo tem muito mais fases, o desafio diário, casos de mistério e um parque cheio de cães.",
+   "es": "El juego completo tiene muchos más niveles, el reto diario, casos de misterio y un parque lleno de perros."
+  },
+  "game": "g/bone-sleuth/index.html",
+  "video": "media/bone-sleuth-{lang}.mp4",
+  "poster": "media/bone-sleuth.jpg"
+ },
+ {
+  "id": "abre-caminho",
+  "pkg": "com.sidekinlabs.abrecaminho",
+  "icon": "../icons/abre-caminho.jpg",
+  "name": {
+   "en": "Abre Caminho! Clear the Way",
+   "pt": "Abre Caminho!",
+   "es": "Abre Caminho!"
+  },
+  "tag": {
+   "en": "Clear the traffic. The ambulance cannot stop.",
+   "pt": "Abra o trânsito. A ambulância não pode parar.",
+   "es": "Abre el tráfico. La ambulancia no puede parar."
+  },
+  "caps": {
+   "en": [
+    [
+     0,
+     "Swipe the traffic aside for the ambulance"
+    ],
+    [
+     5,
+     "Tap the traffic light to hold the cross street"
+    ],
+    [
+     10,
+     "Keep the streak going for an adrenaline bonus"
+    ],
+    [
+     15,
+     "Every second counts. Reach the hospital!"
+    ]
+   ],
+   "pt": [
+    [
+     0,
+     "Arraste o trânsito para o lado e abra passagem"
+    ],
+    [
+     5,
+     "Toque no semáforo para segurar o cruzamento"
+    ],
+    [
+     10,
+     "Mantenha a sequência e ganhe bônus de adrenalina"
+    ],
+    [
+     15,
+     "Cada segundo conta. Chegue ao hospital!"
+    ]
+   ],
+   "es": [
+    [
+     0,
+     "Desliza el tráfico a un lado para la ambulancia"
+    ],
+    [
+     5,
+     "Toca el semáforo para detener el cruce"
+    ],
+    [
+     10,
+     "Mantén la racha y gana bono de adrenalina"
+    ],
+    [
+     15,
+     "Cada segundo cuenta. ¡Llega al hospital!"
+    ]
+   ]
+  },
+  "more": {
+   "en": "The full game has 9 rescue vehicles and 15 routes, with drawbridges, rain and blizzards.",
+   "pt": "O jogo completo tem 9 veículos de resgate e 15 rotas, com pontes móveis, chuva e nevasca.",
+   "es": "El juego completo tiene 9 vehículos de rescate y 15 rutas, con puentes móviles, lluvia y ventisca."
+  },
+  "game": "g/abre-caminho/index.html",
+  "video": "media/abre-caminho-{lang}.mp4",
+  "poster": "media/abre-caminho.jpg",
+  "how": {
+   "en": "Swipe the cars out of the middle lane",
+   "pt": "Arraste os carros para fora da faixa do meio",
+   "es": "Desliza los autos fuera del carril central"
+  }
  }
 ];

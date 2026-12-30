@@ -1,0 +1,51 @@
+#mypark{height:100dvh;min-height:0;isolation:isolate;touch-action:manipulation}
+#mypark>.barpark,#store,#controls,#parkTip{position:relative;z-index:2}
+#mypark>.barpark{gap:5px;color:#164566}
+#mypark>.barpark>b{padding:3px 10px;text-align:center;background:#fffceada;border-radius:30px}
+#parkTip{display:table;margin:10px auto 0;max-width:94%;padding:6px 13px;background:#fffff0ee;border-radius:17px;text-align:center;font-size:clamp(13px,3.65vw,17px);box-shadow:0 2px #24496052;pointer-events:none}
+#field{position:absolute;inset:0;overflow:hidden;isolation:isolate;z-index:1}
+#controls,#store{position:absolute;left:50%;transform:translateX(-50%);bottom:max(env(safe-area-inset-bottom),13px);width:min(95%,510px)}
+#controls{display:grid;grid-template-columns:1fr 1.21fr 1fr;align-items:end;gap:2%}
+#controls .treat{
+ min-height:59px;padding:4px 0 6px;gap:1px;flex-direction:column;border:2.6px solid #244555;border-radius:20px;box-shadow:inset 0 -4px #edd4a2,0 4px #204454,0 8px 9px #2445552e;
+ font-size:clamp(14px,3.8vw,17px);background:linear-gradient(white,#fff0c9)
+}
+#controls .throw{min-height:68px;color:#703d1a;background:linear-gradient(#fff385,#ffba30);box-shadow:inset 0 -4px #ef9626,0 4px #204454,0 8px 8px #2445552e}
+#controls svg{width:30px;height:30px}
+#controls .throw svg{width:35px;height:35px}
+#items{grid-template-columns:repeat(7,1fr);gap:3px}
+#items .badge-icon{width:95%}
+#items button{height:clamp(38px,10vw,52px)}
+#store .barpark{font-size:17px}
+#ball,#ballShade,.roamer,.parkSpark{position:absolute;left:0;top:0;will-change:transform}
+#ball,#ballShade,.parkSpark{pointer-events:none}
+#ballShade{aspect-ratio:3;background:#21492747;border-radius:100%}
+.roamer,.roamer:active:not(:disabled){transition:none;transform-origin:50% 92%;border-radius:44%;touch-action:manipulation}
+.roamer .sprite{display:block;width:100%;transform-origin:50% 88%}
+.roamer.bath .ffr-shadow,.roamer.ride .ffr-shadow,.roamer.aloft .ffr-shadow{visibility:hidden}
+.roamer.bath{clip-path:inset(-15% -10% 25% -10%)}
+.roamer.bath:after{content:'';position:absolute;left:7%;top:68%;width:85%;height:10%;border-radius:49%;background:#7de8ffed;box-shadow:0 -2px white}
+.parkSpark{width:23px;z-index:5000;pointer-events:none}
+.parkSpark.splash{width:9px;height:14px;background:#76e1ff;border:1.5px solid white;border-radius:70% 40% 60% 50%}
+.parkSpark.glow{width:9px;height:9px;border-radius:100%;background:#fff887;box-shadow:0 0 9px 4px #fff16e}
+@media(max-height:515px) and (min-aspect-ratio:1.35){
+ #mypark>.barpark{margin-top:5px;font-size:19px;width:95%}
+ #parkTip{position:absolute;top:47px;left:50%;transform:translateX(-50%);margin:0;white-space:nowrap;font-size:13px;padding:3px 10px}
+ #controls .treat,#controls .throw{min-height:43px;flex-direction:row;gap:4px}
+ #controls{bottom:8px}
+ #controls svg,#controls .throw svg{width:25px;height:25px}
+ #store{bottom:7px;padding:3px 9px 6px}
+ #store .barpark{font-size:15px}
+ #store #items button{height:34px}
+}
+@media(max-width:360px){#store .barpark{font-size:15px}#mypark>.barpark{font-size:18px}#mypark>.barpark>b{padding-inline:7px}#wallet{font-size:14px}#controls .treat{font-size:13px}}
+
+.toyTarget{position:absolute;z-index:0;cursor:pointer;border-radius:50%}
+.toyTarget:focus-visible,.toyTarget:active{outline:3px dashed white;background:#fff3}
+
+#ballGrab{position:absolute;left:0;top:0;width:84px;height:84px;border-radius:50%;z-index:3001;touch-action:none;transition:none;will-change:transform}
+#ballGrab[hidden]{display:none}
+#ballGrab i{position:absolute;inset:14px;border-radius:50%;pointer-events:none}
+#ballGrab.teach i{border:4px solid #fff;box-shadow:0 0 0 2px #24476a66;animation:grabMe 1.25s ease-in-out infinite}
+@keyframes grabMe{0%{transform:scale(.82);opacity:.95}70%{transform:scale(1.18) translateY(-7px);opacity:.25}100%{transform:scale(.82);opacity:0}}
+@media(prefers-reduced-motion:reduce){#ballGrab.teach i{animation:none}}
