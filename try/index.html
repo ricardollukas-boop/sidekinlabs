@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sidekin Labs · Watch, play, download</title>
+<meta name="description" content="Watch a 20-second trailer, play the real game for 20 seconds, then get it free on Google Play.">
+<meta property="og:title" content="Sidekin Labs · Watch, play, download">
+<meta property="og:description" content="Watch a 20-second trailer, play the real game for 20 seconds, then get it free on Google Play.">
+<meta name="theme-color" content="#1e1219">
+<link rel="icon" href="../sugar-rush-jump.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="try.css?v=1">
+</head>
+<body>
+
+<main id="hub">
+  <header class="top">
+    <a class="logo" href="../"><i>S</i>Sidekin Labs</a>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-lang="pt">PT</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="es">ES</button>
+    </div>
+  </header>
+  <h1 data-t="h1"></h1>
+  <p class="lead" data-t="lead"></p>
+  <div class="grid" id="grid"></div>
+  <p class="foot" data-t="foot"></p>
+</main>
+
+<section id="player" hidden aria-live="polite">
+  <header class="bar">
+    <button type="button" class="back" id="back" aria-label="Back">←</button>
+    <img id="pIcon" alt="" width="36" height="36">
+    <strong id="pName"></strong>
+    <button type="button" class="skip" id="skip" hidden></button>
+    <span class="pill" id="pill" hidden></span>
+  </header>
+  <div class="stage" id="stage">
+    <iframe id="game" title="" allow="autoplay; fullscreen; accelerometer; gyroscope" hidden></iframe>
+    <video id="ad" playsinline webkit-playsinline preload="auto" hidden></video>
+    <div class="prog" id="prog" hidden><i></i></div>
+    <p class="cap" id="cap" hidden></p>
+    <button type="button" class="sound" id="sound" hidden></button>
+
+    <div class="layer start" id="start" hidden>
+      <img id="sIcon" alt="" width="96" height="96">
+      <h2 id="sName"></h2>
+      <p id="sTag"></p>
+      <button type="button" class="cta" id="sGo"></button>
+      <small data-t="startNote"></small>
+    </div>
+
+    <div class="layer turn" id="turn" hidden>
+      <h2 data-t="turn"></h2>
+      <p id="tHow"></p>
+    </div>
+
+    <div class="layer load" id="load" hidden><span class="spin"></span><p data-t="loading"></p></div>
+
+    <div class="layer end" id="end" hidden>
+      <div class="card">
+        <img id="eIcon" alt="" width="96" height="96">
+        <h2 id="eName"></h2>
+        <p id="eMore"></p>
+        <a class="cta" id="eGet" target="_blank" rel="noopener"></a>
+        <small id="eIos" hidden data-t="ios"></small>
+        <div class="row">
+          <button type="button" class="ghost" id="eAgain" data-t="again"></button>
+          <button type="button" class="ghost" id="eMoreGames" data-t="moreGames"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="games.js?v=1"></script>
+<script src="try.js?v=1"></script>
+</body>
+</html>

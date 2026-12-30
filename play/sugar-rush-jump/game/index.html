@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<script data-sk="luz-2" src="sidekin-luz.js?v=luz2"></script>
+<script>/* modo try: usado pela pagina /try/ (comercial + 20 s de jogo); sem abertura e sem menu */window.SK_TRY_ON=/[?&]try=1(&|$)/.test(location.search);if(window.SK_TRY_ON)window.__sidekinLabOpening=true;else document.write('<script data-sk="luz-2" src="sidekin-luz.js?v=luz2"><\/script>')</script>
 <title>Sugar Rush Jump</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -882,6 +882,7 @@ let rvTimer=null,adTimer=null;
 function died(){
   $('rvAd').disabled=false;$('rvAd').textContent='Assistir anúncio';
   if(mode!=='play')return;
+  if(window.SK_TRY_ON){mode='over';pz.hidden=true;musicStop();setTimeout(()=>{if(!window.SK_TRY_DONE)start()},700);return}
   if(st.revived){endGame();return}
   mode='revive';pz.hidden=true;musicStop();
   const have=SV.coins+st.coins;
@@ -1845,6 +1846,16 @@ if(CAP&&CAP.Plugins){
   try{CAP.Plugins.App&&CAP.Plugins.App.addListener('pause',()=>togglePause(true))}catch(e){}
 }
 
+/* gancho do modo try (pagina /try/) */
+if(window.SK_TRY_ON){
+  window.SK_TRY={
+    unlock(){initAudio()},
+    start(){window.SK_TRY_DONE=0;start()},
+    stop(){window.SK_TRY_DONE=1;try{musicStop()}catch(e){}if(mode==='play')mode='pause';pz.hidden=true;ov(null);try{AC&&AC.suspend()}catch(e){}},
+    height:()=>height(),playing:()=>mode==='play',audio:()=>AC?AC.state:'none'};
+  document.documentElement.classList.add('sk-try');
+  try{if(parent!==window)parent.postMessage({sk:'try-ready'},location.origin)}catch(e){}
+}
 }
 </script>
 <script src="sidekin-extras.js"></script><script src="sidekin-promo.js?v=1"></script>
