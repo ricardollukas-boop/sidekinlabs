@@ -977,6 +977,174 @@ window.SK_TRY_GAMES = [
    "pt": "Segure as setas para mover o guindaste e baixar a carga",
    "es": "Mantén las flechas para mover la grúa y bajar la carga"
   }
+ },
+ {
+  "id": "sinuca-invertida",
+  "pkg": "com.sidekinlabs.sinucainvertida",
+  "icon": "../icons/sinuca-invertida.jpg",
+  "name": {
+   "en": "Sinuca Invertida: Reverse Pool",
+   "pt": "Sinuca Invertida",
+   "es": "Sinuca Invertida"
+  },
+  "tag": {
+   "en": "In this pool game, you are the pocket.",
+   "pt": "Nesta sinuca, você é a caçapa.",
+   "es": "En este billar, tú eres la tronera."
+  },
+  "caps": {
+   "en": [
+    [
+     0,
+     "In this pool game, you are the pocket"
+    ],
+    [
+     5,
+     "Slide to catch the colored balls"
+    ],
+    [
+     10,
+     "Stay away from the 8 ball!"
+    ],
+    [
+     15,
+     "Complete the goals to score more"
+    ]
+   ],
+   "pt": [
+    [
+     0,
+     "Nesta sinuca, você é a caçapa"
+    ],
+    [
+     5,
+     "Deslize para pegar as bolas coloridas"
+    ],
+    [
+     10,
+     "Fuja da bola 8!"
+    ],
+    [
+     15,
+     "Cumpra as metas para pontuar mais"
+    ]
+   ],
+   "es": [
+    [
+     0,
+     "En este billar, tú eres la tronera"
+    ],
+    [
+     5,
+     "Desliza para atrapar las bolas de colores"
+    ],
+    [
+     10,
+     "¡Aléjate de la bola 8!"
+    ],
+    [
+     15,
+     "Cumple las metas para sumar más puntos"
+    ]
+   ]
+  },
+  "more": {
+   "en": "The full game has 36 goals, a championship, a daily challenge and a race against the clock.",
+   "pt": "O jogo completo tem 36 metas, campeonato, desafio diário e contra o tempo.",
+   "es": "El juego completo tiene 36 metas, campeonato, desafío diario y contrarreloj."
+  },
+  "game": "g/sinuca-invertida/index.html",
+  "video": "media/sinuca-invertida-{lang}.mp4",
+  "poster": "media/sinuca-invertida.jpg",
+  "how": {
+   "en": "Slide left and right to move the pocket",
+   "pt": "Deslize para os lados para mover a caçapa",
+   "es": "Desliza a los lados para mover la tronera"
+  }
+ },
+ {
+  "id": "pula-sapo",
+  "pkg": "com.sidekinlabs.pulasapo",
+  "icon": "../icons/pula-sapo.jpg",
+  "name": {
+   "en": "Pula Sapo! Frog Jump",
+   "pt": "Pula Sapo!",
+   "es": "Pula Sapo!"
+  },
+  "tag": {
+   "en": "Hold to aim, release to jump.",
+   "pt": "Segure para mirar, solte para pular.",
+   "es": "Mantén para apuntar, suelta para saltar."
+  },
+  "caps": {
+   "en": [
+    [
+     0,
+     "Hold to aim, release to jump"
+    ],
+    [
+     5,
+     "Land in the center for a Perfect!"
+    ],
+    [
+     10,
+     "Cross the lake and earn the stars"
+    ],
+    [
+     15,
+     "160 levels, with bosses and secrets"
+    ]
+   ],
+   "pt": [
+    [
+     0,
+     "Segure para mirar, solte para pular"
+    ],
+    [
+     5,
+     "Acerte o centro para um Perfeito!"
+    ],
+    [
+     10,
+     "Atravesse o lago e ganhe as estrelas"
+    ],
+    [
+     15,
+     "São 160 fases, com chefões e segredos"
+    ]
+   ],
+   "es": [
+    [
+     0,
+     "Mantén para apuntar, suelta para saltar"
+    ],
+    [
+     5,
+     "¡Cae en el centro para un Perfecto!"
+    ],
+    [
+     10,
+     "Cruza el lago y gana las estrellas"
+    ],
+    [
+     15,
+     "Son 160 niveles, con jefes y secretos"
+    ]
+   ]
+  },
+  "more": {
+   "en": "The full game has 160 levels, bosses, secret levels and new frogs and outfits to unlock.",
+   "pt": "O jogo completo tem 160 fases, chefões, fases secretas e sapinhos e roupas para liberar.",
+   "es": "El juego completo tiene 160 niveles, jefes, niveles secretos y ranitas y trajes por desbloquear."
+  },
+  "game": "g/pula-sapo/index.html",
+  "video": "media/pula-sapo-{lang}.mp4",
+  "poster": "media/pula-sapo.jpg",
+  "how": {
+   "en": "Hold until the aim reaches the lily pad, then let go",
+   "pt": "Segure até a mira chegar à folha e solte",
+   "es": "Mantén hasta que la mira llegue a la hoja y suelta"
+  }
  }
 ];
 /* ainda sem comercial + demo: vão direto para a Google Play */
@@ -1024,36 +1192,6 @@ window.SK_TRY_MORE = [
    "en": "Pop the little monsters and chain the booms.",
    "pt": "Estoure os monstrinhos e faça combos.",
    "es": "Explota a los monstruitos y encadena combos."
-  }
- },
- {
-  "id": "pula-sapo",
-  "pkg": "com.sidekinlabs.pulasapo",
-  "icon": "../icons/pula-sapo.jpg",
-  "name": {
-   "en": "Pula Sapo! Frog Jump",
-   "pt": "Pula Sapo!",
-   "es": "Pula Sapo!"
-  },
-  "tag": {
-   "en": "Hold to aim, release to jump.",
-   "pt": "Segure para mirar, solte para pular.",
-   "es": "Mantén para apuntar, suelta para saltar."
-  }
- },
- {
-  "id": "sinuca-invertida",
-  "pkg": "com.sidekinlabs.sinucainvertida",
-  "icon": "../icons/sinuca-invertida.jpg",
-  "name": {
-   "en": "Sinuca Invertida: Reverse Pool",
-   "pt": "Sinuca Invertida",
-   "es": "Sinuca Invertida"
-  },
-  "tag": {
-   "en": "In this pool game, you are the pocket.",
-   "pt": "Nesta sinuca, você é a caçapa.",
-   "es": "En este billar, tú eres la tronera."
   }
  }
 ];

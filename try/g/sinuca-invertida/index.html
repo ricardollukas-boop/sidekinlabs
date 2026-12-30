@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><script>window.SK_TRY_CFG={langKey:'sidekin-idioma',start:['#start'],auto:['#modal #primary'],autoGap:1500}</script><script src="../../sk-try.js?v=3"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#07100f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Sinuca Invertida · Sidekin Labs</title>
+<meta name="description" content="Deslize a caçapa pelo trilho e escape da bola 8. Uma nova maneira de jogar sinuca com um dedo.">
+<link rel="icon" type="image/svg+xml" href="bola.svg">
+<link rel="preload" as="image" href="assets/clube.webp">
+<link rel="preload" href="assets/barlow-condensed.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="estilo.css?v=8">
+<link rel="stylesheet" href="torneio.css?v=8">
+</head>
+<body>
+<svg class="library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="play" viewBox="0 0 24 24"><path d="M5 3.9a1.7 1.7 0 0 1 2.6-1.45L21 10.6a1.64 1.64 0 0 1 0 2.8L7.6 21.55A1.7 1.7 0 0 1 5 20.1Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5V19M16 5V19" stroke-width="4.2"/></symbol>
+<symbol id="som" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M16 8c2.4 2.2 2.4 5.8 0 8m3-11c4.1 4.2 4.1 9.8 0 14"/></symbol>
+<symbol id="mudo" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="m16 9 6 6m0-6-6 6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="crown" viewBox="0 0 30 24"><path d="m3 6 6.5 4L15 3l5.5 7L27 6l-3 11H6z" fill="currentColor" stroke-width="1"/><path d="M7 21h16"/><circle cx="2.5" cy="5" r="1"/><circle cx="27.5" cy="5" r="1"/><circle cx="15" cy="2.5" r="1"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path d="M9 9c.5-4 6.8-3.6 6.1.5-.35 1.8-3.1 1.9-3.1 4M12 17h.01"/></symbol>
+<symbol id="repeat" viewBox="0 0 24 24"><path d="M4 10a8.3 8.3 0 1 1 .4 6M4 4v6h6" stroke-width="2.6"/></symbol>
+<symbol id="drag" viewBox="0 0 36 24"><path d="m7 8-4 4 4 4M3 12h7m19-4 4 4-4 4m4-4h-7"/><rect x="14" y="5" width="8" height="14" rx="4"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8.6"/><path d="M9 1h6M12 1v3m6 2 2-2m-8 4v5l3 1.5"/></symbol>
+<symbol id="sideMark" viewBox="0 0 30 30"><path d="M3 6v18m24-9H9m8-8-8 8 8 8" stroke-width="3"/></symbol>
+<symbol id="bankMark" viewBox="0 0 30 30"><path d="M2 4h26M4 22l10-13 11 13m-7-1 7 1 .3-7" stroke-width="2.5"/><circle cx="4.5" cy="22" r="2.5" fill="currentColor"/></symbol>
+<symbol id="hitMark" viewBox="0 0 30 30"><circle cx="8" cy="17" r="6"/><circle cx="22" cy="17" r="6"/><path d="M15 3v4M7 5l3 3m13-3-3 3"/></symbol>
+<symbol id="alvo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><circle cx="12" cy="12" r="5.3"/><circle fill="currentColor" cx="12" cy="12" r="1.2"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" stroke-width="3"/></symbol>
+<symbol id="cup" viewBox="0 0 24 24"><path d="M6 3h12v5c0 5-3 8-6 8s-6-3-6-8zM6 5H2c0 5 2 7 5 7m11-7h4c0 5-2 7-5 7M12 16v4m-5 1h10"/></symbol>
+<symbol id="day" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-12 5 2.4 2.5 4-4"/></symbol>
+<symbol id="customize" viewBox="0 0 24 24"><path d="m3 18 2.8-2.8c-1.2-3.3-.5-6.7 2-9L13.5 1l9 9-5.2 5.7c-2.2 2.6-5.8 3.3-9 2.1L5.5 21A2 2 0 0 1 3 18zM9 5l10 9m-5-4 2-2"/></symbol>
+<symbol id="medalIcon" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6.8"/><path d="M8 15 6 22l6-3 6 3-2-7M10 9l1.5 1.5 3-3"/></symbol>
+<symbol id="chart" viewBox="0 0 24 24"><path d="M3 20h18M5 16v-5m7 5V4m7 12V8" stroke-width="2.8"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+<symbol id="bolt" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8L20 9h-7z" fill="currentColor"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="m12 2 3 6.5L22 10l-5.1 4.9 1.4 7L12 18.4l-6.3 3.5 1.4-7L2 10l7-1.5Z" fill="currentColor"/></symbol>
+<defs>
+<linearGradient id="metal"><stop stop-color="#9c581d"/><stop offset=".12" stop-color="#ffdb71"/><stop offset=".25" stop-color="#fff6cc"/><stop offset=".4" stop-color="#ffcc58"/><stop offset=".64" stop-color="#ae5408"/><stop offset=".78" stop-color="#ffb732"/><stop offset=".95" stop-color="#fff7b0"/><stop offset="1" stop-color="#bc6825"/></linearGradient>
+<linearGradient id="glaze" x1="0" x2=".22" y1="0" y2="1"><stop stop-color="#fffcbd" stop-opacity=".85"/><stop offset=".45" stop-color="#fff6c4" stop-opacity="0"/><stop offset=".65" stop-color="#753100" stop-opacity=".2"/><stop offset=".8" stop-color="#591800" stop-opacity=".5"/><stop offset="1" stop-color="#fffbb8" stop-opacity=".8"/></linearGradient>
+<radialGradient id="onyx" cx=".35" cy=".18" r=".85"><stop stop-color="#556168"/><stop offset=".48" stop-color="#0b141c"/><stop offset=".84" stop-color="#030408"/><stop offset="1" stop-color="#60402a"/></radialGradient>
+</defs>
+<symbol id="trophy" viewBox="0 0 164 151">
+<g fill="none" stroke="url(#metal)" stroke-width="7"><path d="M48 29 19 25C10 59 34 69 59 70M116 29l29-4c9 34-15 44-40 45"/></g>
+<g fill="url(#metal)" stroke="#ffa93f" stroke-width="1"><path d="M74 87q6 17-15 28h46Q84 104 90 87"/><rect x="69" y="89" width="26" height="6" rx="3"/><rect x="54" y="113" width="56" height="5" rx="2"/>
+<path d="M41 17q2 70 41 73 39-3 41-73Z"/><rect x="37" y="13" width="90" height="7" rx="3.5"/><rect x="45" y="117" width="74" height="20" rx="4" fill="#192322"/><rect x="41" y="136" width="82" height="6" rx="2"/><rect x="57" y="121" width="50" height="12" rx="2"/></g>
+<path d="M41 20q2 65 41 70 39-5 41-70Z" fill="url(#glaze)"/>
+<path d="M49 26q3 44 24 52" stroke="#fff9d3" stroke-width="3" opacity=".72" fill="none"/>
+<circle cx="82" cy="50" r="21" fill="url(#onyx)" stroke="#ffe491" stroke-width="2"/><circle cx="84" cy="51" r="12" fill="#ffefca"/>
+<ellipse cx="75" cy="36" rx="6" ry="2.3" fill="white" opacity=".85" transform="rotate(-15 75 36)"/>
+<g fill="none" stroke="#251e19" stroke-width="2.5"><ellipse cx="84" cy="47.5" rx="3.4" ry="3.1"/><ellipse cx="84" cy="54" rx="4" ry="3.5"/></g>
+<path fill="#fffadc" d="m115 2 2 12 12 2-12 2-2 12-2-12-12-2 12-2ZM33 64l1.6 8L43 74l-8.4 1.4L33 84l-1.7-8.6L23 74l8.3-2z"/></symbol>
+</svg>
+<div id="room" aria-hidden="true"></div>
+<main id="game" hidden>
+  <div id="table">
+    <div class="scorebar">
+      <div class="pts"><span>PONTOS</span><strong id="score">0</strong></div>
+      <div class="best"><svg class="ic"><use href="#crown"/></svg><strong id="best" aria-label="Recorde">0</strong></div>
+      <button id="tableBtn" aria-label="Ver mesas e missões"><span id="tableNo"></span><strong id="tableName"></strong><span id="stars" aria-hidden="true"></span></button>
+      <button id="pauseBtn" class="round" aria-label="Pausar"><svg class="ic"><use href="#pause"/></svg></button>
+      <div id="notice" role="status" hidden></div>
+      <div id="warning" role="alert" hidden>Outra bola 8 a caminho!</div>
+    </div>
+    <button id="challenge" class="challenge" aria-label="Ver missões e pausar">
+      <span class="aimBadge" aria-hidden="true"><svg class="ic" viewBox="0 0 40 40">
+        <circle cx="18" cy="22" r="15.5"/><circle cx="18" cy="22" r="9.5"/><circle cx="18" cy="22" r="3" fill="currentColor"/>
+        <path d="m18 22 13-13m-4 4 .4-6L34 1v5h5l-6.5 6.5z" fill="currentColor"/>
+      </svg></span>
+      <span class="metaBox">
+        <span class="metaLine"><span class="tag">OBJETIVO <span id="missionTag"></span></span><span id="reward"></span></span>
+        <span id="missionTitle" aria-live="polite" aria-atomic="true"></span>
+      </span>
+    </button>
+    <div id="stage">
+      <canvas id="felt" aria-hidden="true"></canvas>
+      <canvas id="motion" width="941" height="1568" aria-label="Mesa de sinuca. Deslize para mover a caçapa ou use as setas esquerda e direita."></canvas>
+      <div id="prompt"><svg class="ic"><use href="#drag"/></svg><span>Arraste para começar</span></div>
+      <div id="streak" hidden></div>
+    </div>
+    <div id="info">
+      <div class="track" aria-hidden="true"><span id="fill"></span></div>
+      <div id="medal" aria-hidden="true"></div>
+      <div id="goal">
+        <strong id="objective" aria-live="polite" aria-atomic="true"></strong>
+        <div id="helpLine"><span id="instruction"></span><span id="dot" aria-hidden="true" hidden></span></div>
+      </div>
+      <div id="progress" aria-live="polite" aria-atomic="true"></div>
+    </div>
+    <div id="guide"><svg class="ic"><use href="#drag"/></svg>Arraste para mover a caçapa</div>
+  </div>
+</main>
+<section id="home">
+  <div id="photo"><div id="sparks"></div></div>
+  <div id="cover">
+    <div id="brand">
+      <div class="maker">SIDEKIN LABS</div>
+      <h1><span>SINUCA</span> <b>INVERTIDA</b></h1>
+      <div class="jewel"><i></i></div>
+    </div>
+    <div id="actions">
+      <button class="mainBtn" id="start"><svg class="ic"><use href="#play"/></svg><span id="actionName">JOGAR</span><span id="careerTag"></span></button>
+      <div class="options">
+        <button id="dailyBtn"><svg class="ic"><use href="#day"/></svg><span>Desafio diário</span><i id="dailyMark" hidden>✓</i></button>
+        <button id="timeBtn"><svg class="ic"><use href="#clock"/></svg><span>Contra o tempo</span></button>
+      </div>
+      <nav id="shortcut" aria-label="Clube">
+        <button id="missionsBtn"><svg class="ic"><use href="#alvo"/></svg>Missões</button>
+        <button id="looksBtn"><svg class="ic"><use href="#customize"/></svg>Estilo</button>
+        <button id="awardsBtn"><svg class="ic"><use href="#cup"/></svg>Conquistas</button>
+        <button id="statsBtn"><svg class="ic"><use href="#chart"/></svg>Estatísticas</button>
+      </nav>
+    </div>
+  </div>
+  <button class="round" id="how" aria-label="Como jogar"><svg class="ic"><use href="#help"/></svg></button>
+  <button class="round" id="idioma" aria-label="Idioma"><span translate="no"></span></button>
+  <div id="record" hidden><svg class="ic"><use href="#crown"/></svg><span></span></div>
+</section>
+<button class="round audio" id="sound" aria-label="Desligar som"><svg class="ic"><use href="#som"/></svg></button>
+<div id="veil" hidden>
+  <section id="modal" role="dialog" aria-modal="true" aria-labelledby="caption">
+    <div class="maker">SINUCA INVERTIDA</div>
+    <h2 id="caption">PAUSA</h2>
+    <div id="saveWarning" role="alert" hidden><span id="saveMessage"></span>
+      <button id="saveReload" type="button" hidden>Atualizar progresso</button>
+    </div>
+    <section id="lounge" hidden></section>
+    <div id="rules" hidden>
+      <div class="rule"><div class="pict control"><svg class="ic"><use href="#drag"/></svg></div><p><b>Controle a caçapa</b>Arraste o dedo pela mesa para começar. Na primeira missão, pegue três coloridas alternando os lados.</p></div>
+      <div class="rule"><div class="pict"><i class="orb black">8</i></div><p><b>Desvie da bola 8</b>Se ela cair, a partida termina. A segunda bola 8 aparece mais cedo nas mesas avançadas.</p></div>
+      <div class="rule"><div class="pict"><i class="orb red">3</i></div><p><b>Siga a faixa verde</b>Uma colorida vale 100 pontos. Ela vale 300 se tiver a cor, o número, o tipo ou a batida que a missão pede. Se a missão pedir um lado, leve a caçapa até a área iluminada.</p></div>
+      <div class="rule"><div class="pict"><i class="orb gold"></i></div><p><b>A dourada dá o dobro</b>As próximas três coloridas valem 200 ou 600 pontos.</p></div>
+      <div class="rule"><div class="pict control"><svg class="ic"><use href="#alvo"/></svg></div><p><b>36 missões em 6 mesas</b>Ganhe uma taça por mesa e vença a final. A faixa dourada mostra a missão. Veja a próxima jogada na faixa verde. Toque no objetivo para pausar ou abra Missões no menu para treinar.</p></div>
+      <div class="rule"><div class="pict control"><svg class="ic"><use href="#bolt"/></svg></div><p><b>Faça combos</b>O 3º acerto seguido dá +50, o 4º dá +100 e os demais dão +150 cada. Uma colorida fora da meta zera o combo.</p></div>
+    </div>
+    <div id="circuit" hidden>
+      <div id="round"></div>
+      <div id="tables" role="group" aria-label="Ver as missões de cada mesa"></div>
+      <div id="selection"><strong id="selName"></strong><span id="selDetail"></span></div>
+      <div id="tableTip"></div>
+      <ol id="steps"></ol>
+      <button id="train" hidden></button>
+      <p id="routeNote"></p>
+    </div>
+    <div id="nowQuest" hidden>
+       <div class="subline"><span id="nowName"></span><b id="nowValue"></b></div>
+       <div id="nowTitle"></div>
+       <span id="nowHelp"></span><div id="pace"></div>
+    </div>
+    <div id="ceremony" hidden></div>
+    <div id="result" hidden>
+       <div id="tally">0</div><div id="high"><svg class="ic"><use href="#crown"/></svg><span></span></div>
+       <div class="stats"><div><strong id="total"></strong>Encaçapadas</div><div><strong id="targets"></strong><span id="goalCount">Missões</span></div></div>
+    </div>
+    <div id="earned" hidden></div>
+    <button class="mainBtn" id="primary"></button>
+    <button class="subBtn" id="listBtn"><svg class="ic"><use href="#alvo"/></svg>Ver missões</button>
+    <button class="subBtn help" id="infoBtn"><svg class="ic"><use href="#help"/></svg>Como jogar</button>
+    <button class="subBtn" id="back">Menu inicial</button>
+    <button class="close" id="pauseSound" style="left:3px;right:auto;font-size:21px" hidden aria-label="Desligar som"><svg class="ic"><use href="#som"/></svg></button>
+    <button class="close" id="closeBtn" aria-label="Voltar"><svg class="ic"><use href="#close"/></svg></button>
+  </section>
+</div>
+
+<script src="sidekin-idioma.js"></script>
+
+<script src="sidekin-promo.js"></script>
+<script src="sidekin-menu.js"></script>
+<script src="missoes.js?v=8"></script>
+<script src="objetivo.js?v=8"></script>
+<script src="fisica.js?v=8"></script>
+<script src="luz.js?v=8"></script>
+<script src="assets/toques.js?v=2"></script>
+<script src="assets/cacapa.js"></script>
+<script src="som.js?v=8"></script>
+<script src="clube.js?v=8"></script>
+<script src="sala.js?v=8"></script>
+<script src="partida.js?v=8"></script>
+</body></html>

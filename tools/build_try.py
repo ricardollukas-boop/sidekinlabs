@@ -32,6 +32,19 @@ FIXED = [dict(
            'O jogo completo tem quatro bebidas, a fuga pela tampa, o Modo Infinito e o ranking.',
            'El juego completo tiene cuatro bebidas, el escape por la tapa, el Modo Infinito y el ranking.'))]
 
+def edit_pula_sapo(t):
+    """Jogo num arquivo só: tira a política que bloqueia o script do modo try, tira a abertura embutida e expõe o início da fase 1."""
+    t, n = re.subn(r'<meta http-equiv="Content-Security-Policy"[^>]*>', '', t, count=1)
+    assert n == 1
+    starts = [m.start() for m in re.finditer(r'<script>', t)]
+    big = [i for i in starts if t.index('</script>', i) - i > 1500000]
+    assert len(big) == 1
+    t = t[:big[0]] + t[t.index('</script>', big[0]) + 9:]
+    a = 'window.pulaSapoReady=true;'
+    assert t.count(a) == 1
+    return t.replace(a, 'window.SK_GAME={start:function(){sfx.unlock();save.opened=true;beginLevel(1)}};' + a)
+
+
 # cfg: texto JavaScript de window.SK_TRY_CFG (ver try/sk-try.js)
 G = [
     dict(id='last-drop', pkg='com.sidekinlabs.ultimagota', icon='../icons/last-drop.jpg', src='ultima-gota-android/src',
@@ -168,6 +181,46 @@ G = [
          more=T('The full game has cars, glass and even a swimming pool to deliver, with wind, towers and ferries, from the city to the harbor and the Alps.',
                 'O jogo completo tem carros, vidro e até uma piscina para entregar, com vento, torres e balsas, da cidade ao porto e aos Alpes.',
                 'El juego completo tiene autos, vidrio y hasta una piscina para entregar, con viento, torres y ferris, de la ciudad al puerto y a los Alpes.')),
+    dict(id='sinuca-invertida', pkg='com.sidekinlabs.sinucainvertida', icon='../icons/sinuca-invertida.jpg', src='outros/Sinuca-Invertida/app/src/main/assets',
+         skip=['sidekin-intro.js', 'privacidade.html', '*.map'],
+         cfg="{langKey:'sidekin-idioma',start:['#start'],auto:['#modal #primary'],autoGap:1500}",
+         name=T('Sinuca Invertida: Reverse Pool', 'Sinuca Invertida', 'Sinuca Invertida'),
+         tag=T('In this pool game, you are the pocket.', 'Nesta sinuca, você é a caçapa.', 'En este billar, tú eres la tronera.'),
+         how=T('Slide left and right to move the pocket', 'Deslize para os lados para mover a caçapa', 'Desliza a los lados para mover la tronera'),
+         caps=caps([0, 5, 10, 15],
+                   ['In this pool game, you are the pocket', 'Slide to catch the colored balls', 'Stay away from the 8 ball!', 'Complete the goals to score more'],
+                   ['Nesta sinuca, você é a caçapa', 'Deslize para pegar as bolas coloridas', 'Fuja da bola 8!', 'Cumpra as metas para pontuar mais'],
+                   ['En este billar, tú eres la tronera', 'Desliza para atrapar las bolas de colores', '¡Aléjate de la bola 8!', 'Cumple las metas para sumar más puntos']),
+         more=T('The full game has 36 goals, a championship, a daily challenge and a race against the clock.',
+                'O jogo completo tem 36 metas, campeonato, desafio diário e contra o tempo.',
+                'El juego completo tiene 36 metas, campeonato, desafío diario y contrarreloj.')),
+    dict(id='pula-sapo', pkg='com.sidekinlabs.pulasapo', icon='../icons/pula-sapo.jpg', src='outros/Pula-Sapo/app/src/main/assets',
+         edit=edit_pula_sapo,
+         cfg="{langKey:'sidekin-idioma',start:[function(){SK_GAME.start()}],auto:['#panel[data-view=result] #actions button'],autoGap:1600}",
+         name=T('Pula Sapo! Frog Jump', 'Pula Sapo!', 'Pula Sapo!'),
+         tag=T('Hold to aim, release to jump.', 'Segure para mirar, solte para pular.', 'Mantén para apuntar, suelta para saltar.'),
+         how=T('Hold until the aim reaches the lily pad, then let go', 'Segure até a mira chegar à folha e solte', 'Mantén hasta que la mira llegue a la hoja y suelta'),
+         caps=caps([0, 5, 10, 15],
+                   ['Hold to aim, release to jump', 'Land in the center for a Perfect!', 'Cross the lake and earn the stars', '160 levels, with bosses and secrets'],
+                   ['Segure para mirar, solte para pular', 'Acerte o centro para um Perfeito!', 'Atravesse o lago e ganhe as estrelas', 'São 160 fases, com chefões e segredos'],
+                   ['Mantén para apuntar, suelta para saltar', '¡Cae en el centro para un Perfecto!', 'Cruza el lago y gana las estrellas', 'Son 160 niveles, con jefes y secretos']),
+         more=T('The full game has 160 levels, bosses, secret levels and new frogs and outfits to unlock.',
+                'O jogo completo tem 160 fases, chefões, fases secretas e sapinhos e roupas para liberar.',
+                'El juego completo tiene 160 niveles, jefes, niveles secretos y ranitas y trajes por desbloquear.')),
+    dict(id='ploc', pkg='com.sidekinlabs.ploc', icon='../icons/ploc.jpg', src='outros/PLOC/app/src/main/assets',
+         skip=['sidekin-intro.js', 'privacidade.html', '*.map', 'creditos-som.txt'] + [m + '.mp3' for m in
+               'bonus bosque1 bosque2 chefeA chefeB chuva classico dupla gelo1 gelo2 lava1 lava2 ninho1 ninho2 ninho3 mar1 mar2 sol1 sol2 pulso voando'.split()],
+         cfg="{langKey:'sidekin-idioma',start:['#partir']}",
+         name=T('PLOC!', 'PLOC!', 'PLOC!'),
+         tag=T('Pop the little monsters and chain the booms.', 'Estoure os monstrinhos e faça combos.', 'Explota a los monstruitos y encadena combos.'),
+         how=T('Tap a group to pop it, or drag to swap two monsters', 'Toque num grupo para estourar ou arraste para trocar dois monstrinhos', 'Toca un grupo para reventarlo o arrastra para cambiar dos monstruos'),
+         caps=caps([0, 4.5, 10, 15],
+                   ['Tap groups of matching monsters to pop them', 'Drag to swap and set up combos', 'Tap the bombs for chain explosions', 'Clear every wave before you run out of moves'],
+                   ['Toque nos grupos de monstrinhos iguais para estourar', 'Arraste para trocar e armar combos', 'Toque nas bombas para explosões em cadeia', 'Limpe todas as ondas antes de acabar as jogadas'],
+                   ['Toca los grupos de monstruos iguales para reventarlos', 'Arrastra para cambiar y armar combos', 'Toca las bombas para explosiones en cadena', 'Despeja todas las oleadas antes de quedarte sin jugadas']),
+         more=T('The full game has six worlds, six bosses and 180 stars to collect.',
+                'O jogo completo tem seis mundos, seis chefes e 180 estrelas para juntar.',
+                'El juego completo tiene seis mundos, seis jefes y 180 estrellas por reunir.')),
 ]
 
 # Jogos que ainda não têm comercial + demo aqui: aparecem na vitrine com link direto para a Google Play.
@@ -198,6 +251,8 @@ def build(g):
     entry = d / g.get('entry', 'index.html')
     t = entry.read_text('utf-8')
     t, n = LUZ.subn('', t)
+    if g.get('edit'):
+        t = g['edit'](t)
     for f, a, b in g.get('sub', []):
         p = d / f
         x = t if p == entry else p.read_text('utf-8')
