@@ -1,0 +1,1728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script>window.SK_TRY_CFG={pre:function(l){var k='slideout_v2',s={};try{s=JSON.parse(localStorage.getItem(k))||{}}catch(e){}if(!s.level)s.level=1;if(l)s.lang=l;localStorage.setItem(k,JSON.stringify(s))},start:[function(){SK_GAME.start()}],auto:['#mOk','#mNext','#mRetry'],autoGap:1200,css:'[data-sk-extra],#mStarter,.item:has(#mStarter),#mAdH{display:none!important}'}</script><script src="../../sk-try.js?v=2"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+
+<title>Slide Out prototype</title>
+<link href="fonts/fonts.css" rel="stylesheet">
+<style>
+/* VOICE: playful arcade toy, loud but tidy
+   IDEA: a handheld puzzle toy, critters with moods stuck in a tray
+   PICTURE: the live board itself, big, in a dark tray; rival tray above in versus
+   COLOUR and TYPE: sunny yellow housing, ink tray, hot pink accent; Lilita One + Nunito
+   LAYOUT: stats bar, (rival), board, power buttons; one column, phone first */
+:root{color-scheme:light dark;--bg:light-dark(#ffcf3a,#2b2233);--ink:light-dark(#1d1b2f,#fff3d6);--card:light-dark(#fff3c4,#3a2f46);--tray:#1d1b2f;--pink:#ff3d7f;--soft:light-dark(#7a5a00,#cdb9a0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:600 16px/1.4 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;user-select:none}
+.app{max-width:560px;margin:0 auto;padding:max(12px,env(safe-area-inset-top)) 14px max(18px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;min-height:100%}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1{font:400 34px/1.05 "Lilita One",system-ui,sans-serif;margin:0;letter-spacing:.5px}
+h1 span{color:var(--pink)}
+.hr{display:flex;align-items:center;gap:8px}
+.lvl{font:400 18px/1 "Lilita One",sans-serif;background:var(--tray);color:#fff3d6;padding:9px 14px;border-radius:999px;white-space:nowrap}
+.pbtn{width:44px;min-height:44px;height:44px;border-radius:50%;background:var(--tray);display:flex;align-items:center;justify-content:center;gap:5px;padding:0}
+.pbtn i{display:block;width:5px;height:16px;border-radius:2px;background:#fff3d6}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.pill{display:flex;align-items:center;gap:6px;background:var(--card);border-radius:14px;padding:6px 12px;font-weight:800;box-shadow:0 3px 0 rgba(0,0,0,.15);white-space:nowrap}
+.pill.warn{background:#ff5e4d;color:#fff}
+.hearts{color:var(--pink);font-size:20px;letter-spacing:2px}
+.coin{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3a0,#ffb000 60%,#c47a00);box-shadow:inset 0 -2px 0 rgba(0,0,0,.2)}
+.rival{display:none;gap:12px;align-items:center;background:var(--tray);color:#fff3d6;border-radius:20px;padding:10px 12px;box-shadow:0 5px 0 rgba(0,0,0,.25)}
+.rival.on{display:flex}
+.rival b{font:400 20px/1 "Lilita One",sans-serif;display:block;margin-bottom:4px}
+.rival small{display:block;font-size:13px;opacity:.85}
+.tray{flex:1 0 auto;align-items:center;background:var(--tray);border-radius:26px;padding:14px;box-shadow:0 8px 0 rgba(0,0,0,.25),inset 0 2px 0 rgba(255,255,255,.08);display:flex;justify-content:center}
+canvas{display:block;touch-action:manipulation;border-radius:12px}
+.meter{height:12px;background:var(--card);border-radius:99px;overflow:hidden;box-shadow:inset 0 2px 0 rgba(0,0,0,.12)}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff7a3d,var(--pink));border-radius:99px;transition:width .2s}
+.row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+button{font:400 17px/1 "Lilita One",sans-serif;min-height:52px;border:0;border-radius:16px;background:var(--card);color:var(--ink);box-shadow:0 4px 0 rgba(0,0,0,.2);cursor:pointer;padding:6px}
+button small{display:block;font:800 12px/1.2 Nunito,sans-serif;opacity:.75;margin-top:3px}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.2)}
+button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+button.hot{background:var(--pink);color:#fff;animation:pulse .7s infinite alternate}
+button:disabled{opacity:.45}
+@keyframes pulse{to{transform:scale(1.06)}}
+.note{font-size:13px;color:var(--soft);text-align:center;margin:0}
+.ov{position:fixed;inset:0;background:rgba(20,16,30,.6);display:none;align-items:center;justify-content:center;padding:20px;z-index:5}
+.ov.on{display:flex}
+.box{background:var(--card);color:var(--ink);border-radius:24px;padding:22px;width:min(360px,100%);text-align:center;box-shadow:0 10px 0 rgba(0,0,0,.25)}
+.box h2{font:400 36px/1.05 "Lilita One",sans-serif;margin:0 0 6px}
+.box h2 span{color:var(--pink)}
+.box p{margin:6px 0 14px}
+.box .stars{font-size:40px;color:#ffb000;letter-spacing:6px}
+.box button{width:100%;margin-top:8px}
+.box button.go{background:var(--pink);color:#fff}
+.box .kind{font:400 22px/1 "Lilita One",sans-serif;color:var(--pink);margin:2px 0 4px}
+.banner{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border-radius:16px;padding:10px 12px;font-weight:800;box-shadow:0 3px 0 rgba(0,0,0,.15);border-left:6px solid var(--pink)}
+.banner button{min-height:44px;padding:6px 14px;background:var(--pink);color:#fff;flex:none}
+.row3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.mini button{min-height:56px;font-size:15px;margin-top:0;position:relative}
+.dot{position:absolute;top:6px;right:8px;width:10px;height:10px;border-radius:50%;background:var(--pink)}
+.box.wide{width:min(420px,100%);max-height:86vh;overflow:auto}
+.cal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0}
+.cal .day{background:var(--bg);border-radius:12px;padding:8px 4px;font-size:12px;line-height:1.2}
+.cal .day b{display:block;font:400 15px/1.1 "Lilita One",sans-serif}
+.cal .day.done{opacity:.45}.cal .day.now{outline:3px solid var(--pink)}
+.streak{font:400 48px/1 "Lilita One",sans-serif;color:#ff7a3d}
+pre.share{background:var(--tray);color:#fff3d6;border-radius:12px;padding:12px;text-align:left;white-space:pre-wrap;font:700 15px/1.5 Nunito,sans-serif;margin:8px 0}
+.item{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:14px;padding:8px 10px;margin:6px 0;text-align:left}
+.item .t{flex:1;min-width:0}.item .t b{display:block}.item .t small{opacity:.75}
+.item button{width:auto;min-width:92px;margin:0;min-height:44px;font-size:15px}
+.bar{height:8px;background:rgba(0,0,0,.12);border-radius:9px;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--pink)}
+.tabs{display:flex;gap:6px}.tabs button{flex:1;margin:0;min-height:44px}.tabs button.on{background:var(--pink);color:#fff}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.grid2 .it{background:var(--bg);border-radius:14px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.grid2 .it button{width:100%;margin:0;min-height:40px;font-size:14px}
+.grid2 canvas{width:92px;height:62px}
+.box input{font:700 18px Nunito,sans-serif;width:100%;padding:10px 12px;border-radius:12px;border:2px solid rgba(0,0,0,.15);background:#fff;color:#1d1b2f;text-align:center;margin-top:6px}
+.code{font:400 54px/1 "Lilita One",sans-serif;letter-spacing:6px;color:var(--pink);margin:6px 0}
+.plist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.pp{background:var(--tray);color:#fff3d6;border-radius:12px;padding:6px 10px;font-weight:800;font-size:14px}
+.pp.me{outline:2px solid var(--pink)}.pp.out{opacity:.45}
+.pp .bar{background:rgba(255,255,255,.15)}
+.wt{font:400 20px/1.1 "Lilita One",sans-serif;margin:14px 0 6px;text-align:left}
+.lvg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.lvg .lvb{margin:0;min-height:54px;padding:4px 2px;font-size:18px}
+.lvg .lvb{position:relative}.lvb .chi{position:absolute;top:2px;right:4px;font-size:11px;font-style:normal}.chv{margin-left:8px}.chv.low{color:#ff6b6b}
+.lvg .lvb small{font-size:10px;color:#ffb000;letter-spacing:1px;opacity:1}
+.lvg .lvb small i{font-style:normal;color:var(--ink);opacity:.2}.lvg .lvb small b{font-weight:400}
+.lvg .lvb.cur{background:var(--pink);color:#fff}.lvg .lvb.cur small{color:#fff}
+.why{background:var(--tray);color:#fff3d6;border-radius:14px;padding:10px 14px;text-align:left;margin:6px 0}
+.why b{font:400 18px/1.2 "Lilita One",sans-serif}.why ul{margin:6px 0 0;padding-left:18px;font-size:14px}
+.promo{display:block;width:100%;background:linear-gradient(90deg,#ffb000,var(--pink));color:#fff;border-radius:14px;padding:10px 12px;font:400 17px/1.2 "Lilita One",sans-serif;margin:6px 0;text-align:center}
+button.promo{min-height:48px;margin-top:4px}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin:3px 0}.tags span{background:var(--pink);color:#fff;border-radius:99px;padding:1px 8px;font-size:12px;font-weight:800}
+.item s{opacity:.5;font-weight:600}.item.hotpk{outline:3px solid var(--pink)}
+.cel .rain{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.cel .rain i{position:absolute;top:-30px;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3a0,#ffb000 60%,#c47a00);animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.cel .rain{display:none}}
+.vipb{background:linear-gradient(90deg,#7b4bd6,#ffb000)!important;color:#fff!important}
+.grid2 .it small.fxd{font-size:12px;opacity:.75;margin-top:-2px}
+.box{position:relative}
+.box .gear{position:absolute;top:10px;right:10px;width:44px;height:44px;min-height:44px;margin:0;padding:0;border-radius:50%;font-size:22px;line-height:1}
+.set{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--bg);border-radius:14px;padding:10px 12px;margin:6px 0;text-align:left;font-weight:800}
+.set.col{flex-direction:column;align-items:stretch}.set small{font-weight:600;opacity:.75;font-size:12px}
+.set input[type=range]{width:48%;accent-color:var(--pink);height:28px}
+.box .tog{width:auto;min-width:110px;margin:0;min-height:44px}.box .tog.on{background:var(--pink);color:#fff}
+.box .danger{background:#ff5e4d;color:#fff}
+.lnk{display:block;margin:14px 0 4px;color:var(--pink);font-weight:800}
+.cred{font-size:13px;opacity:.7;margin:4px 0 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--tray);color:#fff3d6;padding:10px 16px;border-radius:12px;font-weight:800;opacity:0;transition:opacity .25s;pointer-events:none;z-index:6;white-space:nowrap}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){button.hot{animation:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>Slide<span>Out</span></h1>
+    <div class="hr"><div class="lvl" id="lvl">Level 1</div><button class="pbtn" id="bPause" aria-label="Pause"><i></i><i></i></button></div>
+  </header>
+  <div class="stats">
+    <div class="pill" id="s1"><span class="hearts" id="hearts">♥♥♥</span></div>
+    <div class="pill" id="coinPill" role="button" tabindex="0" style="cursor:pointer"><span class="coin"></span><span id="coins">0</span><b style="color:var(--pink)">+</b></div>
+    <div class="pill">Left: <span id="left">0</span></div>
+    <div class="pill warn" id="inc" hidden>Incoming 0</div>
+  </div>
+  <div class="plist" id="plist" hidden></div>
+  <div class="rival" id="rival"><canvas id="cv2"></canvas><div><b>Bot</b><small id="botLeft">0 critters left</small><small id="botInc">Sending: 0</small></div></div>
+  <div class="banner" id="banner" hidden><span id="bannerTxt"></span><button id="bannerUndo" hidden>Undo</button></div>
+  <div class="tray"><canvas id="cv"></canvas></div>
+  <div class="meter" aria-label="Rush meter"><i id="meter"></i></div>
+  <div class="row">
+    <button id="bUndo">Undo<small id="usub">40 coins</small></button>
+    <button id="bHint">Hint<small id="hsub">30 coins</small></button>
+    <button id="bRush" disabled>Rush<small>combo x5</small></button>
+    <button id="bRestart">Retry<small id="rsub">level</small></button>
+  </div>
+  <div class="row row3" id="boostRow">
+    <button id="bCalm">Calm<small id="calmN">x0</small></button>
+    <button id="bAlarm">Alarm<small id="alarmN">x0</small></button>
+    <button id="bShop2">Shop<small>coins &amp; more</small></button>
+  </div>
+  <p class="note" id="note"></p>
+</div>
+<div class="ov" id="ov"><div class="box" id="box"></div></div>
+<div class="toast" id="toast"></div>
+
+<script data-sk="sound-guard">/* Sidekin Labs: proteção de som para celular — área de áudio maior (sem cortes/chiado), corte de graves que o alto-falante não toca e limitador contra distorção. */(function(){var A=window.AudioContext||window.webkitAudioContext;if(!A||A.__skGuard)return;function G(o){o=Object.assign({},o||{});o.latencyHint='playback';var c;try{c=new A(o)}catch(e){c=new A()}try{var hp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=110;hp.Q.value=.5;var lim=c.createDynamicsCompressor();lim.threshold.value=-2;lim.knee.value=0;lim.ratio.value=20;lim.attack.value=.002;lim.release.value=.12;hp.connect(lim);lim.connect(c.destination);Object.defineProperty(c,'destination',{value:hp,configurable:true})}catch(e){}return c}G.prototype=A.prototype;G.__skGuard=1;try{Object.setPrototypeOf(G,A)}catch(e){}window.AudioContext=G;if(window.webkitAudioContext)window.webkitAudioContext=G})();</script>
+<script src="vendor/supabase.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const fl=Math.floor;
+const cv=$('cv'),ctx=cv.getContext('2d'),cv2=$('cv2'),ctx2=cv2.getContext('2d');
+const D=[[-1,0],[0,1],[1,0],[0,-1]];
+const COLORS=['#ff3d7f','#35c3ff','#ff9a1f','#b98cff','#3ddc97','#ff5e4d'];
+const JUNK='#9d97b8';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const KINDS={
+  sleepy:{name:'Sleepy',txt:'Snoozing away. Tapping does nothing until a neighbor slides off and wakes it up.'},
+  grumpy:{name:'Grumpy',txt:'Hates surprises. If he crashes, or a critter right next to him slides away, he spins around. Free him at the right moment!'},
+  scared:{name:'Scaredy',txt:'When a neighbor crashes, Scaredy freezes in fear. Tap once to thaw.'},
+  buddy:{name:'Buddy',txt:'Has a pal of the same color. When the pal leaves, Buddy turns to follow the same way. Plan ahead: that can trap you!'}
+};
+
+let save={level:1,coins:60,mute:false,seen2:{},wins:0};
+try{const s=JSON.parse(localStorage.getItem('slideout_v2')||localStorage.getItem('slideout_v1'));if(s&&s.level)save=Object.assign(save,s)}catch(e){}
+const persist=()=>{try{localStorage.setItem('slideout_v2',JSON.stringify(save))}catch(e){}};
+/* ---------- language: English / Português / Español (auto from the phone, switch in the menu) ---------- */
+const LANG=['en','pt','es'].includes(save.lang)?save.lang:(l=>l.startsWith('pt')?'pt':l.startsWith('es')?'es':'en')((navigator.language||'en').toLowerCase());
+const L=(en,pt,es)=>LANG==='pt'?pt:LANG==='es'?(es!==undefined?es:(ESL[en]!==undefined?ESL[en]:en)):en;
+window.SK_LANG=LANG;
+const PTD0={
+'Undo':'Desfazer','Hint':'Dica','Rush':'Turbo','Retry':'Repetir','level':'fase','daily':'desafio','match':'partida','solo only':'só no solo','25 coins':'25 moedas','20 coins':'20 moedas',
+'Calm':'Calma','Alarm':'Alarme','Shop':'Loja','coins & more':'moedas e mais','Left:':'Restam:','combo x5':'combo x5','Jam Attack':'Jam Attack','Bot':'Bot',
+'Adventure':'Aventura','vs Bot':'contra o Bot','Party':'Party','2 to 4 players':'2 a 4 jogadores','new!':'novo!','done ✓':'feito ✓','Missions':'Missões','Pass':'Passe','Piggy':'Cofrinho','Style':'Estilo','Levels':'Fases',
+'Tap the critter under the hand. It slides the way its beak points.':'Toque no bichinho embaixo da mãozinha. Ele desliza para onde o bico aponta.',
+'Nice! A critter can leave only if nothing blocks its path.':'Boa! Um bichinho só sai se nada bloquear o caminho dele.',
+'Clear every critter to win. A crash costs a heart.':'Tire todos os bichinhos para vencer. Cada batida custa um coração.',
+'Hmm... this looks like a dead end. Undo a move or retry.':'Hmm... parece que travou. Desfaça uma jogada ou recomece.',
+'Tap a critter to send it sliding the way it faces. A crash costs a heart. Order matters: moody critters react and can trap you, so plan ahead or Undo.':'Toque num bichinho para ele deslizar para onde olha. Cada batida custa um coração. A ordem importa: bichinhos de humor reagem e podem te travar, então planeje ou desfaça.',
+'Combos x2+ send junk critters to the bot. Your attacks cancel junk coming at you. A crash stuns you for a moment.':'Combos x2 ou mais mandam bichinhos-lixo para o bot. Seus ataques cancelam o lixo que vem para você. Bater te deixa atordoado por um instante.',
+'Same puzzle for everyone today. Finish it to grow your streak, then share your result.':'O mesmo puzzle para todo mundo hoje. Termine para aumentar sua sequência e compartilhe o resultado.',
+'Clear fast! Combos send junk to the bot':'Seja rápido! Combos mandam lixo para o bot','Stunned!':'Atordoado!','RUSH ready!':'TURBO pronto!','RUSH!':'TURBO!','Mission complete!':'Missão concluída!','Not enough coins':'Moedas insuficientes',
+'No Grumpies here':'Nenhum Ranzinza aqui','No Sleepies to wake':'Nenhum Dorminhoco para acordar','Bought!':'Comprado!','Demo purchase, no payment':'Compra de demonstração, sem cobrança','Copied! Paste it anywhere':'Copiado! Cole onde quiser','Could not copy':'Não deu para copiar',
+'No more ads today':'Sem mais anúncios hoje','No ad available right now':'Nenhum anúncio disponível agora','The store is not available right now':'A loja não está disponível agora','Purchase failed':'A compra falhou','Starter pack unlocked!':'Pacote inicial liberado!','Critter Pass Premium unlocked!':'Critter Pass Premium liberado!',
+'Demo ad. In the app a short video plays here.':'Anúncio de demonstração. No app, um vídeo curto aparece aqui.','No hints in Party':'Sem dicas na Party','Board cleared!':'Tabuleiro limpo!','Crash! You are out':'Bateu! Você está fora','Jammed! You are out':'Travou! Você está fora','The match started without you':'A partida começou sem você','Type the 4-letter code':'Digite o código de 4 letras',
+'Next level':'Próxima fase','All levels':'Todas as fases','Main menu':'Menu principal','Starter pack':'Pacote inicial','one time only':'só uma vez','one time':'só uma vez',
+'1000 coins, 3 Calm, 3 Alarm and the Gold bar skin':'1000 moedas, 3 Calma, 3 Alarme e o visual Barra de ouro','1000 coins, 3 Calm, 3 Alarm, Gold bar skin':'1000 moedas, 3 Calma, 3 Alarme, visual Barra de ouro',
+'Keep going with 3 more hearts?':'Continuar com mais 3 corações?','Continue':'Continuar','Watch ad':'Ver anúncio','free Undo':'Desfazer grátis',
+'No critter can move. Undo your last move or try again.':'Nenhum bichinho consegue se mexer. Desfaça a última jogada ou tente de novo.',
+'Resume':'Continuar','Restart level':'Recomeçar fase','Restart daily':'Recomeçar desafio','Restart match':'Recomeçar partida','Leave match':'Sair da partida','Back to the match':'Voltar à partida','The match keeps going while this is open.':'A partida continua enquanto isto está aberto.',
+'Got it':'Entendi','Grumpy':'Ranzinza','Sleepy':'Dorminhoco','Scaredy':'Medroso','Buddy':'Grudinho',
+'Snoozing away. Tapping does nothing until a neighbor slides off and wakes it up.':'Está cochilando. Tocar nele não adianta até um vizinho sair e acordá-lo.',
+'Hates surprises. If he crashes, or a critter right next to him slides away, he spins around. Free him at the right moment!':'Odeia surpresas. Se ele bate, ou se um bichinho colado nele sai, ele dá meia-volta. Liberte-o na hora certa!',
+'When a neighbor crashes, Scaredy freezes in fear. Tap once to thaw.':'Quando um vizinho bate, o Medroso congela de medo. Toque uma vez para descongelar.',
+'Has a pal of the same color. When the pal leaves, Buddy turns to follow the same way. Plan ahead: that can trap you!':'Tem um amigo da mesma cor. Quando o amigo sai, o Grudinho se vira para seguir pelo mesmo caminho. Planeje: isso pode te travar!',
+'Come back every day. Day 7 is a big chest!':'Volte todo dia. O dia 7 é um baú grande!','Big chest':'Baú grande','Claim':'Pegar','Done':'Feito','Back':'Voltar','Close':'Fechar',
+'New missions every day.':'Missões novas todo dia.','Finish the Daily Jam':'Termine o Desafio do Dia',
+'Earn XP from levels, the Daily Jam, missions and matches.':'Ganhe XP com fases, o Desafio do Dia, missões e partidas.','Unlock Premium':'Liberar Premium','Free':'Grátis','Locked':'Bloqueado','Got':'Pego','Premium':'Premium',
+'Every level you beat drops coins in here. Break it to keep them all.':'Cada fase vencida joga moedas aqui. Quebre para ficar com todas.','coins inside':'moedas dentro',
+'Popular':'Popular','Best value':'Melhor valor','Free coins':'Moedas grátis','Watch a short video':'Veja um vídeo curto','Calm Spray':'Spray Calmante','Alarm Clock':'Despertador',
+'Grumpies stay calm for your next 3 moves.':'Os Ranzinzas ficam calmos nas suas próximas 3 jogadas.','Wakes up every Sleepy on the board.':'Acorda todos os Dorminhocos do tabuleiro.',
+'Streak freeze':'Protetor de sequência','Saves your Daily streak if you miss one day.':'Salva sua sequência se você esquecer um dia.','Skins & themes':'Visuais e temas','Skins':'Visuais','Pickle':'Picles','Carrot':'Cenoura','Hot dog':'Cachorro-quente','Crayon':'Giz de cera','Pencil':'Lápis','Baguette':'Baguete','Churro':'Churros','Battery':'Pilha','Gold bar':'Barra de ouro','Rainbow':'Arco-íris','Diamond':'Diamante','Piggy bank':'Cofrinho',
+'Web demo: purchases are free and fake. The app uses Google Play.':'Demo web: as compras são grátis e de mentira. O app usa a Google Play.',
+'Hats':'Chapéus','Themes':'Temas','Equipped':'Usando','Use':'Usar','Starter pack or chest':'Pacote inicial ou baú','Critter Pass':'Critter Pass',
+'No hat':'Sem chapéu','Beanie':'Gorro','Bow':'Laço','Cowboy':'Caubói','Chef':'Chef','Crown':'Coroa','Halo':'Auréola','Wizard':'Mago',
+'Classic':'Clássico','Ocean':'Oceano','Mint':'Menta','Berry':'Amora','Midnight':'Meia-noite','Candy':'Doce',
+'next':'próxima','Meadow':'Campina','Sleepy Hollow':'Vale do Sono','Grumpy Gulch':'Garganta Ranzinza','Scaredy Woods':'Bosque do Medo','Buddy Bay':'Baía dos Amigos','Frosty Peaks':'Picos Gelados','Stone Maze':'Labirinto de Pedra','Golden Fields':'Campos Dourados',
+'replay any level to get 3 stars':'jogue qualquer fase de novo para ganhar 3 estrelas','new best!':'novo recorde!',
+'Share result':'Compartilhar','Already done today. A new jam opens tomorrow.':'Já feito hoje. Um desafio novo abre amanhã.','a streak freeze saved you':'um protetor salvou sua sequência',
+'Play with 2 to 4 friends on their own phones.':'Jogue com 2 a 4 amigos, cada um no seu celular.','Your name':'Seu nome','Create a room':'Criar sala','Join with code':'Entrar com código','Room code':'Código da sala',
+'Opening the room.':'Abrindo a sala.','Online play is not set up in this build yet.':'O jogo online ainda não está configurado nesta versão.','Online play cannot connect in this view.':'O jogo online não consegue conectar aqui.','Could not connect. Check your internet and try again.':'Não deu para conectar. Verifique a internet e tente de novo.',
+'Share this code with your friends.':'Mande este código para seus amigos.','Host':'Anfitrião','Ready':'Pronto','Player':'Jogador','Waiting for the host to start...':'Esperando o anfitrião começar...','Waiting for players...':'Esperando jogadores...','Max 4 players':'Máximo 4 jogadores','Leave room':'Sair da sala','Leave':'Sair','Back to the room':'Voltar à sala',
+'Race':'Corrida','Junk War':'Guerra de Lixo','Sudden Death':'Morte Súbita',
+'Same board for everyone. First to clear it wins. A crash stuns you for 1.5 s.':'O mesmo tabuleiro para todos. Quem limpar primeiro vence. Bater te atordoa por 1,5 s.',
+'Combos dump junk critters on the leader. Get jammed and you are out. Fewest critters after 2:30 wins.':'Combos jogam bichinhos-lixo no líder. Quem travar está fora. Vence quem tiver menos bichinhos depois de 2:30.',
+'One crash and you are out. First to clear wins, or the last one standing.':'Bateu, está fora. Vence quem limpar primeiro ou o último que sobrar.',
+'1st':'1º','2nd':'2º','3rd':'3º','4th':'4º','Out':'Fora','out':'fora','done!':'terminou!',
+'Clean sweep! Your board is empty.':'Limpeza total! Seu tabuleiro está vazio.','The bot cleared its board first.':'O bot limpou o tabuleiro primeiro.','The bot got completely jammed!':'O bot travou de vez!','Your board got completely jammed.':'Seu tabuleiro travou de vez.','Rematch':'Revanche',
+'Free coins ':'Moedas grátis','Royal':'Real','Juicy splash':'Respingo suculento','Leaves fly off':'Folhas voando','Mustard trail':'Rastro de mostarda','Colors the board':'Colore o tabuleiro','Draws on the board':'Desenha no tabuleiro','Crumbs everywhere':'Farelos para todo lado','Sugar sparkles':'Brilho de açúcar','Electric sparks':'Faíscas elétricas','Rains gold coins':'Chuva de moedas de ouro','Rainbow trail':'Rastro de arco-íris','Twinkling glints':'Brilhinhos cintilantes','Royal confetti':'Confete real','VIP: free':'VIP: grátis','Top hat':'Cartola','Headphones':'Fones','Unicorn':'Unicórnio','Galaxy':'Galáxia','Gold':'Ouro'
+};
+const H2={'Daily gift':'Presente <span>diário</span>','Daily missions':'Missões <span>diárias</span>','Daily done!':'Desafio <span>concluído!</span>','Piggy bank':'Cofrinho','New friend':'Novo <span>amigo</span>','You win!':'Você <span>venceu!</span>','Cleared!':'Concluído!','Out of hearts':'Sem corações','Jammed!':'Travou!','Paused':'Pausado','Shop':'Loja','Style':'Estilo','Levels':'Fases','Room':'Sala','Connecting...':'Conectando...','Match over':'Fim da partida','Draw':'Empate','Bot wins':'O bot venceu','Ad':'Anúncio'};
+const MPT={'Free {n} critters':'Liberte {n} bichinhos','Free {n} Grumpies':'Liberte {n} Ranzinzas','Free {n} Sleepies':'Liberte {n} Dorminhocos','Reach a x5 combo {n} times':'Faça um combo x5 {n} vezes','Beat {n} Adventure levels':'Vença {n} fases da Aventura','Beat {n} levels without crashing':'Vença {n} fases sem bater','Free {n} golden critters':'Liberte {n} bichinhos dourados','Win {n} Jam Attack match':'Vença {n} partida de Jam Attack'};
+const PTP0=[
+ [/^Level (\d+)$/,m=>'Fase '+m[1]],[/^Daily #(\d+)$/,m=>'Desafio #'+m[1]],[/^Daily Jam #(\d+)$/,m=>'Desafio do Dia #'+m[1]],[/^Daily Jam$/,()=>'Desafio do Dia'],
+ [/^(\d+) coins$/,m=>m[1]+' moedas'],[/^Continue · (\d+) coins$/,m=>'Continuar · '+m[1]+' moedas'],[/^★ (\d+) coins$/,m=>'★ '+m[1]+' moedas'],[/^\+(\d+) coins$/,m=>'+'+m[1]+' moedas'],[/^\+(\d+) coins \(demo\)$/,m=>'+'+m[1]+' moedas (demo)'],[/^\+(\d+) coins from the piggy bank$/,m=>'+'+m[1]+' moedas do cofrinho'],
+ [/^piggy bank \+(\d+)$/,m=>'cofrinho +'+m[1]],[/^(\d+) critters left$/,m=>m[1]==='1'?'resta 1 bichinho':'restam '+m[1]+' bichinhos'],[/^(\d+) left$/,m=>'restam '+m[1]],[/^(\d+:\d+) left$/,m=>'restam '+m[1]],
+ [/^Incoming (\d+)$/,m=>'Chegando '+m[1]],[/^Sending: (\d+)$/,m=>'Enviando: '+m[1]],[/^tier (\d+)$/,m=>'nível '+m[1]],[/^Tier (\d+)$/,m=>'Nível '+m[1]],[/^tier (\d+)\/(\d+)$/,m=>'nível '+m[1]+'/'+m[2]],[/^(.+) season$/,m=>'Temporada de '+m[1]],
+ [/^🔥 (\d+)-day streak$/,m=>'🔥 sequência de '+m[1]+(m[1]==='1'?' dia':' dias')],[/^(\d+)-day streak$/,m=>'sequência de '+m[1]+(m[1]==='1'?' dia':' dias')],[/^best (\d+)$/,m=>'recorde '+m[1]],
+ [/^(\d+) coins \+ 50 pass XP$/,m=>m[1]+' moedas + 50 XP do passe'],[/^Free: (.+)$/,m=>'Grátis: '+tr(m[1])],[/^Premium: (.+)$/,m=>'Premium: '+tr(m[1])],
+ [/^(\d+)× (.+)$/,m=>m[1]+'× '+tr(m[2])],[/^(.+) skin \+ (\d+) coins$/,m=>'Visual '+tr(m[1])+' + '+m[2]+' moedas'],[/^(.+) skin$/,m=>'Visual '+tr(m[1])],[/^(.+) theme$/,m=>'Tema '+tr(m[1])],
+ [/^you have (\S+)$/,m=>'você tem '+m[1]],[/^(\d+) left today$/,m=>'restam '+m[1]+' hoje'],[/^Break it$/,()=>'Quebrar'],[/^Fill it to (\d+) to break$/,m=>'Encha até '+m[1]+' para quebrar'],[/^holds up to (\d+)$/,m=>'cabe até '+m[1]],
+ [/^Day (\d+)$/,m=>'Dia '+m[1]],[/^World (\d+)$/,m=>'Mundo '+m[1]],[/^(\d+) stars$/,m=>m[1]+' estrelas'],[/^(\d+) golden critters?$/,m=>m[1]+' bichinho(s) dourado(s)'],
+ [/^\+(\d+) hearts$/,m=>'+'+m[1]+' corações'],[/^Sound: On$/,()=>'Som: ligado'],[/^Sound: Off$/,()=>'Som: desligado'],
+ [/^Start \((\d+) players\)$/,m=>'Começar ('+m[1]+' jogadores)'],[/^(.+) \(you\)$/,m=>m[1]+' (você)'],[/^Cleared in (.+)$/,m=>'Limpou em '+m[1]],[/^(.+): go!$/,m=>tr(m[1])+': já!'],
+ [/^Bought (.+)$/,m=>'Comprou '+tr(m[1])],[/^Unlocked (.+)!$/,m=>tr(m[1])+' liberado!'],[/^\+(\d+) junk!$/,m=>'+'+m[1]+' de lixo!'],[/^(\d+) total wins$/,m=>m[1]+' vitórias no total'],
+ [/^Time! You: (\d+) left\. Bot: (\d+) left\.$/,m=>'Tempo! Você: '+m[1]+' restando. Bot: '+m[2]+' restando.'],
+ [/^Chest: 150 coins, 4 boosters(?: and the (.+) skin)?!$/,m=>'Baú: 150 moedas, 4 boosters'+(m[1]?' e o visual '+tr(m[1]):'')+'!'],
+ [/^\+(.+)$/,m=>'+'+tr(m[1])],
+];
+/* ---------- Español ---------- */
+const ESD={
+'Undo':'Deshacer','Hint':'Pista','Rush':'Turbo','Retry':'Reintentar','level':'nivel','daily':'reto','match':'partida','solo only':'solo en solitario','25 coins':'25 monedas','20 coins':'20 monedas',
+'Calm':'Calma','Alarm':'Alarma','Shop':'Tienda','coins & more':'monedas y más','Left:':'Quedan:','combo x5':'combo x5','Jam Attack':'Jam Attack','Bot':'Bot',
+'Adventure':'Aventura','vs Bot':'contra el Bot','Party':'Party','2 to 4 players':'2 a 4 jugadores','new!':'¡nuevo!','done ✓':'hecho ✓','Missions':'Misiones','Pass':'Pase','Piggy':'Alcancía','Style':'Estilo','Levels':'Niveles',
+'Tap the critter under the hand. It slides the way its beak points.':'Toca el bichito que está bajo la manita. Se desliza hacia donde apunta su pico.',
+'Nice! A critter can leave only if nothing blocks its path.':'¡Bien! Un bichito solo sale si nada le bloquea el camino.',
+'Clear every critter to win. A crash costs a heart.':'Saca a todos los bichitos para ganar. Cada choque cuesta un corazón.',
+'Hmm... this looks like a dead end. Undo a move or retry.':'Mmm... parece que no hay salida. Deshaz una jugada o reintenta.',
+'Tap a critter to send it sliding the way it faces. A crash costs a heart. Order matters: moody critters react and can trap you, so plan ahead or Undo.':'Toca un bichito para que se deslice hacia donde mira. Cada choque cuesta un corazón. El orden importa: los bichitos con humor reaccionan y pueden atraparte, así que planea o deshaz.',
+'Combos x2+ send junk critters to the bot. Your attacks cancel junk coming at you. A crash stuns you for a moment.':'Los combos x2 o más mandan bichitos basura al bot. Tus ataques cancelan la basura que viene hacia ti. Un choque te aturde un momento.',
+'Same puzzle for everyone today. Finish it to grow your streak, then share your result.':'El mismo puzle para todos hoy. Termínalo para aumentar tu racha y comparte el resultado.',
+'Clear fast! Combos send junk to the bot':'¡Limpia rápido! Los combos mandan basura al bot','Stunned!':'¡Aturdido!','RUSH ready!':'¡TURBO listo!','RUSH!':'¡TURBO!','Mission complete!':'¡Misión cumplida!','Not enough coins':'No tienes suficientes monedas',
+'No Grumpies here':'Aquí no hay Gruñones','No Sleepies to wake':'No hay Dormilones que despertar','Bought!':'¡Comprado!','Demo purchase, no payment':'Compra de demostración, sin cobro','Copied! Paste it anywhere':'¡Copiado! Pégalo donde quieras','Could not copy':'No se pudo copiar',
+'No more ads today':'No hay más anuncios hoy','No ad available right now':'No hay ningún anuncio disponible ahora','The store is not available right now':'La tienda no está disponible ahora','Purchase failed':'La compra falló','Starter pack unlocked!':'¡Paquete inicial desbloqueado!','Critter Pass Premium unlocked!':'¡Critter Pass Premium desbloqueado!',
+'Demo ad. In the app a short video plays here.':'Anuncio de demostración. En la app, aquí aparece un video corto.','No hints in Party':'Sin pistas en Party','Board cleared!':'¡Tablero limpio!','Crash! You are out':'¡Chocaste! Estás fuera','Jammed! You are out':'¡Atascado! Estás fuera','The match started without you':'La partida empezó sin ti','Type the 4-letter code':'Escribe el código de 4 letras',
+'Next level':'Siguiente nivel','All levels':'Todos los niveles','Main menu':'Menú principal','Starter pack':'Paquete inicial','one time only':'una sola vez','one time':'una sola vez',
+'1000 coins, 3 Calm, 3 Alarm and the Gold bar skin':'1000 monedas, 3 Calma, 3 Alarma y el aspecto Lingote de oro','1000 coins, 3 Calm, 3 Alarm, Gold bar skin':'1000 monedas, 3 Calma, 3 Alarma, aspecto Lingote de oro',
+'Keep going with 3 more hearts?':'¿Seguir con 3 corazones más?','Continue':'Continuar','Watch ad':'Ver anuncio','free Undo':'Deshacer gratis',
+'No critter can move. Undo your last move or try again.':'Ningún bichito puede moverse. Deshaz tu última jugada o inténtalo de nuevo.',
+'Resume':'Continuar','Restart level':'Reiniciar nivel','Restart daily':'Reiniciar reto','Restart match':'Reiniciar partida','Leave match':'Salir de la partida','Back to the match':'Volver a la partida','The match keeps going while this is open.':'La partida sigue mientras esto está abierto.',
+'Got it':'Entendido','Grumpy':'Gruñón','Sleepy':'Dormilón','Scaredy':'Miedoso','Buddy':'Compi',
+'Snoozing away. Tapping does nothing until a neighbor slides off and wakes it up.':'Está durmiendo la siesta. Tocarlo no sirve hasta que un vecino salga y lo despierte.',
+'Hates surprises. If he crashes, or a critter right next to him slides away, he spins around. Free him at the right moment!':'Odia las sorpresas. Si choca, o si un bichito pegado a él se va, se da la vuelta. ¡Libéralo en el momento justo!',
+'When a neighbor crashes, Scaredy freezes in fear. Tap once to thaw.':'Cuando un vecino choca, el Miedoso se congela de miedo. Toca una vez para descongelarlo.',
+'Has a pal of the same color. When the pal leaves, Buddy turns to follow the same way. Plan ahead: that can trap you!':'Tiene un amigo del mismo color. Cuando el amigo sale, el Compi gira para seguir el mismo camino. Planea: ¡eso puede atraparte!',
+'Come back every day. Day 7 is a big chest!':'Vuelve todos los días. ¡El día 7 hay un cofre grande!','Big chest':'Cofre grande','Claim':'Recoger','Done':'Hecho','Back':'Volver','Close':'Cerrar',
+'New missions every day.':'Misiones nuevas cada día.','Finish the Daily Jam':'Termina el Reto del Día',
+'Earn XP from levels, the Daily Jam, missions and matches.':'Gana XP con niveles, el Reto del Día, misiones y partidas.','Unlock Premium':'Desbloquear Premium','Free':'Gratis','Locked':'Bloqueado','Got':'Recogido','Premium':'Premium',
+'Every level you beat drops coins in here. Break it to keep them all.':'Cada nivel que superas echa monedas aquí. Rómpela para quedarte con todas.','coins inside':'monedas dentro',
+'Popular':'Popular','Best value':'Mejor precio','Free coins':'Monedas gratis','Watch a short video':'Mira un video corto','Calm Spray':'Spray Calmante','Alarm Clock':'Despertador',
+'Grumpies stay calm for your next 3 moves.':'Los Gruñones se quedan tranquilos en tus próximas 3 jugadas.','Wakes up every Sleepy on the board.':'Despierta a todos los Dormilones del tablero.',
+'Streak freeze':'Protector de racha','Saves your Daily streak if you miss one day.':'Salva tu racha si te pierdes un día.','Skins & themes':'Aspectos y temas','Skins':'Aspectos','Pickle':'Pepinillo','Carrot':'Zanahoria','Hot dog':'Hot dog','Crayon':'Crayón','Pencil':'Lápiz','Baguette':'Baguette','Churro':'Churro','Battery':'Pila','Gold bar':'Lingote de oro','Rainbow':'Arcoíris','Diamond':'Diamante','Piggy bank':'Alcancía',
+'Web demo: purchases are free and fake. The app uses Google Play.':'Demo web: las compras son gratis y de mentira. La app usa Google Play.',
+'Hats':'Sombreros','Themes':'Temas','Equipped':'En uso','Use':'Usar','Starter pack or chest':'Paquete inicial o cofre','Critter Pass':'Critter Pass',
+'No hat':'Sin sombrero','Beanie':'Gorro','Bow':'Moño','Cowboy':'Vaquero','Chef':'Chef','Crown':'Corona','Halo':'Aureola','Wizard':'Mago',
+'Classic':'Clásico','Ocean':'Océano','Mint':'Menta','Berry':'Mora','Midnight':'Medianoche','Candy':'Dulce',
+'next':'siguiente','Meadow':'Pradera','Sleepy Hollow':'Valle del Sueño','Grumpy Gulch':'Cañón Gruñón','Scaredy Woods':'Bosque del Miedo','Buddy Bay':'Bahía de los Amigos','Frosty Peaks':'Picos Helados','Stone Maze':'Laberinto de Piedra','Golden Fields':'Campos Dorados',
+'replay any level to get 3 stars':'repite cualquier nivel para conseguir 3 estrellas','new best!':'¡nuevo récord!',
+'Share result':'Compartir','Already done today. A new jam opens tomorrow.':'Ya lo hiciste hoy. Mañana se abre un reto nuevo.','a streak freeze saved you':'un protector salvó tu racha',
+'Play with 2 to 4 friends on their own phones.':'Juega con 2 a 4 amigos, cada uno en su teléfono.','Your name':'Tu nombre','Create a room':'Crear sala','Join with code':'Entrar con código','Room code':'Código de la sala',
+'Opening the room.':'Abriendo la sala.','Online play is not set up in this build yet.':'El juego en línea aún no está configurado en esta versión.','Online play cannot connect in this view.':'El juego en línea no puede conectarse aquí.','Could not connect. Check your internet and try again.':'No se pudo conectar. Revisa tu internet e inténtalo de nuevo.',
+'Share this code with your friends.':'Comparte este código con tus amigos.','Host':'Anfitrión','Ready':'Listo','Player':'Jugador','Waiting for the host to start...':'Esperando a que el anfitrión empiece...','Waiting for players...':'Esperando jugadores...','Max 4 players':'Máximo 4 jugadores','Leave room':'Salir de la sala','Leave':'Salir','Back to the room':'Volver a la sala',
+'Race':'Carrera','Junk War':'Guerra de Basura','Sudden Death':'Muerte Súbita',
+'Same board for everyone. First to clear it wins. A crash stuns you for 1.5 s.':'El mismo tablero para todos. Gana quien lo limpie primero. Un choque te aturde 1,5 s.',
+'Combos dump junk critters on the leader. Get jammed and you are out. Fewest critters after 2:30 wins.':'Los combos le echan bichitos basura al líder. Si te atascas, estás fuera. Gana quien tenga menos bichitos después de 2:30.',
+'One crash and you are out. First to clear wins, or the last one standing.':'Un choque y estás fuera. Gana quien limpie primero o el último que quede.',
+'1st':'1.º','2nd':'2.º','3rd':'3.º','4th':'4.º','Out':'Fuera','out':'fuera','done!':'¡terminó!',
+'Clean sweep! Your board is empty.':'¡Limpieza total! Tu tablero está vacío.','The bot cleared its board first.':'El bot limpió su tablero primero.','The bot got completely jammed!':'¡El bot se atascó por completo!','Your board got completely jammed.':'Tu tablero se atascó por completo.','Rematch':'Revancha',
+'Free coins ':'Monedas gratis','Royal':'Real','Juicy splash':'Salpicadura jugosa','Leaves fly off':'Hojas al vuelo','Mustard trail':'Rastro de mostaza','Colors the board':'Colorea el tablero','Draws on the board':'Dibuja en el tablero','Crumbs everywhere':'Migas por todos lados','Sugar sparkles':'Brillos de azúcar','Electric sparks':'Chispas eléctricas','Rains gold coins':'Llueven monedas de oro','Rainbow trail':'Rastro de arcoíris','Twinkling glints':'Destellos brillantes','Royal confetti':'Confeti real','VIP: free':'VIP: gratis','Top hat':'Sombrero de copa','Headphones':'Audífonos','Unicorn':'Unicornio','Galaxy':'Galaxia','Gold':'Oro',
+};
+const ESH2={'Daily gift':'Regalo <span>diario</span>','Daily missions':'Misiones <span>diarias</span>','Daily done!':'¡Reto <span>completado!</span>','Piggy bank':'Alcancía','New friend':'Nuevo <span>amigo</span>','You win!':'¡Has <span>ganado!</span>','Cleared!':'¡Completado!','Out of hearts':'Sin corazones','Jammed!':'¡Atascado!','Paused':'En pausa','Shop':'Tienda','Style':'Estilo','Levels':'Niveles','Room':'Sala','Connecting...':'Conectando...','Match over':'Fin de la partida','Draw':'Empate','Bot wins':'Gana el bot','Ad':'Anuncio'};
+const ESMPT={'Free {n} critters':'Libera {n} bichitos','Free {n} Grumpies':'Libera {n} Gruñones','Free {n} Sleepies':'Libera {n} Dormilones','Reach a x5 combo {n} times':'Haz un combo x5 {n} veces','Beat {n} Adventure levels':'Supera {n} niveles de Aventura','Beat {n} levels without crashing':'Supera {n} niveles sin chocar','Free {n} golden critters':'Libera {n} bichitos dorados','Win {n} Jam Attack match':'Gana {n} partida de Jam Attack'};
+const ESP=[
+ [/^Level (\d+)$/,m=>'Nivel '+m[1]],[/^Daily #(\d+)$/,m=>'Reto #'+m[1]],[/^Daily Jam #(\d+)$/,m=>'Reto del Día #'+m[1]],[/^Daily Jam$/,()=>'Reto del Día'],
+ [/^(\d+) coins$/,m=>m[1]+' monedas'],[/^Continue · (\d+) coins$/,m=>'Continuar · '+m[1]+' monedas'],[/^★ (\d+) coins$/,m=>'★ '+m[1]+' monedas'],[/^\+(\d+) coins$/,m=>'+'+m[1]+' monedas'],[/^\+(\d+) coins \(demo\)$/,m=>'+'+m[1]+' monedas (demo)'],[/^\+(\d+) coins from the piggy bank$/,m=>'+'+m[1]+' monedas de la alcancía'],
+ [/^piggy bank \+(\d+)$/,m=>'alcancía +'+m[1]],[/^(\d+) critters left$/,m=>m[1]==='1'?'queda 1 bichito':'quedan '+m[1]+' bichitos'],[/^(\d+) left$/,m=>'quedan '+m[1]],[/^(\d+:\d+) left$/,m=>'quedan '+m[1]],
+ [/^Incoming (\d+)$/,m=>'Llegan '+m[1]],[/^Sending: (\d+)$/,m=>'Enviando: '+m[1]],[/^tier (\d+)$/,m=>'nivel '+m[1]],[/^Tier (\d+)$/,m=>'Nivel '+m[1]],[/^tier (\d+)\/(\d+)$/,m=>'nivel '+m[1]+'/'+m[2]],[/^(.+) season$/,m=>'Temporada de '+m[1]],
+ [/^🔥 (\d+)-day streak$/,m=>'🔥 racha de '+m[1]+(m[1]==='1'?' día':' días')],[/^(\d+)-day streak$/,m=>'racha de '+m[1]+(m[1]==='1'?' día':' días')],[/^best (\d+)$/,m=>'récord '+m[1]],
+ [/^(\d+) coins \+ 50 pass XP$/,m=>m[1]+' monedas + 50 XP del pase'],[/^Free: (.+)$/,m=>'Gratis: '+tr(m[1])],[/^Premium: (.+)$/,m=>'Premium: '+tr(m[1])],
+ [/^(\d+)× (.+)$/,m=>m[1]+'× '+tr(m[2])],[/^(.+) skin \+ (\d+) coins$/,m=>'Aspecto '+tr(m[1])+' + '+m[2]+' monedas'],[/^(.+) skin$/,m=>'Aspecto '+tr(m[1])],[/^(.+) theme$/,m=>'Tema '+tr(m[1])],
+ [/^you have (\S+)$/,m=>'tienes '+m[1]],[/^(\d+) left today$/,m=>'quedan '+m[1]+' hoy'],[/^Break it$/,()=>'Romper'],[/^Fill it to (\d+) to break$/,m=>'Llénala hasta '+m[1]+' para romperla'],[/^holds up to (\d+)$/,m=>'caben hasta '+m[1]],
+ [/^Day (\d+)$/,m=>'Día '+m[1]],[/^World (\d+)$/,m=>'Mundo '+m[1]],[/^(\d+) stars$/,m=>m[1]+' estrellas'],[/^(\d+) golden critters?$/,m=>m[1]==='1'?'1 bichito dorado':m[1]+' bichitos dorados'],
+ [/^\+(\d+) hearts$/,m=>'+'+m[1]+' corazones'],[/^Sound: On$/,()=>'Sonido: activado'],[/^Sound: Off$/,()=>'Sonido: desactivado'],
+ [/^Start \((\d+) players\)$/,m=>'Empezar ('+m[1]+' jugadores)'],[/^(.+) \(you\)$/,m=>m[1]+' (tú)'],[/^Cleared in (.+)$/,m=>'Limpió en '+m[1]],[/^(.+): go!$/,m=>tr(m[1])+': ¡ya!'],
+ [/^Bought (.+)$/,m=>'Compraste '+tr(m[1])],[/^Unlocked (.+)!$/,m=>'¡'+tr(m[1])+' desbloqueado!'],[/^\+(\d+) junk!$/,m=>'¡+'+m[1]+' de basura!'],[/^(\d+) total wins$/,m=>m[1]+' victorias en total'],
+ [/^Time! You: (\d+) left\. Bot: (\d+) left\.$/,m=>'¡Tiempo! Tú: quedan '+m[1]+'. Bot: quedan '+m[2]+'.'],
+ [/^Chest: 150 coins, 4 boosters(?: and the (.+) skin)?!$/,m=>'¡Cofre: 150 monedas, 4 potenciadores'+(m[1]?' y el aspecto '+tr(m[1]):'')+'!'],
+ [/^\+(.+)$/,m=>'+'+tr(m[1])],
+];
+/* textos de L(en,pt) em espanhol, pela frase em inglês */
+const ESL={
+' · +1 in ':' · +1 en ','+100 coins every day':'+100 monedas cada día','+5 taps':'+5 toques','1 free Undo every level':'1 Deshacer gratis en cada nivel','A full refill':'Una recarga completa','A hint':'Una pista','A new Daily Jam is ready':'Hay un nuevo Reto del Día','A streak freeze':'Un protector de racha','Alarm':'Alarma','Alarm Clock':'Despertador','Auto':'Auto','Awesome!':'¡Genial!','Back':'Volver','Beat the clock':'Gánale al reloj','Become VIP · ':'Hazte VIP · ','Bonus':'Bono','Bonus: ':'Bono: ','Calm':'Calma','Calm Grumpies or wake Sleepies: 80 to 120':'Calmar Gruñones o despertar Dormilones: de 80 a 120','Calm Spray':'Spray Calmante','Cancel':'Cancelar','Challenge level':'Nivel de desafío','Challenge: ':'Desafío: ','Continue':'Continuar','Could not restore':'No se pudo restaurar','Counted taps':'Toques contados','Critter <span>VIP</span>':'Critter <span>VIP</span>','Double coins':'Monedas dobles','Erase progress':'Borrar progreso','Erase progress?':'¿Borrar progreso?','Exit game':'Salir del juego','First coin pack = DOUBLE coins':'Primer paquete de monedas = monedas DOBLES','First purchase bonus: coins doubled!':'Bono de primera compra: ¡monedas dobles!','First purchase: DOUBLE coins on any pack!':'Primera compra: ¡monedas DOBLES en cualquier paquete!','Fix a mistake on the house':'Corrige un error, invita la casa','Free every critter before time runs out. Each crash costs 5 seconds.':'Libera a todos los bichitos antes de que se acabe el tiempo. Cada choque cuesta 5 segundos.','Free the critters and keep your streak going.':'Libera a los bichitos y mantén tu racha.','From levels, the Daily Jam and missions':'De niveles, el Reto del Día y misiones','Graphics':'Gráficos','High':'Altos','Keep going with 15 more seconds?':'¿Seguir con 15 segundos más?','Keep going with 5 more taps?':'¿Seguir con 5 toques más?','Level ':'Nivel ','Levels, stars, streak, missions and pass progress go back to the start. You keep your skins, themes, coins, boosters, VIP and purchases.':'Los niveles, estrellas, racha, misiones y el progreso del pase vuelven al inicio. Conservas tus aspectos, temas, monedas, potenciadores, VIP y compras.','Lights out':'A oscuras','Low':'Bajos','Low saves battery on older phones.':'Bajos ahorra batería en teléfonos antiguos.','Monthly subscription, renews automatically. Cancel anytime in Google Play.':'Suscripción mensual, se renueva automáticamente. Cancela cuando quieras en Google Play.','Music':'Música','Need more coins':'Necesitas más monedas','Never wait to play again':'No esperes nunca más para jugar','Next life in ':'Próxima vida en ','No ads':'Sin anuncios','No subscription found':'No se encontró ninguna suscripción','Not now':'Ahora no','Off':'No','On':'Sí','One quick puzzle keeps it alive.':'Un puzle rápido la mantiene viva.','Out of lives':'Sin vidas','Out of taps!':'¡Sin toques!','Play more, wait less, earn double.':'Juega más, espera menos, gana el doble.','Play the Daily Jam meanwhile':'Mientras tanto, juega el Reto del Día','Privacy policy':'Política de privacidad','Restore purchase':'Restaurar compra','Retry':'Reintentar','Rewards without ads':'Premios sin anuncios','Royal skin':'Aspecto Real','Save your streak, unlock skins and themes':'Salva tu racha, desbloquea aspectos y temas','See all packs':'Ver todos los paquetes','Settings':'Ajustes','Skip the video, keep the prize':'Sáltate el video y quédate con el premio','Sound effects':'Efectos de sonido','The board is dark. Tap or drag to move your flashlight, then tap a lit critter to send it.':'El tablero está a oscuras. Toca o arrastra para mover tu linterna y luego toca un bichito iluminado para enviarlo.','Undo':'Deshacer','Unlimited lives':'Vidas ilimitadas','Unlimited lives, double coins and more are on.':'Vidas ilimitadas, monedas dobles y más están activos.','Unlimited lives, double coins, free Undo every level':'Vidas ilimitadas, monedas dobles, Deshacer gratis en cada nivel','VIP daily bonus: +100 coins':'Bono diario VIP: +100 monedas','VIP free Undo':'Deshacer gratis VIP','VIP restored!':'¡VIP restaurado!','VIP · ♥ unlimited':'VIP · ♥ ilimitadas','VIP-only purple and gold':'Morado y dorado solo para VIP','VIP: reward without the ad':'VIP: premio sin anuncio','VIP: unlimited lives':'VIP: vidas ilimitadas','Vibration':'Vibración','Watch ad':'Ver anuncio','Watch ad · +1 life':'Ver anuncio · +1 vida','Watch ad · +30 coins':'Ver anuncio · +30 monedas','Welcome, VIP!':'¡Bienvenido, VIP!','What coins do for you':'Para qué sirven las monedas','With your daily gift':'Con tu regalo diario','Yes, erase':'Sí, borrar','You are VIP. Thank you!':'Eres VIP. ¡Gracias!','You have a limited number of taps. Every tap counts, even on ice or a sleeping critter. Think before you tap!':'Tienes un número limitado de toques. Cada toque cuenta, incluso sobre hielo o un bichito dormido. ¡Piensa antes de tocar!','bonus':'bono','challenge bonus +':'bono de desafío +','coins':'monedas','x2 first purchase':'x2 primera compra',
+"Let's go!":'¡Vamos!',"Time's up!":'¡Se acabó el tiempo!',
+};
+for(const k in MPT){const re=new RegExp('^'+k.replace(/[.*+?^$()|[\]\\]/g,'\\$&').replace('{n}','(\\d+)')+'$');PTP0.unshift([re,m=>MPT[k].replace('{n}',m[1])])}
+for(const k in ESMPT){const re=new RegExp('^'+k.replace(/[.*+?^$()|[\]\\]/g,'\\$&').replace('{n}','(\\d+)')+'$');ESP.unshift([re,m=>ESMPT[k].replace('{n}',m[1])])}
+function tr(t){
+  if(LANG==='en'||!t)return t;
+  const PTD=LANG==='es'?ESD:PTD0,PTP=LANG==='es'?ESP:PTP0;
+  const k=t.trim();if(!k)return t;
+  if(PTD[k]!==undefined)return t.replace(k,PTD[k]);
+  for(const [re,f] of PTP){const m=k.match(re);if(m){const v=f(m);if(v!==k)return t.replace(k,v)}}
+  if(k.includes(' · '))return t.replace(k,k.split(' · ').map(x=>tr(x)).join(' · '));
+  return t;
+}
+function trNode(n){
+  if(n.nodeType===3){const p=n.parentElement;if(p&&p.closest('[data-tr],h1'))return;const v=tr(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;return}
+  if(n.nodeType!==1||n.tagName==='H1'||n.tagName==='CANVAS'||n.tagName==='SCRIPT'||n.tagName==='STYLE'||n.classList.contains('share')||n.closest('[data-tr]'))return;
+  if(n.tagName==='H2'){const k=n.textContent.trim();if(k==='SlideOut'||k==='Critter Pass'){n.dataset.tr=1;return}const h=(LANG==='es'?ESH2:H2)[k];if(h){n.dataset.tr=1;n.innerHTML=h;return}}
+  if(n.placeholder)n.placeholder=tr(n.placeholder);
+  for(const c of [...n.childNodes])trNode(c);
+}
+if(LANG!=='en'){
+  document.documentElement.lang=LANG==='pt'?'pt-BR':'es';trNode(document.body);
+  new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')trNode(m.target);else m.addedNodes.forEach(trNode)}}).observe(document.body,{childList:true,subtree:true,characterData:true});
+}
+function setLang(l){save.lang=l;persist();location.reload()}
+
+let DB=null,mode='menu',P=null,B=null,VS=null,cell=40,cell2=12,hearts=3,earned=0,golds=0,curLvl=1;
+let lastClear=0,combo=0,rushReady=false,stun=0,paused=false,pauseAt=0,AC=null,X=ctx;
+
+/* ---------- board engine ---------- */
+function rngFor(seed){let a=seed>>>0;return()=>{a+=0x6D2B79F5;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+const grid=(r,c,v)=>[...Array(r)].map(()=>Array(c).fill(v));
+const inb=(b,r,c)=>r>=0&&c>=0&&r<b.rows&&c<b.cols;
+function cellsOf(a){const [dr,dc]=D[a.d],out=[];for(let k=0;k<a.len;k++)out.push([a.r-dr*k,a.c-dc*k]);return out}
+function near(a,o){for(const [r1,c1] of cellsOf(a))for(const [r2,c2] of cellsOf(o))if(Math.max(Math.abs(r1-r2),Math.abs(c1-c2))<=1)return true;return false}
+const hd=(a,o)=>Math.hypot(a.r-o.r,a.c-o.c);
+function mk(id,r,c,d,len,color){return{id,r,c,d,len,color,ice:false,gold:false,kind:'normal',asleep:false,leader:-1,state:'idle',off:0,gone:false,hint:0,ph:Math.random()*6,nb:1+Math.random()*5,blink:0,ouch:0,surp:0,look:null,mad:0,flip:false}}
+
+function canPlace(b,r,c,d,len){
+  const [dr,dc]=D[d];
+  for(let k=0;k<len;k++){const rr=r-dr*k,cc=c-dc*k;if(!inb(b,rr,cc)||b.wall[rr][cc]||b.occ[rr][cc]>=0)return false}
+  for(let k=1;;k++){const rr=r+dr*k,cc=c+dc*k;if(!inb(b,rr,cc))break;if(b.wall[rr][cc]||b.occ[rr][cc]>=0)return false}
+  return true;
+}
+// how many existing critters would this new one block (their path runs through it)
+function blockScore(b,r,c,d,len){
+  const [dr,dc]=D[d],set=new Set();for(let k=0;k<len;k++)set.add((r-dr*k)*64+(c-dc*k));
+  let s=0;
+  for(const a of b.arrows){const [ar,ac]=D[a.d];for(let k=1;;k++){const rr=a.r+ar*k,cc=a.c+ac*k;if(!inb(b,rr,cc)||b.wall[rr][cc])break;if(set.has(rr*64+cc)){s+=1;break}}}
+  return s;
+}
+function place(b,r,c,d,len,color){
+  if(!canPlace(b,r,c,d,len))return null;
+  const a=mk(b.arrows.length,r,c,d,len,color);
+  for(const [rr,cc] of cellsOf(a))b.occ[rr][cc]=a.id;
+  b.arrows.push(a);return a;
+}
+
+function genBoard(seed,cols,rows,o){
+  const R=rngFor(seed);
+  const b={rows,cols,wall:grid(rows,cols,false),occ:grid(rows,cols,-1),arrows:[],parts:[],floats:[],shake:0,over:false};
+  for(let i=0;i<(o.walls||0);i++)b.wall[fl(R()*rows)][fl(R()*cols)]=true;
+  let free=0;for(const w of b.wall)for(const x of w)if(!x)free++;
+  const target=fl(free*o.fill);let filled=0;
+  const tries=o.hard||1;let fails=0;
+  while(filled<target&&fails<80){
+    let best=null,bs=-1;
+    for(let t=0;t<30*tries;t++){
+      const r=fl(R()*rows),c=fl(R()*cols),d=fl(R()*4),len=1+fl(R()*o.maxLen);
+      if(!canPlace(b,r,c,d,len))continue;
+      const sc=(tries>1?blockScore(b,r,c,d,len):0)+R()*.9+len*.15;
+      if(sc>bs){bs=sc;best=[r,c,d,len]}
+      if(tries===1)break;
+    }
+    if(!best){fails++;continue}
+    place(b,...best,COLORS[fl(R()*COLORS.length)]);filled+=best[3];
+  }
+  if((o.hard||1)>=4)tighten(b,R,o.hard>=8?3:2);
+  for(const a of b.arrows){a.ice=R()<(o.ice||0);a.gold=R()<(o.gold||0);if(a.gold){a.color='#ffc400';a.ice=false}}
+  assignKinds(b,R,o.kinds||{});
+  return b;
+}
+
+function assignKinds(b,R,k){
+  const A=b.arrows;
+  A.forEach((a,i)=>{
+    if(a.gold)return;
+    const x=R();let t=0;
+    for(const kind of['sleepy','grumpy','scared']){
+      t+=k[kind]||0;
+      if(x<t){
+        if(kind==='sleepy'){if(A.some((o,j)=>j>i&&near(a,o))){a.kind='sleepy';a.asleep=true;a.ice=false}}
+        else a.kind=kind;
+        break;
+      }
+    }
+  });
+  for(let n=0;n<(k.buddy||0);n++){
+    const f=A.filter(a=>a.kind==='normal'&&!a.gold&&a.len===1);if(!f.length)break;
+    const F=f[fl(R()*f.length)],L=A.filter(a=>a!==F&&a.kind==='normal'&&!a.gold&&a.leader<0&&!A.some(x=>x.leader===a.id));
+    if(!L.length)break;
+    const Ld=L[fl(R()*L.length)];F.kind='buddy';F.leader=Ld.id;F.color=Ld.color;F.ice=false;
+  }
+  let guard=0;
+  while(!solveCheck(b,R,40)&&guard++<40){
+    const k=A.filter(a=>a.kind==='grumpy'||a.kind==='buddy'||a.asleep);if(!k.length)break;
+    const a=k[fl(R()*k.length)];a.kind='normal';a.asleep=false;a.leader=-1;
+  }
+}
+
+// turn free critters so they're blocked, while the level stays solvable
+function tighten(b,R,passes){
+  for(let p=0;p<passes;p++){
+    const fr=b.arrows.filter(a=>blockDist(b,a)===null).sort(()=>R()-.5);
+    for(const a of fr){
+      if(blockDist(b,a)!==null)continue;
+      const old=[a.r,a.c,a.d],opts=a.len===1?[0,1,2,3].sort(()=>R()-.5):[(a.d+2)%4];
+      for(const nd of opts){
+        if(nd===old[2])continue;
+        if(a.len>1){const [dr,dc]=D[a.d];a.r=old[0]-dr*(a.len-1);a.c=old[1]-dc*(a.len-1)}
+        a.d=nd;
+        if(blockDist(b,a)!==null&&solvable(b))break;
+        [a.r,a.c,a.d]=old;
+      }
+    }
+  }
+}
+// random playouts that model mood triggers (order matters)
+function solveCheck(b,R,tries){for(let t=0;t<tries;t++)if(playout(b,R))return true;return false}
+function playout(b,R,rec){
+  const occ=b.occ.map(r=>r.slice());
+  let rem=b.arrows.filter(a=>!a.gone&&a.state!=='out').map(a=>({id:a.id,r:a.r,c:a.c,d:a.d,len:a.len,asleep:a.asleep,kind:a.kind,leader:a.leader}));
+  let calm=b.calm||0;
+  while(rem.length){
+    const mv=rem.filter(a=>!a.asleep&&rayClear(b,a,occ));if(!mv.length)return false;
+    const a=mv[fl(R()*mv.length)];if(rec)rec.push(a.id);
+    for(const [r,c] of cellsOf(a))occ[r][c]=-1;
+    rem=rem.filter(x=>x!==a);
+    for(const o of rem){
+      if(o.asleep&&near(a,o))o.asleep=false;
+      if(o.kind==='grumpy'&&calm<=0&&near(a,o)){const [dr,dc]=D[o.d];o.r-=dr*(o.len-1);o.c-=dc*(o.len-1);o.d=(o.d+2)%4}
+      if(o.kind==='buddy'&&o.leader===a.id)o.d=a.d;
+    }
+    calm--;
+  }
+  return true;
+}
+// find a winning order from the current state (random playouts); null = looks unwinnable
+function planSolve(b,tries){for(let t=0;t<tries;t++){const seq=[];if(playout(b,Math.random,seq))return seq}return null}
+function rayClear(b,a,occ){const [dr,dc]=D[a.d];for(let k=1;;k++){const r=a.r+dr*k,c=a.c+dc*k;if(!inb(b,r,c))return true;if(b.wall[r][c]||(occ[r][c]>=0&&occ[r][c]!==a.id))return false}}
+function solvable(b){
+  const occ=b.occ.map(r=>r.slice());
+  let rem=b.arrows.filter(a=>!a.gone&&a.state!=='out');
+  const awake={};rem.forEach(a=>awake[a.id]=!a.asleep);
+  let prog=true;
+  while(rem.length&&prog){prog=false;
+    for(const a of rem){
+      if(!awake[a.id]||!rayClear(b,a,occ))continue;
+      for(const [r,c] of cellsOf(a))occ[r][c]=-1;
+      rem=rem.filter(x=>x!==a);rem.forEach(o=>{if(near(a,o))awake[o.id]=true});prog=true;break;
+    }
+  }
+  return rem.length===0;
+}
+function blockDist(b,a){const [dr,dc]=D[a.d];for(let k=1;;k++){const r=a.r+dr*k,c=a.c+dc*k;if(!inb(b,r,c))return null;if(b.wall[r][c]||(b.occ[r][c]>=0&&b.occ[r][c]!==a.id))return k-1}}
+function edgeSteps(b,a){return[a.r+1,b.cols-a.c,b.rows-a.r,a.c+1][a.d]}
+const alive=b=>b.arrows.filter(a=>!a.gone&&a.state!=='out').length;
+const freeArrows=b=>b.arrows.filter(a=>!a.gone&&a.state==='idle'&&!a.asleep&&blockDist(b,a)===null);
+
+function floatAt(b,a,txt,col){b.floats.push({x:a.c+.5,y:a.r+.5,txt,life:1,col:col||'#fff3d6'})}
+function drawPart(p,cs){
+  const x=p.x*cs,y=p.y*cs,z=cs*(p.sz||.08);X.fillStyle=p.color;
+  if(p.shape==='star'){X.save();X.translate(x,y);X.rotate(p.rot||0);X.beginPath();for(let k=0;k<8;k++){const r=k%2?z*.4:z*1.5,a=k*Math.PI/4;X.lineTo(Math.cos(a)*r,Math.sin(a)*r)}X.closePath();X.fill();X.restore()}
+  else if(p.shape==='spark'){X.strokeStyle=p.color;X.lineWidth=Math.max(1.5,z*.5);X.beginPath();X.moveTo(x,y);X.lineTo(x-p.vx*cs*.03,y-p.vy*cs*.03);X.stroke()}
+  else if(p.shape==='coin'){X.beginPath();X.ellipse(x,y,z*1.3*Math.abs(Math.cos(p.rot||0))+1,z*1.3,0,0,7);X.fill();X.strokeStyle='#b88400';X.lineWidth=1.5;X.stroke()}
+  else if(p.shape==='leaf'){X.save();X.translate(x,y);X.rotate(p.rot||0);X.beginPath();X.ellipse(0,0,z*1.4,z*.6,0,0,7);X.fill();X.restore()}
+  else if(p.shape==='confetti'){X.save();X.translate(x,y);X.rotate(p.rot||0);X.fillRect(-z,-z*.45,z*2,z*.9);X.restore()}
+  else{X.beginPath();X.arc(x,y,z,0,7);X.fill()}
+}
+function burst(b,x,y,color,n){if(gfxLow())n=Math.ceil(n/3);for(let i=0;i<n;i++){const an=Math.random()*Math.PI*2,s=1+Math.random()*4;b.parts.push({x,y,vx:Math.cos(an)*s,vy:Math.sin(an)*s,life:.5+Math.random()*.4,color})}}
+
+/* act: shared by player and bot */
+function act(b,a){
+  if(a.state!=='idle')return 'busy';
+  if(a.asleep){a.surp=.3;floatAt(b,a,'Zz','#cfc6ff');beep(200,.08,'sine');return 'sleep'}
+  if(a.ice){a.ice=false;burst(b,a.c+.5,a.r+.5,'#cdeeff',14);beep(900,.08,'sine');return 'ice'}
+  const d=blockDist(b,a);
+  if(d===null){launch(b,a);return 'out'}
+  bump(b,a,d);return 'bump';
+}
+function launch(b,a){
+  for(const [r,c] of cellsOf(a))if(b.occ[r][c]===a.id)b.occ[r][c]=-1;
+  a.state='out';a.v=7;a.max=edgeSteps(b,a)+a.len;a.edge=edgeSteps(b,a)-.5;a.burst=false;a.hint=0;a.ice=false;a.asleep=false;
+  a.lx=a.c+.5;a.ly=a.r+.5;skinFx(b,a,'launch');
+  for(const o of b.arrows){
+    if(o===a||o.gone||o.state==='out')continue;
+    if(o.asleep&&near(a,o)){o.asleep=false;o.surp=.6;floatAt(b,o,'!','#ffe66b')}
+    if(o.kind==='buddy'&&o.leader===a.id&&o.d!==a.d){const od=o.d;o.d=a.d;if(b.safe&&!solvable(b)){o.d=od;floatAt(b,o,'...')}else floatAt(b,o,'♥','#ff8fb5')}
+    if(o.kind==='grumpy'&&o.state==='idle'&&near(a,o)&&!(b.calm>0))tryFlip(b,o);
+    if(o.state==='idle'&&hd(a,o)<=3.5)o.look={x:a.c+.5,y:a.r+.5,t:.8};
+  }
+}
+function bump(b,a,dist){
+  a.state='bump';a.t=0;a.bt=dist+.3;a.ouch=1.1;b.shake=reduce?0:9;skinFx(b,a,'bump');
+  if(a.kind==='grumpy')a.flip=true;
+  for(const o of b.arrows){
+    if(o===a||o.gone||o.state==='out')continue;
+    if(hd(a,o)<=3){o.surp=.7;o.look={x:a.c+.5,y:a.r+.5,t:.9}}
+    if(o.kind==='scared'&&!o.ice&&(near(a,o)||hd(a,o)<=2)){o.ice=true;floatAt(b,o,'!!','#9be3ff')}
+  }
+}
+function tryFlip(b,a){
+  const [dr,dc]=D[a.d],old=[a.r,a.c,a.d];
+  a.r=a.r-dr*(a.len-1);a.c=a.c-dc*(a.len-1);a.d=(a.d+2)%4;
+  if(!b.safe||solvable(b)){floatAt(b,a,'Hmph!','#ff9a8a');a.mad=1.8;a.surp=.5}
+  else{[a.r,a.c,a.d]=old;floatAt(b,a,'Grr','#ff9a8a');a.mad=1}
+}
+
+function updateBoard(b,dt){
+  for(const a of b.arrows){
+    if(a.gone)continue;
+    if(a.hint>0)a.hint-=dt;
+    a.nb-=dt;if(a.nb<=0){a.blink=.14;a.nb=2+Math.random()*4}
+    if(a.blink>0)a.blink-=dt;if(a.ouch>0)a.ouch-=dt;if(a.surp>0)a.surp-=dt;if(a.mad>0)a.mad-=dt;if(a.look)a.look.t-=dt;
+    if(a.state==='out'){a.v+=45*dt;a.off+=a.v*dt;
+      skinFx(b,a,'move');
+      if(!a.burst&&a.off>=a.edge){a.burst=true;const [dr,dc]=D[a.d];const ex=a.c+.5+dc*a.edge,ey=a.r+.5+dr*a.edge;if(!skinFx(b,a,'exit',ex,ey))burst(b,ex,ey,a.color,10)}
+      if(a.off>=a.max){a.gone=true;a.state='done'}}
+    else if(a.state==='bump'){a.t+=dt;const T=.32;a.off=a.bt*Math.sin(Math.PI*Math.min(a.t/T,1));
+      if(a.t>=T){a.state='idle';a.off=0;if(a.flip){a.flip=false;if(!(b.calm>0))tryFlip(b,a);else floatAt(b,a,'ahh','#9be3ff')}}}
+  }
+  for(const p of b.parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=(p.g===undefined?8:p.g)*dt;p.life-=dt;if(p.spin)p.rot=(p.rot||0)+p.spin*dt}
+  b.parts=b.parts.filter(p=>p.life>0);
+  if(b.trails){for(const t of b.trails)t.life-=dt;b.trails=b.trails.filter(t=>t.life>0)}
+  if(b===P)skinIdle(b,dt);
+  for(const f of b.floats){f.y-=1*dt;f.life-=dt}b.floats=b.floats.filter(f=>f.life>0);
+  b.shake=Math.max(b.shake-40*dt,0);
+}
+
+/* ---------- drawing ---------- */
+function shadeCol(h,f){const n=parseInt(h.slice(1),16);const ch=v=>Math.min(Math.round(v*f),255);return`rgb(${ch(n>>16)},${ch(n>>8&255)},${ch(n&255)})`}
+function seg(col,w,x1,y1,x2,y2){if(Math.abs(x1-x2)+Math.abs(y1-y2)<.5){X.fillStyle=col;X.beginPath();X.arc(x2,y2,w/2,0,7);X.fill();return}X.strokeStyle=col;X.lineWidth=w;X.lineCap='round';X.beginPath();X.moveTo(x1,y1);X.lineTo(x2,y2);X.stroke()}
+function heart(x,y,s,col){X.fillStyle=col;X.beginPath();X.moveTo(x,y+s*.9);X.bezierCurveTo(x-s*1.4,y-s*.1,x-s*.6,y-s*1.1,x,y-s*.35);X.bezierCurveTo(x+s*.6,y-s*1.1,x+s*1.4,y-s*.1,x,y+s*.9);X.fill()}
+
+function drawHat(h,x,y,s,tilt){
+  X.save();X.translate(x,y);X.rotate(tilt||0);x=0;y=0;X.lineJoin='round';X.lineCap='round';const ink='rgba(29,27,47,.35)';X.strokeStyle=ink;X.lineWidth=Math.max(1,s*.12);
+  const poly=(pts,f)=>{X.fillStyle=f;X.beginPath();pts.forEach(([px,py],i)=>i?X.lineTo(px,py):X.moveTo(px,py));X.closePath();X.fill();X.stroke()};
+  const circ=(cx,cy,r,f)=>{X.fillStyle=f;X.beginPath();X.arc(cx,cy,r,0,7);X.fill()};
+  if(h==='party'){poly([[x-s,y],[x+s,y],[x,y-2.3*s]],'#ff3d7f');X.strokeStyle='#ffe66b';X.lineWidth=s*.25;X.beginPath();X.moveTo(x-s*.55,y-s*.8);X.lineTo(x+s*.55,y-s*.8);X.stroke();circ(x,y-2.3*s,s*.35,'#ffe66b')}
+  else if(h==='crown'){poly([[x-s*1.1,y],[x-s*1.1,y-1.3*s],[x-s*.55,y-.7*s],[x,y-1.6*s],[x+s*.55,y-.7*s],[x+s*1.1,y-1.3*s],[x+s*1.1,y]],'#ffc400');circ(x,y-.45*s,s*.2,'#ff3d7f')}
+  else if(h==='beanie'){X.fillStyle='#35c3ff';X.beginPath();X.arc(x,y,s*1.05,Math.PI,0);X.fill();X.fillStyle='#1e8fc4';X.fillRect(x-s*1.15,y-s*.3,s*2.3,s*.45);circ(x,y-s*1.15,s*.32,'#fff')}
+  else if(h==='bow'){X.strokeStyle='#fff3d6';poly([[x,y-.5*s],[x-1.2*s,y-1.2*s],[x-1.2*s,y+.1*s]],'#ffcc00');poly([[x,y-.5*s],[x+1.2*s,y-1.2*s],[x+1.2*s,y+.1*s]],'#ffcc00');circ(x,y-.5*s,s*.35,'#e0a000')}
+  else if(h==='cowboy'){X.fillStyle='#8a5a2b';X.beginPath();X.ellipse(x,y-s*.1,s*1.5,s*.35,0,0,7);X.fill();X.beginPath();X.roundRect?X.roundRect(x-s*.75,y-s*1.25,s*1.5,s*1.15,s*.35):X.rect(x-s*.75,y-s*1.25,s*1.5,s*1.15);X.fill();X.fillStyle='#5c3a17';X.fillRect(x-s*.75,y-s*.45,s*1.5,s*.22)}
+  else if(h==='chef'){X.fillStyle='#fff';X.fillRect(x-s*.8,y-s*.7,s*1.6,s*.7);circ(x-s*.55,y-s*1.05,s*.55,'#fff');circ(x+s*.55,y-s*1.05,s*.55,'#fff');circ(x,y-s*1.35,s*.6,'#fff');X.strokeRect(x-s*.8,y-s*.7,s*1.6,s*.7)}
+  else if(h==='halo'){X.strokeStyle='#ffd84d';X.lineWidth=s*.3;X.beginPath();X.ellipse(x,y-s*1.1,s*1.1,s*.35,0,0,7);X.stroke()}
+  else if(h==='tophat'){X.fillStyle='#3a3550';X.strokeStyle='#fff3d6';X.lineWidth=s*.12;X.beginPath();X.rect(x-s*.8,y-s*1.9,s*1.6,s*1.65);X.fill();X.stroke();X.beginPath();X.rect(x-s*1.3,y-s*.3,s*2.6,s*.35);X.fill();X.stroke();X.fillStyle='#ff3d7f';X.fillRect(x-s*.74,y-s*.75,s*1.48,s*.3)}
+  else if(h==='headphones'){X.strokeStyle='#f0eef8';X.lineWidth=s*.34;X.beginPath();X.arc(0,s*.95,s*1.3,Math.PI*1.08,Math.PI*1.92);X.stroke();
+    for(const sx of[-1,1]){X.fillStyle='#35c3ff';X.strokeStyle='#f0eef8';X.lineWidth=s*.12;X.beginPath();X.roundRect?X.roundRect(sx*1.25*s-s*.4,s*.2,s*.8,s*1.1,s*.32):X.rect(sx*1.25*s-s*.4,s*.2,s*.8,s*1.1);X.fill();X.stroke();X.fillStyle='#1d6f99';X.beginPath();X.arc(sx*1.25*s,s*.75,s*.2,0,7);X.fill()}}
+  else if(h==='unicorn'){poly([[x-s*.45,y],[x+s*.45,y],[x,y-2.4*s]],'#fff3a0');X.strokeStyle='#ffb000';X.lineWidth=s*.14;for(let i=1;i<4;i++){const yy=y-i*.55*s,w=s*.45*(1-i*.24);X.beginPath();X.moveTo(x-w,yy+s*.12);X.lineTo(x+w,yy-s*.12);X.stroke()}circ(x-s*.9,y,s*.35,'#ff8fd1');circ(x+s*.9,y,s*.35,'#b98cff')}
+  else if(h==='wizard'){poly([[x-s*1.2,y],[x+s*1.2,y],[x+s*.2,y-2.8*s]],'#7b4bd6');X.fillStyle='#ffe66b';X.font=`${Math.round(s*1)}px sans-serif`;X.textAlign='center';X.fillText('★',x,y-s*.6)}
+  X.restore();
+}
+function drawHatTop(h,x,y,s,ang){
+  X.save();
+  // soft shadow on the body
+  X.fillStyle='rgba(0,0,0,.22)';X.beginPath();X.ellipse(x,y+s*.35,s*1.05,s*.85,0,0,7);X.fill();
+  X.translate(x,y);X.rotate(ang);X.lineJoin='round';X.lineCap='round';
+  const C=(cx,cy,r,f,st,w)=>{X.beginPath();X.arc(cx,cy,r,0,7);if(f){X.fillStyle=f;X.fill()}if(st){X.strokeStyle=st;X.lineWidth=w||s*.14;X.stroke()}};
+  const E=(rx,ry,f,st,w)=>{X.beginPath();X.ellipse(0,0,rx,ry,0,0,7);if(f){X.fillStyle=f;X.fill()}if(st){X.strokeStyle=st;X.lineWidth=w||s*.14;X.stroke()}};
+  const edge='rgba(29,27,47,.45)';
+  if(h==='party'){C(0,0,s*.9,'#ff3d7f',edge);C(0,0,s*.55,null,'#ffe66b',s*.22);C(0,0,s*.28,'#ffe66b')}
+  else if(h==='beanie'){C(0,0,s*.95,'#35c3ff',edge);C(0,0,s*.95,null,'#1e8fc4',s*.25);for(let k=0;k<6;k++){X.strokeStyle='rgba(255,255,255,.35)';X.lineWidth=s*.08;X.beginPath();X.moveTo(0,0);X.lineTo(Math.cos(k*1.047)*s*.8,Math.sin(k*1.047)*s*.8);X.stroke()}C(0,0,s*.3,'#fff')}
+  else if(h==='bow'){X.fillStyle='#ffcc00';X.strokeStyle=edge;X.lineWidth=s*.12;for(const sy of[-1,1]){X.beginPath();X.moveTo(0,0);X.lineTo(-s*.55,sy*s*1.2);X.lineTo(s*.55,sy*s*1.2);X.closePath();X.fill();X.stroke()}C(0,0,s*.32,'#e0a000')}
+  else if(h==='cowboy'){E(s*1.15,s*1.45,'#a06a35',edge);E(s*.6,s*.75,'#7a4a1f');X.strokeStyle='#5c3a17';X.lineWidth=s*.12;X.beginPath();X.moveTo(-s*.45,0);X.lineTo(s*.45,0);X.stroke()}
+  else if(h==='chef'){for(let k=0;k<5;k++)C(Math.cos(k*1.257)*s*.55,Math.sin(k*1.257)*s*.55,s*.48,'#fff',edge,s*.08);C(0,0,s*.45,'#fff')}
+  else if(h==='crown'){X.fillStyle='#ffc400';X.strokeStyle='#c48a00';X.lineWidth=s*.1;for(let k=0;k<6;k++){const a=k*1.047;X.beginPath();X.moveTo(Math.cos(a-.35)*s*.7,Math.sin(a-.35)*s*.7);X.lineTo(Math.cos(a)*s*1.2,Math.sin(a)*s*1.2);X.lineTo(Math.cos(a+.35)*s*.7,Math.sin(a+.35)*s*.7);X.closePath();X.fill();X.stroke()}C(0,0,s*.72,null,'#ffc400',s*.3);for(let k=0;k<3;k++)C(Math.cos(k*2.09+.5)*s*.72,Math.sin(k*2.09+.5)*s*.72,s*.13,'#ff3d7f')}
+  else if(h==='tophat'){C(0,0,s*1.15,'#3a3550','#fff3d6',s*.1);C(0,0,s*.72,'#2a2638');C(0,0,s*.72,null,'#ff3d7f',s*.18);C(-s*.2,-s*.2,s*.18,'rgba(255,255,255,.25)')}
+  else if(h==='headphones'){X.strokeStyle='#f0eef8';X.lineWidth=s*.34;X.beginPath();X.moveTo(0,-s*1.3);X.quadraticCurveTo(-s*.55,0,0,s*1.3);X.stroke();for(const sy of[-1,1]){X.fillStyle='#35c3ff';X.strokeStyle='#f0eef8';X.lineWidth=s*.12;X.beginPath();X.ellipse(0,sy*s*1.45,s*.5,s*.32,0,0,7);X.fill();X.stroke()}}
+  else if(h==='halo'){X.translate(0,-s*.25);C(0,0,s*1.05,null,'rgba(255,230,107,.35)',s*.45);C(0,0,s*1.05,null,'#ffd84d',s*.22)}
+  else if(h==='wizard'){C(0,0,s*1.2,'#7b4bd6',edge);C(0,0,s*.65,'#5b32b0');X.fillStyle='#ffe66b';X.beginPath();for(let k=0;k<10;k++){const r=k%2?s*.2:s*.45,a=k*.628-1.57;X.lineTo(Math.cos(a)*r,Math.sin(a)*r)}X.closePath();X.fill()}
+  else if(h==='unicorn'){C(-s*.35,-s*.55,s*.32,'#ff8fd1');C(-s*.35,s*.55,s*.32,'#b98cff');C(-s*.75,0,s*.3,'#8fd6ff');X.fillStyle='#fff3a0';X.strokeStyle='#ffb000';X.lineWidth=s*.1;X.beginPath();X.moveTo(-s*.1,-s*.32);X.lineTo(s*1.7,0);X.lineTo(-s*.1,s*.32);X.closePath();X.fill();X.stroke();for(let k=1;k<4;k++){const xx=k*s*.4;X.beginPath();X.moveTo(xx,-s*.3*(1-xx/(s*1.8)));X.lineTo(xx+s*.15,s*.3*(1-xx/(s*1.8)));X.stroke()}}
+  X.restore();
+}
+const SKINS={royal:{beak:'#ffc400'},none:{},pickle:{beak:'#4b8530'},carrot:{beak:'#e86f00'},hotdog:{beak:'#a83f22'},crayon:{},pencil:{beak:'#e8b878',tip:'#333'},baguette:{beak:'#b97a35'},churro:{beak:'#a86a2c'},battery:{beak:'#c0c4cc'},gold:{beak:'#b88400'},rainbow:{beak:'#b98cff'},diamond:{beak:'#5cc4e6'}};
+function drawSkin(k,a,tx,ty,L,r,ang,time){
+  X.save();X.translate(tx,ty);X.rotate(ang);
+  const cap=(x0,x1,rr)=>{X.beginPath();X.moveTo(x0,-rr);X.lineTo(x1,-rr);X.arc(x1,0,rr,-Math.PI/2,Math.PI/2);X.lineTo(x0,rr);X.arc(x0,0,rr,Math.PI/2,Math.PI*1.5);X.closePath()};
+  const fill=c=>{X.fillStyle=c;X.fill()},line=(x0,y0,x1,y1,c,w)=>{X.strokeStyle=c;X.lineWidth=w;X.beginPath();X.moveTo(x0,y0);X.lineTo(x1,y1);X.stroke()};
+  const W=L+2*r,x0=-r;X.lineCap='round';
+  cap(0,L,r);
+  if(k==='pickle'){fill('#5f9e3c');X.save();X.clip();line(x0,-r*.45,L+r,-r*.45,'#4b8530',r*.22);line(x0,r*.4,L+r,r*.4,'#4b8530',r*.22);const n=Math.max(3,Math.round(W/(r*.8)));for(let i=0;i<n;i++){X.fillStyle='#8cc95e';X.beginPath();X.arc(x0+r*.5+i*(W-r)/n,(i%2?.55:-.15)*r,r*.13,0,7);X.fill()}X.restore()}
+  else if(k==='carrot'){fill('#ff8a1e');X.save();X.clip();for(let x=x0+r*.6;x<L+r*.6;x+=r*.75)line(x,-r*.9,x+r*.1,-r*.35,'#d96a00',r*.12);X.restore();X.fillStyle='#3ddc97';for(const y of[-.45,0,.45]){X.beginPath();X.moveTo(x0+r*.15,y*r*.6);X.lineTo(x0-r*.9,y*r*1.6-r*.15);X.lineTo(x0-r*.75,y*r*1.6+r*.25);X.closePath();X.fill()}}
+  else if(k==='hotdog'){fill('#e9b66d');cap(-r*.25,L+r*.1,r*.6);fill('#c9502f');X.strokeStyle='#ffd400';X.lineWidth=r*.17;X.beginPath();for(let x=-r*.55,i=0;x<L+r*.05;x+=r*.32,i++)i?X.lineTo(x,(i%2?-.22:.22)*r):X.moveTo(x,0);X.stroke()}
+  else if(k==='crayon'){fill(a.color);X.save();X.clip();X.fillStyle=shadeCol(a.color,.86);X.fillRect(x0+r*.55,-r,Math.max(W-r*1.7,r*.6),2*r);X.strokeStyle='rgba(255,255,255,.55)';X.lineWidth=r*.1;X.beginPath();for(let x=x0+r*.7,i=0;x<x0+r*.55+Math.max(W-r*1.7,r*.6);x+=r*.3,i++)i?X.lineTo(x,(i%2?-.15:.15)*r):X.moveTo(x,0);X.stroke();line(x0+r*.55,-r*.55,x0+r*.55+Math.max(W-r*1.7,r*.6),-r*.55,'rgba(0,0,0,.35)',r*.08);line(x0+r*.55,r*.55,x0+r*.55+Math.max(W-r*1.7,r*.6),r*.55,'rgba(0,0,0,.35)',r*.08);X.restore()}
+  else if(k==='pencil'){fill('#ffcc33');X.save();X.clip();line(x0,-r*.33,L+r,-r*.33,'#e0a800',r*.14);line(x0,r*.33,L+r,r*.33,'#e0a800',r*.14);X.fillStyle='#ff8fb5';X.fillRect(x0,-r,r*.6,2*r);X.fillStyle='#c0c4cc';X.fillRect(x0+r*.6,-r,r*.4,2*r);line(x0+r*.73,-r,x0+r*.73,r,'#8e939c',r*.06);line(x0+r*.87,-r,x0+r*.87,r,'#8e939c',r*.06);X.restore()}
+  else if(k==='baguette'){fill('#d9984a');X.save();X.clip();X.fillStyle='#f3d29a';for(let x=x0+r*.7;x<L+r*.4;x+=r*1.05){X.save();X.translate(x,0);X.rotate(-.6);X.beginPath();X.ellipse(0,0,r*.55,r*.16,0,0,7);X.fill();X.restore()}X.restore();X.strokeStyle='#a86a2c';X.lineWidth=r*.1;cap(0,L,r);X.stroke()}
+  else if(k==='churro'){fill('#c98a3d');X.save();X.clip();for(const y of[-.6,-.2,.2,.6])line(x0,y*r,L+r,y*r,'#a86a2c',r*.11);X.fillStyle='#fff';for(let i=0;i<Math.max(4,W/(r*.35));i++){X.beginPath();X.arc(x0+((i*37)%100)/100*W,(((i*53)%100)/100-.5)*1.6*r,r*.05,0,7);X.fill()}X.restore()}
+  else if(k==='battery'){fill('#2d2d34');X.save();X.clip();X.fillStyle='#d98a2b';X.fillRect(x0,-r,W*.38,2*r);X.restore();X.fillStyle='#fff';const px=L*.5;if(L>0){X.fillRect(px-r*.25,-r*.07,r*.5,r*.14);X.fillRect(px-r*.07,-r*.25,r*.14,r*.5)}line(x0+r*.3,-r*.62,x0+r*.3,r*.62,'rgba(255,255,255,.2)',r*.1)}
+  else if(k==='royal'){fill('#5b2a86');X.save();X.clip();for(let x=x0;x<L+r*1.5;x+=r*.7)line(x,-r,x+r*.7,r,'rgba(255,196,0,.55)',r*.14);X.restore();X.strokeStyle='#ffc400';X.lineWidth=r*.12;cap(0,L,r);X.stroke()}
+  else if(k==='gold'){const g=X.createLinearGradient(0,-r,0,r);g.addColorStop(0,'#fff1a8');g.addColorStop(.5,'#ffc400');g.addColorStop(1,'#a87400');X.fillStyle=g;X.fill();X.save();X.clip();const sh=((time*.6)%1)*(W+2*r)+x0-r;line(sh,-r,sh+r*.6,r,'rgba(255,255,255,.55)',r*.25);X.restore()}
+  else if(k==='rainbow'){X.save();X.clip();const cols=['#ff5e4d','#ff9a1f','#ffd84d','#3ddc97','#35c3ff','#b98cff'];cols.forEach((c,i)=>{X.fillStyle=c;X.fillRect(x0-r,-r+i*(2*r/6),W+2*r,2*r/6+1)});X.restore()}
+  else if(k==='diamond'){fill('#9fe8ff');X.save();X.clip();X.strokeStyle='#e8fbff';X.lineWidth=r*.1;X.beginPath();for(let x=x0,i=0;x<L+r*1.2;x+=r*.6,i++)i?X.lineTo(x,(i%2?-1:1)*r):X.moveTo(x,r);X.stroke();line(x0,0,L+r,0,'#5cc4e6',r*.08);X.restore()}
+  else fill(a.color);
+  X.restore();
+}
+/* ---------- skin effects: each skin has its own trail, burst, crash and sound ---------- */
+const FX={
+  pickle:{exit:['drop',['#8cc95e','#c9f29b'],14],snd:'crunch',fx:'Juicy splash'},
+  carrot:{exit:['leaf',['#3ddc97','#ff8a1e'],12],snd:'crunch',fx:'Leaves fly off'},
+  hotdog:{trail:['#ffd400',.07,'dash'],exit:['drop',['#ffd400','#ff5e4d'],12],snd:'sizzle',fx:'Mustard trail'},
+  crayon:{trail:['self',.2],exit:['dot',['self'],8],snd:'scribble',fx:'Colors the board'},
+  pencil:{trail:['#c9c9d6',.07],exit:['dot',['#ff8fb5','#c0c4cc'],8],snd:'scribble',fx:'Draws on the board'},
+  baguette:{exit:['dot',['#f3d29a','#a86a2c'],16],snd:'crunch',fx:'Crumbs everywhere'},
+  churro:{exit:['star',['#ffffff','#f6e7c8'],16],snd:'crunch',fx:'Sugar sparkles'},
+  battery:{trail:['#9be3ff',.06,'zig'],exit:['spark',['#ffe66b','#9be3ff'],16],snd:'zap',idle:['spark','#9be3ff'],fx:'Electric sparks'},
+  gold:{exit:['coin',['#ffc400'],10],snd:'ching',idle:['star','#fff3a0'],fx:'Rains gold coins'},
+  rainbow:{trail:['rainbow',.28],exit:['star',['#ff5e4d','#ffd84d','#3ddc97','#35c3ff','#b98cff'],16],snd:'chime',fx:'Rainbow trail'},
+  diamond:{exit:['star',['#e8fbff','#9fe8ff'],14],snd:'chime',idle:['star','#e8fbff'],fx:'Twinkling glints'},
+  royal:{trail:['#ffc400',.09],exit:['confetti',['#ffc400','#b98cff','#ff3d7f'],18],snd:'fanfare',fx:'Royal confetti'}
+};
+const curSkin=()=>{const k=save.hats&&save.hats.eq;return !FX[k]||(k==='royal'&&!isVip())?null:k};
+function skinSound(k){
+  if(k==='crunch'){beep(150,.05,'square');setTimeout(()=>beep(95,.06,'square'),40)}
+  else if(k==='sizzle'){beep(1400,.09,'sawtooth');setTimeout(()=>beep(1250,.07,'sawtooth'),50)}
+  else if(k==='scribble'){beep(620,.04,'triangle');setTimeout(()=>beep(760,.04,'triangle'),45);setTimeout(()=>beep(540,.04,'triangle'),90)}
+  else if(k==='zap'){beep(1500,.05,'sawtooth');setTimeout(()=>beep(420,.08,'sawtooth'),45)}
+  else if(k==='ching'){beep(1320,.08,'triangle');setTimeout(()=>beep(1760,.14,'triangle'),70)}
+  else if(k==='chime'){beep(1046,.12,'sine');setTimeout(()=>beep(1568,.16,'sine'),80)}
+  else if(k==='fanfare'){beep(784,.08,'triangle');setTimeout(()=>beep(988,.08,'triangle'),80);setTimeout(()=>beep(1175,.16,'triangle'),160)}
+}
+function fxBurst(b,x,y,spec,a,n,speed){
+  const [shape,cols,cnt]=spec;n=n||cnt;if(gfxLow())n=Math.ceil(n/3);
+  for(let i=0;i<n;i++){const an=Math.random()*Math.PI*2,sp=(speed||1)*(1+Math.random()*4),c=cols[i%cols.length];
+    b.parts.push({x,y,vx:Math.cos(an)*sp,vy:Math.sin(an)*sp-(shape==='coin'?3:0),life:.6+Math.random()*.5,color:c==='self'?a.color:c,shape,rot:Math.random()*6,spin:(Math.random()-.5)*12,sz:shape==='star'?.07:shape==='coin'?.1:.08,g:shape==='spark'?0:shape==='star'?2:8})}
+}
+// phase: launch (sound), move (trail each frame), exit (burst at the edge), bump (crash)
+function skinFx(b,a,phase,ex,ey){
+  if(b!==P||a.gold||a.color===JUNK)return false;const k=curSkin();if(!k)return false;const F=FX[k];
+  if(phase==='launch'){skinSound(F.snd);return true}
+  if(phase==='move'&&F.trail&&!gfxLow()){
+    const [dr,dc]=D[a.d],x=a.c+.5+dc*a.off,y=a.r+.5+dr*a.off;if(x<-.5||y<-.5||x>b.cols+.5||y>b.rows+.5)return true;
+    b.trails=b.trails||[];const [col,w,style]=F.trail;let x1=a.lx,y1=a.ly;
+    if(style==='zig'){const j=(Math.random()-.5)*.25;b.trails.push({x1,y1,x2:x-dr*j+dc*0,y2:y+dc*j,color:col,w,life:.5,max:.5})}
+    else if(!(style==='dash'&&Math.floor((a.off)*3)%2))b.trails.push({x1,y1,x2:x,y2:y,color:col==='self'?a.color:col,w,life:1.6,max:1.6,h:performance.now()/1500});
+    a.lx=x;a.ly=y;if(b.trails.length>400)b.trails.splice(0,b.trails.length-400);return true;
+  }
+  if(phase==='exit'){fxBurst(b,ex,ey,F.exit,a);return true}
+  if(phase==='bump'){const [dr,dc]=D[a.d];fxBurst(b,a.c+.5+dc*(a.bt||0),a.r+.5+dr*(a.bt||0),F.exit,a,6,.6);if(k==='battery'){skinSound('zap')}return true}
+  return false;
+}
+let idleAcc=0;
+function skinIdle(b,dt){
+  const k=curSkin();if(!k||!FX[k].idle||reduce||gfxLow())return;idleAcc+=dt;if(idleAcc<.35)return;idleAcc=0;
+  const list=b.arrows.filter(a=>!a.gone&&a.state==='idle'&&!a.gold&&a.color!==JUNK);if(!list.length)return;
+  const a=list[fl(Math.random()*list.length)],[shape,col]=FX[k].idle,[dr,dc]=D[a.d],t=Math.random()*(a.len-1);
+  b.parts.push({x:a.c+.5-dc*t+(Math.random()-.5)*.4,y:a.r+.5-dr*t+(Math.random()-.5)*.4,vx:(Math.random()-.5)*1.5,vy:-.6-Math.random(),life:.5,color:col,shape,rot:0,spin:4,sz:.06,g:0});
+}
+function drawFace(a,hx,hy,dr,dc,px,py,cs,time){
+  const ink='#1d1b2f';X.lineCap='round';X.lineJoin='round';
+  const eyes=[1,-1].map(s=>[hx+px*cs*.13*s-dc*cs*.04,hy+py*cs*.13*s-dr*cs*.04-cs*.03,s]);
+  if(a.kind==='buddy')heart(hx+cs*.18,hy-cs*.36,cs*.1,'#ff8fb5');
+  if(a.ouch>0){
+    X.strokeStyle=ink;X.lineWidth=cs*.055;
+    for(const [ex,ey,s] of eyes){X.beginPath();
+      X.moveTo(ex+px*s*cs*.06+dc*cs*.07,ey+py*s*cs*.06+dr*cs*.07);X.lineTo(ex-px*s*cs*.05,ey-py*s*cs*.05);X.lineTo(ex+px*s*cs*.06-dc*cs*.07,ey+py*s*cs*.06-dr*cs*.07);X.stroke()}
+    const mx=dc?hx+dc*cs*.13:hx,my=dc?hy:hy-dr*cs*.04+cs*.12;X.lineWidth=cs*.045;X.beginPath();
+    for(let i=0;i<5;i++){const t=-.14+i*.07,z=(i%2?.035:-.035),x=mx+px*cs*t+dc*cs*z,y=my+py*cs*t+dr*cs*z;i?X.lineTo(x,y):X.moveTo(x,y)}
+    X.stroke();
+    const dy=(1.1-a.ouch)*cs*.18,sx=hx+px*cs*.3+cs*.06,sy=hy+py*cs*.3-cs*.22+dy;X.fillStyle='#9be3ff';
+    X.beginPath();X.arc(sx,sy,cs*.055,0,7);X.fill();X.beginPath();X.moveTo(sx,sy-cs*.11);X.lineTo(sx-cs*.05,sy-cs*.01);X.lineTo(sx+cs*.05,sy-cs*.01);X.fill();
+    return;
+  }
+  if(a.state==='out'){X.strokeStyle=ink;X.lineWidth=cs*.05;for(const [ex,ey] of eyes){X.beginPath();X.arc(ex,ey+cs*.04,cs*.07,Math.PI*1.15,Math.PI*1.85);X.stroke()}return}
+  if(a.asleep){
+    X.strokeStyle=ink;X.lineWidth=cs*.045;for(const [ex,ey] of eyes){X.beginPath();X.arc(ex,ey-cs*.02,cs*.07,Math.PI*.15,Math.PI*.85);X.stroke()}
+    const zt=(time*.8+a.ph)%1;X.globalAlpha=1-zt;X.fillStyle='#cfc6ff';X.font=`400 ${Math.round(cs*(.22+zt*.15))}px "Lilita One",sans-serif`;X.fillText('z',hx+cs*(.2+zt*.15),hy-cs*(.25+zt*.3));X.globalAlpha=1;
+    return;
+  }
+  const big=a.kind==='scared'?.025:0,r=cs*(.1+big+(a.surp>0?.035:0));
+  for(const [ex,ey] of eyes){
+    if(a.blink>0){X.strokeStyle=ink;X.lineWidth=cs*.045;X.beginPath();X.moveTo(ex-r*.9,ey);X.lineTo(ex+r*.9,ey);X.stroke();continue}
+    X.fillStyle='#fff';X.beginPath();X.arc(ex,ey,r,0,7);X.fill();
+    let ox=dc*cs*.03,oy=dr*cs*.03;
+    if(a.look&&a.look.t>0){const vx=a.look.x*cs-ex,vy=a.look.y*cs-ey,n=Math.hypot(vx,vy)||1;ox=vx/n*cs*.045;oy=vy/n*cs*.045}
+    else{const w=Math.sin(time*(a.kind==='scared'?3:.9)+a.ph)*cs*.03;ox+=px*w;oy+=py*w}
+    const pr=(a.surp>0||a.kind==='scared')?cs*.032:cs*.05;
+    X.fillStyle=ink;X.beginPath();X.arc(ex+ox,ey+oy,pr,0,7);X.fill();
+    X.fillStyle='#fff';X.beginPath();X.arc(ex+ox-pr*.35,ey+oy-pr*.4,pr*.35,0,7);X.fill();
+  }
+  if(a.kind==='grumpy'){
+    X.strokeStyle=ink;X.lineWidth=cs*.055;
+    const calmNow=DB&&DB.calm>0;if(calmNow){X.strokeStyle='#5aa9d6'}
+    for(const [ex,ey] of eyes){const sg=Math.abs(ex-hx)<r?1:(ex>hx?1:-1),k=calmNow?0:r*.5*sg;X.beginPath();X.moveTo(ex-r*1.1,ey-r*1.55-k);X.lineTo(ex+r*1.1,ey-r*1.55+k);X.stroke()}
+    if(a.mad>0){X.globalAlpha=Math.min(a.mad,1)*.8;X.fillStyle='#d9d4e8';for(let i=0;i<2;i++){const t=(time*1.5+i*.5)%1;X.beginPath();X.arc(hx+(i?.2:-.2)*cs,hy-cs*(.35+t*.35),cs*(.06+t*.06),0,7);X.fill()}X.globalAlpha=1}
+  }
+}
+
+function drawArrow(a,cs,time){
+  const [dr,dc]=D[a.d],px=-dr,py=dc;
+  let wob=a.ouch>0&&!reduce?Math.sin(time*42)*cs*.05*Math.min(a.ouch,1):0;
+  if(a.kind==='scared'&&a.state==='idle'&&!reduce)wob+=Math.sin(time*55+a.ph)*cs*.012;
+  const hx=(a.c+.5+dc*a.off)*cs+px*wob,hy=(a.r+.5+dr*a.off)*cs+py*wob,tx=hx-dc*(a.len-1)*cs,ty=hy-dr*(a.len-1)*cs;
+  const sq=a.state==='bump'?Math.sin(Math.PI*Math.min(a.t/.32,1))*.14:0,bw=cs*(.6+sq);
+  if(a.hint>0)seg(`rgba(255,255,255,${.35+.35*Math.sin(time*12)})`,cs*.82,tx,ty,hx,hy);
+  // skins turn the whole critter into a real-world object (gold and junk critters keep their own look)
+  let skin=a.hatOverride||(DB===P&&save.hats?save.hats.eq:'none');
+  if(!SKINS[skin]||a.gold||a.color===JUNK||(skin==='royal'&&!isVip()))skin='none';
+  if(skin==='none'){
+    seg(shadeCol(a.color,.62),bw,tx,ty+cs*.07,hx,hy+cs*.07);
+    seg(a.ouch>.6||a.mad>1?shadeCol(a.color,1.15):a.color,bw,tx,ty,hx,hy);
+    if(a.len>1)seg('rgba(255,255,255,.28)',cs*.14,tx-px*cs*.12,ty-py*cs*.12-cs*.1,hx-px*cs*.12,hy-py*cs*.12-cs*.1);
+  }else{
+    seg('rgba(0,0,0,.3)',bw,tx,ty+cs*.07,hx,hy+cs*.07);
+    drawSkin(skin,a,tx,ty,(a.len-1)*cs,bw/2,Math.atan2(dr,dc),time);
+  }
+  const SK=SKINS[skin];
+  X.fillStyle=SK.beak||shadeCol(a.color,.7);X.beginPath();
+  X.moveTo(hx+dc*cs*.48,hy+dr*cs*.48);X.lineTo(hx+dc*cs*.22+px*cs*.17,hy+dr*cs*.22+py*cs*.17);X.lineTo(hx+dc*cs*.22-px*cs*.17,hy+dr*cs*.22-py*cs*.17);X.fill();
+  if(SK.tip){X.fillStyle=SK.tip;X.beginPath();X.moveTo(hx+dc*cs*.48,hy+dr*cs*.48);X.lineTo(hx+dc*cs*.38+px*cs*.06,hy+dr*cs*.38+py*cs*.06);X.lineTo(hx+dc*cs*.38-px*cs*.06,hy+dr*cs*.38-py*cs*.06);X.fill()}
+  drawFace(a,hx,hy,dr,dc,px,py,cs,time);
+
+  if(a.gold){const sx=tx-px*cs*.18,sy=ty-py*cs*.18-cs*.16,k=cs*.09*(1+.3*Math.sin(time*6));X.fillStyle='#fff8c0';X.beginPath();X.moveTo(sx,sy-k*2);X.lineTo(sx+k*.5,sy-k*.5);X.lineTo(sx+k*2,sy);X.lineTo(sx+k*.5,sy+k*.5);X.lineTo(sx,sy+k*2);X.lineTo(sx-k*.5,sy+k*.5);X.lineTo(sx-k*2,sy);X.lineTo(sx-k*.5,sy-k*.5);X.fill()}
+  if(a.ice){seg('rgba(200,240,255,.62)',cs*.78,tx,ty,hx,hy);X.strokeStyle='rgba(255,255,255,.9)';X.lineWidth=2;X.beginPath();X.moveTo(hx-cs*.2,hy-cs*.25);X.lineTo(hx-cs*.05,hy-cs*.05);X.lineTo(hx+cs*.15,hy-cs*.15);X.stroke()}
+}
+
+function rr(x,y,w,h,r){X.beginPath();X.moveTo(x+r,y);X.arcTo(x+w,y,x+w,y+h,r);X.arcTo(x+w,y+h,x,y+h,r);X.arcTo(x,y+h,x,y,r);X.arcTo(x,y,x+w,y,r);X.fill()}
+function drawFinger(x,y,cs,time){
+  const t=(time*1.6)%1,bob=Math.sin(time*6)*cs*.08;
+  X.strokeStyle=`rgba(255,255,255,${1-t})`;X.lineWidth=3;X.beginPath();X.arc(x,y,cs*(.3+t*.4),0,7);X.stroke();
+  const fx=x+cs*.18,fy=y+cs*.2+bob;
+  X.save();X.translate(fx,fy);X.rotate(-.5);
+  X.fillStyle='#fff';X.strokeStyle='#1d1b2f';X.lineWidth=Math.max(2,cs*.05);
+  X.beginPath();X.roundRect?X.roundRect(-cs*.1,0,cs*.2,cs*.55,cs*.1):X.rect(-cs*.1,0,cs*.2,cs*.55);X.fill();X.stroke();
+  X.beginPath();X.roundRect?X.roundRect(-cs*.12,cs*.38,cs*.42,cs*.4,cs*.12):X.rect(-cs*.12,cs*.38,cs*.42,cs*.4);X.fill();X.stroke();
+  X.restore();
+}
+function drawBoard(cx,b,cs,time){
+  X=cx;DB=b;const W=cs*b.cols,H=cs*b.rows;
+  X.save();X.clearRect(0,0,W,H);
+  if(b.shake>0)X.translate((Math.random()-.5)*b.shake,(Math.random()-.5)*b.shake);
+  X.fillStyle='rgba(255,255,255,.07)';
+  for(let r=0;r<b.rows;r++)for(let c=0;c<b.cols;c++){X.beginPath();X.arc((c+.5)*cs,(r+.5)*cs,cs*.06,0,7);X.fill()}
+  for(let r=0;r<b.rows;r++)for(let c=0;c<b.cols;c++)if(b.wall[r][c]){const x=c*cs+cs*.08,y=r*cs+cs*.08,s=cs*.84;
+    X.fillStyle='#3b3652';rr(x,y+cs*.06,s,s,cs*.18);X.fillStyle='#57507a';rr(x,y,s,s,cs*.18);X.fillStyle='rgba(255,255,255,.12)';rr(x+s*.15,y+s*.12,s*.7,s*.14,cs*.06)}
+  // buddy ties
+  X.setLineDash([cs*.08,cs*.12]);X.lineWidth=Math.max(cs*.04,1);X.strokeStyle='rgba(255,143,181,.45)';
+  for(const a of b.arrows)if(a.kind==='buddy'&&!a.gone&&a.state==='idle'){const L=b.arrows[a.leader];if(L&&!L.gone&&L.state!=='out'){X.beginPath();X.moveTo((a.c+.5)*cs,(a.r+.5)*cs);X.lineTo((L.c+.5)*cs,(L.r+.5)*cs);X.stroke()}}
+  X.setLineDash([]);
+  if(b.trails)for(const t of b.trails){X.globalAlpha=Math.min(1,t.life/(t.max*.6));X.strokeStyle=t.color==='rainbow'?`hsl(${(t.h*360)%360},90%,62%)`:t.color;X.lineWidth=Math.max(1,cs*t.w);X.lineCap='round';X.beginPath();X.moveTo(t.x1*cs,t.y1*cs);X.lineTo(t.x2*cs,t.y2*cs);X.stroke()}
+  X.globalAlpha=1;
+  for(const a of b.arrows)if(!a.gone)drawArrow(a,cs,time);
+  if(b===P&&tutTarget&&!tutTarget.gone&&tutTarget.state==='idle')drawFinger((tutTarget.c+.5)*cs,(tutTarget.r+.5)*cs,cs,time);
+  if(b===P&&b.ch==='dark'&&mode==='adv'){const lx=b.lamp.x*cs,ly=b.lamp.y*cs,R=DARK_R*cs,g=X.createRadialGradient(lx,ly,R*.5,lx,ly,R);g.addColorStop(0,'rgba(8,6,20,0)');g.addColorStop(1,'rgba(8,6,20,.99)');X.fillStyle=g;X.fillRect(-cs,-cs,W+cs*2,H+cs*2)}
+  for(const p of b.parts){X.globalAlpha=Math.max(Math.min(p.life*1.6,1),0);drawPart(p,cs)}
+  X.globalAlpha=1;X.textAlign='center';X.font=`400 ${Math.round(Math.max(cs*.5,11))}px "Lilita One",sans-serif`;
+  for(const f of b.floats){X.globalAlpha=Math.min(f.life*1.5,1);X.fillStyle=f.col;X.strokeStyle='#1d1b2f';X.lineWidth=4;X.strokeText(f.txt,f.x*cs,f.y*cs);X.fillText(f.txt,f.x*cs,f.y*cs)}
+  X.globalAlpha=1;X.textAlign='start';X.restore();
+}
+
+/* ---------- native app layer (Capacitor) ---------- */
+// Paste your RevenueCat Google Play public SDK key here (starts with goog_)
+const IOS=(()=>{try{return window.Capacitor&&Capacitor.getPlatform()==='ios'}catch(e){return false}})();
+const RC_KEY=IOS?'appl_YOUR_REVENUECAT_KEY':'goog_YOUR_REVENUECAT_KEY';
+// Play Console in-app product IDs -> coins granted
+const COIN_PRODUCTS={coins_200:200,coins_600:600,coins_1500:1500};
+const CAP=window.Capacitor,NATIVE=!!(CAP&&CAP.isNativePlatform&&CAP.isNativePlatform()),PL=NATIVE?(CAP.Plugins||{}):{};
+let rcReady=false;
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function haptic(kind){
+  if(save.vib===false)return;
+  try{if(NATIVE&&PL.Haptics)PL.Haptics.impact({style:kind==='heavy'?'HEAVY':'LIGHT'});else if(kind==='heavy'&&navigator.vibrate)navigator.vibrate(60)}catch(e){}
+}
+async function nativeInit(){
+  if(!NATIVE)return;
+  try{PL.SplashScreen&&PL.SplashScreen.hide()}catch(e){}
+  try{if(PL.Purchases&&!RC_KEY.includes('YOUR')){await PL.Purchases.configure({apiKey:RC_KEY});rcReady=true;window.__skRC=PL.Purchases;try{window.SidekinExtras&&SidekinExtras.useRevenueCat(PL.Purchases)}catch(e){}vipCheck()}}catch(e){}
+  try{PL.App&&PL.App.addListener('backButton',onBack)}catch(e){}
+  adsInit();scheduleNotifs(false);
+}
+function onBack(){
+  const ovOn=$('ov').classList.contains('on');
+  if(ovOn){
+    if(paused&&$('mRes'))resume();
+    else if(mode==='menu'&&$('mAdv')){try{PL.App.exitApp()}catch(e){}}
+    else if($('mClose'))$('mClose').click();
+    else if($('mBack'))$('mBack').click();
+    return;
+  }
+  if(mode!=='menu'&&P&&!P.over)pause();else menu();
+}
+
+/* ---------- player, modes, UI ---------- */
+function beep(f,dur,type){const v=save.sfx===undefined?(save.mute?0:1):save.sfx;if(!v)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type||'triangle';o.frequency.value=f;g.gain.setValueAtTime(.12*v,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+dur);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+dur)}catch(e){}}
+function modal(html,wide){$('box').className='box'+(wide?' wide':'');delete $('box').dataset.tr;$('box').innerHTML=html;$('box').scrollTop=0;$('ov').classList.add('on')}
+function close(){$('ov').classList.remove('on')}
+function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),1100)}
+const mmss=s=>{s=Math.max(0,Math.ceil(s));return fl(s/60)+':'+String(s%60).padStart(2,'0')};
+
+let hist=[];
+function snap(){
+  hist.push({arrows:P.arrows.map(a=>({id:a.id,r:a.r,c:a.c,d:a.d,len:a.len,color:a.color,ice:a.ice,gold:a.gold,kind:a.kind,asleep:a.asleep,leader:a.leader,gone:a.gone||a.state==='out'||a.state==='done'})),occ:P.occ.map(r=>r.slice()),calm:P.calm||0,taps:P.taps});
+  if(hist.length>60)hist.shift();
+}
+function undo(free){
+  if(!puz()||!hist.length||paused&&!P.stuck)return;
+  if(!free&&isVip()&&!P.vipUndo){P.vipUndo=1;free=true;toast(L('VIP free Undo','Desfazer grátis do VIP'))}
+  if(!free){if(save.coins<UNDO_COST){needCoins(UNDO_COST,L('Undo','Desfazer'),()=>undo());return}save.coins-=UNDO_COST}
+  if(DY&&mode==='daily')DY.undos++;
+  persist();const s=hist.pop();P.calm=s.calm;if(s.taps!==undefined)P.taps=s.taps;
+  P.arrows=s.arrows.map(x=>Object.assign(mk(x.id,x.r,x.c,x.d,x.len,x.color),x,{state:x.gone?'done':'idle'}));
+  P.occ=s.occ;P.parts=[];P.floats=[];P.over=false;P.stuck=false;P.dirty=true;hideBanner();combo=0;paused=false;close();beep(500,.1,'sine');ui();
+}
+$('bUndo').onclick=()=>undo();
+function banner(t,withUndo){$('bannerTxt').textContent=t;$('bannerUndo').hidden=!withUndo;$('banner').hidden=false}
+function hideBanner(){$('banner').hidden=true}
+$('bannerUndo').onclick=()=>undo();
+let tut=null,tutTarget=null;
+const TUT=['Tap the critter under the hand. It slides the way its beak points.','Nice! A critter can leave only if nothing blocks its path.','Clear every critter to win. A crash costs a heart.'];
+// runs once each time the board stops moving after a move
+function settled(){
+  P.dirty=false;
+  if(!P.arrows.some(a=>!a.gone&&!a.asleep&&blockDist(P,a)===null)){hideBanner();stuck();return}
+  const seq=planSolve(P,tut?120:300);
+  if(tut){
+    tutTarget=seq&&tut.clears<2?P.arrows[seq[0]]:null;
+    if(tut.clears<3)banner(TUT[Math.min(tut.clears,2)],false);else hideBanner();
+    return;
+  }
+  if(!seq)banner('Hmm... this looks like a dead end. Undo a move or retry.',true);
+  else if(!$('bannerUndo').hidden)hideBanner();
+}
+function stuck(){
+  P.over=true;P.stuck=true;
+  modal(`<h2>Jammed!</h2><p>No critter can move. Undo your last move or try again.</p><button class="go" id="mUndo">Undo · ${UNDO_COST} coins</button><button id="mAdU">Watch ad · free Undo</button><button id="mRetry">Retry</button>`);
+  $('mUndo').onclick=()=>undo();$('mRetry').onclick=restartCur;
+  $('mAdU').onclick=async()=>{if(await watchAd())undo(true)};
+}
+const puz=()=>mode==='adv'||mode==='daily';
+function restartCur(){if(mode==='vs')startVs();else if(mode==='daily')startDaily();else if(mode==='adv')startAdv(curLvl)}
+function resetRun(){hist=[];tut=null;tutTarget=null;hideBanner();combo=0;rushReady=false;stun=0;earned=0;golds=0;lastClear=0}
+function advParams(lvl){
+  const cols=Math.min(6+fl((lvl-1)/2),10),rows=Math.min(7+fl((lvl-1)/2),14);
+  return [cols,rows,{fill:Math.min(.66+lvl*.015,.88),maxLen:lvl<2?2:lvl<6?3:4,hard:lvl<2?2:lvl<4?4:8,walls:lvl>=4?fl(rows*cols*.05):0,ice:lvl>=6?.12:0,gold:.06,
+    kinds:{sleepy:lvl>=2?.12:0,grumpy:lvl>=3?.18:0,scared:lvl>=4?.12:0,buddy:lvl>=5?(lvl>8?3:2):0}}];
+}
+// build a few versions of the level and keep the one random tapping fails most
+function genAdv(lvl,seed){
+  const [cols,rows,o]=advParams(lvl),base=seed||lvl*9973+7;
+  if(lvl<3)return genBoard(base,cols,rows,o);
+  const R=rngFor((seed||lvl)*31+5),n=Math.min(2+fl(lvl/3),6);let best=null,bw=2;
+  for(let k=0;k<n;k++){
+    const b=genBoard(base+k*101,cols,rows,o);let w=0;
+    for(let i=0;i<40;i++)if(playout(b,R))w++;
+    if(!w&&!solveCheck(b,R,150))continue;
+    const kinds=b.arrows.filter(a=>a.kind!=='normal').length/b.arrows.length;
+    const score=w/40-kinds*.3;
+    if(score<bw){bw=score;best=b}
+  }
+  return best||genBoard(base,cols,rows,o);
+}
+// background level generation: the next level is built in a Web Worker while you play
+let worker=null;const cache={};
+try{
+  const src=`const D=${JSON.stringify(D)},COLORS=${JSON.stringify(COLORS)},fl=Math.floor;const grid=${grid};const inb=${inb};\n`+
+    [rngFor,cellsOf,near,mk,canPlace,blockScore,place,genBoard,assignKinds,tighten,solveCheck,playout,rayClear,solvable,blockDist,advParams,genAdv].map(String).join('\n')+
+    `\nonmessage=e=>{const m=e.data;postMessage({key:m.key,b:genAdv(m.lvl,m.seed)})}`;
+  worker=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));
+  worker.onmessage=e=>{cache[e.data.key]=e.data.b};worker.onerror=()=>{worker=null};
+}catch(e){worker=null}
+const cloneB=b=>JSON.parse(JSON.stringify(b));
+function prefetch(l,seed,key){key=key||l;if(worker&&!cache[key])try{worker.postMessage({key,lvl:l,seed})}catch(e){}}
+function getLevel(l){if(!cache[l])cache[l]=genAdv(l);for(const k in cache)if(!isNaN(k)&&+k<l-1)delete cache[k];return cloneB(cache[l])}
+const DAILY_LVL=12,dailySeed=n=>9000017+n*7919;
+function getDaily(n){const k='d'+n;if(!cache[k])cache[k]=genAdv(DAILY_LVL,dailySeed(n));return cloneB(cache[k])}
+// lives: levels 6+ cost a life to start; winning gives it back. VIP never runs out.
+function livesTick(){const lv=save.lives;if(lv.n>=MAX_LIVES){lv.t=0;return}const now=Date.now();if(!lv.t)lv.t=now;const k=fl((now-lv.t)/LIFE_MS);if(k>0){lv.n=Math.min(MAX_LIVES,lv.n+k);lv.t=lv.n>=MAX_LIVES?0:lv.t+k*LIFE_MS;persist()}}
+const nextLifeIn=()=>save.lives.n>=MAX_LIVES?0:Math.max(0,LIFE_MS-(Date.now()-save.lives.t));
+const lifeLine=()=>{if(isVip())return L('VIP · ♥ unlimited','VIP · ♥ ilimitadas');livesTick();const n=save.lives.n;return n>=MAX_LIVES?'♥ '+n+'/'+MAX_LIVES:'♥ '+n+'/'+MAX_LIVES+L(' · +1 in ',' · +1 em ')+mmss(nextLifeIn()/1000)};
+function useLife(){if(isVip())return true;livesTick();if(save.lives.n<=0)return false;if(save.lives.n>=MAX_LIVES)save.lives.t=Date.now();save.lives.n--;persist();return true}
+function refundLife(){if(isVip())return;livesTick();save.lives.n=Math.min(MAX_LIVES,save.lives.n+1);if(save.lives.n>=MAX_LIVES)save.lives.t=0;persist()}
+function noLives(lvl){
+  const draw=()=>modal(`<h2>${L('Out of lives','Sem vidas')}</h2><div class="streak" style="color:var(--pink)">♥ 0</div><p id="nlT">${L('Next life in ','Próxima vida em ')+mmss(nextLifeIn()/1000)}</p><button class="go" id="mRefill">${L('Refill 5 lives · '+REFILL_COST+' coins','Recarregar 5 vidas · '+REFILL_COST+' moedas','Recargar 5 vidas · '+REFILL_COST+' monedas')}</button><button id="mAdL">${L('Watch ad · +1 life','Ver anúncio · +1 vida')}</button><button class="vipb" id="mVipL">${L('VIP: unlimited lives','VIP: vidas ilimitadas')}</button><button id="mDailyL">${L('Play the Daily Jam meanwhile','Jogar o Desafio do Dia enquanto isso')}</button><button id="mBack">${L('Back','Voltar')}</button>`);
+  draw();clearInterval(noLives.iv);noLives.iv=setInterval(()=>{const el=$('nlT');if(!el){clearInterval(noLives.iv);return}livesTick();if(save.lives.n>0){clearInterval(noLives.iv);startAdv(lvl);return}el.textContent=L('Next life in ','Próxima vida em ')+mmss(nextLifeIn()/1000)},1000);
+  const refill=()=>{save.coins-=REFILL_COST;save.lives={n:MAX_LIVES,t:0};persist();ui();startAdv(lvl)};
+  $('mRefill').onclick=()=>{if(save.coins<REFILL_COST){needCoins(REFILL_COST,L('A full refill','Recarregar as vidas'),refill,()=>noLives(lvl));return}refill()};
+  $('mAdL').onclick=async()=>{if(await watchAd()){refundLife();startAdv(lvl)}};
+  $('mVipL').onclick=()=>vipModal(()=>isVip()?startAdv(lvl):noLives(lvl));$('mDailyL').onclick=startDaily;$('mBack').onclick=menu;
+}
+// challenge levels: every 4th level from 8 has a special rule
+const CH={time:{ic:'⏱',name:L('Beat the clock','Contra o relógio'),txt:L('Free every critter before time runs out. Each crash costs 5 seconds.','Libere todos antes do tempo acabar. Cada batida custa 5 segundos.')},
+  taps:{ic:'☝',name:L('Counted taps','Toques contados'),txt:L('You have a limited number of taps. Every tap counts, even on ice or a sleeping critter. Think before you tap!','Você tem um número limitado de toques. Todo toque conta, até no gelo ou num bichinho dormindo. Pense antes de tocar!')},
+  dark:{ic:'🔦',name:L('Lights out','Escuridão'),txt:L('The board is dark. Tap or drag to move your flashlight, then tap a lit critter to send it.','O tabuleiro está no escuro. Toque ou arraste para mover a lanterna, depois toque num bichinho iluminado para mandá-lo.')}};
+const challengeOf=l=>l>=8&&l%4===0?['time','taps','dark'][(l/4-2)%3]:null;
+const CH_BONUS=25,DARK_R=2.3;
+const lit=(b,a)=>!!b.lamp&&cellsOf(a).some(([r,c])=>Math.hypot(c+.5-b.lamp.x,r+.5-b.lamp.y)<=DARK_R*.8);
+function chIntro(){
+  if(!P||!P.ch||P.chShown)return;P.chShown=1;const C=CH[P.ch];save.seenCh=save.seenCh||{};
+  if(save.seenCh[P.ch]){toast(C.ic+' '+L('Challenge: ','Desafio: ')+C.name);return}
+  paused=true;pauseAt=performance.now();
+  modal(`<h2>${L('Challenge level','Fase desafio')}</h2><div class="kind">${C.ic} ${C.name}</div><p>${C.txt}</p><p><b>${L('Bonus','Bônus')}: +${CH_BONUS} ${L('coins','moedas')}</b></p><button class="go" id="mOk">${L("Let's go!",'Vamos lá!')}</button>`);
+  $('mOk').onclick=()=>{save.seenCh[P.ch]=1;persist();paused=false;close()};
+}
+function chFail(kind){
+  const cc=contCost(),t=kind==='time';
+  modal(`<h2>${t?L("Time's up!",'O tempo acabou!'):L('Out of taps!','Acabaram os toques!')}</h2><p>${t?L('Keep going with 15 more seconds?','Continuar com mais 15 segundos?'):L('Keep going with 5 more taps?','Continuar com mais 5 toques?')}</p><button class="go" id="mCont">${L('Continue','Continuar')} · ${cc} ${L('coins','moedas')}</button><button id="mAdH">${L('Watch ad','Ver anúncio')} · ${t?'+15s':L('+5 taps','+5 toques')}</button><button id="mRetry">${L('Retry','Tentar de novo')}</button>`);
+  const cont=()=>{if(t)P.tLeft+=15;else P.taps+=5;P.over=false;paused=false;close();ui()};
+  $('mCont').onclick=()=>{const go=()=>{save.coins-=cc;persist();P.conts=(P.conts||0)+1;cont()};if(save.coins<cc){needCoins(cc,L('Continue','Continuar'),go,()=>chFail(kind));return}go()};
+  $('mAdH').onclick=async()=>{if(await watchAd())cont()};
+  $('mRetry').onclick=restartCur;
+}
+function startAdv(lvl,preview){
+  if(!preview&&lvl>5&&!useLife()){noLives(lvl);return}
+  mode='adv';curLvl=lvl;hearts=3;resetRun();
+  P=getLevel(lvl);P.dirty=true;P.lifeUsed=!preview&&lvl>5&&!isVip();prefetch(lvl+1);
+  P.ch=preview?null:challengeOf(lvl);if(P.ch==='time'){P.tLeft=Math.round(P.arrows.length*2.4+12);P.tShown=0}if(P.ch==='taps')P.taps=P.arrows.length+P.arrows.filter(a=>a.ice).length+3;if(P.ch==='dark')P.lamp={x:P.cols/2,y:P.rows/2};
+  if(lvl===1&&!save.tutDone)tut={clears:0};
+  B=null;VS=null;paused=false;close();layout();ui();introKinds();
+}
+function startVs(){
+  mode='vs';resetRun();const seed=fl(Math.random()*1e9);
+  const o={fill:.75,maxLen:3,hard:6,walls:3,gold:.05,kinds:{sleepy:.1,grumpy:.14}};
+  P=genBoard(seed,7,9,o);B=genBoard(seed,7,9,o);P.safe=B.safe=true;
+  VS={time:120,toP:[],toBot:[],botT:2,botLast:0,botCombo:0,speed:Math.max(.38,.8-save.wins*.04),over:false};
+  paused=false;close();layout();ui();toast('Clear fast! Combos send junk to the bot');
+}
+function introKinds(){
+  const k=Object.keys(KINDS).find(k=>!save.seen2[k]&&P.arrows.some(a=>a.kind===k));
+  if(!k){chIntro();return}
+  paused=true;pauseAt=performance.now();
+  modal(`<h2>New <span>friend</span></h2><div class="kind">${KINDS[k].name}</div><p>${KINDS[k].txt}</p><button class="go" id="mOk">Got it</button>`);
+  $('mOk').onclick=()=>{save.seen2[k]=1;persist();paused=false;close();introKinds()};
+}
+
+function layout(){
+  if(!P)return;
+  $('rival').classList.toggle('on',mode==='vs');$('plist').hidden=mode!=='party';
+  if(mode==='vs'){cell2=fl(Math.min(110/B.rows,150/B.cols));size(cv2,ctx2,cell2*B.cols,cell2*B.rows)}
+  // measure what the other rows really use, so the board fills every screen size
+  const app=document.querySelector('.app'),st=getComputedStyle(app),gap=parseFloat(st.rowGap)||10;
+  let used=parseFloat(st.paddingTop)+parseFloat(st.paddingBottom),n=0;
+  for(const el of app.children){if(el.hidden||getComputedStyle(el).display==='none')continue;n++;if(!el.classList.contains('tray'))used+=el.offsetHeight}
+  used+=gap*(n-1)+28;
+  if(puz()&&$('banner').hidden)used+=60+gap; // keep room for the hint banner so nothing jumps
+  const availH=Math.max(window.innerHeight-used-6,200);
+  const wrapW=Math.min(app.clientWidth-parseFloat(st.paddingLeft)-parseFloat(st.paddingRight)-28,532);
+  cell=fl(Math.min(wrapW/P.cols,availH/P.rows,72));
+  cell=Math.max(cell,Math.min(30,fl(wrapW/P.cols))); // never too small to tap; tiny screens scroll a little
+  size(cv,ctx,cell*P.cols,cell*P.rows);
+}
+function size(c,x,W,H){const dpr=gfxLow()?1:Math.min(window.devicePixelRatio||1,save.gfx==='high'?3:2);c.width=W*dpr;c.height=H*dpr;c.style.width=W+'px';c.style.height=H+'px';x.setTransform(dpr,0,0,dpr,0,0)}
+
+function ui(){
+  if(!P||!save.boost)return;
+  const party=mode==='party';
+  $('lvl').textContent=mode==='vs'?'Jam Attack':mode==='daily'?'Daily #'+(DY?DY.n:dailyNo()):party&&PT?PMODES[PT.mode].name:mode==='adv'&&P.ch?L('Level ','Fase ')+curLvl+' '+CH[P.ch].ic:'Level '+curLvl;
+  $('s1').innerHTML=mode==='vs'?`<span id="timer">${mmss(VS.time)}</span>`:party&&PT?`<span id="timer">${mmss(PT.limit-PT.time)}</span>`:`<span class="hearts">${'♥'.repeat(Math.max(hearts,0))}${'♡'.repeat(Math.max(3-hearts,0))}</span>`+(mode==='adv'&&P.ch==='time'?`<span class="chv${P.tLeft<10?' low':''}">⏱ ${mmss(P.tLeft)}</span>`:mode==='adv'&&P.ch==='taps'?`<span class="chv${P.taps<=3?' low':''}">☝ ${P.taps}</span>`:'');
+  $('coins').textContent=save.coins;
+  $('left').textContent=alive(P);
+  $('meter').style.width=(Math.min(combo,5)/5*100)+'%';
+  const b=$('bRush');b.disabled=!rushReady;b.classList.toggle('hot',rushReady);
+  $('rsub').textContent=mode==='vs'?'match':mode==='daily'?'daily':'level';$('bRestart').disabled=party;
+  $('bUndo').disabled=!puz()||!hist.length;$('usub').textContent=puz()?(isVip()&&P&&!P.vipUndo?'VIP: free':UNDO_COST+' coins'):'solo only';$('hsub').textContent=HINT_COST+' coins';
+  $('bHint').disabled=party;
+  $('boostRow').hidden=!puz();$('calmN').textContent='x'+(save.boost.calm||0)+(P.calm>0?' · on':'');$('alarmN').textContent='x'+(save.boost.alarm||0);
+  $('note').textContent=mode==='vs'?'Combos x2+ send junk critters to the bot. Your attacks cancel junk coming at you. A crash stuns you for a moment.':party&&PT?PMODES[PT.mode].txt:mode==='daily'?'Same puzzle for everyone today. Finish it to grow your streak, then share your result.':'Tap a critter to send it sliding the way it faces. A crash costs a heart. Order matters: moody critters react and can trap you, so plan ahead or Undo.';
+  const nh=puz()&&(mode==='daily'||curLvl>3);if($('note').hidden!==nh){$('note').hidden=nh;requestAnimationFrame(layout)}
+  if(mode==='vs')uiVs();else $('inc').hidden=true;
+  uiParty();
+}
+function uiVs(){
+  const t=$('timer');if(t)t.textContent=mmss(VS.time);
+  const inc=VS.toP.reduce((s,e)=>s+e.n,0),out=VS.toBot.reduce((s,e)=>s+e.n,0);
+  $('inc').hidden=!inc;$('inc').textContent='Incoming '+inc;
+  $('botLeft').textContent=alive(B)+' critters left';$('botInc').textContent='Sending: '+out;
+  $('left').textContent=alive(P);
+}
+
+function playerTap(a){
+  if(paused||!P||P.over||mode==='menu')return;
+  if(mode==='vs'&&stun>0)return;
+  if(mode==='party'&&(stun>0||PT&&PT.me&&(PT.me.elim||PT.me.done)))return;
+  if(puz()&&a.state==='idle')snap();
+  if(P.ch==='taps'&&a.state==='idle'){if(P.taps<=0){hist.pop();return}P.taps--}
+  const res=act(P,a);
+  if(res==='busy'&&puz())hist.pop();else P.dirty=true;
+  if(res==='ice'||res==='sleep'||P.ch==='taps')ui();
+  if(res==='out')onClear(a,false);
+  else if(res==='bump'){
+    combo=0;beep(130,.25,'square');haptic('heavy');
+    if(puz()){if(P.ch==='time'){P.tLeft=Math.max(0,P.tLeft-5);floatAt(P,a,'-5s','#ff6b6b')}hearts--;if(DY&&mode==='daily')DY.crashes++;P.hadCrash=true;if(hearts<=0){P.over=true;setTimeout(fail,450)}}
+    else if(mode==='party')partyCrash();
+    else{stun=.7;toast('Stunned!')}
+    ui();
+  }
+}
+function onClear(a,fromRush){
+  const now=performance.now();
+  if(!fromRush){combo=(now-lastClear<1600)?combo+1:1;lastClear=now;if(combo>=5&&!rushReady){rushReady=true;toast('RUSH ready!')}}
+  let gain=1+(fromRush?0:Math.min(combo-1,4));if(a.gold){gain+=10;golds++}
+  earned+=gain;
+  haptic('light');if(tut){tut.clears++;tutTarget=null}
+  if(puz()&&P.calm>0)P.calm--;
+  track('clear');if(a.kind==='grumpy')track('grumpy');if(a.kind==='sleepy')track('sleepy');if(a.gold)track('gold');if(combo===5&&!fromRush)track('combo');
+  if(mode==='party')partyClear(fromRush);
+  if(a.gold)floatAt(P,a,'+10','#ffe66b');else if(combo>1&&!fromRush)floatAt(P,a,'x'+combo);
+  if(mode==='vs'&&!fromRush){const send=combo>=4?2:combo>=2?1:0;if(send)sendTo('bot',send)}
+  beep(420+Math.min(combo,8)*70,.12);ui();
+}
+cv.addEventListener('pointerdown',e=>{
+  if(!P)return;const bx=cv.getBoundingClientRect(),c=fl((e.clientX-bx.left)/cell),r=fl((e.clientY-bx.top)/cell);
+  if(!inb(P,r,c))return;const id=P.occ[r][c];
+  if(mode==='adv'&&P.ch==='dark'){const a=id>=0?P.arrows[id]:null,was=a&&lit(P,a);P.lamp={x:(e.clientX-bx.left)/cell,y:(e.clientY-bx.top)/cell};if(was)playerTap(a);return}
+  if(id>=0)playerTap(P.arrows[id]);
+});
+cv.addEventListener('pointermove',e=>{if(!P||mode!=='adv'||P.ch!=='dark'||!e.buttons||paused)return;const bx=cv.getBoundingClientRect();P.lamp={x:(e.clientX-bx.left)/cell,y:(e.clientY-bx.top)/cell}});
+
+$('bHint').onclick=()=>{
+  if(paused||!P||P.over)return;if(save.coins<HINT_COST){needCoins(HINT_COST,L('A hint','Uma dica'),()=>{close();$('bHint').onclick()});return}
+  let f=null;
+  if(mode==='party'){toast('No hints in Party');return}
+  if(puz()){const seq=planSolve(P,300);if(!seq){banner('Hmm... this looks like a dead end. Undo a move or retry.',true);return}f=P.arrows[seq[0]]}
+  else f=freeArrows(P).sort((x,y)=>x.ice-y.ice)[0];
+  if(!f)return;
+  save.coins-=HINT_COST;persist();f.hint=2.2;if(P.ch==='dark')P.lamp={x:f.c+.5,y:f.r+.5};ui();
+};
+$('bRush').onclick=()=>{
+  if(!rushReady||paused||P.over)return;if(puz()&&!planSolve(P,200)){banner('Hmm... this looks like a dead end. Undo a move or retry.',true);return}if(puz())snap();rushReady=false;combo=0;toast('RUSH!');let n=0;
+  if(mode==='vs')sendTo('bot',3);
+  if(mode==='party')partySendJunk(3);
+  const pick=()=>{if(!puz())return freeArrows(P)[0];const seq=planSolve(P,200);if(!seq)return null;const a=P.arrows[seq[0]];return a&&a.state==='idle'&&blockDist(P,a)===null&&!a.asleep?a:null};
+  const step=()=>{const f=pick();if(!f||n>=6||P.over){P.dirty=true;ui();return}f.ice=false;launch(P,f);onClear(f,true);n++;setTimeout(step,130)};step();
+};
+$('bRestart').onclick=()=>{if(mode==='party')return;restartCur()};
+$('coinPill').onclick=()=>openShop();
+$('bShop2').onclick=()=>openShop();
+$('bCalm').onclick=()=>useBoost('calm');
+$('bAlarm').onclick=()=>useBoost('alarm');
+
+function sendTo(t,n){
+  const q=t==='bot'?VS.toBot:VS.toP,opp=t==='bot'?VS.toP:VS.toBot;
+  while(n>0&&opp.length){const e=opp[0],k=Math.min(e.n,n);e.n-=k;n-=k;if(e.n<=0)opp.shift()}
+  if(n>0)q.push({n,t:1.3});
+  uiVs();
+}
+function addJunk(b,n){
+  for(let i=0;i<n;i++){
+    let ok=false;
+    for(let t=0;t<600&&!ok;t++){
+      const r=fl(Math.random()*b.rows),c=fl(Math.random()*b.cols),d=fl(Math.random()*4),len=1+fl(Math.random()*(t<200?3:2));
+      let a=t<200?place(b,r,c,d,len,JUNK):null;
+      if(!a&&t>=200){ // board is packed: allow a blocked spot as long as the board stays solvable
+        const [dr,dc]=D[d];let okc=true;for(let k=0;k<len;k++){const rr=r-dr*k,cc=c-dc*k;if(!inb(b,rr,cc)||b.wall[rr][cc]||b.occ[rr][cc]>=0){okc=false;break}}
+        if(!okc)continue;
+        a=mk(b.arrows.length,r,c,d,len,JUNK);for(const [rr,cc] of cellsOf(a))b.occ[rr][cc]=a.id;b.arrows.push(a);
+        if(!solvable(b)){for(const [rr,cc] of cellsOf(a))b.occ[rr][cc]=-1;b.arrows.pop();a=null}
+      }
+      if(a){a.surp=.5;floatAt(b,a,'+','#ff9a8a');burst(b,a.c+.5,a.r+.5,JUNK,8);ok=true}
+    }
+    if(!ok)return false;
+  }
+  return true;
+}
+function vsStep(dt){
+  if(VS.over)return;
+  VS.time-=dt;if(stun>0)stun-=dt;
+  for(const [q,b,who] of[[VS.toP,P,'p'],[VS.toBot,B,'b']]){
+    for(const e of q)e.t-=dt;
+    while(q.length&&q[0].t<=0){const e=q.shift();
+      if(!addJunk(b,e.n)){endVs(who==='b',who==='b'?'The bot got completely jammed!':'Your board got completely jammed.');return}
+      if(who==='p'){toast('+'+e.n+' junk!');beep(180,.15,'sawtooth')}}
+  }
+  VS.botT-=dt;
+  if(VS.botT<=0){
+    VS.botT=VS.speed*(.7+Math.random()*.6);
+    const free=freeArrows(B);let a=null;
+    if(Math.random()<.06||!free.length){const bl=B.arrows.filter(x=>!x.gone&&x.state==='idle'&&!x.asleep&&!x.ice&&blockDist(B,x)!==null);a=bl[fl(Math.random()*bl.length)]||free[0]}
+    else a=free[fl(Math.random()*free.length)];
+    if(a){const res=act(B,a),now=performance.now();
+      if(res==='out'){VS.botCombo=(now-VS.botLast<1600)?VS.botCombo+1:1;VS.botLast=now;if(VS.botCombo%2===0)sendTo('p',VS.botCombo>=8?2:1)}
+      else if(res==='bump'){VS.botT+=.8;VS.botCombo=0}}
+  }
+  const pl=alive(P),bl=alive(B);
+  if(P.arrows.every(a=>a.gone))endVs(true,'Clean sweep! Your board is empty.');
+  else if(B.arrows.every(a=>a.gone))endVs(false,'The bot cleared its board first.');
+  else if(VS.time<=0)endVs(pl<bl?true:pl>bl?false:null,`Time! You: ${pl} left. Bot: ${bl} left.`);
+  else uiVs();
+}
+function endVs(won,msg){
+  VS.over=true;P.over=true;const coins=won?40+earned:won===null?15:5;save.coins+=coins;if(won){save.wins++;track('vswin');addXP(30)}persist();
+  modal(`<h2>${won?'You <span>win!</span>':won===null?'Draw':'Bot wins'}</h2><p>${msg}</p><p>+${coins} coins · ${save.wins} total wins</p><button class="go" id="mAgain">Rematch</button><button id="mMenu">Main menu</button>`);
+  $('mAgain').onclick=startVs;$('mMenu').onclick=menu;won&&beep(660,.15);ui();
+}
+
+function win(){
+  P.over=true;hideBanner();if(tut){save.tutDone=1;tut=null}
+  if(P.lifeUsed){refundLife();P.lifeUsed=false}
+  // replaying an old level pays less, so old easy levels can't be farmed
+  const replay=curLvl<save.level,best=save.stars[curLvl]||0,newStars=Math.max(0,hearts-best);
+  const chB=P.ch?(replay?5:CH_BONUS):0,coins=(replay?2+newStars*8+fl(earned/6):5+fl(earned/3))*(isVip()?2:1)+chB;if(P.ch)track('challenge');save.coins+=coins;save.level=Math.max(save.level,curLvl+1);save.stars[curLvl]=Math.max(best,hearts);
+  const pig=replay?0:15+fl(curLvl*1.5);feedPiggy(pig);track('level');if(!P.hadCrash)track('perfect');addXP(replay?10:30);persist();
+  const offer=curLvl>=5&&!save.starter.bought&&!save.starter.shown;if(offer){save.starter.shown=1;persist()}
+  modal(`<h2>Cleared!</h2><div class="stars">${'★'.repeat(hearts)}${'☆'.repeat(3-hearts)}</div><p>+${coins} coins${pig?' · piggy bank +'+pig:''}${replay&&newStars?' · new best!':''}${golds?' · '+golds+' golden critter'+(golds>1?'s':''):''}${chB?' · '+CH[P.ch].ic+' '+L('challenge bonus +','bônus do desafio +')+chB:''}</p>${offer?`<div class="item"><div class="t"><b>Starter pack · one time only</b><small>1000 coins, 3 Calm, 3 Alarm and the Gold bar skin</small></div><button class="go" id="mStarter">${esc(priceOf('starter_pack'))}</button></div>`:''}<button class="go" id="mNext">Next level</button><button id="mLv">All levels</button><button id="mMenu">Main menu</button>`);
+  $('mLv').onclick=()=>levelsModal(curLvl);
+  if(offer)$('mStarter').onclick=async()=>{if(await buy('starter_pack'))$('mStarter').closest('.item').remove()};
+  $('mNext').onclick=async()=>{const n=curLvl+1;try{await maybeInter()}catch(e){}startAdv(n)};$('mMenu').onclick=menu;beep(660,.15);setTimeout(()=>beep(880,.2),120);ui();
+}
+function fail(){
+  const cc=contCost();
+  modal(`<h2>Out of hearts</h2><p>Keep going with 3 more hearts?</p><button class="go" id="mCont">Continue · ${cc} coins</button><button id="mAdH">Watch ad · +3 hearts</button><button id="mRetry">Retry</button>`);
+  const cont=()=>{hearts=3;P.over=false;close();ui()};
+  const cont2=()=>{P.conts=(P.conts||0)+1;cont()};
+  $('mCont').onclick=()=>{if(save.coins<cc){needCoins(cc,L('Continue','Continuar'),()=>{save.coins-=cc;persist();cont2()},fail);return}save.coins-=cc;persist();cont2()};
+  $('mAdH').onclick=async()=>{if(await watchAd())cont()};
+  $('mRetry').onclick=restartCur;
+}
+/* ---------- calendar helpers ---------- */
+const pad2=n=>String(n).padStart(2,'0');
+const dstr=d=>d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());
+const today=()=>dstr(new Date());
+const dnum=s=>{const [y,m,d]=s.split('-').map(Number);return Math.round(Date.UTC(y,m-1,d)/864e5)};
+// Daily #1 = launch day. Change this date to your Play Store release date.
+const DAILY_EPOCH='2026-11-01';
+const dailyNo=()=>Math.max(1,dnum(today())-dnum(DAILY_EPOCH)+1);
+const season=()=>today().slice(0,7);
+const seasonName=()=>new Date().toLocaleString(LANG==='pt'?'pt-BR':'en-US',{month:'long'});
+
+/* ---------- catalog ---------- */
+const BOOST={calm:{name:'Calm Spray',cost:120,txt:'Grumpies stay calm for your next 3 moves.'},alarm:{name:'Alarm Clock',cost:80,txt:'Wakes up every Sleepy on the board.'}};
+const HATS={none:{name:'Classic',cost:0},pickle:{name:'Pickle',cost:300},carrot:{name:'Carrot',cost:300},hotdog:{name:'Hot dog',cost:400},crayon:{name:'Crayon',cost:400},pencil:{name:'Pencil',cost:500},baguette:{name:'Baguette',cost:600},churro:{name:'Churro',cost:600},battery:{name:'Battery',cost:1000},gold:{name:'Gold bar',from:'Starter pack or chest'},rainbow:{name:'Rainbow',from:'Critter Pass'},diamond:{name:'Diamond',from:'Critter Pass'},royal:{name:'Royal',from:'VIP'}};
+const THEMES={classic:{name:'Classic',tray:'#1d1b2f',cost:0},ocean:{name:'Ocean',tray:'#103a5a',cost:500},mint:{name:'Mint',tray:'#0f4a44',cost:500},berry:{name:'Berry',tray:'#4a1440',cost:700},midnight:{name:'Midnight',tray:'#06060d',cost:800},galaxy:{name:'Galaxy',tray:'linear-gradient(160deg,#1b1240,#3a1a5e 55%,#0b2a4a)',cost:2000},gold:{name:'Gold',tray:'linear-gradient(160deg,#3a2a05,#7a5a0c 60%,#3a2a05)',cost:3000},candy:{name:'Candy',tray:'#5a2a6e',from:'Critter Pass'}};
+const PRODUCTS={vip_monthly:{vip:1,price:'$4.99/mo'},coins_200:{coins:200,price:'$0.99'},coins_600:{coins:600,extra:60,calm:1,price:'$2.99'},coins_1500:{coins:1500,extra:300,calm:2,alarm:2,price:'$4.99'},piggy_bank:{piggy:1,price:'$1.99'},starter_pack:{starter:1,price:'$0.99'},critter_pass:{pass:1,price:'$4.99'}};
+const PIGGY_MIN=400,PIGGY_MAX=3000,FREEZE_COST=150,AD_COINS=25,ADS_PER_DAY=5,UNDO_COST=40,HINT_COST=30,CONT_COST=90,MAX_LIVES=5,LIFE_MS=30*60*1000,REFILL_COST=150;
+const contCost=()=>CONT_COST+60*((P&&P.conts)||0);
+
+function ensureSave(){
+  const d={day:{last:'',streak:0,best:0,freeze:0,res:null},login:{last:'',idx:-1},mis:{date:'',list:[]},piggy:0,starter:{shown:0,bought:0},boost:{calm:1,alarm:1},hats:{own:['none'],eq:'none'},themes:{own:['classic'],eq:'classic'},pass:{season:'',xp:0,prem:0,got:{}},ads:{date:'',n:0},name:'',stars:{},lives:{n:5,t:0},vip:0};
+  for(const k in d)if(save[k]===undefined||save[k]===null)save[k]=d[k];
+  if(save.pass.season!==season())save.pass={season:season(),xp:0,prem:0,got:{}};
+  // old hats -> skins (paid hats are refunded)
+  const OLD={party:300,beanie:400,bow:400,cowboy:600,chef:600,tophat:1000,headphones:1200,unicorn:2000},MAP={crown:'gold',halo:'rainbow',wizard:'diamond'};
+  if(save.hats.own.some(h=>!HATS[h])){let ref=0;save.hats.own=save.hats.own.map(h=>{if(HATS[h])return h;if(MAP[h])return MAP[h];ref+=OLD[h]||0;return null}).filter((h,i,a)=>h&&a.indexOf(h)===i);if(!HATS[save.hats.eq])save.hats.eq=MAP[save.hats.eq]||'none';if(ref){save.coins+=ref;setTimeout(()=>toast(L('Hats became skins: +'+ref+' coins refunded','Os chapéus viraram visuais: +'+ref+' moedas devolvidas','Los sombreros ahora son aspectos: +'+ref+' monedas devueltas')),800)}}
+  if(save.mis.date!==today())newMissions();
+  persist();
+}
+function applyTheme(){const t=THEMES[save.themes.eq]||THEMES.classic;document.documentElement.style.setProperty('--tray',t.tray)}
+function grant(r){
+  if(r.coins)save.coins+=r.coins;
+  if(r.boost)save.boost[r.boost]=(save.boost[r.boost]||0)+(r.n||1);
+  if(r.hat&&!save.hats.own.includes(r.hat))save.hats.own.push(r.hat);
+  if(r.theme&&!save.themes.own.includes(r.theme))save.themes.own.push(r.theme);
+  if(r.freeze)save.day.freeze=Math.min(2,save.day.freeze+r.freeze);
+  persist();ui();
+}
+const rdesc=r=>r.coins?r.coins+' coins':r.boost?(r.n||1)+'× '+BOOST[r.boost].name:r.hat?HATS[r.hat].name+' skin':r.theme?THEMES[r.theme].name+' theme':r.freeze?'Streak freeze':'';
+
+/* ---------- missions ---------- */
+const MPOOL=[
+  {id:'clear',txt:'Free {n} critters',n:[40,60,90]},{id:'grumpy',txt:'Free {n} Grumpies',n:[5,8,12]},
+  {id:'sleepy',txt:'Free {n} Sleepies',n:[5,8,12]},{id:'combo',txt:'Reach a x5 combo {n} times',n:[1,2,3]},
+  {id:'level',txt:'Beat {n} Adventure levels',n:[2,3,4]},{id:'perfect',txt:'Beat {n} levels without crashing',n:[1,2]},
+  {id:'gold',txt:'Free {n} golden critters',n:[2,3,4]},{id:'vswin',txt:'Win {n} Jam Attack match',n:[1]},{id:'daily',txt:'Finish the Daily Jam',n:[1]}];
+function newMissions(){
+  const R=rngFor(dnum(today())*7+3),pool=MPOOL.slice(),list=[];
+  for(let i=0;i<3;i++){const m=pool.splice(fl(R()*pool.length),1)[0],n=m.n[fl(R()*m.n.length)];list.push({id:m.id,txt:m.txt.replace('{n}',n),goal:n,prog:0,got:0,coins:20+i*10})}
+  save.mis={date:today(),list};
+}
+function track(id,n=1){
+  if(!save.mis)return;if(save.mis.date!==today())newMissions();
+  for(const m of save.mis.list)if(m.id===id&&m.prog<m.goal){m.prog=Math.min(m.goal,m.prog+n);if(m.prog>=m.goal)toast('Mission complete!')}
+  persist();
+}
+const missionsReady=()=>save.mis.list.filter(m=>m.prog>=m.goal&&!m.got).length;
+function missionsModal(){
+  modal(`<h2>Daily <span>missions</span></h2><p>New missions every day.</p>${save.mis.list.map((m,i)=>`<div class="item"><div class="t"><b>${esc(m.txt)}</b><small>${m.prog}/${m.goal} · ${m.coins} coins + 50 pass XP</small><div class="bar"><i style="width:${m.prog/m.goal*100}%"></i></div></div><button data-m="${i}" ${m.got||m.prog<m.goal?'disabled':''} class="${m.prog>=m.goal&&!m.got?'go':''}">${m.got?'Done':'Claim'}</button></div>`).join('')}<button id="mBack">Back</button>`);
+  $('box').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const m=save.mis.list[+b.dataset.m];if(m.got||m.prog<m.goal)return;m.got=1;const mc=m.coins*(isVip()?2:1);grant({coins:mc});addXP(50);toast('+'+mc+' coins');missionsModal()});
+  $('mBack').onclick=menu;
+}
+
+/* ---------- Critter Pass ---------- */
+const PASS_TIERS=20,XP_TIER=100;
+function passReward(t,prem){
+  if(!prem)return t%5===0?{boost:'calm',n:1}:{coins:10+t*2};
+  if(t===5)return{hat:'rainbow'};if(t===10)return{theme:'candy'};if(t===15)return{freeze:1};if(t===20)return{hat:'diamond',coins:1000};
+  return t%2?{coins:60+t*10}:{boost:t%4?'alarm':'calm',n:2};
+}
+function addXP(n){save.pass.xp=Math.min(save.pass.xp+n,PASS_TIERS*XP_TIER);persist()}
+const passTier=()=>fl(save.pass.xp/XP_TIER);
+const passReady=()=>{let n=0;for(let t=1;t<=passTier();t++){if(!save.pass.got['f'+t])n++;if(save.pass.prem&&!save.pass.got['p'+t])n++}return n};
+function passModal(){
+  const tier=passTier(),pct=(save.pass.xp%XP_TIER)/XP_TIER*100;
+  const desc=r=>r.hat&&r.coins?HATS[r.hat].name+' skin + '+r.coins+' coins':rdesc(r);
+  let rows='';
+  for(let t=1;t<=PASS_TIERS;t++){
+    const fr=passReward(t,0),pr=passReward(t,1),open=t<=tier;
+    const fb=save.pass.got['f'+t]?'<button disabled>Got</button>':`<button data-p="f${t}" ${open?'class="go"':'disabled'}>${open?'Claim':'Free'}</button>`;
+    const pb=save.pass.got['p'+t]?'<button disabled>Got</button>':`<button data-p="p${t}" ${open&&save.pass.prem?'class="go"':'disabled'}>${save.pass.prem?(open?'Claim':'Premium'):'Locked'}</button>`;
+    rows+=`<div class="item"><div class="t"><b>Tier ${t}</b><small>Free: ${esc(desc(fr))}<br>Premium: ${esc(desc(pr))}</small></div>${fb}${pb}</div>`;
+  }
+  modal(`<h2>Critter <span>Pass</span></h2><p>${esc(seasonName())} season · tier ${tier}/${PASS_TIERS}</p><div class="bar"><i style="width:${tier>=PASS_TIERS?100:pct}%"></i></div><p style="font-size:13px">Earn XP from levels, the Daily Jam, missions and matches.</p>${save.pass.prem?'':`<button class="go" id="mPrem">Unlock Premium · ${esc(priceOf('critter_pass'))}</button>`}${rows}<button id="mBack">Back</button>`,true);
+  if($('mPrem'))$('mPrem').onclick=async()=>{if(await buy('critter_pass'))passModal()};
+  $('box').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const k=b.dataset.p,t=+k.slice(1),prem=k[0]==='p';if(t>passTier()||save.pass.got[k]||(prem&&!save.pass.prem))return;save.pass.got[k]=1;const r=passReward(t,prem);grant(r);toast('+'+(r.hat&&r.coins?desc(r):rdesc(r)));passModal()});
+  $('mBack').onclick=menu;
+}
+
+/* ---------- daily gift (7 days) ---------- */
+const LOGIN=[{coins:20},{coins:30},{boost:'calm',n:1},{coins:40},{boost:'alarm',n:1},{coins:60},{chest:1}];
+function loginCheck(){
+  if(save.login.last===today())return false;
+  const gap=save.login.last?dnum(today())-dnum(save.login.last):99,idx=gap===1?(save.login.idx+1)%7:0;
+  modal(`<h2>Daily <span>gift</span></h2><p>Come back every day. Day 7 is a big chest!</p><div class="cal">${LOGIN.map((r,i)=>`<div class="day${i<idx?' done':''}${i===idx?' now':''}"><b>Day ${i+1}</b>${r.chest?'Big chest':esc(rdesc(r))}</div>`).join('')}</div><button class="go" id="mClaim">Claim</button>`);
+  $('mClaim').onclick=()=>{
+    const r=LOGIN[idx];
+    if(r.chest){const h=Object.keys(HATS).find(h=>HATS[h].cost&&!save.hats.own.includes(h))||(save.hats.own.includes('gold')?null:'gold');grant({coins:150});grant({boost:'calm',n:2});grant({boost:'alarm',n:2});if(h)grant({hat:h});toast('Chest: 150 coins, 4 boosters'+(h?' and the '+HATS[h].name+' skin!':'!'))}
+    else{grant(r);toast('+'+rdesc(r))}
+    if(isVip()){grant({coins:100});setTimeout(()=>toast(L('VIP daily bonus: +100 coins','Bônus diário VIP: +100 moedas')),900)}
+    save.login={last:today(),idx};persist();haptic('light');menu();
+  };
+  return true;
+}
+
+/* ---------- Daily Jam ---------- */
+let DY=null;
+function startDaily(){
+  const n=dailyNo();
+  if(save.day.res&&save.day.res.n===n){dailyResult(save.day.res,false);return}
+  mode='daily';curLvl=DAILY_LVL;hearts=3;resetRun();
+  DY={n,time:0,undos:0,crashes:0};
+  P=getDaily(n);P.dirty=true;B=null;VS=null;paused=false;close();layout();ui();introKinds();
+}
+function dailyWin(){
+  P.over=true;hideBanner();const sd=save.day,t=today(),gap=sd.last?dnum(t)-dnum(sd.last):99;let froze=false;
+  if(gap===1)sd.streak++;else if(gap===0){}else if(gap===2&&sd.freeze>0){sd.freeze--;sd.streak++;froze=true}else sd.streak=1;
+  sd.last=t;sd.best=Math.max(sd.best,sd.streak);
+  const coins=(20+Math.min(sd.streak,16)*5)*(isVip()?2:1);save.coins+=coins;feedPiggy(40);
+  sd.res={n:DY.n,time:Math.round(DY.time),undos:DY.undos,crashes:DY.crashes,streak:sd.streak,coins,froze};
+  track('daily');addXP(60);persist();scheduleNotifs(true);dailyResult(sd.res,true);beep(660,.15);setTimeout(()=>beep(990,.2),120);
+}
+function shareText(r){
+  const h='❤️'.repeat(Math.max(0,3-r.crashes))+'🤍'.repeat(Math.min(3,r.crashes));
+  return L(`Slide Out Daily #${r.n} 🔥${r.streak}\n⏱ ${mmss(r.time)}  ${h}  ↩️ ${r.undos}\nCan you free them all?`,`Slide Out Desafio #${r.n} 🔥${r.streak}\n⏱ ${mmss(r.time)}  ${h}  ↩️ ${r.undos}\nVocê consegue libertar todos?`,`Slide Out Reto #${r.n} 🔥${r.streak}\n⏱ ${mmss(r.time)}  ${h}  ↩️ ${r.undos}\n¿Puedes liberarlos a todos?`);
+}
+function dailyResult(r,fresh){
+  mode=mode==='daily'?'daily':mode;
+  modal(`<h2>${fresh?'Daily <span>done!</span>':'Daily Jam #'+r.n}</h2><div class="streak">🔥 ${r.streak}</div><p>${r.streak}-day streak · best ${save.day.best}${r.froze?' · a streak freeze saved you':''}</p><pre class="share">${esc(shareText(r))}</pre>${fresh?`<p>+${r.coins} coins · piggy bank +40</p>`:'<p>Already done today. A new jam opens tomorrow.</p>'}<button class="go" id="mShare">Share result</button><button id="mMenu">Main menu</button>`);
+  $('mShare').onclick=()=>share(shareText(r));$('mMenu').onclick=menu;
+}
+async function share(text){
+  try{if(NATIVE&&PL.Share){await PL.Share.share({text});return}}catch(e){}
+  try{await navigator.clipboard.writeText(text);toast('Copied! Paste it anywhere')}catch(e){toast('Could not copy')}
+}
+async function scheduleNotifs(ask){
+  if(!NATIVE||!PL.LocalNotifications)return;
+  try{
+    let p=await PL.LocalNotifications.checkPermissions();
+    if(p.display!=='granted'){if(!ask)return;p=await PL.LocalNotifications.requestPermissions();if(p.display!=='granted')return}
+    await PL.LocalNotifications.cancel({notifications:[{id:1},{id:2}]});
+    const next=new Date();next.setDate(next.getDate()+(save.day.last===today()?1:0));next.setHours(18,0,0,0);
+    if(next<new Date())next.setDate(next.getDate()+1);
+    const list=[{id:1,title:L('A new Daily Jam is ready','Um novo Desafio do Dia chegou'),body:L('Free the critters and keep your streak going.','Liberte os bichinhos e mantenha sua sequência.'),schedule:{at:next}}];
+    if(save.day.streak>0){const r=new Date(next);r.setHours(21,0,0,0);list.push({id:2,title:L(`Your ${save.day.streak}-day streak is at risk`,`Sua sequência de ${save.day.streak} dias está em risco`,`Tu racha de ${save.day.streak} días está en riesgo`),body:L('One quick puzzle keeps it alive.','Um puzzle rapidinho mantém ela viva.'),schedule:{at:r}})}
+    await PL.LocalNotifications.schedule({notifications:list});
+  }catch(e){}
+}
+
+/* ---------- piggy bank, boosters ---------- */
+function feedPiggy(n){save.piggy=Math.min(PIGGY_MAX,save.piggy+n)}
+function piggyModal(){
+  const ok=save.piggy>=PIGGY_MIN;
+  modal(`<h2>Piggy <span>bank</span></h2><p>Every level you beat drops coins in here. Break it to keep them all.</p><div class="streak" style="color:#ffb000">${save.piggy}</div><p>coins inside · holds up to ${PIGGY_MAX}</p><div class="bar"><i style="width:${save.piggy/PIGGY_MAX*100}%"></i></div><button class="go" id="mBreak" ${ok?'':'disabled'}>${ok?'Break it · '+esc(priceOf('piggy_bank')):'Fill it to '+PIGGY_MIN+' to break'}</button><button id="mBack">Back</button>`);
+  $('mBreak').onclick=async()=>{if(save.piggy<PIGGY_MIN)return;if(await buy('piggy_bank'))piggyModal()};
+  $('mBack').onclick=menu;
+}
+function useBoost(k){
+  if(!puz()||paused||!P||P.over)return;
+  const has=k==='calm'?P.arrows.some(a=>!a.gone&&a.kind==='grumpy'):P.arrows.some(a=>!a.gone&&a.asleep);
+  if(!has){toast(k==='calm'?'No Grumpies here':'No Sleepies to wake');return}
+  if(!save.boost[k]){if(save.coins<BOOST[k].cost){needCoins(BOOST[k].cost,L(BOOST[k].name,k==='calm'?'Spray Calmante':'Despertador'),()=>{close();useBoost(k)});return}save.coins-=BOOST[k].cost;save.boost[k]=1}
+  snap();save.boost[k]--;persist();
+  if(k==='calm'){P.calm=3;P.arrows.forEach(a=>{if(!a.gone&&a.kind==='grumpy'){a.surp=.4;floatAt(P,a,'ahh','#9be3ff')}})}
+  else P.arrows.forEach(a=>{if(!a.gone&&a.asleep){a.asleep=false;a.surp=.6;floatAt(P,a,'!','#ffe66b')}});
+  beep(700,.15,'sine');haptic('light');P.dirty=true;ui();
+}
+
+/* ---------- purchases (Google Play via RevenueCat; free demo on the web) ---------- */
+let rcPk=null,rcVip=false;
+const isVip=()=>NATIVE?rcVip:(save.vip||0)>Date.now();
+async function vipCheck(){try{const r=await PL.Purchases.getCustomerInfo();const ci=r&&(r.customerInfo||r);rcVip=!!(ci&&ci.entitlements&&ci.entitlements.active&&ci.entitlements.active.vip);if(rcVip&&!save.hats.own.includes('royal')){save.hats.own.push('royal');persist()}ui()}catch(e){}}
+function vipModal(back){
+  back=back||menu;const on=isVip();
+  const perks=[[L('Unlimited lives','Vidas ilimitadas'),L('Never wait to play again','Nunca espere para jogar de novo')],[L('Double coins','Moedas em dobro'),L('From levels, the Daily Jam and missions','Das fases, do Desafio do Dia e das missões')],[L('1 free Undo every level','1 Desfazer grátis por fase'),L('Fix a mistake on the house','Corrija um erro por nossa conta')],[L('+100 coins every day','+100 moedas todo dia'),L('With your daily gift','Junto com o presente diário')],[L('Rewards without ads','Recompensas sem anúncios'),L('Skip the video, keep the prize','Pule o vídeo e fique com o prêmio')],[L('Royal skin','Visual Real'),L('VIP-only purple and gold','Roxo e dourado, só para VIPs')]];
+  modal(`<h2>${L('Critter <span>VIP</span>','Critter <span>VIP</span>')}</h2>${on?`<p><b>${L('You are VIP. Thank you!','Você é VIP. Obrigado!')}</b></p>`:`<p>${L('Play more, wait less, earn double.','Jogue mais, espere menos, ganhe em dobro.')}</p>`}${perks.map(([t,d])=>`<div class="item"><div class="t"><b>★ ${esc(t)}</b><small>${esc(d)}</small></div></div>`).join('')}
+  ${on?'':`<button class="vipb" id="mVipBuy">${L('Become VIP · ','Seja VIP · ')+esc(priceOf('vip_monthly'))}</button><p style="font-size:12px;opacity:.75">${L('Monthly subscription, renews automatically. Cancel anytime in Google Play.','Assinatura mensal com renovação automática. Cancele quando quiser na Google Play.')}</p>`}
+  ${NATIVE?`<button id="mRestore">${L('Restore purchase','Restaurar compra')}</button>`:''}<button id="mBack">${L('Back','Voltar')}</button>`,true);
+  if($('mVipBuy'))$('mVipBuy').onclick=async()=>{if(await buy('vip_monthly'))vipModal(back)};
+  if($('mRestore'))$('mRestore').onclick=async()=>{try{await PL.Purchases.restorePurchases();await vipCheck();toast(isVip()?L('VIP restored!','VIP restaurado!'):L('No subscription found','Nenhuma assinatura encontrada'));vipModal(back)}catch(e){toast(L('Could not restore','Não deu para restaurar'))}};
+  $('mBack').onclick=back;
+}
+async function rcPackages(){
+  if(rcPk)return rcPk;
+  const off=await PL.Purchases.getOfferings();rcPk={};
+  for(const p of (off&&off.current&&off.current.availablePackages)||[])rcPk[String(p.product.identifier).split(':')[0]]=p;
+  return rcPk;
+}
+const priceOf=id=>NATIVE&&rcPk&&rcPk[id]?rcPk[id].product.priceString:PRODUCTS[id].price;
+const packCoins=id=>{const p=PRODUCTS[id];return (p.coins+(p.extra||0))*(save.paid?1:2)};
+const worth=n=>L(`= ${fl(n/UNDO_COST)} Undos, ${fl(n/CONT_COST)} Continues or ${fl(n/BOOST.calm.cost)} Calm Sprays`,`= ${fl(n/UNDO_COST)} Desfazer, ${fl(n/CONT_COST)} Continuar ou ${fl(n/BOOST.calm.cost)} Sprays Calmantes`,`= ${fl(n/UNDO_COST)} Deshacer, ${fl(n/CONT_COST)} Continuar o ${fl(n/BOOST.calm.cost)} Sprays Calmantes`);
+function celebrate(title,lines){
+  const o=document.createElement('div');o.className='ov on cel';o.style.zIndex=9;
+  let rain='';for(let i=0;i<24;i++)rain+=`<i style="left:${Math.random()*100}%;animation-delay:${(Math.random()*1.2).toFixed(2)}s;animation-duration:${(1.4+Math.random()).toFixed(2)}s"></i>`;
+  o.innerHTML=`<div class="rain">${rain}</div><div class="box"><h2>${esc(title)}</h2>${lines.map(l=>`<p>${esc(l)}</p>`).join('')}<button class="go">${L('Awesome!','Demais!')}</button></div>`;
+  document.body.appendChild(o);o.querySelector('button').onclick=()=>o.remove();
+  beep(660,.12);setTimeout(()=>beep(880,.12),110);setTimeout(()=>beep(1180,.2),220);haptic('light');
+}
+function deliver(id){
+  const p=PRODUCTS[id];
+  if(p.coins){
+    const first=!save.paid,n=packCoins(id);save.paid=1;save.coins+=n;
+    if(p.calm)save.boost.calm=(save.boost.calm||0)+p.calm;if(p.alarm)save.boost.alarm=(save.boost.alarm||0)+p.alarm;
+    const lines=[worth(n)];if(first)lines.unshift(L('First purchase bonus: coins doubled!','Bônus da primeira compra: moedas em dobro!'));
+    if(p.calm||p.alarm)lines.push(L('Bonus: ','Bônus: ')+[p.calm?p.calm+'× '+L('Calm Spray','Spray Calmante'):'',p.alarm?p.alarm+'× '+L('Alarm Clock','Despertador'):''].filter(Boolean).join(' + '));
+    celebrate('+'+n+' '+L('coins','moedas'),lines);
+  }
+  if(p.piggy){toast('+'+save.piggy+' coins from the piggy bank');save.coins+=save.piggy;save.piggy=0}
+  if(p.starter){save.starter.bought=1;grant({coins:1000});grant({boost:'calm',n:3});grant({boost:'alarm',n:3});grant({hat:'gold'});toast('Starter pack unlocked!')}
+  if(p.pass){save.pass.prem=1;toast('Critter Pass Premium unlocked!')}
+  if(p.vip){if(NATIVE){rcVip=true;vipCheck()}else save.vip=Date.now()+30*864e5;if(!save.hats.own.includes('royal'))save.hats.own.push('royal');celebrate(L('Welcome, VIP!','Bem-vindo, VIP!'),[L('Unlimited lives, double coins and more are on.','Vidas ilimitadas, moedas em dobro e mais já estão ativos.')])}
+  persist();ui();haptic('light');
+}
+function backToGame(){if(puz()&&P&&P.stuck)stuck();else if(puz()&&P&&P.over&&hearts<=0)fail();else if(mode==='menu')menu();else close()}
+function packCard(id,hot){
+  const p=PRODUCTS[id],n=packCoins(id),first=!save.paid;
+  const tags=[];if(p.extra)tags.push('+'+p.extra+' '+L('bonus','bônus'));if(p.calm)tags.push('+'+p.calm+' '+L('Calm','Calma'));if(p.alarm)tags.push('+'+p.alarm+' '+L('Alarm','Alarme'));if(first)tags.push(L('x2 first purchase','x2 primeira compra'));
+  return `<div class="item${hot?' hotpk':''}"><div class="t"><b>${first?`<s>${p.coins+(p.extra||0)}</s> `:''}${n} ${L('coins','moedas')}</b>${tags.length?`<div class="tags">${tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}<small>${esc(worth(n))}</small></div><button class="go" data-buy="${id}">${esc(priceOf(id))}</button></div>`;
+}
+async function needCoins(cost,label,retry,back){
+  back=back||backToGame;
+  if(NATIVE&&rcReady)try{await rcPackages()}catch(e){}
+  const miss=cost-save.coins,pick=['coins_200','coins_600','coins_1500'].find(id=>packCoins(id)>=miss+100)||'coins_1500';
+  modal(`<h2>${L('Need more coins','Faltam moedas')}</h2><p>${esc(L(`${label} costs ${cost} coins. You have ${save.coins}.`,`${label} custa ${cost} moedas. Você tem ${save.coins}.`,`${label} cuesta ${cost} monedas. Tienes ${save.coins}.`))}</p>${packCard(pick,true)}<button id="mAdC">${L('Watch ad · +30 coins','Ver anúncio · +30 moedas')}</button><button id="mAll">${L('See all packs','Ver todos os pacotes')}</button><button id="mBack">${L('Not now','Agora não')}</button>`);
+  $('box').querySelector('[data-buy]').onclick=async e=>{e.target.disabled=true;if(await buy(pick)){if(save.coins>=cost)retry();else needCoins(cost,label,retry,back)}else e.target.disabled=false};
+  $('mAdC').onclick=async()=>{if(await watchAd()){grant({coins:AD_COINS});toast('+'+AD_COINS+' coins');if(save.coins>=cost)retry();else needCoins(cost,label,retry,back)}};
+  $('mAll').onclick=()=>openShop();$('mBack').onclick=back;
+}
+async function buy(id){
+  if(!NATIVE){deliver(id);toast('Demo purchase, no payment');return true}
+  if(!rcReady){toast('The store is not available right now');return false}
+  try{
+    const p=(await rcPackages())[id];if(!p){toast('The store is not available right now');return false}
+    await PL.Purchases.purchasePackage({aPackage:p});deliver(id);return true;
+  }catch(e){if(!(e&&(e.userCancelled||e.code==='1')))toast('Purchase failed');return false}
+}
+
+/* ---------- rewarded ads (AdMob in the app; a fake 3-second ad on the web) ---------- */
+// Real AdMob ids for Slide Out (app ca-app-pub-2430144300919107~6992011539).
+/* iOS: ID de TESTE ate criar o bloco iOS no AdMob */
+const AD_REWARDED=IOS?'ca-app-pub-2430144300919107/8262957104':'ca-app-pub-2430144300919107/1378391071',ADS_TESTING=false;
+/* intersticial (tela cheia) entre fases: so Android por enquanto */
+const AD_INTER=IOS?null:'ca-app-pub-2430144300919107/9234016160',INTER_EVERY=3,INTER_FROM_LEVEL=5;
+let adReady=false,lastRewardAt=0;
+async function adsInit(){
+  if(!NATIVE||!PL.AdMob)return;
+  try{
+    await PL.AdMob.initialize({initializeForTesting:ADS_TESTING});
+    try{const c=await PL.AdMob.requestConsentInfo();if(c&&c.isConsentFormAvailable&&c.status==='REQUIRED')await PL.AdMob.showConsentForm()}catch(e){}
+    if(IOS){try{const s=await PL.AdMob.trackingAuthorizationStatus();if(s&&s.status==='notDetermined')await PL.AdMob.requestTrackingAuthorization()}catch(e){}}
+    adReady=true;preloadAds();
+  }catch(e){}
+}
+/* pre-carrega os anuncios assim que o jogo abre, para aparecerem na hora */
+let rwLoaded=false,rwLoading=false,itLoaded=false,itLoading=false;
+async function preloadRewarded(){
+  if(!NATIVE||!adReady||!PL.AdMob||rwLoaded||rwLoading||isVip())return;rwLoading=true;
+  try{await PL.AdMob.prepareRewardVideoAd({adId:AD_REWARDED,isTesting:ADS_TESTING});rwLoaded=true}catch(e){rwLoaded=false}
+  rwLoading=false;
+}
+async function preloadInter(){
+  if(!AD_INTER||!NATIVE||!adReady||!PL.AdMob||itLoaded||itLoading||isVip()||save.paid)return;itLoading=true;
+  try{await PL.AdMob.prepareInterstitial({adId:AD_INTER,isTesting:ADS_TESTING});itLoaded=true}catch(e){itLoaded=false}
+  itLoading=false;
+}
+function preloadAds(){preloadRewarded();preloadInter()}
+function adsLeft(){if(save.ads.date!==today())save.ads={date:today(),n:0};return ADS_PER_DAY-save.ads.n}
+function fakeAd(){return new Promise(res=>{let n=3;const o=document.createElement('div');o.className='ov on';o.style.zIndex=9;o.innerHTML='<div class="box"><h2>Ad</h2><p>Demo ad. In the app a short video plays here.</p><div class="streak" id="adT">3</div></div>';document.body.appendChild(o);const iv=setInterval(()=>{n--;o.querySelector('#adT').textContent=n;if(n<=0){clearInterval(iv);o.remove();res(true)}},1000)})}
+async function watchAd(){
+  if(isVip()){toast(L('VIP: reward without the ad','VIP: prêmio sem anúncio'));return true}
+  if(adsLeft()<=0){toast('No more ads today');return false}
+  let ok=false;
+  if(NATIVE){
+    if(!adReady){toast('No ad available right now');return false}
+    try{if(rwLoading){for(let i=0;i<40&&rwLoading;i++)await new Promise(r=>setTimeout(r,250))}
+      if(!rwLoaded)await PL.AdMob.prepareRewardVideoAd({adId:AD_REWARDED,isTesting:ADS_TESTING});
+      rwLoaded=false;ok=!!(await PL.AdMob.showRewardVideoAd());setTimeout(preloadRewarded,2000)}
+    catch(e){rwLoaded=false;setTimeout(preloadRewarded,5000);toast('No ad available right now');return false}
+  }else ok=await fakeAd();
+  if(ok){save.ads.n++;lastRewardAt=Date.now();persist()}
+  return ok;
+}
+/* a cada INTER_EVERY fases concluidas; nunca nas primeiras fases, nem para VIP ou quem ja comprou,
+   nem logo depois de um anuncio premiado */
+async function maybeInter(){
+  if(!AD_INTER||!NATIVE||!adReady||!PL.AdMob)return;
+  if(curLvl<INTER_FROM_LEVEL||isVip()||save.paid)return;
+  if(window.SidekinExtras&&SidekinExtras.noAds())return;
+  if(Date.now()-lastRewardAt<90000)return;
+  save.interN=(save.interN||0)+1;persist();
+  if(save.interN<INTER_EVERY)return;
+  save.interN=0;persist();
+  try{if(!itLoaded)await PL.AdMob.prepareInterstitial({adId:AD_INTER,isTesting:ADS_TESTING});itLoaded=false;await PL.AdMob.showInterstitial()}catch(e){itLoaded=false}
+  setTimeout(preloadInter,2000);
+}
+
+/* ---------- shop & style ---------- */
+async function openShop(){
+  const back=()=>{if(puz()&&P&&P.stuck)stuck();else if(puz()&&P&&P.over&&hearts<=0)fail();else if(mode==='menu')menu();else close()};
+  if(NATIVE&&rcReady)try{await rcPackages()}catch(e){}
+  const coinsRows=(save.paid?'':`<div class="promo">${L('First purchase: DOUBLE coins on any pack!','Primeira compra: moedas em DOBRO em qualquer pacote!')}</div>`)+['coins_200','coins_600','coins_1500'].map(id=>packCard(id,id==='coins_1500')).join('');
+  const why=`<div class="why"><b>${L('What coins do for you','O que as moedas fazem por você')}</b><ul><li>${L('Undo a bad move: '+UNDO_COST,'Desfazer uma jogada ruim: '+UNDO_COST,'Deshacer una mala jugada: '+UNDO_COST)}</li><li>${L('Keep going with 3 new hearts: '+CONT_COST,'Continuar com 3 corações novos: '+CONT_COST,'Seguir con 3 corazones nuevos: '+CONT_COST)}</li><li>${L('Calm Grumpies or wake Sleepies: 80 to 120','Acalmar Ranzinzas ou acordar Dorminhocos: 80 a 120')}</li><li>${L('Save your streak, unlock skins and themes','Salvar sua sequência, liberar visuais e temas')}</li></ul></div>`;
+  const starter=save.starter.bought?'':`<div class="item"><div class="t"><b>Starter pack · one time</b><small>1000 coins, 3 Calm, 3 Alarm, Gold bar skin</small></div><button class="go" data-buy="starter_pack">${esc(priceOf('starter_pack'))}</button></div>`;
+  const boosts=Object.keys(BOOST).map(k=>`<div class="item"><div class="t"><b>${BOOST[k].name} · you have ${save.boost[k]||0}</b><small>${BOOST[k].txt}</small></div><button data-cb="${k}">${BOOST[k].cost} coins</button></div>`).join('');
+  const freeze=`<div class="item"><div class="t"><b>Streak freeze · you have ${save.day.freeze}/2</b><small>Saves your Daily streak if you miss one day.</small></div><button data-cb="freeze" ${save.day.freeze>=2?'disabled':''}>${FREEZE_COST} coins</button></div>`;
+  const ad=`<div class="item"><div class="t"><b>Free coins</b><small>Watch a short video · ${adsLeft()} left today</small></div><button data-ad="1" ${adsLeft()<=0?'disabled':''}>+${AD_COINS}</button></div>`;
+  const vipRow=isVip()?'':`<div class="item hotpk"><div class="t"><b>★ Critter VIP</b><small>${L('Unlimited lives, double coins, free Undo every level','Vidas ilimitadas, moedas em dobro, Desfazer grátis por fase')}</small></div><button class="vipb" data-vip="1">${esc(priceOf('vip_monthly'))}</button></div>`;
+  modal(`<h2>Shop</h2><p>${save.coins} coins</p>${why}${vipRow}${starter}${coinsRows}${ad}${boosts}${freeze}<button id="mStyle">Skins &amp; themes</button><button id="mPig">Piggy bank · ${save.piggy}</button><button id="mClose">Close</button>${NATIVE?'':'<p style="font-size:12px;opacity:.7">Web demo: purchases are free and fake. The app uses Google Play.</p>'}`,true);
+  const box=$('box');
+  box.querySelectorAll('[data-buy]').forEach(b=>b.onclick=async()=>{b.disabled=true;await buy(b.dataset.buy);openShop()});
+  if(box.querySelector('[data-vip]'))box.querySelector('[data-vip]').onclick=()=>vipModal(openShop);
+  box.querySelectorAll('[data-cb]').forEach(b=>b.onclick=()=>{const k=b.dataset.cb,cost=k==='freeze'?FREEZE_COST:BOOST[k].cost;if(save.coins<cost){needCoins(cost,k==='freeze'?L('A streak freeze','Um protetor de sequência'):L(BOOST[k].name,k==='calm'?'Spray Calmante':'Despertador'),()=>openShop(),()=>openShop());return}save.coins-=cost;if(k==='freeze')save.day.freeze=Math.min(2,save.day.freeze+1);else save.boost[k]=(save.boost[k]||0)+1;persist();ui();toast('Bought!');openShop()});
+  box.querySelector('[data-ad]').onclick=async()=>{if(await watchAd()){grant({coins:AD_COINS});toast('+'+AD_COINS+' coins')}openShop()};
+  $('mStyle').onclick=()=>styleModal('hats',openShop);$('mPig').onclick=piggyModal;$('mClose').onclick=back;
+}
+function styleModal(tab,back){
+  back=back||menu;
+  const list=tab==='hats'?HATS:THEMES,own=tab==='hats'?save.hats:save.themes;
+  const btn=k=>{const it=list[k];if(own.eq===k)return'<button disabled>Equipped</button>';if(own.own.includes(k))return`<button data-eq="${k}">Use</button>`;if(it.from)return`<button disabled>${esc(it.from)}</button>`;return`<button class="go" data-sb="${k}">${it.cost>=1000?'★ ':''}${it.cost} coins</button>`};
+  modal(`<h2>Style</h2><div class="tabs"><button id="tH" class="${tab==='hats'?'on':''}">Skins</button><button id="tT" class="${tab==='themes'?'on':''}">Themes</button></div><div class="grid2">${Object.keys(list).map(k=>`<div class="it">${tab==='hats'?`<canvas data-hat="${k}" width="184" height="124"></canvas>`:`<div style="width:92px;height:46px;border-radius:10px;background:${list[k].tray}"></div>`}<b>${esc(list[k].name)}</b>${tab==='hats'&&FX[k]?`<small class="fxd">${esc(FX[k].fx)}</small>`:''}${btn(k)}</div>`).join('')}</div><p>${save.coins} coins</p><button id="mBack">Back</button>`,true);
+  const box=$('box');
+  box.querySelectorAll('canvas[data-hat]').forEach(c=>{const x=c.getContext('2d');x.setTransform(2,0,0,2,0,0);const keep=X,kdb=DB;X=x;DB=null;const a=mk(0,0,1,1,2,'#ff3d7f');a.hatOverride=c.dataset.hat;const cs=36;x.translate(46-cs*1.5+2,40-cs*.5);drawArrow(a,cs,performance.now()/1000);X=keep;DB=kdb});
+  box.querySelectorAll('[data-eq]').forEach(b=>b.onclick=()=>{own.eq=b.dataset.eq;persist();applyTheme();styleModal(tab,back)});
+  box.querySelectorAll('[data-sb]').forEach(b=>b.onclick=()=>{const k=b.dataset.sb;if(save.coins<list[k].cost){needCoins(list[k].cost,tr(list[k].name),()=>styleModal(tab,back),()=>styleModal(tab,back));return}save.coins-=list[k].cost;own.own.push(k);own.eq=k;persist();applyTheme();ui();toast('Unlocked '+list[k].name+'!');styleModal(tab,back)});
+  $('tH').onclick=()=>styleModal('hats',back);$('tT').onclick=()=>styleModal('themes',back);$('mBack').onclick=back;
+}
+
+/* ---------- level select ---------- */
+const WORLD_NAMES=['Meadow','Sleepy Hollow','Grumpy Gulch','Scaredy Woods','Buddy Bay','Frosty Peaks','Stone Maze','Golden Fields'];
+function levelsModal(focus){
+  const top=save.level,shown=Math.ceil((top+3)/10)*10,worlds=[];
+  for(let w=0;w*10<shown;w++){
+    let cells='';
+    for(let l=w*10+1;l<=w*10+10;l++){
+      const st=save.stars[l]||0,open=l<=top;
+      cells+=`<button class="lvb${l===top?' cur':''}" data-l="${l}" ${open?'':'disabled'}>${open?l:'🔒'}${challengeOf(l)?'<em class="chi">'+CH[challengeOf(l)].ic+'</em>':''}<small>${open&&l<top?'<b>★</b>'.repeat(st)+'<i>★</i>'.repeat(3-st):l===top?'next':''}</small></button>`;
+    }
+    worlds.push(`<h3 class="wt">World ${w+1} · ${WORLD_NAMES[w%WORLD_NAMES.length]}</h3><div class="lvg">${cells}</div>`);
+  }
+  const total=Object.values(save.stars).reduce((a,b)=>a+b,0);
+  modal(`<h2>Levels</h2><p>${total} stars · replay any level to get 3 stars</p>${worlds.join('')}<button id="mBack">Back</button>`,true);
+  $('box').querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>startAdv(+b.dataset.l));
+  $('mBack').onclick=menu;
+  const f=$('box').querySelector(`[data-l="${focus||top}"]`);if(f)f.scrollIntoView({block:'center'});
+}
+
+/* ---------- music (soft generated loop) ---------- */
+let mus=null;
+function musicStart(){
+  if(mus||!(save.music>0)||document.hidden)return;
+  try{
+    AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
+    const g=AC.createGain();g.gain.value=.05*save.music;g.connect(AC.destination);
+    const CH=[[261.63,329.63,392],[220,261.63,329.63],[174.61,220,261.63],[196,246.94,293.66]];
+    mus={g,step:0};
+    mus.timer=setInterval(()=>{
+      const st=mus.step++,ch=CH[fl(st/8)%4],t=AC.currentTime;
+      const note=(f,len,vol,type)=>{const o=AC.createOscillator(),e=AC.createGain();o.type=type;o.frequency.value=f;e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(vol,t+.03);e.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(e).connect(g);o.start(t);o.stop(t+len)};
+      if(st%8===0)note(ch[0]/2,2.4,.9,'sine');
+      if(st%2===0)note(ch[(st/2)%3]*(st%8>=4?2:1),.5,.55,'triangle');
+    },300);
+  }catch(e){mus=null}
+}
+function musicStop(){if(mus){clearInterval(mus.timer);try{mus.g.disconnect()}catch(e){}mus=null}}
+document.addEventListener('pointerdown',()=>musicStart());
+document.addEventListener('visibilitychange',()=>{if(document.hidden)musicStop();});
+
+/* ---------- settings ---------- */
+const APP_VERSION='1.0.0';
+function settingsModal(back){
+  back=back||menu;
+  const sfx=Math.round((save.sfx===undefined?(save.mute?0:1):save.sfx)*100),mu=Math.round((save.music===undefined?.5:save.music)*100),g=save.gfx||'auto';
+  modal(`<h2>${L('Settings','Configurações')}</h2>
+  <label class="set"><span>${L('Sound effects','Efeitos sonoros')}</span><input type="range" id="sSfx" min="0" max="100" value="${sfx}"></label>
+  <label class="set"><span>${L('Music','Música ambiente')}</span><input type="range" id="sMus" min="0" max="100" value="${mu}"></label>
+  <div class="set"><span>${L('Vibration','Vibração')}</span><button id="sVib" class="tog${save.vib===false?'':' on'}">${save.vib===false?L('Off','Desligada'):L('On','Ligada')}</button></div>
+  <div class="set col"><span>${L('Graphics','Gráficos')}</span><div class="tabs">${['auto','high','low'].map(k=>`<button data-g="${k}" class="${g===k?'on':''}">${{auto:L('Auto','Auto'),high:L('High','Alto'),low:L('Low','Baixo')}[k]}</button>`).join('')}</div><small>${L('Low saves battery on older phones.','Baixo economiza bateria em celulares mais antigos.')}</small></div>
+  <button id="sReset" class="danger">${L('Erase progress','Apagar progresso')}</button>
+  <a class="lnk" href="privacy.html" target="_blank" rel="noopener">${L('Privacy policy','Política de privacidade')}</a>
+  <p class="cred">© 2026 Sidekin Labs · v${APP_VERSION}</p>
+  <button id="mBack">${L('Back','Voltar')}</button>`,true);
+  $('sSfx').oninput=e=>{save.sfx=e.target.value/100;persist()};$('sSfx').onchange=()=>beep(660,.1);
+  $('sMus').oninput=e=>{save.music=e.target.value/100;persist();if(save.music>0){musicStart();if(mus)mus.g.gain.value=.05*save.music}else musicStop()};
+  $('sVib').onclick=()=>{save.vib=save.vib===false;persist();haptic('heavy');settingsModal(back)};
+  $('box').querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{save.gfx=b.dataset.g;if(save.gfx!=='auto')autoLow=false;persist();layout();settingsModal(back)});
+  $('sReset').onclick=()=>{
+    modal(`<h2>${L('Erase progress?','Apagar progresso?')}</h2><p>${L('Levels, stars, streak, missions and pass progress go back to the start. You keep your skins, themes, coins, boosters, VIP and purchases.','Fases, estrelas, sequência, missões e progresso do passe voltam ao começo. Você mantém visuais, temas, moedas, boosters, VIP e compras.')}</p><button class="danger" id="sYes">${L('Yes, erase','Sim, apagar')}</button><button id="sNo">${L('Cancel','Cancelar')}</button>`);
+    $('sYes').onclick=resetProgress;$('sNo').onclick=()=>settingsModal(back);
+  };
+  $('mBack').onclick=back;
+}
+function resetProgress(){
+  const k=save,keep={coins:k.coins,boost:k.boost,hats:k.hats,themes:k.themes,vip:k.vip,paid:k.paid,starter:k.starter,lang:k.lang,sfx:k.sfx,music:k.music,vib:k.vib,gfx:k.gfx,name:k.name,ads:k.ads,pass:{season:k.pass.season,prem:k.pass.prem,xp:0,got:{}}};
+  save=Object.assign({level:1,mute:false,seen2:{},wins:0},keep);persist();location.reload();
+}
+
+/* ---------- main menu ---------- */
+function menu(){
+  if(mode==='party')partyLeave();
+  mode='menu';paused=false;ui();
+  if(loginCheck())return;
+  const n=dailyNo(),done=save.day.res&&save.day.res.n===n,mr=missionsReady(),pr=passReady();
+  modal(`<button class="gear" id="mGear" aria-label="Settings">⚙</button><h2>Slide<span>Out</span></h2><p>${save.day.streak&&save.day.last&&dnum(today())-dnum(save.day.last)<=1?'🔥 '+save.day.streak+'-day streak · ':''}${save.coins} coins</p>
+  ${save.paid?'':`<button class="promo" id="mPromo">${L('First coin pack = DOUBLE coins','Primeiro pacote = moedas em DOBRO')}</button>`}
+  <button class="go" id="mAdv">Adventure · Level ${save.level}<small id="lifeTxt">${esc(lifeLine())}</small></button>
+  <button id="mDaily">Daily Jam #${n}${done?' · done ✓':' · new!'}</button>
+  <button id="mVs">Jam Attack · vs Bot</button>
+  <button id="mParty">Party · 2 to 4 players</button>
+  <div class="mini"><button id="mMis">Missions${mr?'<span class="dot"></span>':''}</button><button id="mPass">Pass<small>tier ${passTier()}</small>${pr?'<span class="dot"></span>':''}</button><button id="mPig">Piggy<small>${save.piggy}</small></button><button id="mShop">Shop</button><button id="mStyle">Style</button><button id="mLv">Levels</button><button class="vipb" id="mVip">VIP${isVip()?' ✓':''}</button><button id="mLang">${L('Language','Idioma','Idioma')}<small>${{pt:'Português',en:'English',es:'Español'}[LANG]}</small></button><button data-sk-extra="ads"><span data-sk-label>${L('No ads','Sem anúncios')}</span></button></div>
+  <button data-sk-extra="exit" style="min-height:44px;font-size:15px;opacity:.85">${L('Exit game','Sair do jogo')}</button>`);
+  clearInterval(menu.iv);menu.iv=setInterval(()=>{const el=$('lifeTxt');if(!el){clearInterval(menu.iv);return}el.textContent=lifeLine()},1000);
+  if($('mPromo'))$('mPromo').onclick=openShop;
+  $('mAdv').onclick=()=>startAdv(save.level);$('mDaily').onclick=startDaily;$('mVs').onclick=startVs;$('mParty').onclick=partyMenu;
+  $('mMis').onclick=missionsModal;$('mPass').onclick=passModal;$('mPig').onclick=piggyModal;$('mShop').onclick=openShop;$('mStyle').onclick=()=>styleModal('hats');
+  $('mLv').onclick=()=>levelsModal();
+  $('mVip').onclick=()=>vipModal();
+  $('mGear').onclick=()=>settingsModal();
+  $('mLang').onclick=()=>langModal();
+}
+function langModal(){
+  modal(`<h2>${L('Language','Idioma','Idioma')}</h2>`+[['pt','Português'],['en','English'],['es','Español']].map(([k,n])=>`<button data-lg="${k}"${LANG===k?' class="go"':''}>${n}</button>`).join('')+`<button id="mBack">${L('Back','Voltar')}</button>`);
+  $('box').querySelectorAll('[data-lg]').forEach(b=>b.onclick=()=>b.dataset.lg===LANG?menu():setLang(b.dataset.lg));
+  $('mBack').onclick=menu;
+}
+
+/* ---------- Party: rooms for 2-4 players ---------- */
+// Android app: Supabase Realtime settings (Supabase dashboard > Project Settings > API).
+const SB_URL='https://YOUR-PROJECT.supabase.co',SB_KEY='YOUR_SUPABASE_PUBLISHABLE_KEY';
+const PMODES={race:{name:'Race',txt:'Same board for everyone. First to clear it wins. A crash stuns you for 1.5 s.'},junk:{name:'Junk War',txt:'Combos dump junk critters on the leader. Get jammed and you are out. Fewest critters after 2:30 wins.'},sudden:{name:'Sudden Death',txt:'One crash and you are out. First to clear wins, or the last one standing.'}};
+const NET_TOPICS=['start','prog','junk'];
+const myId=Math.random().toString(36).slice(2,10);
+const Net={kind:null,ch:null,h:{},peersCb:null,me:null,
+  async avail(){
+    if(this.kind)return true;
+    if(NATIVE){if(window.supabase&&!SB_URL.includes('YOUR')){try{this.sb=window.supabase.createClient(SB_URL,SB_KEY);this.kind='sb';return true}catch(e){}}return false}
+    try{if(window.claude&&window.claude.use){const r=await Promise.race([window.claude.use('room'),new Promise(r=>setTimeout(()=>r(null),8000))]);if(r){this.room=r;this.kind='room';return true}}}catch(e){}
+    return false;
+  },
+  async join(code){
+    const name='slideout-'+code.toLowerCase();
+    if(this.kind==='room'){
+      this.ch=await this.room.join(name);
+      for(const t of NET_TOPICS)this.ch.on(t,m=>{if(m.isMe&&m.sameTab)return;const f=this.h[t];if(f&&m.data)f(m.data)});
+      this.ch.onPeers(c=>{this.peersCb&&this.peersCb(c.peers.map(p=>p.presence).filter(p=>p&&p.id))});
+      await this.ch.presence(this.me);
+    }else{
+      this.ch=this.sb.channel(name,{config:{broadcast:{self:false},presence:{key:myId}}});
+      for(const t of NET_TOPICS)this.ch.on('broadcast',{event:t},({payload})=>{const f=this.h[t];if(f&&payload)f(payload)});
+      this.ch.on('presence',{event:'sync'},()=>{const st=this.ch.presenceState();this.peersCb&&this.peersCb(Object.values(st).map(a=>a[0]).filter(p=>p&&p.id))});
+      await new Promise((res,rej)=>{const to=setTimeout(()=>rej(new Error('timeout')),10000);
+        this.ch.subscribe(async st=>{if(st==='SUBSCRIBED'){clearTimeout(to);await this.ch.track(this.me);res()}else if(st==='CHANNEL_ERROR'||st==='TIMED_OUT'){clearTimeout(to);rej(new Error(st))}})});
+    }
+  },
+  emit(t,d){try{d.from=myId;if(this.kind==='room')this.ch.emit(t,d).catch(()=>{});else this.ch.send({type:'broadcast',event:t,payload:d})}catch(e){}},
+  on(t,f){this.h[t]=f},
+  setMe(p){this.me=Object.assign({},this.me,p);try{if(this.kind==='room')this.ch.presence(p).catch(()=>{});else this.ch.track(this.me)}catch(e){}},
+  async leave(){try{if(this.ch){if(this.kind==='room')await this.ch.leave();else await this.sb.removeChannel(this.ch)}}catch(e){}this.ch=null;this.h={};this.peersCb=null}
+};
+let PT=null;
+const codeGen=()=>{const L='ABCDEFGHJKMNPQRSTUVWXYZ';let c='';for(let i=0;i<4;i++)c+=L[fl(Math.random()*L.length)];return c};
+const cleanName=v=>String(v||'').replace(/[^\p{L}\p{N} _-]/gu,'').trim().slice(0,12);
+async function partyMenu(){
+  if(!save.name)save.name='Critter'+(100+fl(Math.random()*900));
+  modal(`<h2>Party</h2><p>Play with 2 to 4 friends on their own phones.</p><label>Your name<input id="pName" maxlength="12" value="${esc(save.name)}"></label><button class="go" id="mCreate">Create a room</button><input id="pCode" maxlength="4" placeholder="Room code" style="text-transform:uppercase"><button id="mJoin">Join with code</button><button id="mBack">Back</button>`);
+  const nm=()=>{const v=cleanName($('pName').value)||save.name;save.name=v;persist();return v};
+  $('mBack').onclick=menu;
+  $('mCreate').onclick=()=>partyEnter(codeGen(),true,nm());
+  $('mJoin').onclick=()=>{const c=$('pCode').value.toUpperCase().replace(/[^A-Z]/g,'');if(c.length!==4){toast('Type the 4-letter code');return}partyEnter(c,false,nm())};
+}
+async function partyEnter(code,host,name){
+  modal('<h2>Connecting...</h2><p>Opening the room.</p>');
+  if(!await Net.avail()){modal(`<h2>Party</h2><p>${NATIVE?'Online play is not set up in this build yet.':'Online play cannot connect in this view.'}</p><button id="mBack">Back</button>`);$('mBack').onclick=menu;return}
+  PT={code,host,peers:[],mode:'race',started:false,prog:{},me:null};
+  Net.me={id:myId,name,host:host?1:0,mode:'race'};
+  Net.on('start',partyOnStart);Net.on('prog',d=>{if(PT&&PT.started&&PT.prog[d.from])Object.assign(PT.prog[d.from],{left:+d.left||0,done:+d.done||0,elim:+d.elim||0});uiParty()});
+  Net.on('junk',d=>{if(PT&&PT.started&&d.to===myId&&!PT.me.done&&!PT.me.elim){if(!addJunk(P,Math.min(+d.n||1,4))){PT.me.elim=1;P.over=true;toast('Jammed! You are out');sendProg(true)}else{toast('+'+d.n+' junk!');beep(180,.15,'sawtooth')}}});
+  Net.peersCb=peers=>{if(!PT)return;const seen={};PT.peers=peers.filter(p=>!seen[p.id]&&(seen[p.id]=1));const h=PT.peers.find(p=>p.host);if(h&&!PT.host)PT.mode=PMODES[h.mode]?h.mode:'race';if(!PT.started)lobby()};
+  try{await Net.join(code)}catch(e){modal('<h2>Party</h2><p>Could not connect. Check your internet and try again.</p><button id="mBack">Back</button>');$('mBack').onclick=menu;PT=null;return}
+  lobby();
+}
+function lobby(){
+  if(!PT||PT.started||mode==='party')return;
+  const ps=PT.peers.length?PT.peers:[Net.me],n=ps.length;
+  modal(`<h2>Room</h2><div class="code">${esc(PT.code)}</div><p>Share this code with your friends.</p>${ps.map(p=>`<div class="item"><div class="t"><b>${esc(cleanName(p.name)||'Player')}${p.id===myId?' (you)':''}</b><small>${p.host?'Host':'Ready'}</small></div></div>`).join('')}
+  ${PT.host?`<div class="tabs" style="margin-top:8px">${Object.keys(PMODES).map(k=>`<button data-pm="${k}" class="${PT.mode===k?'on':''}">${PMODES[k].name}</button>`).join('')}</div>`:''}<p>${esc(PMODES[PT.mode].txt)}</p>
+  ${PT.host?`<button class="go" id="mStart" ${n<2||n>4?'disabled':''}>${n<2?'Waiting for players...':n>4?'Max 4 players':'Start ('+n+' players)'}</button>`:'<p><b>Waiting for the host to start...</b></p>'}<button id="mLeave">Leave room</button>`,true);
+  $('box').querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>{PT.mode=b.dataset.pm;Net.setMe({mode:PT.mode});lobby()});
+  if($('mStart'))$('mStart').onclick=()=>{const players=ps.slice(0,4).map(p=>({id:p.id,name:cleanName(p.name)||'Player'}));const seed=fl(Math.random()*1e9);Net.emit('start',{seed,mode:PT.mode,players});partyOnStart({seed,mode:PT.mode,players})};
+  $('mLeave').onclick=()=>{partyLeave();menu()};
+}
+function partyOnStart(d){
+  if(!PT||PT.started)return;
+  const players=(Array.isArray(d.players)?d.players:[]).slice(0,4);
+  if(!players.some(p=>p.id===myId)){toast('The match started without you');return}
+  PT.started=true;PT.mode=PMODES[d.mode]?d.mode:'race';PT.time=0;PT.limit=PT.mode==='junk'?150:240;PT.sent=0;PT.over=false;PT.prog={};
+  mode='party';resetRun();hearts=3;
+  P=genBoard(+d.seed||1,8,10,{fill:.72,maxLen:3,hard:6,walls:4,gold:.04,kinds:{sleepy:.1,grumpy:.14,scared:.08}});P.safe=true;
+  for(const p of players)PT.prog[p.id]={name:cleanName(p.name)||'Player',left:alive(P),done:0,elim:0};
+  PT.me=PT.prog[myId];B=null;VS=null;paused=false;close();layout();ui();uiParty();toast(PMODES[PT.mode].name+': go!');
+}
+function sendProg(force){
+  if(!PT||!PT.me)return;const now=performance.now();
+  if(!force&&now-PT.sent<300)return;PT.sent=now;PT.me.left=alive(P);
+  Net.emit('prog',{left:PT.me.left,done:PT.me.done,elim:PT.me.elim});uiParty();
+}
+function partyClear(fromRush){
+  if(!PT)return;sendProg();
+  if(PT.mode==='junk'&&!fromRush){const n=combo>=4?2:combo>=2?1:0;if(n)partySendJunk(n)}
+}
+function partySendJunk(n){
+  if(!PT||PT.mode!=='junk')return;
+  const opp=Object.entries(PT.prog).filter(([id,p])=>id!==myId&&!p.done&&!p.elim).sort((a,b)=>a[1].left-b[1].left)[0];
+  if(opp){Net.emit('junk',{to:opp[0],n});floatAt(P,{c:P.cols/2-.5,r:0},'→ '+opp[1].name,'#ff9a8a')}
+}
+function partyCrash(){
+  if(PT.mode==='sudden'){PT.me.elim=1;P.over=true;toast('Crash! You are out');sendProg(true)}
+  else{stun=1.5;toast('Stunned!')}
+}
+function partyStep(dt){
+  if(!PT||PT.over)return;
+  PT.time+=dt;if(stun>0)stun-=dt;
+  if(!PT.me.done&&!PT.me.elim&&P.arrows.every(a=>a.gone)){PT.me.done=Math.max(.1,Math.round(PT.time*10)/10);P.over=true;sendProg(true);toast('Board cleared!')}
+  sendProg();
+  const all=Object.values(PT.prog),alivePl=all.filter(p=>!p.elim);
+  const someoneDone=all.some(p=>p.done),allOut=all.every(p=>p.done||p.elim);
+  if(someoneDone||allOut||PT.time>=PT.limit||(all.length>1&&alivePl.length<=1))partyEnd();
+  const t=$('timer');if(t)t.textContent=mmss(PT.limit-PT.time);
+}
+function partyEnd(){
+  PT.over=true;P.over=true;
+  const rank=Object.entries(PT.prog).sort(([,a],[,b])=>(b.done?1:0)-(a.done?1:0)||(a.done-b.done)||((a.elim?1:0)-(b.elim?1:0))||(a.left-b.left));
+  const pos=rank.findIndex(([id])=>id===myId),coins=[60,30,15,15][pos]||15;
+  save.coins+=coins;addXP(40);persist();
+  const medal=['1st','2nd','3rd','4th'];
+  modal(`<h2>${pos===0?'You <span>win!</span>':'Match over'}</h2>${rank.map(([id,p],i)=>`<div class="item"><div class="t"><b>${medal[i]} · ${esc(p.name)}${id===myId?' (you)':''}</b><small>${p.done?'Cleared in '+mmss(p.done):p.elim?'Out':p.left+' critters left'}</small></div></div>`).join('')}<p>+${coins} coins</p><button class="go" id="mLobby">Back to the room</button><button id="mLeave">Leave</button>`);
+  $('mLobby').onclick=()=>{PT.started=false;mode='menu';lobby()};
+  $('mLeave').onclick=()=>{partyLeave();menu()};
+  pos===0&&beep(660,.15);
+}
+function partyLeave(){if(PT){Net.leave();PT=null}$('plist').hidden=true}
+function uiParty(){
+  const el=$('plist');if(mode!=='party'||!PT){el.hidden=true;return}
+  el.hidden=false;const total=P?P.arrows.length:1;
+  el.innerHTML=Object.entries(PT.prog).map(([id,p])=>`<div class="pp${id===myId?' me':''}${p.elim?' out':''}">${esc(p.name)} · ${p.done?'done!':p.elim?'out':p.left+' left'}<div class="bar"><i style="width:${p.done?100:Math.max(0,100-p.left/total*100)}%"></i></div></div>`).join('');
+}
+
+function pause(){
+  if(paused||mode==='menu'||!P||(P.over&&mode!=='party')||$('ov').classList.contains('on'))return;paused=true;pauseAt=performance.now();
+  if(mode==='party'){modal(`<h2>Party</h2><p>The match keeps going while this is open.</p><button class="go" id="mRes">Back to the match</button><button id="mLeave">Leave match</button>`);$('mRes').onclick=resume;$('mLeave').onclick=()=>{partyLeave();menu()};return}
+  modal(`<h2>Paused</h2><p>${mode==='vs'?'Jam Attack · '+mmss(VS.time)+' left':mode==='daily'?'Daily Jam #'+DY.n+' · '+alive(P)+' critters left':'Level '+curLvl+' · '+alive(P)+' critters left'}</p><button class="go" id="mRes">Resume</button><button id="mSet">${L('Settings','Configurações')}</button><button id="mRst">Restart ${mode==='vs'?'match':'level'}</button><button id="mMenu">Main menu</button>`);
+  $('mRes').onclick=resume;
+  $('mSet').onclick=()=>settingsModal(()=>{close();paused=false;pause()});
+  $('mRst').onclick=()=>{paused=false;restartCur()};
+  if(mode==='daily')$('mRst').textContent='Restart daily';
+  $('mMenu').onclick=menu;
+}
+function resume(){if(!paused)return;paused=false;const d=performance.now()-pauseAt;lastClear+=d;if(VS)VS.botLast+=d;close()}
+$('bPause').onclick=pause;
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'||e.key==='p'||e.key==='P'){paused&&$('mRes')?resume():pause()}});
+
+let last=performance.now();
+let fpsT=0,fpsN=0,autoLow=false;
+const gfxLow=()=>save.gfx==='low'||((save.gfx||'auto')==='auto'&&autoLow);
+function loop(now){
+  const rawDt=(now-last)/1000;const dt=Math.min(rawDt,.05);last=now;
+  if(!document.hidden&&rawDt<1){fpsT+=rawDt;fpsN++;if(fpsT>3){if(fpsN/fpsT<42&&(save.gfx||'auto')==='auto'&&!autoLow){autoLow=true;layout()}fpsT=0;fpsN=0}}
+  if(P&&(!paused||mode==='party')&&mode!=='menu'){
+    updateBoard(P,dt);if(mode==='vs'){updateBoard(B,dt);vsStep(dt)}
+    if(mode==='party')partyStep(dt);
+    if(mode==='daily'&&DY&&!P.over)DY.time+=dt;
+    if(mode==='adv'&&P.ch==='time'&&!P.over){P.tLeft-=dt;const sh=Math.ceil(P.tLeft);if(sh!==P.tShown){P.tShown=sh;ui()}if(P.tLeft<=0&&!P.arrows.every(a=>a.gone)){P.tLeft=0;P.over=true;beep(160,.4,'square');setTimeout(()=>chFail('time'),300)}}
+    if(mode==='adv'&&P.ch==='taps'&&!P.over&&P.taps<=0&&!P.arrows.every(a=>a.gone)&&!P.arrows.some(a=>a.state==='out'||a.state==='bump')){P.over=true;setTimeout(()=>chFail('taps'),300)}
+    if(now-lastClear>1600&&combo>0&&!rushReady){combo=0;ui()}
+    if(puz()&&!P.over&&P.arrows.every(a=>a.gone)){P.over=true;setTimeout(mode==='daily'?dailyWin:win,250)}
+    else if(puz()&&!P.over&&P.dirty&&!P.arrows.some(a=>a.state==='out'||a.state==='bump'))settled();
+  }
+  if(P)drawBoard(ctx,P,cell,now/1000);
+  if(mode==='vs'&&B)drawBoard(ctx2,B,cell2,now/1000);
+  requestAnimationFrame(loop);
+}
+window.addEventListener('resize',layout);
+try{document.fonts.ready.then(layout)}catch(e){}
+ensureSave();applyTheme();startAdv(save.level,true);menu();requestAnimationFrame(loop);nativeInit();
+
+/* modo try (/try/) */
+window.SK_GAME={start:()=>startAdv(1)};
+}
+</script>
+<script src="sidekin-extras.js"></script><script src="sidekin-promo.js?v=1"></script>
+</body>
+</html>

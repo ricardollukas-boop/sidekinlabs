@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><script>window.SK_TRY_CFG={langKey:'sk_lang',start:['#overlay [data-do=play]'],auto:['#overlay [data-do=next]','#overlay [data-do=again]'],autoGap:1500}</script><script src="../../sk-try.js?v=2"></script><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#06646c"><meta name="mobile-web-app-capable" content="yes"><title>Maré de Sucos • Sidekin Labs</title>
+<link rel="preload" href="nunito.woff" as="font" type="font/woff" crossorigin>
+<script src="sk-config.js"></script>
+
+<script src="sk-en.js"></script>
+<script src="sk-es.js"></script>
+<script src="sidekin-i18n.js"></script>
+<link rel="stylesheet" href="jogo.css">
+<link rel="stylesheet" href="sidekin-mare.css"><script src="demo-config.js"></script><script src="demo.js"></script></head>
+<body>
+<main id="screen">
+<canvas id="back"></canvas><canvas id="game" aria-label="Balcão. Puxe para trás, mire no copo destacado e solte para lançar."></canvas>
+<div id="hud">
+<div id="top">
+<button class="round" id="pause" aria-label="Pausa" data-icon="pause"></button>
+<button id="bank" aria-label="Moedas e melhorias"><i class="coin"></i><b id="money">0</b><span>+</span></button>
+<button id="progress" aria-label="Mapa de praias"><span id="mapIcon"></span><span class="mapLabel"><b>Praias</b><span class="dayLine"><b id="day">Dia 1</b><span id="dots"></span></span></span></button>
+<button class="round" id="sound" aria-label="Som" data-icon="sound"></button>
+</div>
+<button id="weather" aria-label="Previsão do dia"><span id="skyIcon"></span><b id="timeNow"></b><i class="bar"></i><span id="wxVane"></span><b id="windNow"></b><small>km/h</small><i class="expand"></i></button>
+<div id="customers" role="group" aria-label="Clientes. Toque em um pedido para atendê-lo.">
+<button class="ticket" id="guest0" hidden></button>
+<button class="ticket" id="guest1" hidden></button>
+<button class="ticket" id="guest2" hidden></button>
+</div>
+<div id="reward" role="status" hidden></div>
+<div id="tip"></div>
+<div id="bottom">
+<button id="redo" class="tool"><span class="round" data-icon="undo"><i id="nRedo">2</i></span>Desfazer</button>
+<button id="swap" class="tool"><span class="round" data-icon="swap"><i id="nSwap">2</i></span><span id="swapLabel">Trocar</span></button>
+<div id="next"><div id="nextglass"></div><b id="nextLabel">Próximo</b></div>
+<button id="menu" class="tool"><span class="round" data-icon="book"></span>Receitas</button>
+<button id="shop" class="tool"><span class="round" data-icon="stall"></span>Barraca</button>
+</div>
+</div>
+<div id="message" role="status"></div>
+<section id="overlay" hidden><article id="modal"></article></section>
+<div id="loading"><div class="sun"></div><h1>Maré de Sucos</h1><p id="status">Preparando a barraca…</p></div>
+</main>
+<script src="motor.js"></script><script src="sound.js"></script><script src="arte.js"></script><script src="jogo.js"></script><script src="sidekin-extras.js"></script><script src="sidekin-promo.js"></script><script src="sidekin-mare.js"></script><script id="compat">
+setTimeout(function(){var el=document.getElementById('loading');if(!el.hidden&&el.style.opacity!=='0'){
+ document.getElementById('status').textContent='Toque para abrir novamente. Se o jogo não iniciar, atualize o Android System WebView ou o Chrome.';
+ el.onclick=function(){location.reload()};
+}},16000)
+</script></body></html>

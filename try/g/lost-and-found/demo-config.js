@@ -1,0 +1,1 @@
+window.SKDEMO_CFG={"id": "com.sidekinlabs.achadoseperdidos", "lock": "[data-op=\"stories\"],[data-op=\"modes\"]", "more": {"en": "Six more levels, stories, daily challenges and rush hour are waiting.", "pt": "Faltam mais seis fases, as histórias, os desafios diários e o horário de pico.", "es": "Faltan seis niveles más, las historias, los desafíos diarios y la hora pico."}};

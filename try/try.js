@@ -183,7 +183,13 @@
     show('pill', false); show('turn', false); show('end', true);
     $('eGet').focus({ preventScroll: true });
   }
-  $('eAgain').addEventListener('click', function () { if (phase !== 'end') return; show('end', false); phase = 'play'; timer.left = PLAY_SECONDS; paintPill(); show('pill', true); beginGame(); });
+  $('eAgain').addEventListener('click', function () {
+    /* jogar de novo: recarrega o jogo do zero */
+    if (phase !== 'end' || !cur) return;
+    show('end', false); phase = 'play'; timer.left = PLAY_SECONDS; paintPill(); show('pill', true);
+    ready = false; wantStart = true; show('load', true);
+    frame.src = cur.game + '?try=1&lang=' + lang + '&r=' + Date.now();
+  });
   $('eMoreGames').addEventListener('click', function () { closePlayer(false); });
   $('back').addEventListener('click', function () { closePlayer(false); });
   window.addEventListener('popstate', function () {

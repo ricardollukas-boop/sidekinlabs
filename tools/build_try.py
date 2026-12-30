@@ -1,0 +1,165 @@
+#!/usr/bin/env python3
+"""Gera a seção /try/ (comercial real + 20 s do jogo de verdade + tela de baixar).
+Copia o jogo de cada repositório para try/g/<slug>/, tira a abertura, liga o modo try (try/sk-try.js)
+e escreve try/games.js. Os vídeos ficam em try/media/<slug>-{en,pt,es}.mp4 (gravados do próprio jogo).
+Uso: python3 tools/build_try.py [pasta com os repositórios dos jogos]"""
+import sys, shutil, json, re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SRC = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT.parent
+OUT = ROOT / 'try'
+
+
+def T(en, pt, es):
+    return dict(en=en, pt=pt, es=es)
+
+
+def caps(times, en, pt, es):
+    return dict(en=[[t, x] for t, x in zip(times, en)], pt=[[t, x] for t, x in zip(times, pt)], es=[[t, x] for t, x in zip(times, es)])
+
+
+# Jogo feito à mão (modo try dentro de play/sugar-rush-jump/game/index.html)
+FIXED = [dict(
+    id='sugar-rush-jump', pkg='com.sidekin.docefuga', icon='../sugar-rush-jump.png', game='../play/sugar-rush-jump/game/index.html',
+    name=T('Sugar Rush Jump', 'Sugar Rush Jump', 'Sugar Rush Jump'),
+    tag=T('The jar is filling up. Jump!', 'O pote está enchendo. Pule!', 'El frasco se está llenando. ¡Salta!'),
+    caps=caps([0, 5.5, 11.5, 16.5],
+              ["You're a sugar cube. The jar is filling up!", 'Grab the umbrella and fly', 'Unlock new skins as you climb', 'Every drink brings a new danger'],
+              ['Você é um torrão de açúcar. O pote está enchendo!', 'Pegue o guarda-chuva e voe', 'Libere skins novas enquanto sobe', 'Cada bebida traz um perigo novo'],
+              ['Eres un terrón de azúcar. ¡El frasco se está llenando!', 'Toma el paraguas y vuela', 'Desbloquea aspectos nuevos al subir', 'Cada bebida trae un peligro nuevo']),
+    more=T('The full game has four drinks, the escape through the lid, Endless Mode and the leaderboard.',
+           'O jogo completo tem quatro bebidas, a fuga pela tampa, o Modo Infinito e o ranking.',
+           'El juego completo tiene cuatro bebidas, el escape por la tapa, el Modo Infinito y el ranking.'))]
+
+# cfg: texto JavaScript de window.SK_TRY_CFG (ver try/sk-try.js)
+G = [
+    dict(id='last-drop', pkg='com.sidekinlabs.ultimagota', icon='../icons/last-drop.jpg', src='ultima-gota-android/src',
+         cfg="{langKey:'ultimaGotaLang',start:['#go'],auto:['#rvNo','#again'],css:'#noads,#restore,#adpriv,#lang,[data-sk-extra],.sk-more{display:none!important}'}",
+         name=T('Last Drop', 'Última Gota', 'Última Gota'),
+         tag=T('Paint the page before you dry out.', 'Pinte a folha antes de secar.', 'Pinta la hoja antes de secarte.'),
+         caps=caps([0, 5, 10.5, 15.5],
+                   ["You're a square of paint. Every step leaves a trail.", 'Grab the drops to refill your ink', 'Complete missions and catch power-ups', 'Dodge the water and the sponge!'],
+                   ['Você é um quadrado de tinta. Cada passo deixa rastro.', 'Pegue as gotas para repor a tinta', 'Cumpra missões e pegue power-ups', 'Desvie da água e da esponja!'],
+                   ['Eres un cuadrado de pintura. Cada paso deja un rastro.', 'Toma las gotas para recargar la pintura', 'Completa misiones y atrapa potenciadores', '¡Esquiva el agua y la esponja!']),
+         more=T('The full game has storms, the squeegee, the Eraser boss and your high score to beat.',
+                'O jogo completo tem tempestades, o rodo, a chefe Borracha e o seu recorde para bater.',
+                'El juego completo tiene tormentas, el limpiavidrios, el jefe Borrador y tu récord por superar.')),
+    dict(id='vaga-lume', pkg='com.sidekinlabs.vagalume', icon='../icons/vaga-lume.jpg', src='vaga-lume-android/www',
+         hook=('<script src="sidekin-extras.js"', "window.SK_GAME={start:()=>startLevel(0)};"),
+         cfg="{langKey:'vagalume-lang',start:[function(){SK_GAME.start()}],auto:['#bRetry','#bNext','#bGo','#bEnd'],css:'[data-sk-extra],#bAdAmb,#bAdRev{display:none!important}'}",
+         name=T('Vaga-lume: Firefly Night', 'Vaga-lume', 'Vaga-lume'),
+         tag=T('Your light is your weapon.', 'Sua luz é a sua arma.', 'Tu luz es tu arma.'),
+         caps=caps([0, 4.5, 9.5, 15],
+                   ["You're a firefly. Gather the pollen.", 'Use your pulse to blast the moths', 'New level: watch out for the frog!', 'Earn three stars on every level'],
+                   ['Você é um vaga-lume. Junte o pólen.', 'Use o pulso para acabar com as mariposas', 'Fase nova: cuidado com o sapo!', 'Ganhe três estrelas em cada fase'],
+                   ['Eres una luciérnaga. Junta el polen.', 'Usa tu pulso contra las polillas', 'Nivel nuevo: ¡cuidado con la rana!', 'Gana tres estrellas en cada nivel']),
+         more=T('The full game has three acts, three bosses, light colors and upgrades.',
+                'O jogo completo tem três atos, três chefes, cores de luz e melhorias.',
+                'El juego completo tiene tres actos, tres jefes, colores de luz y mejoras.')),
+    dict(id='pulso', pkg='com.sidekinlabs.pulso', icon='../icons/pulso.jpg', src='pulso-android/app/src/main/assets/www',
+         hook=('<script src="sidekin-promo.js', "window.SK_GAME={start:()=>{if(!save.seen.includes(0))save.seen.push(0);load(0);if(state!=='play')startPlay()}};"),
+         cfg="{langKey:'sk_lang',start:[function(){SK_GAME.start()}],auto:['#end:not(.hid) #next'],css:'#noads,#exitb,#langb,#dbl{display:none!important}'}",
+         name=T('Pulso: Echo Bat', 'Pulso', 'Pulso: Echo Bat'),
+         tag=T('Find your way in the dark by echo.', 'Ache o caminho no escuro pelo eco.', 'Encuentra el camino en la oscuridad con tu eco.'),
+         how=T('Drag to fly · tap to screech', 'Arraste para voar · toque para gritar', 'Arrastra para volar · toca para gritar'),
+         caps=caps([0, 5, 10.5, 15.5],
+                   ["You're a little bat lost in the dark.", 'Every screech lights up the walls', 'Grab the echoes and find the green exit', 'But the shadows are listening too...'],
+                   ['Você é um morceguinho perdido no escuro.', 'Cada grito ilumina as paredes', 'Pegue os ecos e ache a saída verde', 'Mas as sombras também escutam...'],
+                   ['Eres un murcielaguito perdido en la oscuridad.', 'Cada grito ilumina las paredes', 'Toma los ecos y encuentra la salida verde', 'Pero las sombras también escuchan...']),
+         more=T('The full game has more worlds, shadows that hunt by sound, Endless mode and a Daily challenge.',
+                'O jogo completo tem mais mundos, sombras que caçam pelo som, modo Infinito e Desafio do dia.',
+                'El juego completo tiene más mundos, sombras que cazan por el sonido, modo Infinito y Desafío del día.')),
+    dict(id='slide-out', pkg='com.sidekin.slideout', icon='../slide-out.png', src='slide-out/www',
+         hook=('<script src="sidekin-extras.js"', "window.SK_GAME={start:()=>startAdv(1)};"),
+         cfg="{pre:function(l){var k='slideout_v2',s={};try{s=JSON.parse(localStorage.getItem(k))||{}}catch(e){}if(!s.level)s.level=1;if(l)s.lang=l;localStorage.setItem(k,JSON.stringify(s))},start:[function(){SK_GAME.start()}],auto:['#mOk','#mNext','#mRetry'],autoGap:1200,css:'[data-sk-extra],#mStarter,.item:has(#mStarter),#mAdH{display:none!important}'}",
+         name=T('Slide Out', 'Slide Out', 'Slide Out'),
+         tag=T('Tap the critters out in the right order.', 'Tire os bichinhos na ordem certa.', 'Saca a los bichitos en el orden correcto.'),
+         caps=caps([0, 5, 10.5, 15.5],
+                   ['Tap a critter and it slides the way it faces', 'Mind the order: a crash costs a heart', 'Clear the board for three stars', 'Sleepy, grumpy... every critter has a mood'],
+                   ['Toque num bichinho e ele desliza para onde olha', 'Cuidado com a ordem: bater custa um coração', 'Limpe o tabuleiro e ganhe três estrelas', 'Dorminhoco, ranzinza... cada bicho tem um humor'],
+                   ['Toca un bichito y se desliza hacia donde mira', 'Cuida el orden: chocar cuesta un corazón', 'Limpia el tablero y gana tres estrellas', 'Dormilón, gruñón... cada bicho tiene su humor']),
+         more=T('The full game has many more levels, daily challenges and matches against other players.',
+                'O jogo completo tem muito mais fases, desafios diários e partidas contra outros jogadores.',
+                'El juego completo tiene muchos más niveles, desafíos diarios y partidas contra otros jugadores.')),
+    dict(id='juice-tide', pkg='com.sidekinlabs.maredesucos', icon='../icons/juice-tide.jpg', src='sidekinlabs/play/juice-tide/game',
+         skip=['sidekin-luz.js', 'qr.svg', 'OFL.txt'],
+         cfg="{langKey:'sk_lang',start:['#overlay [data-do=play]'],auto:['#overlay [data-do=next]','#overlay [data-do=again]'],autoGap:1500}",
+         name=T('Juice Tide', 'Maré de Sucos', 'Marea de Jugos'),
+         tag=T('Aim, slide and serve the whole beach.', 'Mire, deslize e sirva a praia inteira.', 'Apunta, desliza y sirve a toda la playa.'),
+         caps=caps([0, 5, 10, 15],
+                   ['Pull back, aim and let the juice slide', 'Match the flavors to fill each order', 'Bank shots off the sides for bigger tips', 'Serve everyone before the day ends'],
+                   ['Puxe, mire e solte o suco', 'Junte os sabores iguais para fechar o pedido', 'Rebata nas laterais e ganhe mais gorjeta', 'Sirva todo mundo antes do dia acabar'],
+                   ['Tira, apunta y suelta el jugo', 'Junta los sabores iguales para completar el pedido', 'Rebota en los lados y gana más propina', 'Sirve a todos antes de que acabe el día']),
+         more=T('The full game has new beaches, new fruit, two- and three-fruit recipes and 12 days per beach.',
+                'O jogo completo tem novas praias, novas frutas, receitas de duas e três frutas e 12 dias por praia.',
+                'El juego completo tiene nuevas playas, nuevas frutas, recetas de dos y tres frutas y 12 días por playa.')),
+    dict(id='lost-and-found', pkg='com.sidekinlabs.achadoseperdidos', icon='../icons/lost-and-found.jpg', src='sidekinlabs/play/lost-and-found/game',
+         skip=['sidekin-luz.js', 'qr.svg'],
+         cfg="{langKey:'sk_lang',start:['[data-op=play]'],auto:['#panel [data-op=close]','#panel [data-op=next]','#panel [data-op=again]'],autoGap:1500}",
+         name=T('Lost & Found: Travel Desk', 'Achados e Perdidos', 'Objetos Perdidos'),
+         tag=T('Dig through the pile and return every lost item.', 'Vasculhe a pilha e devolva cada objeto perdido.', 'Busca en la pila y devuelve cada objeto perdido.'),
+         how=T('Read the request, find the item and tap it', 'Leia o pedido, ache o objeto e toque nele', 'Lee el pedido, encuentra el objeto y tócalo'),
+         caps=caps([0, 5, 10, 15],
+                   ['Read the request and find what was lost', 'Dig through the pile and hand it over', 'Chain your finds for combo coins', 'New rooms, luggage, keys and surprises'],
+                   ['Leia o pedido e ache o que foi perdido', 'Vasculhe a pilha e entregue ao dono', 'Acerte em sequência e ganhe moedas de combo', 'Salas novas, bagagens, chaves e surpresas'],
+                   ['Lee el pedido y encuentra lo perdido', 'Busca en la pila y entrégalo', 'Acierta seguido y gana monedas de combo', 'Salas nuevas, equipaje, llaves y sorpresas']),
+         more=T('The full game has six more levels, stories, daily challenges and rush hour.',
+                'O jogo completo tem mais seis fases, as histórias, os desafios diários e o horário de pico.',
+                'El juego completo tiene seis niveles más, las historias, los desafíos diarios y la hora pico.')),
+]
+
+LUZ = re.compile(r'<script[^>]*src="[^"]*sidekin-(?:luz|intro)[^"]*"[^>]*>\s*</script>')
+
+
+def build(g):
+    d = OUT / 'g' / g['id']
+    shutil.rmtree(d, ignore_errors=True)
+    shutil.copytree(SRC / g['src'], d, ignore=shutil.ignore_patterns(*g.get('skip', ['sidekin-luz.js', 'privacy.html', 'privacidade.html', '*.map'])))
+    entry = d / g.get('entry', 'index.html')
+    t = entry.read_text('utf-8')
+    t, n = LUZ.subn('', t)
+    for f, a, b in g.get('sub', []):
+        p = d / f
+        x = t if p == entry else p.read_text('utf-8')
+        assert x.count(a) == 1, (g['id'], f, a[:50], x.count(a))
+        x = x.replace(a, b)
+        if p == entry:
+            t = x
+        else:
+            p.write_text(x, 'utf-8')
+    if g.get('hook'):
+        marker, code = g['hook']
+        i = t.index(marker)
+        j = t.rindex('}', 0, i)
+        t = t[:j] + '\n/* modo try (/try/) */\n' + code + '\n' + t[j:]
+    up = '../' * (2 + len(Path(g.get('entry', 'index.html')).parts) - 1)
+    inj = f'<script>window.SK_TRY_CFG={g["cfg"]}</script><script src="{up}sk-try.js?v=2"></script>'
+    m = re.search(r'<head[^>]*>', t)
+    assert m, g['id']
+    t = t[:m.end()] + inj + t[m.end():]
+    entry.write_text(t, 'utf-8')
+    size = sum(f.stat().st_size for f in d.rglob('*') if f.is_file())
+    print(f"ok {g['id']}: {size/1e6:.1f} MB, abertura removida: {n}")
+
+
+def entry_for(g):
+    e = {k: g[k] for k in ('id', 'pkg', 'icon', 'name', 'tag', 'caps', 'more')}
+    e['game'] = g.get('game') or f"g/{g['id']}/{g.get('entry', 'index.html')}"
+    e['video'] = f"media/{g['id']}-{{lang}}.mp4"
+    e['poster'] = f"media/{g['id']}.jpg"
+    if g.get('how'):
+        e['how'] = g['how']
+    return e
+
+
+only = set(sys.argv[2:])
+for g in G:
+    if not only or g['id'] in only:
+        build(g)
+order = FIXED + G
+ready = [g for g in order if (OUT / 'media' / f"{g['id']}-en.mp4").exists()]
+(OUT / 'games.js').write_text(
+    '/* Sidekin Labs · /try/ · gerado por tools/build_try.py (não editar à mão) */\nwindow.SK_TRY_GAMES = '
+    + json.dumps([entry_for(g) for g in ready], ensure_ascii=False, indent=1) + ';\n', 'utf-8')
+print('games.js:', len(ready), 'jogos:', ' '.join(g['id'] for g in ready))
