@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 224" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+ <linearGradient id="gold" x1="0" x2=".15" y1="0" y2="1">
+  <stop stop-color="#fffde7"/><stop offset=".13" stop-color="#fffb7e"/><stop offset=".58" stop-color="#ffe529"/><stop offset=".6" stop-color="#ffd31c"/><stop offset="1" stop-color="#ffae12"/>
+ </linearGradient>
+ <linearGradient id="pop" x2=".07" y2="1">
+  <stop stop-color="#ffaccc"/><stop offset=".24" stop-color="#ff7196"/><stop offset=".7" stop-color="#ff3d7e"/><stop offset="1" stop-color="#f61459"/>
+ </linearGradient>
+ <path id="spark" d="M0-23Q4-5 20 0Q5 4 0 23Q-4 5-20 0Q-4-4 0-23Z"/>
+ <g id="letters" fill-rule="evenodd">
+  <path transform="rotate(-13 85 110)" d="M42 61 Q42 49 53 48 L89 46 C124 45 142 61 142 93 C142 123 120 141 85 139 L85 166 Q85 176 75 176 L52 176 Q42 176 42 166Z M85 80 V108 C98 110 104 104 104 94 Q104 79 85 80Z"/>
+  <path transform="rotate(-5 171 104)" d="M140 53 Q140 42 149 42 L173 42 Q183 42 183 53 L183 121 L211 119 Q220 120 220 128 L220 152 Q220 161 211 161 L150 161 Q140 161 140 151Z"/>
+  <path transform="rotate(5 261 101)" d="M262 32 C300 32 317 59 317 97 C317 136 299 161 262 161 C225 161 207 135 207 97 C207 60 227 32 262 32Z M262 69 C251 69 249 81 249 97 C249 115 252 125 262 125 C272 125 275 115 275 97 C275 79 273 69 262 69Z"/>
+  <path transform="rotate(9 363 108)" d="M398 54 Q405 60 398 69 L385 86 Q381 92 374 87 C356 75 346 84 346 107 C346 130 359 137 375 124 Q383 119 388 127 L400 146 Q405 153 399 159 C381 177 348 177 328 163 C311 151 304 131 305 107 C305 61 329 39 361 40 Q383 40 398 54Z"/>
+ </g>
+ <g id="bang" transform="rotate(15 426 126)">
+  <path d="M402 65 Q400 53 411 52 L443 52 Q454 52 452 65 L444 124 Q443 132 435 132 L418 132 Q410 132 409 124Z"/>
+  <circle cx="426" cy="159" r="21"/>
+ </g>
+ <g id="all"><use xlink:href="#letters"/><use xlink:href="#bang"/></g>
+</defs>
+<g stroke-linejoin="round" stroke-linecap="round">
+ <g fill="#220d4a" stroke="#220d4a" stroke-width="25"><use xlink:href="#all" y="18"/><use xlink:href="#all" y="8"/><use xlink:href="#all"/></g>
+ <use xlink:href="#letters" fill="#ed5a14" stroke="#280f46" stroke-width="7" y="13"/>
+ <use xlink:href="#bang" fill="#b60750" stroke="#280f46" stroke-width="7" y="13"/>
+ <use xlink:href="#letters" y="9" fill="#f1731b" stroke="#f1731b" stroke-width="4"/><use xlink:href="#bang" y="9" fill="#c60c4f" stroke="#c60c4f" stroke-width="4"/><use xlink:href="#all" fill="#ff9c20" stroke="#431443" stroke-width="7" y="1"/>
+ <use xlink:href="#letters" fill="url(#gold)" stroke="#fff095" stroke-width="3"/>
+ <use xlink:href="#bang" fill="url(#pop)" stroke="#ffabc7" stroke-width="3"/>
+ <path d="M41 79 L39 68 Q38 64 44 63 L66 56 M145 70 L144 54 Q144 51 149 51 L161 50 M228 61 Q238 43 259 40 M328 65 Q342 44 371 49 M428 79 L428 61 L440 64" stroke="white" stroke-width="8" fill="none" opacity=".94"/>
+ <path d="M73 54l3-1 M223 72l1-2 M416 148l-3 2" stroke="white" stroke-width="7" opacity=".94"/>
+ <use xlink:href="#spark" transform="translate(116 26) scale(.87)" fill="#ffea77" stroke="#2a0c54" stroke-width="6"/>
+ <use xlink:href="#spark" transform="translate(116 25) scale(.42)" fill="#fff"/>
+ <use xlink:href="#spark" transform="translate(386 20) scale(.8)" fill="#fff"/>
+ <use xlink:href="#spark" transform="translate(22 158) scale(.85)" fill="#fffcf8"/>
+ <use xlink:href="#spark" transform="translate(456 169) scale(.67)" fill="#fff495"/>
+ <path d="M28 44L13 33M46 32L40 13" stroke="#ff76ae" stroke-width="11"/>
+ <path d="M433 30L443 12M458 44L471 36" stroke="#ffe878" stroke-width="10"/>
+</g></svg>

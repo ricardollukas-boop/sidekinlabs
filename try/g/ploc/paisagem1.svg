@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 600" preserveAspectRatio="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+ <linearGradient id="far" x2="0" y2="1">
+  <stop stop-color="#c196ef"/><stop offset="1" stop-color="#8053cd"/>
+ </linearGradient>
+ <linearGradient id="jam" x2=".1" y2="1">
+  <stop stop-color="#f490d5"/><stop offset=".5" stop-color="#c064ca"/><stop offset="1" stop-color="#673da7"/>
+ </linearGradient>
+ <linearGradient id="hill" x2=".13" y2="1">
+  <stop stop-color="#c680ef"/><stop offset=".4" stop-color="#9054d7"/><stop offset="1" stop-color="#4c329d"/>
+ </linearGradient>
+ <linearGradient id="front" x2="0" y2="1">
+  <stop stop-color="#8551c1"/><stop offset=".27" stop-color="#633ea9"/><stop offset="1" stop-color="#3b257d"/>
+ </linearGradient>
+ <linearGradient id="cream" x2="0" y2="1">
+  <stop stop-color="#ffe3ef"/><stop offset=".5" stop-color="#ffc2e8"/><stop offset="1" stop-color="#f48bce"/>
+ </linearGradient>
+ <radialGradient id="pop" cx=".35" cy=".25" r=".73">
+  <stop stop-color="#ffb7d2"/><stop offset=".6" stop-color="#fa7ab6"/><stop offset="1" stop-color="#cc4ba6"/>
+ </radialGradient>
+ <radialGradient id="bonbon" cx=".36" cy=".23" r=".76">
+  <stop stop-color="#b3effc"/><stop offset=".4" stop-color="#7bc8f4"/><stop offset="1" stop-color="#715ada"/>
+ </radialGradient>
+ <linearGradient id="candy" x2=".3" y2="1">
+  <stop stop-color="#fff1c2"/><stop offset=".55" stop-color="#ffe1d6"/><stop offset="1" stop-color="#ffabde"/>
+ </linearGradient>
+ <linearGradient id="stick" x2="1" y2="0">
+  <stop stop-color="#b45fb3"/><stop offset=".34" stop-color="#ffd7f2"/><stop offset="1" stop-color="#c47ac3"/>
+ </linearGradient>
+ <path id="swirl" d="M1 2C8 3 10-7 4-11C-12-21-27 3-14 17C1 34 31 17 29-4C27-37-15-47-33-21C-57 13-22 59 16 46C62 32 63-23 32-46C-3-72-48-53-61-10" fill="none" stroke-width="10.5"/>
+ <g id="lolly">
+  <rect x="-8" y="16" width="16" height="219" rx="8" fill="url(#stick)"/>
+  <path d="M-6 61H6V80L-6 89ZM-6 108L6 99V118L-6 127ZM-6 146L6 137V156L-6 165ZM-6 184L6 175V194L-6 203Z" fill="#d879bd"/>
+  <circle r="66" cy="5" fill="#973895"/><circle r="65" fill="url(#pop)" stroke="#ffabd4" stroke-width="2"/>
+  <use xlink:href="#swirl" stroke="#d9529a" y="3"/><use xlink:href="#swirl" stroke="url(#candy)"/>
+  <path d="M-48-29Q-37-49-14-52M-52-17L-53-14" fill="none" stroke="#fffdf4" opacity=".67" stroke-width="7"/>
+  <path d="M-50 31C-18 56 38 51 61-11Q64 31 28 51Q-21 76-50 31" fill="#8d2b94" opacity=".18"/>
+ </g>
+ <g id="sugar">
+  <path d="M-42 0Q-49-3-45-16L-34-52Q-26-81 2-81Q29-81 36-50L45-13Q50 0 37 0Z" fill="url(#bonbon)"/>
+  <path d="M-27-43Q-22-66-7-68" fill="none" stroke="#e0f5ff" stroke-width="7" opacity=".64"/>
+  <g fill="#efd7ff" opacity=".58"><circle cx="-22" cy="-24" r="3"/><circle cx="-4" cy="-32" r="2"/><circle cx="18" cy="-22" r="3"/><circle cx="14" cy="-59" r="3"/><circle cx="22" cy="-41" r="2"/></g>
+ </g>
+ <path id="frost" d="M-21 262Q39 215 97 239C162 267 170 341 250 367Q271 379 258 390Q250 400 224 388Q202 374 202 401C202 427 169 428 171 397C174 357 148 348 143 375Q142 392 126 389Q113 388 116 363C119 323 92 316 87 346C83 373 57 370 59 343Q60 312 44 312T28 335C26 353 4 359 1 340Q0 318-21 325Z"/>
+ <g id="sprinkles" stroke-width="8">
+  <path d="M0 0l10 5M100 57l8-6" stroke="#f584b1"/>
+  <path d="M37-7l-9 8M97 29l9 5" stroke="#8fc9f3"/>
+  <path d="M60 9l10 2M132 68l6 8" stroke="#ffcd89"/>
+  <path d="M27 28l-7-4M72 40l6-7" stroke="#ba8ee4"/>
+ </g>
+</defs>
+<!-- Colinas distantes de suspiro -->
+<g fill="url(#far)" opacity=".42">
+ <path d="M-10 177Q55 121 131 206Q149 163 190 190C281 218 222 383 343 344C458 310 397 530 628 441Q726 369 803 441C878 479 892 325 978 376C1038 323 994 215 1116 258Q1156 142 1210 163V610H-10Z"/>
+ <path d="M295 392V284A43 43 0 1 1 309 284V392ZM875 465V317A29 29 0 1 1 886 317V465Z"/>
+</g>
+<use xlink:href="#lolly" transform="translate(158 198) rotate(-14) scale(.74)" opacity=".81"/>
+<use xlink:href="#lolly" transform="translate(1104 152) rotate(12) scale(.9)" opacity=".94"/>
+<use xlink:href="#lolly" transform="translate(1010 285) rotate(-14) scale(.48)" opacity=".78"/>
+<path d="M-20 284Q69 205 159 309T355 389Q401 360 492 432Q603 511 701 438T896 427Q979 459 1048 320Q1128 181 1220 260V610H-20Z" fill="url(#hill)"/>
+<path d="M-21 262Q39 215 97 239C162 267 170 341 250 367Q313 393 372 450C427 523 567 430 660 517Q701 567 818 470Q901 401 1005 449Q1060 461 1120 383Q1161 339 1210 338V610H-21Z" fill="url(#jam)"/>
+<use xlink:href="#frost" y="8" fill="#aa4398" opacity=".6"/>
+<use xlink:href="#frost" fill="url(#cream)"/>
+<path d="M7 251Q54 225 102 249T169 312" stroke="#fff0f5" stroke-width="6" fill="none" opacity=".61"/>
+<use xlink:href="#sprinkles" transform="translate(17 260)"/>
+<g transform="translate(1200 183) scale(-.73 .68)">
+ <use xlink:href="#frost" y="9" fill="#aa4398"/><use xlink:href="#frost" fill="url(#cream)"/>
+ <use xlink:href="#sprinkles" transform="translate(25 262)"/>
+</g>
+<use xlink:href="#sugar" transform="translate(66 482) rotate(6) scale(.91)"/>
+<use xlink:href="#sugar" transform="translate(1076 504) rotate(-13) scale(1.13)"/>
+<use xlink:href="#sugar" transform="translate(1012 507) rotate(4) scale(.66)"/>
+<path d="M-6 470Q42 430 86 462Q153 397 203 479Q276 469 305 528Q358 508 411 557Q574 527 665 572Q805 502 870 538Q907 489 961 510Q990 461 1035 492Q1128 433 1171 481Q1198 462 1210 464V613H-6Z" fill="url(#front)" stroke="#af73d5" stroke-width="5"/>
+<path d="M-8 538Q67 514 102 557Q151 522 188 551Q244 557 262 577Q357 550 379 601H-8ZM840 601Q905 554 1001 568Q1068 516 1113 543Q1164 496 1211 520V601Z" fill="#35216f" opacity=".39"/>
+<g fill="none" stroke-width="8" opacity=".48">
+ <path d="M34 493l14 5M117 478l8-6M1055 531l8-8M1185 497l9 4" stroke="#fbb3f1"/>
+ <path d="M171 476l8 7M92 512l-8 6M1009 518l-7-6M1132 493l10 6" stroke="#81d4ff"/>
+</g>
+</svg>

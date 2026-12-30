@@ -1,0 +1,20 @@
+#voo{display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#game.rescue{font-size:min(.9vh,.819vw,12px);font-size:min(.9svh,.819vw,12px)}
+#game.rescue #voo{display:block}
+#game.rescue #field{aspect-ratio:700/1056}
+#game.rescue #board,#game.rescue #field:before{top:8.333333%;height:85.227273%;bottom:auto}
+#game.rescue .limit{top:8.38%}
+#game.rescue #targets{border-color:#ffe889;background:linear-gradient(145deg,#492278,#29115d);gap:.32em}
+#game.rescue #targets .nestGoal{font-size:.85em;color:#fff0aa;white-space:nowrap;line-height:1.2}
+#game.rescue .next{font-size:2.35em}
+#game.rescue #toast,#game.rescue #outcome{top:1.55%;bottom:auto;font-size:2.68em}
+#game.rescue #outcome.below{top:auto;bottom:1.5%}
+#game.rescue .goal .ico{width:1.9em;height:1.9em}
+.family{display:flex;justify-content:center;align-items:center;gap:.1em}
+.family canvas{width:3.4em;height:3.4em;filter:drop-shadow(0 .12em .04em #1e074f)}
+#modal .nestRule{color:#fff0a6;text-align:center;line-height:1.22;margin:.25em 0}
+@media(max-aspect-ratio:107/100){
+ #game.rescue{font-size:min(1.422vw,calc((100vh - env(safe-area-inset-top) - env(safe-area-inset-bottom)) / 140),11.3px);font-size:min(1.422vw,calc((100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom)) / 140),11.3px)}
+ #game.mission.rescue #targets{gap:.27em}
+}
+#modal .atHome{color:#fff097;font-weight:1000;margin:.04em 0 .2em}

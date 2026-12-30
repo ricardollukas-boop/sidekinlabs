@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 160 160" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+ <radialGradient id="body" cx=".34" cy=".24" r=".79">
+  <stop stop-color="#bbfffc"/><stop offset=".45" stop-color="#67c7ff"/><stop offset=".77" stop-color="#3e42ea"/><stop offset="1" stop-color="#48068a"/>
+ </radialGradient>
+ <radialGradient id="edge" cx=".39" cy=".3" r=".73">
+  <stop offset=".64" stop-color="#3e42ea" stop-opacity="0"/><stop offset=".92" stop-color="#48068a" stop-opacity=".2"/><stop offset="1" stop-color="#48068a" stop-opacity=".67"/>
+ </radialGradient>
+ <clipPath id="globe"><circle cx="80" cy="88" r="61"/></clipPath>
+ <path id="glint" d="M0 -10 Q1.4 -1.4 8 0 Q1.4 1.4 0 10 Q-1.4 1.4 -8 0 Q-1.4 -1.4 0 -10" fill="#fffbea"/>
+ <linearGradient id="wave" x1="0" x2=".56" y2="1">
+ <stop stop-color="#c6fff9"/><stop offset=".36" stop-color="#1affda"/><stop offset=".68" stop-color="#00beee"/><stop offset="1" stop-color="#2654ec"/>
+ </linearGradient>
+ <linearGradient id="coral" x1="0" x2=".43" y2="1">
+ <stop stop-color="#ffdda3"/><stop offset=".33" stop-color="#ff8192"/><stop offset="1" stop-color="#ea278e"/>
+ </linearGradient>
+ <path id="twig" d="M0 0L-3 -20L3 -35M-1 -12Q-18 -17 -15 -28M-1 -16Q15 -18 13 -30"/>
+ <g id="plant"><use xlink:href="#twig" stroke="#66175d" stroke-width="12"/><use xlink:href="#twig" stroke="url(#coral)" stroke-width="8"/></g>
+ <g id="bubble"><circle r="9" fill="#42bdec" fill-opacity=".74" stroke="#b0fcff" stroke-width="2.5"/><circle cx="-2" cy="-3" r="3.2" fill="#fff"/></g>
+</defs>
+
+<circle cx="80" cy="88" r="61" fill="url(#body)" stroke="#1b175c" stroke-width="8"/>
+<g clip-path="url(#globe)">
+ <path d="M12 98Q44 76 65 88Q104 105 151 66L148 81Q110 126 66 103Q42 96 13 113Z" fill="#a7fff5" opacity=".3"/>
+ <path d="M9 107Q43 126 75 122Q106 117 115 95Q120 112 138 100L146 99L137 156L33 157Z" fill="url(#wave)"/>
+ <path d="M19 111Q80 146 116 94Q118 108 138 101" stroke="#b3fffc" stroke-width="4" fill="none"/>
+ <path d="M47 141Q87 145 106 119Q123 132 146 116L115 157L64 157Z" fill="#343ece"/>
+ <path d="M14 60Q54 45 124 53L139 29L64 20Z" fill="#0073d2"/>
+ <circle cx="80" cy="88" r="61" fill="url(#edge)"/>
+ <circle cx="80" cy="88" r="59.5" fill="none" stroke="#fff" stroke-opacity=".33" stroke-width="3"/>
+</g>
+<path d="M20 80Q25 23 72 14Q102 7 119 23C125 29 117 38 111 33Q91 27 91 42C93 56 115 53 121 42Q125 35 132 40Q138 43 135 50Q126 69 103 67C70 62 45 77 20 80Z" stroke="#1c2480" stroke-width="4" fill="url(#wave)"/>
+ <path d="M23 72Q38 22 82 19Q92 18 102 21Q70 20 74 41Q76 53 90 57Q65 53 55 58L58 50Q39 58 23 72Z" fill="#96fff9"/>
+ <path d="M32 53Q39 36 54 26Q72 13 90 16Q108 15 117 26Q121 30 116 31Q108 24 101 26Q79 26 85 47Q69 21 94 21Q53 23 32 53Z" fill="#fff"/>
+ <path d="M113 60Q120 58 126 51" stroke="#d1fff8" stroke-width="4" fill="none"/>
+<g transform="translate(77 95) rotate(-10)"><g fill="#bd68f9"><ellipse cx="-34" cy="5" rx="8" ry="5"/><ellipse cx="34" cy="5" rx="8" ry="5"/></g><g fill="#271044"><ellipse cx="-24" cy="-4" rx="6" ry="9"/><circle cx="-25" cy="-7" r="2.5" fill="#fff"/><path d="M18 -2q6 -12 12 0" stroke="#271044" stroke-width="5" fill="none"/><path d="M-11 4Q0 7 11 4 Q11 17 0 17 Q-11 17 -11 4" stroke="#271044" stroke-width="2"/><path d="M-7 13Q0 7 7 13Q0 20 -7 13" fill="#ff7180"/></g></g>
+<g fill="none">
+ <use xlink:href="#plant" transform="translate(44 134) rotate(-30) scale(.8)"/>
+ <use xlink:href="#plant" transform="translate(117 128) rotate(30) scale(.95)"/>
+ </g>
+ <use xlink:href="#bubble" transform="translate(19 43) scale(.83)"/>
+ <use xlink:href="#bubble" transform="translate(35 24) scale(.43)"/>
+ <use xlink:href="#bubble" transform="translate(143 79) scale(.65)"/>
+ <use xlink:href="#bubble" transform="translate(141 65) scale(.34)"/>
+<use xlink:href="#glint" transform="translate(52 53) scale(1.15)"/>
+ <use xlink:href="#glint" transform="translate(103 132) scale(.91)"/>
+ <use xlink:href="#glint" transform="translate(135 25) scale(.71)"/>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 160 160" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+ <radialGradient id="body" cx=".34" cy=".24" r=".79">
+  <stop stop-color="#f8ffff"/><stop offset=".45" stop-color="#8dfaff"/><stop offset=".77" stop-color="#1892fc"/><stop offset="1" stop-color="#4118c1"/>
+ </radialGradient>
+ <radialGradient id="edge" cx=".39" cy=".3" r=".73">
+  <stop offset=".64" stop-color="#1892fc" stop-opacity="0"/><stop offset=".92" stop-color="#4118c1" stop-opacity=".2"/><stop offset="1" stop-color="#4118c1" stop-opacity=".67"/>
+ </radialGradient>
+ <clipPath id="globe"><circle cx="80" cy="91" r="61"/></clipPath>
+ <path id="glint" d="M0 -10 Q1.4 -1.4 8 0 Q1.4 1.4 0 10 Q-1.4 1.4 -8 0 Q-1.4 -1.4 0 -10" fill="#fffbea"/>
+ <linearGradient id="frost" x1="0" x2=".2" y2="1">
+  <stop stop-color="#fff"/><stop offset=".57" stop-color="#ccfcff"/><stop offset="1" stop-color="#74caff"/>
+ </linearGradient>
+ <linearGradient id="blue" x1=".25" x2=".85" y2="1">
+  <stop stop-color="#ecffff"/><stop offset=".43" stop-color="#49e8ff"/><stop offset="1" stop-color="#246aff"/>
+ </linearGradient>
+ <g id="shard">
+  <path d="M-17 -32L0 -60L16 -38L10 0H-11Z" fill="url(#blue)" stroke="#253090" stroke-width="4.5"/>
+  <path d="M0 -57L14 -38L6 -30L1 -33Z" fill="#b4ffff"/>
+  <path d="M-15 -32L0 -57L-3 -34L-8 -29Z" fill="#fff"/>
+  <path d="M14 -38L8 -1H0L6 -30Z" fill="#5f56df"/>
+  <path d="M-7 -28L-2 -32L0 -4L-4 -3Z" fill="#fff" opacity=".59"/>
+ </g>
+ <path id="snow" d="M12 68Q17 44 48 34Q68 25 97 31Q138 37 146 59L121 62L112 82Q106 88 104 66L84 72L79 83Q76 88 71 72L52 69L46 77Q42 83 38 68Z"/>
+</defs>
+<use xlink:href="#shard" transform="translate(46 68) rotate(-34) scale(.72)"/>
+ <use xlink:href="#shard" transform="translate(111 64) rotate(42) scale(.83)"/>
+ <use xlink:href="#shard" transform="translate(51 61) rotate(-7) scale(.82)"/>
+ <use xlink:href="#shard" transform="translate(104 66) rotate(20) scale(.88)"/>
+ 
+<circle cx="80" cy="91" r="61" fill="url(#body)" stroke="#2e207a" stroke-width="8"/>
+<g clip-path="url(#globe)">
+ <g fill="#cbfaff" opacity=".42">
+ <path d="M92 155L113 122L126 136ZM0 54L56 114L14 101ZM34 117L56 140L29 134ZM153 64L128 115L145 113Z"/>
+ </g>
+ <g fill="#1457d6" opacity=".55">
+ <path d="M38 151L59 132L80 152ZM18 107L62 135L22 128ZM105 129L148 99L127 139Z"/>
+ </g>
+ <use xlink:href="#snow" transform="translate(0 4)" fill="#0874c9" opacity=".51"/>
+ <use xlink:href="#snow" fill="url(#frost)"/>
+ <path d="M26 59Q44 43 59 43" stroke="#fff" stroke-width="7" fill="none"/>
+ <path d="M52 64L59 55L64 67M113 58L120 54L130 57" fill="#fff"/>
+ <circle cx="80" cy="91" r="61" fill="url(#edge)"/>
+ <circle cx="80" cy="91" r="59.5" fill="none" stroke="#fff" stroke-opacity=".33" stroke-width="3"/>
+</g>
+<use xlink:href="#shard" transform="translate(82 66) rotate(5) scale(1.02)"/>
+ <path d="M54 53Q68 47 78 52Q96 43 105 51Q114 57 115 62L102 62L93 68L70 69L46 65Z" fill="url(#frost)"/>
+ <path d="M64 54Q76 54 78 57Q95 48 102 54" stroke="#fff" fill="none" stroke-width="5"/>
+<g transform="translate(75 99) rotate(-7)"><g fill="#339dfa"><ellipse cx="-34" cy="5" rx="8" ry="5"/><ellipse cx="34" cy="5" rx="8" ry="5"/></g><g fill="#271044"><path d="M-30 -2q6 -12 12 0M18 -2q6 -12 12 0" stroke="#271044" stroke-width="5" fill="none"/><path d="M-11 4Q0 7 11 4 Q11 17 0 17 Q-11 17 -11 4" stroke="#271044" stroke-width="2"/><path d="M-7 13Q0 7 7 13Q0 20 -7 13" fill="#ff7180"/></g></g>
+<use xlink:href="#shard" transform="translate(113 139) rotate(51) scale(.7 .65)"/>
+ <use xlink:href="#shard" transform="translate(110 142) rotate(25) scale(.68)"/>
+<use xlink:href="#glint" transform="translate(47 32) scale(1.08)"/>
+ <use xlink:href="#glint" transform="translate(122 97) scale(.79)"/>
+ <use xlink:href="#glint" transform="translate(35 121) scale(1.4)"/>
+ <use xlink:href="#glint" transform="translate(20 111) scale(.56)"/>
+ <circle cx="14" cy="72" r="3" fill="#c2fffc"/>
+</svg>

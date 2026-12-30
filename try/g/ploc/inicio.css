@@ -1,0 +1,134 @@
+/* Paisagens em planos separados do tabuleiro. A silhueta dos mundos
+   continua visível nas laterais dos aparelhos dobráveis. */
+.space .rays{opacity:.58}
+.space .sparkles{opacity:.6}
+.space .moon{display:none}
+.space .clouds{inset:auto -4% -1%;height:52%;opacity:.34;animation:brisa 28s ease-in-out infinite alternate}
+body.onMap .space .clouds{height:55%;opacity:.32}
+.space .paisagem{left:-2%;bottom:-1.3%;width:104%;height:min(61vh,57vw);opacity:.69;animation:brisa 20s ease-in-out infinite alternate-reverse;pointer-events:none}
+body.onMap .paisagem{opacity:.78}
+body.naCapa .paisagem{opacity:1;height:min(72vh,60vw)}
+@keyframes brisa{from{transform:translateX(-1.45%)}to{transform:translateX(1.45%)}}
+.space .aurora{inset:0;background:radial-gradient(ellipse at 50% 80%,var(--beam),transparent 69%);opacity:.24;animation:ar 12s ease-in-out infinite alternate}
+@keyframes ar{to{opacity:.08;translate:0 -4%}}
+.space .ondaLuz{opacity:0;inset:-10%;background:radial-gradient(ellipse at 50% 64%,transparent 33%,var(--light) 53%,transparent 71%);mix-blend-mode:screen}
+.space .poeira{position:absolute;inset:0;overflow:hidden}
+.poeira i{position:absolute;background:var(--beam);border-radius:50%;box-shadow:0 0 9px 2px var(--beam);animation:poeira var(--period) ease-in-out var(--skip) infinite alternate;opacity:.45}
+@keyframes poeira{0%{opacity:.15}64%{opacity:.7}100%{transform:translate(14px,-6vh);opacity:.25}}
+.space #stars{opacity:.66}
+body:not(.onMap) .space .planet{display:none}
+body.onMap .mascote{display:none}
+.mascote{position:absolute;left:-1.6vmin;top:7%;width:min(11.3vw,18.7vh);width:min(11.3vw,18.7svh);aspect-ratio:1;transform:rotate(-11deg);opacity:.91}
+.mascote img{width:100%;animation:flutua 7s ease-in-out infinite alternate;filter:drop-shadow(0 .3em .4em #25034455)}
+.mascote canvas{width:42%;position:absolute;right:-1%;bottom:4%;rotate:23deg;transform-origin:50% 85%;filter:drop-shadow(0 .25em .14em #25034477)}
+@keyframes flutua{to{translate:0 -4%;rotate:3deg}}
+@media(max-aspect-ratio:107/100){
+ .mascote{width:min(14vw,calc(47vw - 27vh));width:min(14vw,calc(47vw - 27svh));top:26%;left:0}
+}
+@media(max-aspect-ratio:67/100){
+ .space .paisagem{height:37vh;width:110%;left:-5%}
+ body.naCapa .paisagem{height:40vh}
+ .mascote{width:min(17vw,calc(50vh - 86vw));width:min(17vw,calc(50svh - 86vw));top:1%;left:4%}
+ .space .clouds{background-size:153% 100%}
+}
+@media(min-aspect-ratio:54/100) and (max-aspect-ratio:67/100){.mascote{display:none}}
+/* O céu fica atrás do quadriculado, das peças e de todos os controles. */
+#game #field{background:linear-gradient(166deg,var(--dusk),#25104e 82%)}
+#game #field .horizonte{
+  position:absolute;inset:0;pointer-events:none;overflow:hidden;isolation:isolate;
+  z-index:-1;contain:strict;opacity:.82;--linha:10%;
+}
+.horizonte svg{display:block;width:100%;height:100%;pointer-events:none}
+.horizonte:before,.horizonte:after{content:"";position:absolute;inset:0;pointer-events:none}
+.horizonte:before{z-index:1;background:linear-gradient(#12053761,transparent 24%,#1a0e4138 56%,#10062d52);
+  box-shadow:inset 0 0 3.2em #0a023969,inset 0 .56em 1.1em #05032050}
+.horizonte:after{
+  background:linear-gradient(transparent,#18093228 7%,#17063599 19%,#100631a8 28%,#0e053577);
+  bottom:auto;height:200%;transform:translateY(calc(var(--linha) / 2));transition:transform .58s ease-in-out
+}
+#game #field:before{opacity:1;background:
+  linear-gradient(90deg,#ddd3ff33 1px,transparent 1px) 0 0/14.28571429% 100%,
+  linear-gradient(#e7ddff30 1px,transparent 1px) 0 0/100% 11.111111%}
+#game.rain #field .horizonte{opacity:.70}
+#game.rain #field #skyLine{background:linear-gradient(#100d43d9,#1414529e);border-bottom:1px solid #abecff55}
+#game #hint{background:radial-gradient(ellipse 68% 50% at 50% 50%,#150631d9 15%,#15063b96 59%,transparent)}
+#game #hint span{text-shadow:0 .08em .02em #170a37,0 0 .28em #100524,0 0 .35em #100524}
+#game:has(+ #scrim:not([hidden])) .horizonte *{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.horizonte *{animation:none!important}}
+/* As partículas das margens acompanham os mundos em telas estreitas e abertas. */
+body:not(.onMap) .space .paisagem{opacity:.9}
+body[data-world="2"] .poeira i{background:#ffffa7;box-shadow:0 0 6px 2px #dfff62,0 0 14px 4px #89ed6a}
+body[data-world="3"] .poeira i{background:#fff;box-shadow:0 0 4px #c5f9ff;top:-10%!important;animation:pc3margem var(--period) linear var(--skip) infinite}
+body[data-world="4"] .poeira i{background:#ffcd76;box-shadow:0 0 6px 2px #ff9a36;animation:ve4margem var(--period) ease-out var(--skip) infinite}
+body[data-world="5"] .poeira i{border:1px solid #abfeff;background:radial-gradient(circle at 27% 17%,#fff 12%,transparent 25%);box-shadow:0 1px 4px #66faff99;animation:mn5margem var(--period) linear var(--skip) infinite}
+body[data-world="6"] .poeira i{border-radius:0;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);scale:2}
+@keyframes pc3margem{0%{transform:translate(0,0)}50%{transform:translate(17px,55vh)}100%{transform:translate(-7px,111vh)}}
+@keyframes ve4margem{0%{opacity:0}34%{opacity:.82}100%{opacity:0;transform:translate(23px,-28vh)}}
+@keyframes mn5margem{0%{opacity:0;transform:scale(1)}25%{opacity:.56}100%{opacity:0;transform:translate(-10px,-38vh) scale(2.35)}}
+body:not(.onMap) .space .rays{opacity:.15}
+body:not(.onMap) .space .sparkles{opacity:.34}
+body:not(.onMap) .lamps .lit{animation-duration:11s}
+body:not(.onMap) .lamps{opacity:.87}
+body.naCapa .space:after{background:radial-gradient(ellipse at 50% 40%,#ffc0fa2e 8%,transparent 58%)}
+body.naCapa .sparkles{opacity:.86;mask-image:none}
+#inicio{position:relative;display:grid;place-items:center;width:100%;height:100%;min-height:0;isolation:isolate;font-size:min(1vw,calc((100vh - env(safe-area-inset-top) - env(safe-area-inset-bottom))/152),8.8px);font-size:min(1vw,calc((100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom))/152),8.8px)}
+#inicio .canto{position:absolute;top:max(10px,2.7%);left:max(12px,3.4%);right:max(12px,3.4%);display:flex;align-items:center;justify-content:space-between;z-index:2;pointer-events:none}
+#inicio .canto button{pointer-events:auto;font-size:clamp(17px,4.3em,24px);border-radius:2em;border-width:.14em;height:2.68em;min-width:2.68em;padding:0;gap:.25em}
+#inicio .canto .trofeus{padding:0 .84em 0 .45em;font-size:clamp(15px,3.9em,21px);height:2.88em;--top:#926cf4;--bottom:#40188e;--mid:#6838be;--side:#33106c}
+.trofeus svg{width:1.72em;height:1.72em}
+#inicio .canto .somBotoes{display:flex;gap:clamp(8px,2em,14px)}
+#inicio #tema[aria-pressed=false]:after{content:'';position:absolute;width:1.6em;height:.17em;background:#ff9ab5;border-radius:1em;box-shadow:0 0 0 .07em #220e4b;rotate:43deg}
+#inicio #tema.espera:before{content:'';position:absolute;bottom:0;right:-.13em;width:.68em;height:.68em;border-radius:50%;background:linear-gradient(90deg,#89fff2,#15efd4);box-shadow:0 0 0 .1em #2d1066;clip-path:polygon(10% 0,100% 50%,10% 100%)}
+.vitrine{width:96em;display:flex;flex-direction:column;align-items:center;gap:3em;margin-top:6em;position:relative}
+.vitrine:before{content:"";position:absolute;width:145%;aspect-ratio:1;top:30%;left:50%;translate:-50% -50%;pointer-events:none;z-index:-1;
+ background:radial-gradient(closest-side,#f995fe99,#803bed10),repeating-conic-gradient(from 20deg,#fff0ca40 0 6deg,transparent 6.5deg 18deg);
+ mask-image:radial-gradient(closest-side,black 10%,transparent 99%);animation:turnSky 100s linear infinite}
+.cartaz{position:relative;width:100%;display:flex;align-items:center;flex-direction:column}
+.cartaz>.logoMaior{display:block;width:87%;rotate:-5deg;filter:drop-shadow(0 1.42em 0 #2d074e63) drop-shadow(0 0 3em #ff93c783);animation:logoBoia 5.1s ease-in-out infinite alternate}
+@keyframes logoBoia{to{translate:0 -3%;rotate:-2deg}}
+.amigos{width:88em;height:40em;position:relative;margin-top:-1.8em}
+.amigos .aro{position:absolute;width:97%;height:52%;bottom:0;left:1.5%;overflow:visible}
+#inicio .amigos button{position:absolute;isolation:auto;background:none;box-shadow:none;border:0;padding:0;width:27em;aspect-ratio:1;border-radius:45%;transform-origin:50% 90%}
+.amigos button canvas{width:100%;height:100%;animation:gentil 4.2s ease-in-out infinite alternate;animation-delay:var(--lag);filter:drop-shadow(0 1.2em .55em #32106d66)}
+.amigos button:nth-of-type(1){left:7%;bottom:16%;rotate:-14deg;--lag:-1s}
+.amigos button:nth-of-type(2){right:7%;bottom:16%;rotate:14deg;--lag:-3s}
+#inicio .amigos button:nth-of-type(3){width:36em;left:calc(50% - 18em);bottom:10%;--lag:-2.3s}
+@keyframes gentil{to{translate:0 -6%;rotate:3deg}}
+.opcoes{display:flex;align-items:center;flex-direction:column;gap:4.2em;width:100%;margin-top:.9em}
+#inicio .opcoes button{border-radius:2em;border-width:.11em;gap:.38em}
+#inicio #partir{font-size:8.6em;width:8.36em;height:2.22em;background:linear-gradient(#fffbb3 0%,#ffeb49 23%,#ffda19 46%,#ffb315 80%,#ff8a00);letter-spacing:-.025em;-webkit-text-stroke:.024em;overflow:hidden;box-shadow:inset 0 .103em .01em #fffed7,inset 0 -.115em #ff8517,0 .135em #e85609,0 .245em #360d5e,0 .4em .4em #380f5c61}
+#partir:before{content:"";pointer-events:none;inset:0;position:absolute;z-index:-1;background:linear-gradient(115deg,transparent 37%,#fffffd88 42%,transparent 44%,#fffffd66 46% 51%,transparent 52%);animation:satin 6s ease-in-out infinite}
+#partir svg{width:.9em;height:.9em;filter:drop-shadow(0 .06em #fff096)}
+#partir.long{font-size:7.15em!important;width:10.05em!important;height:2.67em!important}
+#inicio #explorar{font-size:5.24em;width:11.56em;min-height:2.57em;--top:#967ffa;--mid:#6841d8;--bottom:#5221bb;--edge:#d7c0ff}
+#explorar svg{width:1.48em;height:1.48em}
+#inicio .subfase{font-size:4.55em;font-weight:900;text-align:center;letter-spacing:.01em;text-shadow:0 .1em .035em #2d0f5e,0 0 .48em #270155;margin-top:-.28em}
+#inicio .subfase b{color:#ffef86}
+#hub .voltarInicio{display:flex;background:transparent;border:0;box-shadow:none;border-radius:1.7em;align-items:center;gap:.4em}
+#hub .voltarInicio .casa{position:absolute;width:6.4em;height:6.4em;left:-6.7em;top:45%;border:.34em solid #25104f;border-radius:50%;background:linear-gradient(#b490ff,#5428b2);box-shadow:0 .32em #35126e;display:grid;place-items:center}
+#hub .voltarInicio .casa svg{width:71%;height:71%}
+@media(max-aspect-ratio:116/100){
+ #hub .voltarInicio .brand{width:26em}
+ #hub .voltarInicio .casa{position:static;width:8em;height:8em}
+}
+@media(min-aspect-ratio:108/100){
+ #inicio{font-size:min(.74vw,.985vh,11px);font-size:min(.74vw,.985svh,11px)}
+ .vitrine{width:124em;flex-direction:row;gap:3em;margin-top:3em}
+ .cartaz{width:66em;flex:none}
+ .cartaz>.logoMaior{width:100%}
+ .amigos{font-size:.80em}
+ .opcoes{width:55em;flex:none;font-size:.77em}
+ .vitrine:before{width:95%;top:44%;left:26%}
+ body.naCapa .space .paisagem{height:min(57vh,44vw)}
+ #inicio .subfase{font-size:4.75em}
+}
+@media(max-aspect-ratio:107/100) and (min-aspect-ratio:72/100){
+ #inicio{font-size:min(1vw,calc((100vh - env(safe-area-inset-top) - env(safe-area-inset-bottom))/154),8px);font-size:min(1vw,calc((100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom))/154),8px)}
+ .vitrine{margin-top:3.6em}
+ body.naCapa .paisagem{height:55vh}
+}
+@media(max-height:525px) and (min-aspect-ratio:108/100){
+ #inicio .canto button{font-size:15px}
+ #inicio .canto .trofeus{font-size:14px}
+ .vitrine{margin-top:8em}
+}

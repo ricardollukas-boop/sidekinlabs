@@ -1,0 +1,80 @@
+/* Cascatas tem seu próprio céu. Oito filas jogáveis e uma faixa de instruções. */
+#hub .more{gap:1.08em;padding-inline:0}
+#hub .more button{font-size:2.25em;padding-inline:.07em;white-space:nowrap;letter-spacing:-.025em}
+#hub .more .rainEntry{--top:#82fbfb;--mid:#21cbd8;--bottom:#0b80c1;--edge:#e2ffff;--side:#23479e}
+#hub .rainEntry .ico{width:2.37em;height:2.37em}
+@media(max-aspect-ratio:116/100){
+ #hub .more{gap:1.2em}
+ #hub .more button{font-size:3.16em;min-height:4.4em}
+ #hub .rainEntry{flex:1.13}
+ #hub .more .rainEntry .ico{width:2.08em;height:2.08em}
+}
+@media(max-height:540px) and (min-aspect-ratio:116/100){
+ #hub .more button{font-size:2.58em}
+}
+#modal[data-view=rain]{width:min(100%,23.6em);font-size:clamp(14px,min(4.6vw,2.38vh),23px);font-size:clamp(14px,min(4.6vw,2.38svh),23px);padding:1.1em .87em 1.3em;gap:.68em;background:radial-gradient(ellipse at 0 0,#4171d4,transparent 67%),linear-gradient(143deg,#602ca2,#31105f);touch-action:pan-y}
+#modal[data-view=rain] p{max-width:24em;font-size:.91em}
+.skyGrid{width:100%;display:grid;gap:.37em}
+.skyRoute{display:grid;grid-template-columns:2.7em auto 3.9em 3.9em;gap:.42em;align-items:center;background:#190f536b;box-shadow:inset 0 0 0 .07em #b7ccff37;padding:.24em .47em .46em;border-radius:1.3em}
+.skyRoute img{width:100%;height:auto;filter:drop-shadow(0 .18em #200a48a8)}
+.skyRoute>span{text-align:left;font-size:.88em;font-weight:900;color:#fffaff;line-height:1.12}
+#modal .rainPick{display:flex;flex-direction:column;height:3.12em;min-width:0;font-size:1em;line-height:1.07;padding:.16em 0;gap:.14em;border-radius:.97em;box-shadow:inset 0 .08em var(--edge),0 .17em var(--side),0 .25em #261251}
+#modal .rainPick b{color:white;font-size:1.18em}
+#modal .rainPick .rating{font-size:1em}
+#modal .rainPick.earned{--mid:#4b7fd9;--bottom:#2e439b;--edge:#b4fff6}
+#modal .rainPick.here{--top:#c0ffff;--mid:#58ffee;--bottom:#17cfed;--edge:white;--side:#1487b0}
+#modal .rainPick.here b{color:#271349;text-shadow:none}
+.rainPick i{position:absolute;top:-.26em;right:-.19em;width:.82em;height:.82em;background:#7eff9a;border-radius:50%;border:.11em solid white}
+@media(max-width:360px){
+ #modal[data-view=rain]{padding-inline:.56em}
+ .skyRoute{grid-template-columns:2.4em auto 3.45em 3.45em;gap:.32em}
+}
+@media(min-aspect-ratio:116/100){
+ #modal[data-view=rain]{width:min(100%,46em);font-size:clamp(14px,min(2.48vw,3.82vh),22px);font-size:clamp(14px,min(2.48vw,3.82svh),22px)}
+ #modal[data-view=rain] p{max-width:41em}
+ .skyGrid{grid-template-columns:1fr 1fr}
+ #modal[data-view=rain] .btn.main{max-width:22em}
+}
+#game.rain .limit{display:none}
+#game.rain #field{background:linear-gradient(0deg,#331861,#1c0d42 88%,#284980 89%,#182b68)}
+#game.rain #field:before{opacity:1;background:linear-gradient(90deg,#9d7cff24 1.5px,transparent 1.5px) 0 0/14.28571429% 100%,linear-gradient(#9d7cff26 1.5px,transparent 1.5px) 0 0/100% 11.111111%}
+#skyLine{position:absolute;inset:0 0 auto 0;height:10.6%;display:flex;align-items:center;justify-content:center;pointer-events:none;color:#c0ffff;font-size:2.82em;text-shadow:0 .1em .08em #1f104f;line-height:1.1;font-weight:900;text-align:center;padding:0 .6em;background:linear-gradient(#251754ed,#252765e8);border-bottom:.08em solid #89feff66}
+#skyLine.rush{color:#ffed8d;background:linear-gradient(#573298ee,#2d1e6df5);font-size:3.25em}
+#game.rain #outcome,#game.rain #toast{top:1.65%;bottom:auto;font-size:2.84em}
+#game.rain #field.showOutcome #skyLine,#game.rain #field:has(#toast.show) #skyLine{color:transparent;text-shadow:none}
+#game.rain footer{height:9.4em;padding:.3em .65em 0}
+#game.rain #levelBox{font-size:2.82em}
+#forge{font-size:2.75em;font-weight:900;border:.09em solid #9bdafa;gap:.42em;height:2.58em;padding:0 1.36em;--top:#5a4da7;--mid:#4b368a;--bottom:#2d206f;--edge:#9676d2;--side:#27155c;box-shadow:inset 0 .09em var(--edge),0 .13em var(--side),0 .22em #29174c}
+#forge svg{width:1.52em;height:1.6em}
+#forge.lit{color:#361657;text-shadow:0 .08em #fff8b3;--top:#fffdbb;--mid:#ffdd45;--bottom:#ffad0b;--side:#cc5f11;--edge:#fff9c9;border-color:#522164;box-shadow:inset 0 .08em white,0 .13em var(--side),0 .22em #29174c,0 0 1.09em #ffe14c70}
+#forge[aria-pressed=true]{--top:#ffc8b7;--mid:#ff9cc4;--bottom:#f35881;--side:#c32963}
+#forge:disabled{opacity:.82;cursor:default}
+.earnedPoints{display:grid;width:100%;gap:.36em}
+#modal .earnedPoints p{font-size:1em}
+#modal .earnedPoints .bestMark{font-size:.86em}
+#modal .earnedPoints .crystalTip{font-size:.82em;color:#93ffff}
+.bonusRecap{background:#210e4c7a;padding:.38em .4em;border-radius:.8em;display:flex;gap:.25em .59em;flex-wrap:wrap;justify-content:center;align-items:center;font-size:.81em;color:#ebdcff}
+#modal .bonusRecap b{color:#ffe368}
+#modal[data-view=recap]{gap:.61em}
+@media(min-aspect-ratio:116/100){
+ #modal[data-view=recap] .earnedPoints{grid-column:2;grid-row:2/span 2}
+}
+#forge{border-radius:1.32em;min-width:10.55em}
+#forge::before{content:"";position:absolute;inset:-.26em -.1em}
+#skyLine{background:linear-gradient(#241655,#292466)}
+#skyLine.rush{background:linear-gradient(#5c2f9c,#2f1e6b)}
+#game.rain #levelBox{line-height:1.1}
+@media(min-aspect-ratio:116/100) and (max-height:414px){
+ #modal[data-view=rain]{gap:.41em;padding:.69em .79em .91em}
+ #modal[data-view=rain] h2{font-size:1.56em}
+ #modal[data-view=rain] .skyGrid{gap:.3em}
+ #modal[data-view=rain] .skyRoute{padding-block:.1em .36em}
+ #modal[data-view=rain] .rainPick{height:2.87em}
+ #modal[data-view=rain] p{font-size:.87em}
+ #modal[data-view=rain] .btn.main{padding:.46em .5em}
+}
+@media(min-aspect-ratio:116/100) and (max-height:350px){
+ #modal[data-view=rain]{max-height:94vh;max-height:94svh;gap:.34em}
+ #modal[data-view=rain] .pairCount{position:absolute;left:1.32em;top:.93em;font-size:.93em}
+ #modal[data-view=rain] .pairCount svg{width:1em}
+}

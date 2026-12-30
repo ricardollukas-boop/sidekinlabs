@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 600" preserveAspectRatio="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+ <linearGradient id="mist" x2="0" y2="1">
+  <stop stop-color="#6ce5ba"/><stop offset="1" stop-color="#1595a0"/>
+ </linearGradient>
+ <linearGradient id="glade" x2=".08" y2="1">
+  <stop stop-color="#7adca5"/><stop offset=".36" stop-color="#28a798"/><stop offset="1" stop-color="#0a527a"/>
+ </linearGradient>
+ <linearGradient id="hill" x2="0" y2="1">
+  <stop stop-color="#1a9a8c"/><stop offset=".45" stop-color="#0b6e7f"/><stop offset="1" stop-color="#133966"/>
+ </linearGradient>
+ <radialGradient id="veil" cx=".4" cy=".23" r=".75">
+  <stop stop-color="#a4f0a7"/><stop offset=".45" stop-color="#59d6a2"/><stop offset=".87" stop-color="#1b968d"/><stop offset="1" stop-color="#167981"/>
+ </radialGradient>
+ <linearGradient id="bark" x2="1" y2="0">
+  <stop stop-color="#175c75"/><stop offset=".33" stop-color="#317d87"/><stop offset=".8" stop-color="#13506e"/>
+ </linearGradient>
+ <linearGradient id="moss" x2="0" y2="1">
+  <stop stop-color="#79efb7"/><stop offset=".33" stop-color="#2cb6a7"/><stop offset="1" stop-color="#136387"/>
+ </linearGradient>
+ <linearGradient id="stem" x2="0" y2="1">
+  <stop stop-color="#5da899"/><stop offset=".49" stop-color="#b5f1bd"/><stop offset="1" stop-color="#50baad"/>
+ </linearGradient>
+ <radialGradient id="cap" cx=".43" cy=".21" r=".75">
+  <stop stop-color="#e7f48c"/><stop offset=".62" stop-color="#77d878"/><stop offset="1" stop-color="#26a680"/>
+ </radialGradient>
+ <radialGradient id="glow">
+  <stop stop-color="#edffbd"/><stop offset=".2" stop-color="#cdffa8" stop-opacity=".47"/><stop offset="1" stop-color="#afff8e" stop-opacity="0"/>
+ </radialGradient>
+ <path id="leaf" d="M0 0Q-40-23-42-63Q-7-53 0 0Z"/>
+ <path id="wood" d="M-19 40C-4 23-7-47-10-62Q-34-74-47-111Q-28-89-8-85L-6-130H11L9-73Q25-80 47-108Q42-76 10-59Q6 18 22 40Z"/>
+ <path id="tree" d="M-20-43Q-87-48-78-114C-74-140-60-147-58-170C-51-260 50-269 60-164C63-134 93-116 78-76Q65-38 16-44Q-1-37-20-43Z"/>
+ <g id="farTree" fill="#63d2b6">
+  <use xlink:href="#wood"/><use xlink:href="#tree"/>
+ </g>
+ <g id="willow">
+  <use xlink:href="#wood" fill="url(#bark)"/>
+  <use xlink:href="#tree" fill="url(#veil)"/>
+  <path d="M-47-156Q-45-209-10-218M-54-138L-57-131" fill="none" stroke="#d8ffc5" opacity=".51" stroke-width="9"/>
+  <path d="M-69-77Q-46-65-40-91Q-12-61 6-96Q28-81 43-118Q52-111 66-124Q86-84 58-61Q37-46 18-53Q-36-35-69-77" fill="#0f7480" opacity=".27"/>
+  <path d="M-11-42Q-28-78-47-86Q-26-84-7-64L-1-151L7-81Q32-108 47-109Q24-94 8-62L9-42Z" fill="#196d76"/>
+  <path d="M-2-114Q-26-114-33-143Q-7-142-2-114M2-135Q5-161 30-167Q29-139 2-135" fill="#45ba86"/>
+  <g fill="#d2ffad" opacity=".75"><circle cx="31" cy="-123" r="4"/><circle cx="43" cy="-128" r="2.5"/><circle cx="-27" cy="-167" r="5"/><circle cx="-16" cy="-174" r="2.6"/></g>
+ </g>
+ <g id="mushroom">
+  <path d="M-20 0Q-27-9-15-30L-11-72H15Q7-36 20-11Q27 5-20 0Z" fill="url(#stem)"/>
+  <ellipse cy="-55" rx="47" ry="9" fill="#198477"/>
+  <path d="M-53-59C-56-81-24-116 0-116C26-116 55-78 51-57Q49-49 14-55Q0-59-25-54Q-51-47-53-59" fill="url(#cap)"/>
+  <path d="M-34-84Q-25-101-11-104" fill="none" stroke="#f1ffc6" stroke-width="6"/>
+  <g fill="#deffab"><circle cx="13" cy="-87" r="9"/><circle cx="-17" cy="-74" r="6"/><circle cx="32" cy="-72" r="4"/></g>
+ </g>
+ <g id="tuft" fill="#154d65">
+  <use xlink:href="#leaf"/><use xlink:href="#leaf" transform="rotate(47) scale(.85)"/><use xlink:href="#leaf" transform="rotate(83) scale(.73)"/>
+ </g>
+ <g id="fly"><circle r="29" fill="url(#glow)"/><circle r="3.5" fill="#f2ffbd"/></g>
+</defs>
+<g opacity=".37">
+ <use xlink:href="#farTree" transform="translate(10 309) scale(1.03 1.13)"/>
+ <use xlink:href="#farTree" transform="translate(189 367) scale(.94 1.1)"/>
+ <use xlink:href="#farTree" transform="translate(309 396) scale(.6 .8)"/>
+ <use xlink:href="#farTree" transform="translate(364 444) scale(.7)"/>
+ <use xlink:href="#farTree" transform="translate(911 436) scale(.83)"/>
+ <use xlink:href="#farTree" transform="translate(990 381) scale(.75 1.16)"/>
+ <use xlink:href="#farTree" transform="translate(1167 390) scale(1.18 1.45)"/>
+ <path d="M-12 289C179 234 287 386 411 388Q561 430 671 413Q841 437 925 352C1056 281 1105 278 1212 229V612H-12Z" fill="url(#mist)"/>
+</g>
+<path d="M-12 355Q104 297 212 352T465 446Q533 421 631 471Q746 532 876 416Q946 348 1038 386Q1101 359 1212 268V608H-12Z" fill="url(#glade)"/>
+<use xlink:href="#willow" transform="translate(219 388) scale(.72 .7)" opacity=".8"/>
+<use xlink:href="#willow" transform="translate(954 413) scale(.67)" opacity=".84"/>
+<use xlink:href="#willow" transform="translate(105 368) rotate(-4) scale(1.16 1.06)"/>
+<use xlink:href="#willow" transform="translate(1095 389) rotate(6) scale(-1.13 1.22)"/>
+<path d="M-10 378Q28 312 83 352Q104 331 138 367Q220 355 256 409Q313 382 384 466C543 520 585 431 715 491Q798 506 854 460Q920 378 987 422Q1016 357 1070 375Q1148 334 1210 389V609H-10Z" fill="url(#moss)"/>
+<use xlink:href="#mushroom" transform="translate(48 459) rotate(-9) scale(.91)"/>
+<use xlink:href="#mushroom" transform="translate(123 467) rotate(13) scale(.59)"/>
+<use xlink:href="#mushroom" transform="translate(1013 506) rotate(-11) scale(.67)"/>
+<use xlink:href="#mushroom" transform="translate(1083 493) rotate(9) scale(1.08)"/>
+<use xlink:href="#mushroom" transform="translate(1193 484) rotate(13) scale(.73)"/>
+<path d="M-10 433Q47 418 134 466Q179 489 259 460Q334 444 401 514Q568 546 669 532C730 536 823 555 906 506Q945 473 1016 494Q1068 453 1127 469Q1165 440 1211 442V604H-10Z" fill="url(#hill)" stroke="#3fbd9d" stroke-width="5"/>
+<use xlink:href="#tuft" transform="translate(69 530) rotate(9)"/>
+<use xlink:href="#tuft" transform="translate(202 547) rotate(30) scale(.72)"/>
+<use xlink:href="#tuft" transform="translate(1127 533) rotate(-12) scale(1.06)"/>
+<path d="M-15 508Q41 477 86 533Q153 483 222 548Q261 518 334 571Q517 545 555 602H-15ZM684 605Q790 555 889 572Q950 500 1032 541Q1103 506 1146 521Q1181 474 1212 490V605Z" fill="#134367"/>
+<g opacity=".8">
+ <use xlink:href="#fly" transform="translate(37 268)"/>
+ <use xlink:href="#fly" transform="translate(186 327) scale(.72)"/>
+ <use xlink:href="#fly" transform="translate(99 392) scale(.5)"/>
+ <use xlink:href="#fly" transform="translate(239 419)"/>
+ <use xlink:href="#fly" transform="translate(1093 302) scale(.84)"/>
+ <use xlink:href="#fly" transform="translate(1030 331) scale(.52)"/>
+ <use xlink:href="#fly" transform="translate(1166 377)"/>
+ <use xlink:href="#fly" transform="translate(976 422) scale(.64)"/>
+</g>
+</svg>

@@ -1,0 +1,16 @@
+#inicio .rodape{position:absolute;bottom:max(5px,2.2%);left:50%;translate:-50% 0;display:flex;gap:10px;z-index:3;white-space:nowrap}
+#inicio #idioma{display:flex;align-items:center;gap:.45em}
+#inicio #idioma svg{width:1.25em;height:1.25em;flex:none}
+#inicio .rodape button{
+ padding: .54em 1.1em; border:1px solid #fff6; border-radius:1.5em;background:#281056c9;
+ font-size:clamp(14px,3.5em,19px);font-weight:900;color:white;box-shadow:none
+}
+#modal[data-view="privacy"]{padding:1.1em 1.1em 1.45em;gap:.8em;font-size:clamp(16px,2.27vh,21px);width:min(98%,32em);overflow:hidden;max-height:91vh}
+#modal[data-view="privacy"] h2{font-size:1.5em}
+#modal .policy{padding:0 .42em;text-align:left;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;min-height:0}
+#modal .policy p{line-height:1.4;margin-bottom:.64em;overflow-wrap:anywhere}
+#modal .policy h3{font-size:1.06em;color:#fff291;margin:.86em 0 .18em}
+#modal .policy .byline{color:#9fffee;font-weight:900}
+@media(max-height:625px),(min-aspect-ratio: 108/100){#inicio .rodape{left:2.9%;translate:0 0;bottom:1.8%}#inicio .rodape button{font-size:14px}}
+@media(max-height:650px) and (max-aspect-ratio:107/100){#inicio .vitrine{margin-top:0;font-size:.91em}}
+@media(max-height:360px){#inicio .rodape button{padding:.4em .67em}}

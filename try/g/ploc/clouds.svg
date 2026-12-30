@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 425" preserveAspectRatio="none">
+<defs>
+<linearGradient id="a" x1="0" x2="0" y2="1"><stop stop-color="#fbb3ff"/><stop offset=".38" stop-color="#bc72fa"/><stop offset=".98" stop-color="#7c3ddd"/></linearGradient>
+<linearGradient id="b" x1="0" x2=".1" y2="1"><stop stop-color="#b366fb"/><stop offset=".41" stop-color="#804ce6"/><stop offset="1" stop-color="#5329ad"/></linearGradient>
+<linearGradient id="c" x1=".8" x2=".8" y2="1"><stop stop-color="#7546d0"/><stop offset="1" stop-color="#40218f"/></linearGradient>
+<linearGradient id="d" x1=".1" x2=".2" y2="1"><stop stop-color="#472190"/><stop offset="1" stop-color="#29136e"/></linearGradient>
+<path id="bank" d="M-30 39 Q56 16 97 98 C157 83 192 127 196 168 Q241 150 281 202 Q331 179 357 218 Q466 164 499 277 Q585 242 606 304 Q748 237 810 344 Q860 289 913 315 Q961 232 1030 265 Q1060 213 1122 235 C1147 164 1209 139 1264 168 Q1288 120 1353 144 Q1373 81 1430 99 C1451 28 1507 27 1550 42 Q1611 2 1650 30 V485 H-30Z"/>
+<path id="mid" d="M-40 80 Q33 52 62 122 Q100 103 121 143 Q214 137 218 242 Q263 236 281 273 Q352 210 408 305 Q497 257 558 347 Q894 330 964 380 Q971 338 1011 344 Q1055 300 1125 331 Q1142 259 1203 267 Q1243 196 1329 213 Q1357 164 1404 179 Q1411 126 1461 131 Q1505 72 1547 102 Q1588 45 1630 70 V480 H-40Z"/>
+<path id="near" d="M-52 159 C6 133 70 143 80 221 Q126 201 149 242 Q207 224 222 286 Q296 261 310 339 Q426 307 448 397 Q508 367 580 428 H1090 Q1106 361 1171 369 Q1189 303 1264 324 Q1298 272 1344 283 Q1352 195 1446 213 Q1460 166 1511 193 Q1563 103 1647 159 V480 H-52Z"/>
+<path id="last" d="M-28 213 C33 198 62 263 57 288 Q109 261 134 311 Q176 299 192 345 Q275 313 300 403 Q350 385 384 427 H1215 Q1250 367 1311 399 Q1326 340 1394 348 Q1406 273 1469 289 Q1517 237 1555 251 Q1576 213 1630 224 V493 H-28Z"/>
+</defs>
+<use href="#bank" fill="url(#a)" opacity=".58"/>
+<use href="#bank" y="8" fill="url(#b)" opacity=".72"/>
+<use href="#mid" fill="url(#a)" opacity=".66"/>
+<use href="#mid" y="8" fill="url(#b)"/>
+<use href="#near" fill="#b67bfa" opacity=".6"/>
+<use href="#near" y="7" fill="url(#c)"/>
+<use href="#last" fill="#7340da"/>
+<use href="#last" y="6" fill="url(#d)"/>
+<path d="M18 252 Q41 259 44 279 M1476 270Q1498 249 1525 256 M237 359Q267 355 279 381 M1416 317Q1425 301 1445 302" stroke="#b494ff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".22"/>
+</svg>

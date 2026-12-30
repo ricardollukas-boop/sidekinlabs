@@ -1,0 +1,55 @@
+#inicio .atalhos{display:flex;align-items:center;justify-content:center;gap:2.5em}
+#inicio .atalhos #explorar,#inicio .atalhos #relogio{font-size:4.34em;width:9.35em;line-height:1.03;min-height:3.22em;padding:.21em .6em .24em .37em;white-space:normal}
+#inicio .atalhos #relogio{--top:#3cead2;--mid:#008dba;--bottom:#0a5ba4;--edge:#adfff5;--side:#072a79;text-shadow:0 .1em #003e78;width:10.32em}
+#relogio .stopwatch{width:2.5em;height:2.45em;rotate:-9deg}
+#inicio .atalhos #explorar svg{width:1.84em;height:1.84em}
+#inicio .atalhos span{display:block;font-weight:1000}
+.stopwatch{display:block;object-fit:contain;filter:drop-shadow(0 .12em .05em #22144e84);flex:none}
+#modal .clockLink{padding:.23em .65em .23em .48em;display:flex;align-items:center;gap:.64em;font-size:1em;text-align:left;border-radius:1em;width:100%;--top:#20c5c1;--mid:#087ebc;--bottom:#2844ab;--edge:#99fff2;--side:#142367}
+.clockLink span{flex:1}.clockLink small,.raceLead small{display:block;font-size:.82em;color:#fcf69a}
+.clockLink img{width:2.96em}.clockLink .ico{width:1em;height:1em}
+#modal[data-view=races]{font-size:clamp(14px,min(4.25vw,2.38vh),22px);font-size:clamp(14px,min(4.25vw,2.38svh),22px);padding:1.12em .83em 1.4em;width:min(100%,26em);gap:.53em;touch-action:pan-y;overscroll-behavior:contain}
+#modal[data-view=races] h2{font-size:1.72em}
+.raceLead,.raceIntro,.raceFinish{display:flex;align-items:center;gap:.7em;justify-content:center}
+.raceLead img{width:3.1em}.raceLead span,.raceIntro span{text-align:left;font-size:1.04em}
+.raceIntro img{width:4em}.raceIntro strong{display:block;color:#feef99;font-size:1.14em}.raceFinish strong{font-size:1.4em;color:#93fff4}.raceFinish img{width:3.2em}
+.raceGrid{display:grid;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:.67em .6em;padding:.1em .08em .26em}
+#modal .raceTile{font-size:1em;min-width:0;display:flex;flex-direction:column;text-align:left;gap:.24em;align-items:stretch;justify-content:center;--top:#895bf6;--mid:#5b2db3;--bottom:#391578;--edge:#bc95ff;--side:#1a0c48;border-radius:1em;border-width:.14em;padding:.33em .42em .46em}
+#modal .raceTile:nth-child(4n+3),#modal .raceTile:nth-child(4n){--top:#5967e7;--mid:#3932a4;--bottom:#322075;--edge:#969fff}
+#modal .raceTile.returning{border-color:#68ffdb}
+.raceTop,.raceStars,.sprintLine{display:flex;align-items:center;justify-content:space-between;gap:.3em}
+.raceTop img,.raceTop .ico{width:1.85em;height:1.85em;object-fit:contain;filter:drop-shadow(0 .09em .04em #1b0346)}
+#modal .raceTop b{flex:1;font-size:.78em;color:#f0ecff}.raceTop strong{font-size:.89em;color:#fff096;font-variant-numeric:tabular-nums}
+.raceName{font-size:.98em;line-height:1.15;letter-spacing:-.02em;font-weight:1000;color:white;padding:.07em .12em}
+.raceStars{padding:0 .15em}.raceStars small{font-size:.73em;color:#d2fff9}
+.raceStars .rating{font-size:.81em}.sprintLine .rating{font-size:1.36em}
+#modal .extraInfo{display:flex;align-items:center;gap:.3em;font-size:.87em;color:#e3f9ff}
+#modal .readyNote{font-size:.86em;color:#86fff0}
+.miniWatch{display:inline-block;position:relative;width:1.34em;height:1.34em;flex:none;border:.17em solid #ffcf40;border-radius:50%;background:#006386;rotate:-11deg}
+.miniWatch:after{content:"";position:absolute;width:.28em;height:.32em;top:.12em;left:.4em;border:solid white;border-width:0 0 .13em .13em}
+#game.timed #score{font-variant-numeric:tabular-nums;font-size:6.5em;line-height:1.15;color:#fff7a1;-webkit-text-stroke:.038em currentColor}
+#game.timed #score.low{color:#ff987d;text-shadow:0 0 .4em #ff436f}
+#game.timed #scoreLabel{color:#92ffec}
+#sand{display:none;height:.96em;border-radius:1em;background:#240743;padding:.13em;width:90%;overflow:hidden;grid-column:1/-1}
+#game.timed #sand{display:block}
+#sand i{display:block;width:100%;height:100%;border-radius:inherit;transform-origin:left;background:linear-gradient(#a7fffc,#27ffcd 40%,#0ba8b2 98%)}
+#sand.short i{background:linear-gradient(#fff48d,#ffac4b,#f54c70)}
+#game.timed #levelBox{font-size:2.45em}
+#game.timed .next{font-size:2.4em}
+#game.timed .sprintLine{gap:.64em;margin-bottom:-.25em}
+@media(max-aspect-ratio:107/100){
+ #game.mission.timed #score{grid-column:1;grid-row:2;font-size:5.42em;line-height:1}
+ #game.mission.timed .stats{gap:.46em .98em;min-width:22em}
+ #game.mission.timed .record{grid-row:1/3;font-size:1.9em}
+ #game.mission.timed #sand{grid-row:3;align-self:start}
+}
+@media(min-aspect-ratio:108/100){
+ #inicio .atalhos{font-size:.78em;gap:1.9em}
+ #modal[data-view=races]{width:min(96%,44em);padding-inline:1.1em}
+ .raceGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #game.timed #sand{width:68%;margin:.7em 0 1.8em}
+}
+@media(max-width:358px){
+ #modal[data-view=races]{padding-inline:.58em}
+ .raceName{font-size:.91em}.raceTop strong{font-size:.82em}
+}

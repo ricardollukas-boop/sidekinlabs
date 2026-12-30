@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 160 160" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+ <radialGradient id="body" cx=".34" cy=".24" r=".79">
+  <stop stop-color="#fff3eb"/><stop offset=".45" stop-color="#ffafc9"/><stop offset=".77" stop-color="#ff568c"/><stop offset="1" stop-color="#a01b78"/>
+ </radialGradient>
+ <radialGradient id="edge" cx=".39" cy=".3" r=".73">
+  <stop offset=".64" stop-color="#ff568c" stop-opacity="0"/><stop offset=".92" stop-color="#a01b78" stop-opacity=".2"/><stop offset="1" stop-color="#a01b78" stop-opacity=".67"/>
+ </radialGradient>
+ <clipPath id="globe"><circle cx="80" cy="86" r="62"/></clipPath>
+ <path id="glint" d="M0 -10 Q1.4 -1.4 8 0 Q1.4 1.4 0 10 Q-1.4 1.4 -8 0 Q-1.4 -1.4 0 -10" fill="#fffbea"/>
+ <linearGradient id="cream" x1=".5" x2=".7" y1="0" y2="1">
+   <stop stop-color="#fff9fd"/><stop offset=".38" stop-color="#ffecfa"/><stop offset=".9" stop-color="#ff91cb"/><stop offset="1" stop-color="#ff5493"/>
+  </linearGradient>
+  <radialGradient id="berry" cx=".4" cy=".28" r=".73">
+   <stop stop-color="#ff9b9c"/><stop offset=".43" stop-color="#ff355c"/><stop offset="1" stop-color="#b40861"/>
+  </radialGradient>
+  <path id="cap" d="M14 71C20 30 60 14 90 20C112 24 136 38 144 65Q149 77 134 76Q129 75 127 62Q122 54 117 65C114 79 99 83 96 71Q93 62 84 67Q81 69 79 81Q77 91 69 89Q61 88 62 75Q63 67 54 69C47 69 45 85 36 80Q29 78 32 69C31 65 28 63 25 69Q19 84 14 71Z"/>
+</defs>
+
+<circle cx="80" cy="86" r="62" fill="url(#body)" stroke="#601248" stroke-width="8"/>
+<g clip-path="url(#globe)">
+ <path d="M17 105Q70 144 145 99L153 111Q81 166 17 117Z" fill="#ffbbd8" opacity=".43"/>
+  <use xlink:href="#cap" transform="translate(0 5)" fill="#c11768" opacity=".44"/>
+  <use xlink:href="#cap" fill="url(#cream)" stroke="#de2977" stroke-width="3"/>
+  <path d="M32 54Q43 39 57 36" fill="none" stroke="#fff" stroke-width="7"/>
+  <g fill="none" stroke-width="6">
+   <path d="M44 59l7 3 M124 47l-8 2" stroke="#ff4d68"/>
+   <path d="M32 41l7 -4 M79 49l7 -4 M104 61l5 4" stroke="#21cee5"/>
+   <path d="M57 47l6 -6 M96 47l7 3" stroke="#ffae22"/>
+   <path d="M66 61l5 -3 M113 35l4 5" stroke="#af66ed"/>
+  </g>
+ <circle cx="80" cy="86" r="62" fill="url(#edge)"/>
+ <circle cx="80" cy="86" r="60.5" fill="none" stroke="#fff" stroke-opacity=".33" stroke-width="3"/>
+</g>
+<g stroke="#671747" stroke-width="3.8"><path d="M75 23Q60 10 46 14Q49 31 74 28" fill="#5cea7d"/>
+ <path d="M74 22Q75 8 93 6" stroke-width="7" fill="none"/>
+ <circle cx="73" cy="28" r="16" fill="url(#berry)"/></g>
+ <path d="M64 25Q66 20 71 20" fill="none" stroke="#ffedf0" stroke-width="5"/>
+ <path d="M52 18l9 3" stroke="#c1ff7c" stroke-width="3"/>
+<g transform="translate(76 98) rotate(-8)"><g fill="#ff3376"><ellipse cx="-34" cy="5" rx="8" ry="5"/><ellipse cx="34" cy="5" rx="8" ry="5"/></g><g fill="#271044"><ellipse cx="-24" cy="-4" rx="6" ry="9"/><circle cx="-25" cy="-7" r="2.5" fill="#fff"/><ellipse cx="24" cy="-4" rx="6" ry="9"/><circle cx="23" cy="-7" r="2.5" fill="#fff"/><path d="M-11 4Q0 7 11 4 Q11 17 0 17 Q-11 17 -11 4" stroke="#271044" stroke-width="2"/><path d="M-7 13Q0 7 7 13Q0 20 -7 13" fill="#ff7180"/></g></g>
+
+<use xlink:href="#glint" transform="translate(137 36) scale(1.16)"/>
+ <use xlink:href="#glint" transform="translate(22 116) scale(.92)"/>
+ <use xlink:href="#glint" transform="translate(39 131) scale(.47)"/>
+ <circle cx="13" cy="100" r="3" fill="#ffd06c"/>
+ <circle cx="122" cy="22" r="3" fill="#fff0b4"/>
+</svg>

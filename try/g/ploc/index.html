@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><script>window.SK_TRY_CFG={langKey:'sidekin-idioma',start:['#partir']}</script><script src="../../sk-try.js?v=3"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#21125c">
+<title>PLOC! · Sidekin Labs</title>
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="preload" href="nunito.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="estilo.css?v=15">
+<link rel="stylesheet" href="rota.css?v=23">
+<link rel="stylesheet" href="cascatas.css?v=15">
+<link rel="stylesheet" href="luzes.css?v=17">
+<link rel="stylesheet" href="inicio.css?v=21">
+<link rel="stylesheet" href="ninhos.css?v=23">
+<link rel="stylesheet" href="tempo.css?v=24">
+<link rel="stylesheet" href="album.css?v=25">
+<link rel="stylesheet" href="android.css">
+</head>
+<body>
+<div class="space" aria-hidden="true">
+  <div class="rays"></div><div class="sparkles"></div>
+  <img class="planet" src="planet.svg" alt="">
+  <div class="moon"></div><div class="shot"></div><div class="shot s2"></div>
+  <div class="aurora"></div><canvas id="stars"></canvas><div class="clouds"></div>
+  <img alt="" class="paisagem" src="paisagem1.svg">
+  <div class="poeira"></div><div class="ondaLuz"></div>
+  <div class="mascote"><img src="mundo1.svg" alt=""><canvas width="168" height="168"></canvas></div>
+</div>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="cup" viewBox="0 0 48 48">
+<path fill="none" stroke="#ffbe2c" stroke-width="4.5" d="M15 10H4Q4 24 17 24M34 10H44Q44 24 31 24"/>
+<path fill="#ffaf1b" d="M21 23H27V36L35 39V42H13V39L21 36Z"/>
+<path fill="#ffde38" d="M11 6H37Q37 31 24 31Q11 31 11 6"/>
+<path fill="#ffac15" d="M33 6H37Q37 31 24 31Q31 25 33 6"/>
+<rect fill="#fff589" x="9" y="4" width="30" height="5" rx="2.5"/>
+<path fill="#fff9cb" d="M24 11L26 16L32 16L27 20L29 25L24 22L19 25L21 20L16 16L22 16Z"/>
+<rect fill="#ffde3e" x="12" y="39" width="24" height="5" rx="2.5"/>
+</symbol>
+<symbol id="notes" viewBox="0 0 32 32">
+  <path fill="currentColor" d="M10 7Q10 5 12 5L27 2Q29 2 29 4V22C29 29 17 31 17 24C17 20 21 18 25 19V10L14 12V25C14 32 2 34 2 27C2 23 6 21 10 22Z"/>
+</symbol>
+<symbol id="switch" viewBox="0 0 32 32"><path d="M3 10H28L22 4 M29 22H4L10 28" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+<symbol id="volume" viewBox="0 0 32 32"><path fill="currentColor" d="M3 12Q3 10 5 10H9L16 4Q19 2 19 6V26Q19 30 16 28L9 22H5Q3 22 3 20Z"/><path d="M23 10Q28 16 23 22M27 6Q35 16 27 26" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></symbol>
+<symbol id="mute" viewBox="0 0 32 32"><path fill="currentColor" d="M3 12Q3 10 5 10H9L16 4Q19 2 19 6V26Q19 30 16 28L9 22H5Q3 22 3 20Z"/><path d="M23 12L30 20M23 20L30 12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="bulb" viewBox="0 0 40 40">
+  <path fill="none" stroke="#fff5bd" stroke-width="2.5" stroke-linecap="round" d="M20 2v2M6 7l2 2M34 7l-2 2M2 19h3M38 19h-3"/>
+  <path fill="#ffdb33" stroke="#fff6aa" stroke-width="2.6" d="M16 29q0-3-3-6a10 10 0 1 1 14 0q-3 3-3 6Z"/>
+  <path fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" d="M15 16q0-3 4-4M16 32h8M18 36h4"/>
+</symbol>
+<symbol id="help" viewBox="0 0 32 32"><path fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" d="M8 10C10 1 24 2 24 10C24 16 16 14 16 20"/><circle fill="currentColor" cx="16" cy="27" r="3.2"/></symbol>
+<symbol id="pause" viewBox="0 0 32 32"><g fill="currentColor"><rect x="6" y="4" width="7.5" height="24" rx="2.5"/><rect x="18.5" y="4" width="7.5" height="24" rx="2.5"/></g></symbol>
+<symbol id="duo" viewBox="0 0 48 36"><g fill="#ff86bf" stroke="#36156a" stroke-width="2.5"><path d="M32 17Q47 17 47 30Q47 33 44 33H20Z"/><circle cx="33" cy="11" r="9"/></g><g fill="#4aeaff" stroke="#36156a" stroke-width="2.5"><path d="M16 17Q31 17 32 30Q32 34 29 34H4Q1 34 1 30Q2 17 16 17"/><circle cx="16" cy="11" r="10"/></g></symbol>
+<symbol id="up" viewBox="0 0 32 32"><path d="M6 15L16 6L26 15M6 26L16 17L26 26" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="falls" viewBox="0 0 64 64">
+ <g fill="none" stroke-linecap="round" stroke-width="4"><path stroke="#b0fff8" d="M12 5v20M31 15v25M50 4v16"/><path stroke="#fffac4" d="M20 10v6M39 5v11M45 32v9"/></g>
+ <g stroke="#351670" stroke-width="2.3"><path d="M12 14C3 24 0 30 5 36C11 43 23 40 23 30Q23 25 12 14" fill="#ff71b4"/><path d="M51 10Q33 27 44 34C53 41 64 31 59 22Z" fill="#ffd438"/><path d="M31 25Q8 48 22 58C33 67 51 55 43 41Z" fill="#47edfa"/></g>
+ <path d="M10 26l-1 3M50 20l-2 4M28 39q-5 5-4 10" stroke-width="4" stroke-linecap="round" stroke="white" fill="none"/>
+ </symbol>
+<symbol id="crystal" viewBox="0 0 48 48"><path fill="#259bff" stroke="#451082" stroke-linejoin="round" stroke-width="2" d="M24 2L32 15L47 18L37 30L39 46L24 39L9 46L11 30L1 18L16 15Z"/><path fill="#7cf6ff" d="M24 2 32 15 47 18 24 24 39 46 24 39 9 46 24 24 1 18 16 15Z"/><path fill="#defcff" d="M24 2 24 24 16 15ZM47 18 37 30 24 24Z"/><path fill="#00cada" d="M1 18 11 30 24 24 9 46 11 30Z"/><path fill="white" d="M17 8 19 16 27 18 19 20 17 28 15 20 7 18 15 16Z"/></symbol>
+<symbol id="star" viewBox="0 0 48 48"><path fill="#ffac1b" d="M21 6 Q24 0 27 6L32 15L43 17Q49 18 45 23L37 31L39 41Q40 47 34 44L24 39L14 44Q8 47 9 41L11 31L3 23Q-1 18 5 17L16 15Z"/><path fill="#ffe846" d="M21 5Q24 0 27 5L32 15L43 17Q47 18 43 21L34 29L36 40L24 34L12 40L14 29L4 19L17 17Z"/><path d="M19 17L23 9" stroke="#ffffbc" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="lock" viewBox="0 0 32 36"><path d="M7 17V11a9 9 0 0 1 18 0v7" fill="none" stroke="#efeaff" stroke-width="5"/><rect x="2" y="14" width="28" height="21" rx="5" fill="#c6bfff"/><path d="M4 19q0-4 4-4h16q4 0 4 4Z" fill="#fff"/><path fill="#463488" d="M14 25a4 4 0 1 1 4 0l1 5h-6Z"/></symbol>
+<symbol id="arr" viewBox="0 0 32 32"><path fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M11 5L22 16L11 27"/></symbol>
+<symbol id="xbtn" viewBox="0 0 32 32"><path fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" d="M6 6L26 26M6 26L26 6"/></symbol>
+<symbol id="swap" viewBox="0 0 32 32"><path fill="none" stroke="#85ffed" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M3 10H28L22 4 M29 22H4L10 28"/></symbol>
+<symbol id="rocket" viewBox="0 0 48 48"><g stroke-linejoin="round" stroke-linecap="round"><path d="M13 31Q5 32 2 46Q15 43 17 35" fill="#fff180" stroke="#ff9816" stroke-width="3"/><path d="M17 17Q5 18 3 29L15 27M30 31Q29 43 18 45L21 32" fill="#ff578a" stroke="#932977" stroke-width="2"/><path d="M11 26Q25 1 46 2Q46 24 22 37Z" fill="#ecffff" stroke="#5e39a6" stroke-width="2.4"/><path d="M17 31Q41 19 45 3Q45 23 22 35" fill="#9cdcff"/><path d="M32 6Q38 3 45 3Q45 10 42 16Z" fill="#ff477b"/><circle cx="29" cy="18" r="5.2" fill="#38d4ff" stroke="#5c358b" stroke-width="2"/></g></symbol>
+<symbol id="ice" viewBox="0 0 48 48"><path d="M4 14L13 4L37 3L45 13L44 36L34 45H11L3 37Z" fill="#54dffc" stroke="#c6ffff" stroke-width="3"/><path d="M5 14L14 4L36 4L12 34L4 36Z" fill="#9dfaff"/><path d="M25 10V38M12 18L37 31M12 31L37 18" stroke="#fff" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="daily" viewBox="0 0 48 48"><rect x="4" y="9" width="40" height="36" rx="8" fill="#79d8ff"/><rect x="4" y="7" width="40" height="35" rx="8" fill="#fff"/><path d="M4 18V14Q4 7 12 7H36Q44 7 44 14V18" fill="#ff5584"/><path d="M14 4V11M34 4V11" stroke="#ffd147" stroke-width="6" stroke-linecap="round"/><path d="M15 29L22 35L34 23" stroke="#3acca9" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="crown" viewBox="0 0 48 48"><path d="M3 13L14 22L24 7L34 22L45 13L40 40H8Z" stroke-linejoin="round" stroke="#ff921e" fill="#ffdf35" stroke-width="3"/><path d="M10 34H38" stroke="#fff498" stroke-width="4"/><circle cx="24" cy="23" r="5" fill="#ff5793"/><g fill="#fff48d"><circle cx="5" cy="13" r="4"/><circle cx="24" cy="6" r="4"/><circle cx="43" cy="13" r="4"/></g></symbol>
+<symbol id="fire" viewBox="0 0 48 48"><path d="M21 45C5 44 2 28 11 15Q11 23 16 24Q24 19 20 2Q33 8 33 23Q37 20 37 14C49 32 38 47 21 45" fill="#ff6a41" stroke="#9d266d" stroke-width="2"/><path d="M24 43Q11 42 17 29L20 35Q26 31 26 20Q39 40 24 43" fill="#ffed5d"/></symbol>
+<symbol id="bolt" viewBox="0 0 48 48"><path d="M21 4H41L29 20H43L11 45L19 28H5Z" fill="#ffb313" stroke="#682164" stroke-width="3.6" stroke-linejoin="round"/><path d="M21 4H41L27 19H42L14 41L22 25H6Z" fill="#ffea40"/><path d="M22 5H37L20 10L10 22Z" fill="#fffadd"/></symbol>
+<symbol id="classic" viewBox="0 0 48 48"><path d="M24 11C34 11 40 3 45 27Q51 49 35 39L29 33H19L13 39Q-3 49 3 27C8 3 14 11 24 11Z" fill="#68eeff" stroke="#262056" stroke-width="3"/><path d="M5 28Q6 45 17 30H31Q43 45 43 27C47 46 38 43 29 33H19Q1 51 5 28" fill="#2993ff"/><path d="M10 22H20M15 17V27" stroke="#292562" stroke-width="4.5" stroke-linecap="round"/><circle cx="31" cy="24" r="3.4" fill="#f83a87"/><circle cx="37" cy="18" r="3.4" fill="#ffca24"/></symbol>
+</svg>
+<section id="inicio" aria-label="Menu inicial do PLOC!" hidden>
+  <div class="rodape">
+    <button id="idioma" type="button" aria-label="Idioma"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12H21.5M12 2.5C6 8 6 16 12 21.5C18 16 18 8 12 2.5"/></svg><span translate="no"></span></button>
+    <button id="privacy" type="button" aria-label="Política de privacidade">Privacidade</button>
+  </div>
+  <div class="canto">
+    <button id="trofeus" class="trofeus" aria-label="Conquistas"><svg aria-hidden="true"><use href="#cup"/></svg><span>Conquistas</span></button>
+    <button type="button" id="colecao" aria-label="Minha coleção"><canvas width="128" height="128"></canvas><span>Coleção</span></button>
+    <div class="somBotoes">
+      <button id="tema" aria-label="Música"><svg aria-hidden="true"><use href="#notes"/></svg></button>
+      <button id="efeito" aria-label="Efeitos"><svg aria-hidden="true"><use href="#volume"/></svg></button>
+    </div>
+  </div>
+  <div class="vitrine">
+    <div class="cartaz">
+      <img class="logoMaior" src="ploc.svg" draggable="false" alt="PLOC!">
+      <div class="amigos">
+        <svg class="aro" aria-hidden="true" viewBox="0 0 440 110">
+          <defs>
+            <linearGradient id="anel" x1=".4" x2=".5" y1="0" y2="1"><stop stop-color="#fffef2"/><stop offset=".48" stop-color="#ffed74"/><stop offset="1" stop-color="#ffa514"/></linearGradient>
+            <radialGradient id="nuvem" cx=".5" cy=".2" r=".85"><stop stop-color="#fffbfe"/><stop offset=".46" stop-color="#ebc5ff"/><stop offset="1" stop-color="#ad7df1"/></radialGradient>
+          </defs>
+          <ellipse cx="220" cy="56" rx="195" ry="40" fill="#43147c" stroke="#43105c" stroke-width="8"/>
+          <ellipse cx="220" cy="49" rx="195" ry="40" fill="#ee6c13" stroke="#ff8620" stroke-width="4"/>
+          <ellipse cx="220" cy="41" rx="195" ry="40" fill="#fcbb28" stroke="url(#anel)" stroke-width="8"/>
+          <ellipse cx="220" cy="41" rx="184" ry="33" fill="#8554cc"/>
+          <path d="M46 51Q78 72 205 76Q379 75 398 49" stroke="#fffabe" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <g fill="url(#nuvem)" stroke-linejoin="round">
+            <path d="M-8 74Q-9 61 6 60C3 28 46 26 49 53C67 38 85 49 83 64Q100 60 103 75Q62 89-8 74"/>
+            <path d="M332 76Q334 63 357 62C347 38 383 36 388 53C391 12 443 22 434 55Q451 53 454 72Q402 85 332 76"/>
+          </g>
+          <path d="M13 52Q15 41 28 41M396 42Q404 26 418 35" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <g fill="#fffbd3"><path d="M18 6L21 17L32 22L21 26L18 37L14 26L3 22L14 18Z"/><path d="M395 -17L398 -6L409 -1L398 3L395 14L391 3L380 -1L391 -5Z"/></g>
+        </svg>
+        <button data-amigo="1" aria-label="Ouvir o monstrinho amarelo"><canvas width="256" height="256"></canvas></button>
+        <button data-amigo="2" aria-label="Ouvir o monstrinho rosa"><canvas width="256" height="256"></canvas></button>
+        <button data-amigo="0" aria-label="Ouvir o monstrinho azul"><canvas width="256" height="256"></canvas></button>
+      </div>
+    </div>
+    <div class="opcoes">
+      <button id="partir" class="solar"><svg aria-hidden="true" viewBox="0 0 36 36"><path fill="currentColor" d="M6 6Q6 1 12 4L31 15Q36 18 31 21L12 32Q6 35 6 30Z"/></svg><span>Jogar</span></button>
+      <span class="subfase"></span>
+      <div class="atalhos">
+        <button id="explorar"><svg aria-hidden="true"><use href="#rocket"/></svg><span>Mapa e modos</span></button>
+        <button id="relogio"><img src="cronometro.svg" alt="" class="stopwatch"><span>Contra o tempo</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="hub" aria-label="Mapa das fases" hidden></section>
+<div id="storageWarn" role="alert" hidden>O aparelho não conseguiu salvar. Se você sair, pode perder o progresso. <button>Entendi</button></div>
+<div id="unlocked" role="status" hidden></div>
+<main hidden id="game" aria-label="PLOC!">
+  <h1><img alt="PLOC!" src="ploc.svg" draggable="false"></h1>
+  <section class="stats">
+    <div class="label" id="scoreLabel">Pontos</div>
+    <strong id="score">0</strong>
+    <div id="sand" aria-hidden="true"><i></i></div>
+    <div class="record"><svg aria-hidden="true"><use href="#cup"/></svg><span id="recLabel">Recorde</span><b id="record">0</b></div>
+  </section>
+  <button id="targets" hidden></button>
+  <aside>
+    <button type="button" id="map" class="btn solar"><svg aria-hidden="true"><use href="#rocket"/></svg>Mapa</button>
+    <button type="button" id="duel" class="btn"><svg aria-hidden="true"><use href="#duo"/></svg>Duelo local</button>
+    <div class="tools">
+      <button type="button" class="round" id="music" title="Desligar música" aria-label="Desligar música"><svg><use href="#notes"/></svg></button>
+      <button type="button" class="round" id="sound" title="Silenciar efeitos" aria-label="Silenciar efeitos"><svg><use href="#volume"/></svg></button>
+      <button type="button" class="round" id="suggest" title="Dica de jogada" aria-label="Dica de jogada"><svg><use href="#bulb"/></svg><span id="restHint" hidden></span></button>
+      <button type="button" class="round" id="how" title="Como jogar" aria-label="Como jogar"><svg><use href="#help"/></svg></button>
+      <button type="button" class="round" id="stop" title="Pausar" aria-label="Pausar"><svg><use href="#pause"/></svg></button>
+    </div>
+  </aside>
+  <section class="cabinet" aria-label="Partida">
+    <div class="shine" aria-hidden="true"></div>
+    <div id="field">
+      <div class="horizonte" aria-hidden="true"></div>
+      <canvas id="board" tabindex="0" role="application" aria-label="Tabuleiro de 7 colunas e 9 fileiras. Toque num grupo da mesma cor. Arraste para trocar com um vizinho. Para trocar dois isolados, toque em um e depois no vizinho marcado. Grupos de três ou mais formados na troca estouram sozinhos. Quatro criam um monstrão. Toque nele para limpar a cor. Cinco ou mais criam o Mauzão. Toque nele para limpar a linha e a coluna. Troque dois especiais vizinhos para ativar uma dupla. Use D para uma dica. No teclado, use as setas e espaço para jogar ou Shift e seta para trocar."></canvas>
+      <div class="limit"></div>
+      <canvas id="voo" aria-hidden="true"></canvas>
+      <div id="hint"><span>Toque em <b>2 ou mais</b> da mesma cor<small><svg aria-hidden="true"><use href="#switch"/></svg>Troque e junte 3 para estourar</small></span></div>
+      <svg id="finger" aria-hidden="true" viewBox="0 0 90 104">
+        <g stroke-linecap="round" stroke-linejoin="round">
+          <path d="M31 2V12 M9 12L17 19 M56 12L47 19 M3 34L14 33" fill="none" stroke="#fff" stroke-width="5"/>
+          <path d="M26 84L8 65Q2 59 8 53Q14 47 22 54L27 58L24 29Q23 19 32 19Q41 19 41 28L42 44Q49 36 57 44Q65 38 71 46Q81 43 83 55L83 72L78 86Q80 96 73 97L39 100Q32 99 32 92Z" fill="#c8baff" stroke="#25104c" stroke-width="5"/>
+          <path d="M32 83L10 62Q7 58 11 55Q14 52 20 56L30 64L27 29Q27 22 32 22Q38 22 38 29L39 51Q40 53 43 51Q43 41 49 43Q54 43 54 50H58Q60 43 65 45Q69 46 69 51H72Q80 46 80 56L79 69L73 83Z" fill="#fff"/>
+          <path d="M32 86L77 83" stroke="#25104c" stroke-width="4"/>
+        </g>
+      </svg>
+      <div id="skyLine" hidden></div>
+      <div id="outcome" hidden></div>
+      <div id="toast" role="status"></div>
+    </div>
+    <footer>
+      <div id="levelBox"><svg aria-hidden="true"><use href="#star"/></svg><span id="level">Nível 1</span><span id="waveLabel" hidden></span></div>
+      <button id="forge" type="button" hidden><svg aria-hidden="true"><use href="#crown"/></svg><span></span></button>
+      <div class="next"><svg aria-hidden="true"><use href="#up"/></svg><span id="nextText">Nova fila em 3 jogadas</span><div id="pips"><i></i><i></i><i></i></div></div>
+    </footer>
+  </section>
+</main>
+<div id="scrim" hidden><section id="modal" role="dialog" aria-modal="true" aria-labelledby="heading"></section></div>
+<canvas id="luzes" aria-hidden="true" hidden></canvas>
+<div id="live" class="sr" aria-live="polite"></div>
+<script src="prefs.js"></script>
+<script src="sidekin-idioma.js"></script>
+
+<script src="sidekin-menu.js"></script>
+
+<script src="android.js"></script>
+<script src="motor.js?v=15"></script>
+<script src="bichos.js?v=11"></script>
+<script src="sons.js?v=25"></script>
+<script src="chefes.js?v=15"></script>
+<script src="fases.js?v=25"></script>
+<script src="jornada.js?v=25"></script>
+<script src="conquistas.js?v=25"></script>
+<script src="ritmo.js?v=19"></script>
+<script src="dica.js?v=15"></script>
+<script src="duplas.js?v=15"></script>
+<script src="cascata.js?v=15"></script>
+<script src="chuva.js?v=15"></script>
+<script src="festa.js?v=17"></script>
+<script src="filhotes.js?v=23"></script>
+<script src="resgate.js?v=24"></script>
+<script src="provas.js?v=23"></script>
+<script src="rota.js?v=24"></script>
+<script src="ninhos.js?v=23"></script>
+<script src="luzes.js?v=18"></script>
+<script src="cenarios.js?v=21"></script>
+<script src="inicio.js?v=25"></script>
+<script src="deslize.js?v=20"></script>
+<script src="corridas.js?v=24"></script>
+<script src="tempo.js?v=24"></script>
+<script src="pista.js?v=24"></script>
+<script src="album.js?v=25"></script>
+<script src="reencontro.js?v=25"></script>
+<script src="jogo.js?v=25"></script>
+</body>
+</html>

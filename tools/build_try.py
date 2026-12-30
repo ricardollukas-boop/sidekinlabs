@@ -32,6 +32,15 @@ FIXED = [dict(
            'O jogo completo tem quatro bebidas, a fuga pela tampa, o Modo Infinito e o ranking.',
            'El juego completo tiene cuatro bebidas, el escape por la tapa, el Modo Infinito y el ranking.'))]
 
+def no_csp(t):
+    t, n = re.subn(r'<meta http-equiv="Content-Security-Policy"[^>]*>', '', t, count=1)
+    assert n == 1
+    return t
+
+
+WIM_TAG = T('Tiny cars racing through a giant house.', 'Carrinhos correndo numa casa gigante.', 'Autitos corriendo por una casa gigante.')
+
+
 def edit_pula_sapo(t):
     """Jogo num arquivo só: tira a política que bloqueia o script do modo try, tira a abertura embutida e expõe o início da fase 1."""
     t, n = re.subn(r'<meta http-equiv="Content-Security-Policy"[^>]*>', '', t, count=1)
@@ -221,6 +230,34 @@ G = [
          more=T('The full game has six worlds, six bosses and 180 stars to collect.',
                 'O jogo completo tem seis mundos, seis chefes e 180 estrelas para juntar.',
                 'El juego completo tiene seis mundos, seis jefes y 180 estrellas por reunir.')),
+    dict(id='formigada', pkg='com.sidekin.formigada', icon='../icons/formigada.jpg', src='formigada-android/app/src/main/assets',
+         edit=lambda t: no_csp(t),
+         # O jogo só inicia quando o app Android entrega o progresso salvo; aqui a página entrega um progresso vazio.
+         append=[(f, "\nwindow.SK_GAME={start:function(){mon.noAds=true;enter(0)}};\n") for f in ('app.js', 'app-en.js', 'app-es.js')],
+         cfg="""{pre:function(l){window.addEventListener('DOMContentLoaded',function(){var ch=new MessageChannel();window.__skPort=ch.port1;ch.port1.onmessage=function(){};window.postMessage(JSON.stringify({lang:/^(pt|es)$/.test(l)?l:'en',save:{}}),'*',[ch.port2])})},start:[function(){return new Promise(function(r){var n=0;(function w(){if(window.SK_GAME){SK_GAME.start();r()}else if(n++<80)setTimeout(w,100);else r()})()})}],auto:['#shade [data-do=next]','#shade [data-do=restart]'],autoGap:1800}""",
+         name=T('Formigada! The Picnic Heist', 'Formigada!', 'Formigada!'),
+         tag=T('Lead the ant crew and steal the picnic.', 'Lidere as formigas e roube o piquenique.', 'Lidera a las hormigas y roba el pícnic.'),
+         how=T('Drag to guide the ants', 'Arraste para guiar as formigas', 'Arrastra para guiar a las hormigas'),
+         caps=caps([0, 5, 9.5, 14.5],
+                   ['Drag to lead Pipa and gather the ants', 'Grab the treat and the honey drops', 'Carry it home and dodge the beetle', 'Next up: rain, wind and an anteater!'],
+                   ['Arraste para guiar a Pipa e reunir as formigas', 'Pegue o doce e as gotas de mel', 'Leve para casa e desvie do besouro', 'Depois vêm chuva, vento e um tamanduá!'],
+                   ['Arrastra para guiar a Pipa y reunir a las hormigas', 'Toma el dulce y las gotas de miel', 'Llévalo a casa y esquiva al escarabajo', '¡Después vienen lluvia, viento y un oso hormiguero!']),
+         more=T('The full game has 30 giant treats to bring home, across six places, with bosses and new looks for Pipa.',
+                'O jogo completo tem 30 doces gigantes para levar para casa, em seis lugares, com chefões e visuais novos para a Pipa.',
+                'El juego completo tiene 30 dulces gigantes para llevar a casa, en seis lugares, con jefes y aspectos nuevos para Pipa.')),
+    dict(id='world-in-miniature', pkg='com.sidekinlabs.mundoemminiatura', icon='../icons/world-in-miniature.jpg', src='mundo-em-miniatura-android/app/src/main/assets',
+         # Acelerador automático (uma opção do próprio jogo) para quem tem só 20 s: basta virar.
+         cfg="""{langKey:'sk_lang',storage:{'mini-controls-1':'{"mode":"buttons","sensitivity":100,"automatic":true,"swap":false}','mini_como_jogar':'1'},start:['#start'],auto:['#skHowClose']}""",
+         name=T('World in Miniature Racing', 'Mundo em Miniatura', 'World in Miniature Racing'),
+         tag=WIM_TAG,
+         how=T('Use the arrows to steer. The car accelerates by itself', 'Use as setas para virar. O carro acelera sozinho', 'Usa las flechas para girar. El auto acelera solo'),
+         caps=caps([0, 4.5, 10, 15.5],
+                   ['Tiny cars in a giant house: get ready!', 'Race across the desk and grab the coins', 'Drift and jump to charge the nitro', 'Take the shortcuts and finish first'],
+                   ['Carrinhos numa casa gigante: prepare-se!', 'Corra pela escrivaninha e pegue as moedas', 'Faça drift e salte para carregar o nitro', 'Pegue os atalhos e chegue em primeiro'],
+                   ['Autitos en una casa gigante: ¡prepárate!', 'Corre por el escritorio y junta las monedas', 'Derrapa y salta para cargar el nitro', 'Toma los atajos y llega primero']),
+         more=T('The full game has races all over the house, a championship, and cars to unlock and upgrade.',
+                'O jogo completo tem corridas pela casa inteira, campeonato e carros para liberar e melhorar.',
+                'El juego completo tiene carreras por toda la casa, campeonato y autos para desbloquear y mejorar.')),
 ]
 
 # Jogos que ainda não têm comercial + demo aqui: aparecem na vitrine com link direto para a Google Play.
@@ -262,6 +299,9 @@ def build(g):
             t = x
         else:
             p.write_text(x, 'utf-8')
+    for f, code in g.get('append', []):
+        with open(d / f, 'a', encoding='utf-8') as fh:
+            fh.write(code)
     if g.get('hook'):
         marker, code = g['hook']
         i = t.index(marker)

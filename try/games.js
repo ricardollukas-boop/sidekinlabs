@@ -1145,6 +1145,90 @@ window.SK_TRY_GAMES = [
    "pt": "Segure até a mira chegar à folha e solte",
    "es": "Mantén hasta que la mira llegue a la hoja y suelta"
   }
+ },
+ {
+  "id": "ploc",
+  "pkg": "com.sidekinlabs.ploc",
+  "icon": "../icons/ploc.jpg",
+  "name": {
+   "en": "PLOC!",
+   "pt": "PLOC!",
+   "es": "PLOC!"
+  },
+  "tag": {
+   "en": "Pop the little monsters and chain the booms.",
+   "pt": "Estoure os monstrinhos e faça combos.",
+   "es": "Explota a los monstruitos y encadena combos."
+  },
+  "caps": {
+   "en": [
+    [
+     0,
+     "Tap groups of matching monsters to pop them"
+    ],
+    [
+     4.5,
+     "Drag to swap and set up combos"
+    ],
+    [
+     10,
+     "Tap the bombs for chain explosions"
+    ],
+    [
+     15,
+     "Clear every wave before you run out of moves"
+    ]
+   ],
+   "pt": [
+    [
+     0,
+     "Toque nos grupos de monstrinhos iguais para estourar"
+    ],
+    [
+     4.5,
+     "Arraste para trocar e armar combos"
+    ],
+    [
+     10,
+     "Toque nas bombas para explosões em cadeia"
+    ],
+    [
+     15,
+     "Limpe todas as ondas antes de acabar as jogadas"
+    ]
+   ],
+   "es": [
+    [
+     0,
+     "Toca los grupos de monstruos iguales para reventarlos"
+    ],
+    [
+     4.5,
+     "Arrastra para cambiar y armar combos"
+    ],
+    [
+     10,
+     "Toca las bombas para explosiones en cadena"
+    ],
+    [
+     15,
+     "Despeja todas las oleadas antes de quedarte sin jugadas"
+    ]
+   ]
+  },
+  "more": {
+   "en": "The full game has six worlds, six bosses and 180 stars to collect.",
+   "pt": "O jogo completo tem seis mundos, seis chefes e 180 estrelas para juntar.",
+   "es": "El juego completo tiene seis mundos, seis jefes y 180 estrellas por reunir."
+  },
+  "game": "g/ploc/index.html",
+  "video": "media/ploc-{lang}.mp4",
+  "poster": "media/ploc.jpg",
+  "how": {
+   "en": "Tap a group to pop it, or drag to swap two monsters",
+   "pt": "Toque num grupo para estourar ou arraste para trocar dois monstrinhos",
+   "es": "Toca un grupo para reventarlo o arrastra para cambiar dos monstruos"
+  }
  }
 ];
 /* ainda sem comercial + demo: vão direto para a Google Play */
@@ -1177,21 +1261,6 @@ window.SK_TRY_MORE = [
    "en": "Tiny cars racing through a giant house.",
    "pt": "Carrinhos correndo numa casa gigante.",
    "es": "Autitos corriendo por una casa gigante."
-  }
- },
- {
-  "id": "ploc",
-  "pkg": "com.sidekinlabs.ploc",
-  "icon": "../icons/ploc.jpg",
-  "name": {
-   "en": "PLOC!",
-   "pt": "PLOC!",
-   "es": "PLOC!"
-  },
-  "tag": {
-   "en": "Pop the little monsters and chain the booms.",
-   "pt": "Estoure os monstrinhos e faça combos.",
-   "es": "Explota a los monstruitos y encadena combos."
   }
  }
 ];
