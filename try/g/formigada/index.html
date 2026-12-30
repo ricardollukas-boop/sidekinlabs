@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><script>window.SK_TRY_CFG={pre:function(l){window.addEventListener('DOMContentLoaded',function(){var ch=new MessageChannel();window.__skPort=ch.port1;ch.port1.onmessage=function(){};window.postMessage(JSON.stringify({lang:/^(pt|es)$/.test(l)?l:'en',save:{}}),'*',[ch.port2])})},start:[function(){return new Promise(function(r){var n=0;(function w(){if(window.SK_GAME){SK_GAME.start();r()}else if(n++<80)setTimeout(w,100);else r()})()})}],auto:['#shade [data-do=next]','#shade [data-do=restart]'],autoGap:1800}</script><script src="../../sk-try.js?v=3"></script>
+<meta charset="utf-8">
+<script data-sk="promo-cfg">window.SK_MORE_BTN=false;</script>
+
+<meta name="viewport"  content="width=device-width,initial-scale=1,viewport-fit=cover">
+
+<meta name="description" content="Reúna sua fila de formigas e leve 30 doces gigantes para casa. Desvie das gotas de chuva e despiste o tamanduá na trilha das folhas.">
+<meta name="theme-color" content="#163b32">
+<title>Formigada! · O assalto ao piquenique</title>
+<link rel="icon" href="img/pipa.png">
+<link rel="apple-touch-icon" href="img/pipa.png">
+<link rel="preload" href="img/logo.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<script defer src="sounds.js"></script>
+<script defer src="boot.js"></script>
+</head>
+<body>
+<main id="game" data-scene="home">
+  <div id="cover" aria-hidden="true"></div>
+  <canvas hidden id="arena" aria-label="Campo de jogo. Arraste para guiar Pipa ou use as setas. A barra de espaço ativa a arrancada."></canvas>
+  <div id="vignette"></div>
+  <div id="interface"></div>
+  <div id="shade" hidden></div>
+  <div id="callout" role="status"></div>
+  <noscript>Ative o JavaScript para jogar Formigada!</noscript>
+</main>
+<script src="sidekin-promo.js?v=1"></script>
+</body>
+</html>

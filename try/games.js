@@ -1229,10 +1229,7 @@ window.SK_TRY_GAMES = [
    "pt": "Toque num grupo para estourar ou arraste para trocar dois monstrinhos",
    "es": "Toca un grupo para reventarlo o arrastra para cambiar dos monstruos"
   }
- }
-];
-/* ainda sem comercial + demo: vão direto para a Google Play */
-window.SK_TRY_MORE = [
+ },
  {
   "id": "formigada",
   "pkg": "com.sidekin.formigada",
@@ -1246,8 +1243,80 @@ window.SK_TRY_MORE = [
    "en": "Lead the ant crew and steal the picnic.",
    "pt": "Lidere as formigas e roube o piquenique.",
    "es": "Lidera a las hormigas y roba el pícnic."
+  },
+  "caps": {
+   "en": [
+    [
+     0,
+     "Drag to lead Pipa and gather the ants"
+    ],
+    [
+     5,
+     "Grab the treat and the honey drops"
+    ],
+    [
+     9.5,
+     "Carry it home and dodge the beetle"
+    ],
+    [
+     14.5,
+     "Next up: rain, wind and an anteater!"
+    ]
+   ],
+   "pt": [
+    [
+     0,
+     "Arraste para guiar a Pipa e reunir as formigas"
+    ],
+    [
+     5,
+     "Pegue o doce e as gotas de mel"
+    ],
+    [
+     9.5,
+     "Leve para casa e desvie do besouro"
+    ],
+    [
+     14.5,
+     "Depois vêm chuva, vento e um tamanduá!"
+    ]
+   ],
+   "es": [
+    [
+     0,
+     "Arrastra para guiar a Pipa y reunir a las hormigas"
+    ],
+    [
+     5,
+     "Toma el dulce y las gotas de miel"
+    ],
+    [
+     9.5,
+     "Llévalo a casa y esquiva al escarabajo"
+    ],
+    [
+     14.5,
+     "¡Después vienen lluvia, viento y un oso hormiguero!"
+    ]
+   ]
+  },
+  "more": {
+   "en": "The full game has 30 giant treats to bring home, across six places, with bosses and new looks for Pipa.",
+   "pt": "O jogo completo tem 30 doces gigantes para levar para casa, em seis lugares, com chefões e visuais novos para a Pipa.",
+   "es": "El juego completo tiene 30 dulces gigantes para llevar a casa, en seis lugares, con jefes y aspectos nuevos para Pipa."
+  },
+  "game": "g/formigada/index.html",
+  "video": "media/formigada-{lang}.mp4",
+  "poster": "media/formigada.jpg",
+  "how": {
+   "en": "Drag to guide the ants",
+   "pt": "Arraste para guiar as formigas",
+   "es": "Arrastra para guiar a las hormigas"
   }
- },
+ }
+];
+/* ainda sem comercial + demo: vão direto para a Google Play */
+window.SK_TRY_MORE = [
  {
   "id": "world-in-miniature",
   "pkg": "com.sidekinlabs.mundoemminiatura",
