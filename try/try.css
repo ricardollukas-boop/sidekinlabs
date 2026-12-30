@@ -28,6 +28,13 @@ h1{font-size:clamp(28px,6.2vw,46px);line-height:1.08;margin:18px 0 8px;text-wrap
 .game-card b{display:block;font:600 16px/1.15 Fredoka,system-ui,sans-serif}
 .game-card span{display:block;color:var(--soft);font-size:13px;line-height:1.25;margin-top:2px}
 .game-card:active{transform:translateY(2px)}
+.sub{font-size:22px;margin:34px 0 12px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.store-card{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:18px;padding:10px 12px;color:var(--ink);text-decoration:none;min-height:72px}
+.store-card img{border-radius:12px;flex:none}
+.store-card b{display:block;font:600 16px/1.15 Fredoka,system-ui,sans-serif}
+.store-card span{display:block;color:var(--soft);font-size:13px;line-height:1.25;margin-top:2px}
+.store-card i{flex:none;margin-left:auto;font-style:normal;font:600 13px Fredoka,system-ui,sans-serif;background:var(--pink);color:#fff;border-radius:999px;padding:8px 12px;white-space:nowrap}
 .foot{color:var(--soft);font-size:14px;margin:26px 0 0}
 
 /* ---------- player ---------- */

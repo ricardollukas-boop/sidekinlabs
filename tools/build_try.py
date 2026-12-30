@@ -145,6 +145,24 @@ G = [
                 'El juego completo tiene 9 vehículos de rescate y 15 rutas, con puentes móviles, lluvia y ventisca.')),
 ]
 
+# Jogos que ainda não têm comercial + demo aqui: aparecem na vitrine com link direto para a Google Play.
+MORE = [
+    dict(id='formigada', pkg='com.sidekin.formigada', icon='../icons/formigada.jpg', name=T('Formigada! The Picnic Heist', 'Formigada!', 'Formigada!'),
+         tag=T('Lead the ant crew and steal the picnic.', 'Lidere as formigas e roube o piquenique.', 'Lidera a las hormigas y roba el pícnic.')),
+    dict(id='por-um-fio', pkg='com.sidekin.porumfio', icon='../icons/por-um-fio.jpg', name=T('Por um Fio: Crane Master', 'Por um Fio', 'Por um Fio'),
+         tag=T('Land every load by a thread.', 'Pouse cada carga por um fio.', 'Aterriza cada carga por un hilo.')),
+    dict(id='world-in-miniature', pkg='com.sidekinlabs.mundoemminiatura', icon='../icons/world-in-miniature.jpg', name=T('World in Miniature Racing', 'Mundo em Miniatura', 'World in Miniature Racing'),
+         tag=T('Tiny cars racing through a giant house.', 'Carrinhos correndo numa casa gigante.', 'Autitos corriendo por una casa gigante.')),
+    dict(id='mare-impossivel', pkg='com.sidekinlabs.mareimpossivel', icon='../icons/mare-impossivel.jpg', name=T('Maré Impossível', 'Maré Impossível', 'Maré Impossível'),
+         tag=T("You don't steer the boat. You move the sea.", 'Você não pilota o barco. Você move o mar.', 'No manejas el barco. Mueves el mar.')),
+    dict(id='ploc', pkg='com.sidekinlabs.ploc', icon='../icons/ploc.jpg', name=T('PLOC!', 'PLOC!', 'PLOC!'),
+         tag=T('Pop the little monsters and chain the booms.', 'Estoure os monstrinhos e faça combos.', 'Explota a los monstruitos y encadena combos.')),
+    dict(id='pula-sapo', pkg='com.sidekinlabs.pulasapo', icon='../icons/pula-sapo.jpg', name=T('Pula Sapo! Frog Jump', 'Pula Sapo!', 'Pula Sapo!'),
+         tag=T('Hold to aim, release to jump.', 'Segure para mirar, solte para pular.', 'Mantén para apuntar, suelta para saltar.')),
+    dict(id='sinuca-invertida', pkg='com.sidekinlabs.sinucainvertida', icon='../icons/sinuca-invertida.jpg', name=T('Sinuca Invertida: Reverse Pool', 'Sinuca Invertida', 'Sinuca Invertida'),
+         tag=T('In this pool game, you are the pocket.', 'Nesta sinuca, você é a caçapa.', 'En este billar, tú eres la tronera.')),
+]
+
 LUZ = re.compile(r'<script[^>]*src="[^"]*(?:sidekin-(?:luz|intro)|luz2)[^"]*"[^>]*>\s*</script>')
 
 
@@ -197,5 +215,7 @@ order = FIXED + G
 ready = [g for g in order if (OUT / 'media' / f"{g['id']}-en.mp4").exists()]
 (OUT / 'games.js').write_text(
     '/* Sidekin Labs · /try/ · gerado por tools/build_try.py (não editar à mão) */\nwindow.SK_TRY_GAMES = '
-    + json.dumps([entry_for(g) for g in ready], ensure_ascii=False, indent=1) + ';\n', 'utf-8')
+    + json.dumps([entry_for(g) for g in ready], ensure_ascii=False, indent=1) + ';\n'
+    + '/* ainda sem comercial + demo: vão direto para a Google Play */\nwindow.SK_TRY_MORE = '
+    + json.dumps([m for m in MORE if m['id'] not in {g['id'] for g in ready}], ensure_ascii=False, indent=1) + ';\n', 'utf-8')
 print('games.js:', len(ready), 'jogos:', ' '.join(g['id'] for g in ready))

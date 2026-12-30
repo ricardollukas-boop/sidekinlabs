@@ -811,3 +811,111 @@ window.SK_TRY_GAMES = [
   }
  }
 ];
+/* ainda sem comercial + demo: vão direto para a Google Play */
+window.SK_TRY_MORE = [
+ {
+  "id": "formigada",
+  "pkg": "com.sidekin.formigada",
+  "icon": "../icons/formigada.jpg",
+  "name": {
+   "en": "Formigada! The Picnic Heist",
+   "pt": "Formigada!",
+   "es": "Formigada!"
+  },
+  "tag": {
+   "en": "Lead the ant crew and steal the picnic.",
+   "pt": "Lidere as formigas e roube o piquenique.",
+   "es": "Lidera a las hormigas y roba el pícnic."
+  }
+ },
+ {
+  "id": "por-um-fio",
+  "pkg": "com.sidekin.porumfio",
+  "icon": "../icons/por-um-fio.jpg",
+  "name": {
+   "en": "Por um Fio: Crane Master",
+   "pt": "Por um Fio",
+   "es": "Por um Fio"
+  },
+  "tag": {
+   "en": "Land every load by a thread.",
+   "pt": "Pouse cada carga por um fio.",
+   "es": "Aterriza cada carga por un hilo."
+  }
+ },
+ {
+  "id": "world-in-miniature",
+  "pkg": "com.sidekinlabs.mundoemminiatura",
+  "icon": "../icons/world-in-miniature.jpg",
+  "name": {
+   "en": "World in Miniature Racing",
+   "pt": "Mundo em Miniatura",
+   "es": "World in Miniature Racing"
+  },
+  "tag": {
+   "en": "Tiny cars racing through a giant house.",
+   "pt": "Carrinhos correndo numa casa gigante.",
+   "es": "Autitos corriendo por una casa gigante."
+  }
+ },
+ {
+  "id": "mare-impossivel",
+  "pkg": "com.sidekinlabs.mareimpossivel",
+  "icon": "../icons/mare-impossivel.jpg",
+  "name": {
+   "en": "Maré Impossível",
+   "pt": "Maré Impossível",
+   "es": "Maré Impossível"
+  },
+  "tag": {
+   "en": "You don't steer the boat. You move the sea.",
+   "pt": "Você não pilota o barco. Você move o mar.",
+   "es": "No manejas el barco. Mueves el mar."
+  }
+ },
+ {
+  "id": "ploc",
+  "pkg": "com.sidekinlabs.ploc",
+  "icon": "../icons/ploc.jpg",
+  "name": {
+   "en": "PLOC!",
+   "pt": "PLOC!",
+   "es": "PLOC!"
+  },
+  "tag": {
+   "en": "Pop the little monsters and chain the booms.",
+   "pt": "Estoure os monstrinhos e faça combos.",
+   "es": "Explota a los monstruitos y encadena combos."
+  }
+ },
+ {
+  "id": "pula-sapo",
+  "pkg": "com.sidekinlabs.pulasapo",
+  "icon": "../icons/pula-sapo.jpg",
+  "name": {
+   "en": "Pula Sapo! Frog Jump",
+   "pt": "Pula Sapo!",
+   "es": "Pula Sapo!"
+  },
+  "tag": {
+   "en": "Hold to aim, release to jump.",
+   "pt": "Segure para mirar, solte para pular.",
+   "es": "Mantén para apuntar, suelta para saltar."
+  }
+ },
+ {
+  "id": "sinuca-invertida",
+  "pkg": "com.sidekinlabs.sinucainvertida",
+  "icon": "../icons/sinuca-invertida.jpg",
+  "name": {
+   "en": "Sinuca Invertida: Reverse Pool",
+   "pt": "Sinuca Invertida",
+   "es": "Sinuca Invertida"
+  },
+  "tag": {
+   "en": "In this pool game, you are the pocket.",
+   "pt": "Nesta sinuca, você é a caçapa.",
+   "es": "En este billar, tú eres la tronera."
+  }
+ }
+];

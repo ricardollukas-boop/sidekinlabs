@@ -3,20 +3,20 @@
    Jogos em games.js (window.SK_TRY_GAMES). Idiomas: pt, en, es. */
 (function () {
   'use strict';
-  var PLAY_SECONDS = 20, GAMES = window.SK_TRY_GAMES || [];
+  var PLAY_SECONDS = 20, GAMES = window.SK_TRY_GAMES || [], MORE = window.SK_TRY_MORE || [];
   var $ = function (id) { return document.getElementById(id); };
   var qs = new URLSearchParams(location.search);
 
   var T = {
-    en: { h1: 'Watch. Play 20 seconds. Download free.', lead: 'Every game here is the real one: a short trailer with sound, then you play it right in your browser.',
+    en: { moreH: 'More games on Google Play', getShort: 'Get', h1: 'Watch. Play 20 seconds. Download free.', lead: 'Every game here is the real one: a short trailer with sound, then you play it right in your browser.',
       foot: 'Games by Sidekin Labs. Free on Google Play for Android.', start: 'Watch and play', startNote: 'Sound on. 20-second trailer, then 20 seconds to play.',
       skip: 'Skip', sound: 'Tap for sound', turn: 'Your turn!', loading: 'Loading the game…', get: 'Download free on Google Play',
       ios: 'This game is for Android phones.', again: 'Play again', moreGames: 'More games', title: 'Sidekin Labs · Watch, play, download', sec: 's' },
-    pt: { h1: 'Assista. Jogue 20 segundos. Baixe grátis.', lead: 'Aqui é o jogo de verdade: um comercial curto com som e depois você joga direto no navegador.',
+    pt: { moreH: 'Mais jogos na Google Play', getShort: 'Baixar', h1: 'Assista. Jogue 20 segundos. Baixe grátis.', lead: 'Aqui é o jogo de verdade: um comercial curto com som e depois você joga direto no navegador.',
       foot: 'Jogos da Sidekin Labs. Grátis na Google Play, para Android.', start: 'Assistir e jogar', startNote: 'Com som. 20 segundos de comercial e 20 segundos para jogar.',
       skip: 'Pular', sound: 'Toque para ligar o som', turn: 'Sua vez!', loading: 'Carregando o jogo…', get: 'Baixar grátis na Google Play',
       ios: 'Este jogo é para celulares Android.', again: 'Jogar de novo', moreGames: 'Mais jogos', title: 'Sidekin Labs · Assista, jogue, baixe', sec: 's' },
-    es: { h1: 'Mira. Juega 20 segundos. Descarga gratis.', lead: 'Aquí está el juego real: un tráiler corto con sonido y luego juegas directo en el navegador.',
+    es: { moreH: 'Más juegos en Google Play', getShort: 'Descargar', h1: 'Mira. Juega 20 segundos. Descarga gratis.', lead: 'Aquí está el juego real: un tráiler corto con sonido y luego juegas directo en el navegador.',
       foot: 'Juegos de Sidekin Labs. Gratis en Google Play, para Android.', start: 'Ver y jugar', startNote: 'Con sonido. 20 segundos de tráiler y 20 segundos para jugar.',
       skip: 'Saltar', sound: 'Toca para activar el sonido', turn: '¡Tu turno!', loading: 'Cargando el juego…', get: 'Descargar gratis en Google Play',
       ios: 'Este juego es para teléfonos Android.', again: 'Jugar otra vez', moreGames: 'Más juegos', title: 'Sidekin Labs · Mira, juega, descarga', sec: 's' }
@@ -53,6 +53,14 @@
       meta.appendChild(ic); meta.appendChild(tx); b.appendChild(shot); b.appendChild(play); b.appendChild(meta);
       b.addEventListener('click', function () { openGame(g, true); });
       grid.appendChild(b);
+    });
+    var more = $('more'); more.textContent = ''; $('moreH').hidden = !MORE.length;
+    MORE.forEach(function (g) {
+      var a = document.createElement('a'); a.className = 'store-card'; a.target = '_blank'; a.rel = 'noopener'; a.href = storeUrl(g);
+      var ic = new Image(52, 52); ic.src = g.icon; ic.alt = ''; ic.loading = 'lazy';
+      var tx = document.createElement('div'), nm = document.createElement('b'), tg = document.createElement('span'), go = document.createElement('i');
+      nm.textContent = g.name[lang]; tg.textContent = g.tag[lang]; go.textContent = T[lang].getShort; tx.appendChild(nm); tx.appendChild(tg);
+      a.appendChild(ic); a.appendChild(tx); a.appendChild(go); more.appendChild(a);
     });
   }
 
