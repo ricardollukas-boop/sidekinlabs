@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><script>window.SK_TRY_CFG={pre:function(l){try{var k='sidekin_queda_v1',s=JSON.parse(localStorage.getItem(k)||'{}')||{};s.lang=/^(pt|es)$/.test(l)?l:'en';localStorage.setItem(k,JSON.stringify(s))}catch(e){}}, start:['#btnPlay'],auto:['#ov.on #card button.big:not(.alt)','#btnPlay'],css:'[data-sk-extra],.proto,#bTest,#bTest2,#bTest3,#bToday,#bToday2,#bMore,#mMore,#btnMenu{display:none!important}'}</script><script src="../../sk-try.js?v=3"></script>
+<meta charset="utf-8">
+<title>Queda Certa</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<style>
+@font-face{font-family:"Baloo 2";font-weight:600;font-display:swap;src:url(fonts/baloo-2-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Baloo 2";font-weight:800;font-display:swap;src:url(fonts/baloo-2-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Nunito";font-weight:600;font-display:swap;src:url(fonts/nunito-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Nunito";font-weight:800;font-display:swap;src:url(fonts/nunito-latin-800-normal.woff2) format("woff2")}
+</style>
+<style>
+:root{
+  /* Layout: one-screen phone game. A bright toy-workshop sky; the play field is one tall panel drawn on a canvas. */
+  --g1:#5fe0d0;--g2:#3f8ff0;--g3:#6a48d8;
+  --glass:rgba(20,30,110,.34);--paper:#fff;--ink:#1c2a6b;--pop:#ffd21f;--hot:#ff3b4e;
+  --font-display:"Baloo 2","Trebuchet MS",system-ui,sans-serif;--font-body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;--font-emoji:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:var(--g2) linear-gradient(165deg,var(--g1) 0%,var(--g2) 45%,var(--g3) 100%) fixed;color:#fff;font-family:var(--font-body);font-weight:600;user-select:none;-webkit-user-select:none;touch-action:manipulation;overflow:hidden}
+#app{height:100%;max-width:520px;margin:0 auto;position:relative}
+.screen{position:absolute;inset:0;display:none;flex-direction:column;padding:14px 16px 16px;gap:10px}
+.screen.on{display:flex}
+button{font-family:inherit;color:inherit}
+button:focus-visible{outline:3px solid var(--pop);outline-offset:2px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.chip{background:var(--glass);border:0;border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px;cursor:pointer;min-height:40px}
+.hero h1{font-family:var(--font-display);font-weight:800;font-size:clamp(46px,15vw,74px);line-height:.9;margin:3vh 0 0;text-shadow:0 4px 0 #2a3fb8,0 10px 0 rgba(20,30,110,.28),0 0 26px rgba(255,255,255,.35);text-wrap:balance}
+.hero p{margin:10px 0 0;font-size:17px;max-width:26ch;text-shadow:0 1px 3px rgba(20,30,110,.5)}
+#demo{flex:1;min-height:120px;width:100%;display:block}
+.big{border:0;border-radius:18px;padding:14px 18px;font-family:var(--font-display);font-weight:800;font-size:24px;cursor:pointer;background:linear-gradient(#ffe45c,#ffc81a);color:var(--ink);box-shadow:0 5px 0 #d98e00,0 12px 18px rgba(20,30,110,.28);display:flex;justify-content:space-between;align-items:center;min-height:62px}
+.big:active{transform:translateY(3px);box-shadow:0 2px 0 #d98e00}
+.big small{font-family:var(--font-body);font-size:14px;font-weight:800;opacity:.8}
+.daily{display:flex;align-items:center;gap:10px;text-align:left;border:0;border-radius:18px;padding:8px 12px;background:linear-gradient(#fff,#e6eeff);color:var(--ink);cursor:pointer;box-shadow:0 5px 0 #b3c4f2,0 12px 18px rgba(20,30,110,.22);min-height:58px}
+.daily:active{transform:translateY(3px);box-shadow:0 2px 0 #b3c4f2}
+.daily i{flex:none;width:42px;height:42px;background:url("img/g2.webp") center/contain no-repeat}
+.daily span{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.15}
+.daily b{font-family:var(--font-display);font-weight:800;font-size:19px}
+.daily small{font-size:12.5px;font-weight:800;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.daily em{flex:none;font-style:normal;font-weight:800;font-size:14px;background:var(--pop);border-radius:999px;padding:6px 10px}
+.daily.done em{background:#c9f5d8}.daily.lock{opacity:.75}.daily.lock em{display:none}
+.big.alt{background:#e6eeff;box-shadow:0 5px 0 #b3c4f2;font-size:20px;min-height:54px;justify-content:center}
+#game header{display:flex;align-items:center;gap:8px}
+#game header .lv{flex:1;font-family:var(--font-display);font-weight:800;font-size:22px;line-height:1}
+.ico.off{opacity:.45;filter:grayscale(1)}
+.ico{background:var(--glass);border:0;border-radius:14px;min-width:46px;height:46px;padding:0 12px;font-weight:800;font-size:19px;cursor:pointer;display:grid;place-items:center}
+.topbar .chip{padding:8px 11px}
+.card.menu{max-height:calc(100% - 8px);overflow-y:auto;gap:9px}
+.card .note{font-size:12.5px;opacity:.7}
+.mbtn{border:0;border-radius:14px;padding:11px 14px;font-family:var(--font-display);font-weight:800;font-size:18px;cursor:pointer;background:#e6eeff;color:var(--ink);box-shadow:0 4px 0 #b3c4f2;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;flex:none}
+.mbtn:active{transform:translateY(2px);box-shadow:0 2px 0 #b3c4f2}
+.mbtn[disabled]{opacity:.45;cursor:default}
+.mbtn small{font-family:var(--font-body);font-size:13px;font-weight:800;opacity:.75}
+.mbtn input{font:inherit;font-family:var(--font-body);font-size:15px;border:1.5px solid #b3c4f2;border-radius:8px;padding:2px 4px;background:#fff;color:var(--ink)}
+.how{display:flex;flex-direction:column;gap:9px;text-align:left}
+.how div{display:flex;align-items:center;gap:12px;font-size:15px;line-height:1.25}
+.how i{width:44px;height:44px;flex:none;background:center/contain no-repeat}
+.games{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 8px}
+.games button{border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:4px;font-family:var(--font-body);font-size:10px;font-weight:800;line-height:1.15;color:var(--ink);text-align:center;cursor:pointer}
+.games i{display:block;width:100%;aspect-ratio:1;border-radius:22%;background-image:url(jogos.webp);background-size:600% 700%;box-shadow:0 3px 8px rgba(20,30,110,.3)}
+.mlist{display:flex;flex-direction:column;gap:8px;text-align:left;overflow-y:auto;min-height:0;margin:0 -6px;padding:2px 6px}
+.mrow{display:flex;gap:10px;align-items:center;border:0;background:none;padding:0;text-align:left;color:var(--ink);font:inherit;width:100%}
+button.mrow{cursor:pointer;border-radius:14px;padding:4px}button.mrow.sel{background:#e6eeff}
+.badge{flex:none;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7c2,#ffc81a 62%,#e89a00);box-shadow:inset 0 -3px 0 rgba(160,90,0,.35),0 2px 4px rgba(20,30,110,.25);display:grid;place-items:center}
+.badge u{width:34px;height:34px;background:center/contain no-repeat;filter:drop-shadow(0 1px 1px rgba(40,30,0,.4))}
+.mrow.off .badge{background:#dfe4f2;box-shadow:inset 0 -3px 0 rgba(60,70,110,.2)}
+.mrow.off .badge u{filter:grayscale(1);opacity:.45}
+.mrow div{flex:1;min-width:0;line-height:1.2}
+.mrow b{display:block;font-size:15px}
+.mrow small{display:block;font-size:12.5px;opacity:.75}
+.mrow em{flex:none;font-style:normal;font-weight:800;font-size:12.5px;opacity:.7;font-variant-numeric:tabular-nums}
+.mrow:not(.off) em{color:#1a8f4a;opacity:1}
+.toast{position:fixed;left:50%;top:12px;z-index:1200;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:var(--paper);color:var(--ink);border-radius:999px;padding:6px 18px 6px 6px;box-shadow:0 8px 22px rgba(10,15,70,.45);max-width:calc(100vw - 24px);pointer-events:none;animation:toast 3.2s forwards}
+.toast .badge{width:42px;height:42px}.toast .badge u{width:28px;height:28px}
+.toast div{line-height:1.15;min-width:0}.toast small{display:block;font-size:12px;font-weight:800;opacity:.7}.toast b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@keyframes toast{0%{transform:translate(-50%,-140%)}8%,88%{transform:translate(-50%,0)}100%{transform:translate(-50%,-140%)}}
+#tip{background:var(--paper);color:var(--ink);border-radius:12px;padding:9px 12px;font-size:15px;font-weight:800;text-align:center;display:none}
+#tip.on{display:block}
+#stage{flex:1;min-height:0;position:relative}
+#cv{position:absolute;left:50%;top:0;transform:translateX(-50%);touch-action:none;border-radius:22px;box-shadow:0 8px 0 rgba(20,30,110,.25),0 16px 22px rgba(20,30,110,.3)}
+#ov{position:absolute;inset:0;background:rgba(15,20,70,.62);display:none;place-items:center;padding:20px;z-index:10}
+#ov.on{display:grid}
+.card{background:var(--paper);color:var(--ink);border-radius:24px;padding:20px;width:100%;max-width:360px;display:flex;flex-direction:column;gap:11px;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.4);animation:in .22s}
+.card h2{font-family:var(--font-display);font-weight:800;font-size:30px;margin:0;line-height:1}
+.card p{margin:0;font-size:16px}
+.card .big{justify-content:center}
+.stars{display:flex;justify-content:center;gap:6px;font-size:44px;line-height:1;font-family:var(--font-emoji)}
+.stars span{filter:grayscale(1);opacity:.3}
+.stars span.on{filter:none;opacity:1;animation:starin .42s cubic-bezier(.2,1.6,.4,1)}
+@keyframes starin{from{transform:scale(0) rotate(-50deg)}}
+@keyframes in{from{transform:scale(.9);opacity:.4}}
+@media (max-height:700px){.hero h1{font-size:44px;margin-top:0}.hero p{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <section id="home" class="screen on">
+    <div class="topbar"><span class="chip" id="starChip" style="cursor:default"></span><span style="display:flex;gap:6px"><button class="chip" id="btnMedals" type="button"></button><button class="chip" id="btnLang" type="button"></button><button class="chip" id="btnSnd" type="button"></button><button class="chip" id="btnMenu" type="button">☰</button></span></div>
+    <div class="hero"><h1 data-t="title"></h1><p data-t="sub"></p></div>
+    <canvas id="demo" aria-hidden="true"></canvas>
+    <button class="daily" id="btnDaily" type="button"><i></i><span><b id="dTitle"></b><small id="dSub"></small></span><em id="dGo"></em></button>
+    <button class="big" id="btnPlay" type="button"><span data-t="play"></span><small id="playLv"></small></button>
+    <button class="big alt" id="btnClassic" type="button" style="justify-content:space-between;font-size:16px;padding-top:10px;padding-bottom:10px"><span data-t="classic"></span><small id="classicLv"></small></button>
+  </section>
+  <section id="game" class="screen">
+    <header><button class="ico" id="btnBack" type="button">❮</button><div class="lv" id="lvName"></div><button class="ico" id="btnGuide" type="button" aria-pressed="false">💡</button><button class="ico" id="btnRetry" type="button">↺</button></header>
+    <div id="tip"></div>
+    <div id="stage"><canvas id="cv"></canvas></div>
+  </section>
+  <div id="ov"><div class="card" id="card"></div></div>
+</div>
+
+<script data-sk="extras" src="sidekin-extras.js"></script>
+<script>
+/*CORE-START*/
+/* ---------- the world: balls, fixed walls and ramps, planks that can be taken away, buckets ----------
+   Units: a 360 x 600 field. Physics is position-based with a fixed step and no trigonometry, so the same taps
+   give exactly the same result every time and on every device (the level checker relies on that). */
+const W=360,H=600,R=17,TH=4,GRAV=1500,DT=1/120,ITER=7,RIM=512,COLORS=['red','blue','yellow','green'],JF=7,JW=4;   /* JF, JW: how thick the glass of a jar is (floor, wall) */   /* a 'black' marble has no bucket: it must stay where it is */
+function world(L){
+  return{balls:L.balls.map(b=>({x:b.x,y:b.y,px:b.x,py:b.y,c:b.c,live:true,roll:0})),segs:L.segs,planks:L.planks.map(s=>({s,on:true})),buckets:L.buckets,
+    got:L.buckets.map(()=>0),wrong:0,left:L.balls.filter(b=>b.c!=='black').length,calm:0,steps:0};
+}
+function hitSeg(b,s){
+  const x1=s[0],y1=s[1],dx=s[2]-x1,dy=s[3]-y1;let t=((b.x-x1)*dx+(b.y-y1)*dy)/(dx*dx+dy*dy);t=t<0?0:t>1?1:t;
+  const cx=x1+t*dx,cy=y1+t*dy;let nx=b.x-cx,ny=b.y-cy;const d2=nx*nx+ny*ny,m=R+TH;if(d2>=m*m)return false;
+  const d=Math.sqrt(d2)||1e-6;b.x=cx+nx/d*m;b.y=cy+ny/d*m;return true;
+}
+/* one step of 1/120 s. Returns the list of balls that fell into a bucket during it: [{c, k (bucket), ok}] */
+function step(w){
+  const B=w.balls,out=[];let moved=0;w.hit=0;w.tap=0;w.roll=0;w.tink=0;if(w.flips)flipSegs(w);
+  for(const b of B){if(!b.live)continue;const vx=(b.x-b.px)*.999,vy=(b.y-b.py)*.999;b.px=b.x;b.py=b.y;b.x+=vx;b.y+=vy+GRAV*DT*DT;b.t=false;b.wd=false}
+  for(let it=0;it<ITER;it++){
+    for(let i=0;i<B.length;i++){const a=B[i];if(!a.live)continue;
+      for(let j=i+1;j<B.length;j++){const c=B[j];if(!c.live)continue;const dx=c.x-a.x,dy=c.y-a.y,d2=dx*dx+dy*dy;if(d2>=4*R*R||d2===0)continue;
+        const d=Math.sqrt(d2),p=(2*R-d)/d*.5;
+        if(it===0){const ap=-(((c.x-c.px)-(a.x-a.px))*dx+((c.y-c.py)-(a.y-a.py))*dy)/d;if(ap>w.hit)w.hit=ap;      // how fast the two were closing in: the clack of glass on glass
+          if(ap>1&&w.jar&&dx<1.5&&dx>-1.5&&(a.in!=null||c.in!=null)){const up=a.y<c.y?a:c,q=w.buckets[a.in!=null?a.in:c.in];up.x+=up.x<(q.x0+q.x1)/2?.6:-.6}}   // a marble that lands dead on top of another in a jar never balances there: it rolls off towards the middle
+        a.x-=dx*p;a.y-=dy*p;c.x+=dx*p;c.y+=dy*p;a.t=c.t=true}}
+    for(const b of B){if(!b.live)continue;
+      const ox=b.x,oy=b.y;
+      for(const s of w.segs)if(hitSeg(b,s))b.t=b.wd=true;
+      for(const p of w.planks)if(p.on&&hitSeg(b,p.s))b.t=b.wd=true;
+      if(w.flips)for(const f of w.flips)if(hitSeg(b,f.s))b.t=b.wd=true;
+      if(w.jar){                                                                                                       // glass jars: a floor, and the walls of the jar the marble is in
+        if(b.y>H-JF-R){b.y=H-JF-R;b.t=true}
+        if(b.in!=null){const q=w.buckets[b.in];if(b.x<q.x0+R+JW){b.x=q.x0+R+JW;b.t=true}else if(b.x>q.x1-R-JW){b.x=q.x1-R-JW;b.t=true}}
+        if(b.y>RIM-8){b.wd=false;if(it===0){const k=Math.abs(b.x-ox)+Math.abs(b.y-oy);if(k>w.tink)w.tink=k}}          // how hard it hit the glass: the clink
+        else if(it===0){const k=Math.abs(b.x-ox)+Math.abs(b.y-oy);if(k>w.tap)w.tap=k}
+      }else if(it===0){const k=Math.abs(b.x-ox)+Math.abs(b.y-oy);if(k>w.tap)w.tap=k}                                   // how deep it went into the wood: the knock
+      if(b.x<R){b.x=R;b.t=true}else if(b.x>W-R){b.x=W-R;b.t=true}}
+  }
+  for(const b of B){if(!b.live)continue;
+    if(b.t){b.px+=(b.x-b.px)*.02;b.py+=(b.y-b.py)*.02}                              // a little rolling resistance, so things come to rest
+    const sp=Math.abs(b.x-b.px)+Math.abs(b.y-b.py);if(sp>moved)moved=sp;if(b.wd&&sp>w.roll)w.roll=sp;b.roll+=(b.x-b.px)/R;      // how far it has turned (drawing only)
+    if(w.jar){                                                                       // into a jar: the right colour stays in, loose; the wrong one is taken out
+      if(b.in==null){b.idle=sp<.05&&b.y>RIM-50?(b.idle|0)+1:0;
+        if(b.y>RIM+2||b.idle>180){let k=w.buckets.findIndex(q=>b.x>=q.x0&&b.x<q.x1);if(k<0)k=b.x<W/2?0:w.buckets.length-1;
+          const pu=b.c==='purple',ok=pu||w.buckets[k].c===b.c;b.k=k;w.left--;if(pu){w.bonus=(w.bonus|0)+1;b.live=false}else if(ok){w.got[k]++;b.in=k}else{w.wrong++;b.live=false}out.push({c:b.c,k,ok,x:b.x})}}}
+    else if(b.y>RIM+R+8){let k=w.buckets.findIndex(q=>b.x>=q.x0&&b.x<q.x1);if(k<0)k=b.x<W/2?0:w.buckets.length-1;
+      b.live=false;if(b.c!=='black')w.left--;const ok=w.buckets[k].c===b.c;if(ok)w.got[k]++;else w.wrong++;out.push({c:b.c,k,ok,x:b.x})}}
+  w.calm=moved<.06?w.calm+1:0;w.steps++;
+  return out;
+}
+const settled=w=>w.calm>=40||w.left===0;
+/* runs until everything is at rest (or 12 s have gone by, which counts as rest too) */
+function settle(w,max){for(let i=0;i<(max||1440)&&!settled(w);i++)step(w);w.calm=40;return w}
+function pull(w,i){if(!w.planks[i].on)return false;w.planks[i].on=false;w.calm=0;return true}
+const state=w=>w.wrong?'wrong':w.left===0?'win':w.planks.every(p=>!p.on)?'stuck':'play';
+
+/* ---------- level building blocks ---------- */
+function Level(buckets){
+  const L={balls:[],segs:[],planks:[],buckets:[]};let x=0;
+  buckets.forEach(([c,wd],i)=>{L.buckets.push({x0:x,x1:x+wd,c});x+=wd;if(i<buckets.length-1)L.segs.push([x,RIM-4,x,H])});
+  L.seg=(x1,y1,x2,y2)=>(L.segs.push([x1,y1,x2,y2]),L);
+  L.plank=(x1,y1,x2,y2)=>(L.planks.push([x1,y1,x2,y2]),L);
+  /* a tube standing on a plank at height y, centred on cx, `cols` balls wide, filled bottom-up with `colors`; top = where its walls start */
+  L.cup=(cx,y,cols,colors,top)=>{const hw=cols*R+1+TH;L.seg(cx-hw,top,cx-hw,y-TH-1);L.seg(cx+hw,top,cx+hw,y-TH-1);L.plank(cx-hw-TH,y,cx+hw+TH,y);return L.fill(cx,y,cols,colors)};
+  L.fill=(cx,y,cols,colors)=>{colors.forEach((c,i)=>{const col=i%cols,row=Math.floor(i/cols);L.balls.push({x:cx-(cols-1)*R+col*2*R,y:y-TH-R-.5-row*2*R,c})});return L};
+  return L;
+}
+/* ---------- test: planks that stay and turn, like seesaws. A tap tips one to the other side; it swings fast enough to flick a marble that is on it. ----------
+   flips: [pivot x, pivot y, half length, tilt in radians, side it starts on (1 = right end down, -1 = left end down)] */
+function flipWorld(F){
+  const L=Level(F.buckets);for(const g of F.segs||[])L.seg(g[0],g[1],g[2],g[3]);const w=world(L);
+  w.flips=F.flips.map(f=>({x:f[0],y:f[1],half:f[2],tilt:f[3],side:f[4],ang:f[4]*f[3],s:[0,0,0,0]}));w.left=F.queue.length;w.jar=true;w.div=F.buckets.length-1;flipSegs(w);return w;
+}
+function flipSegs(w){for(const f of w.flips){const d=f.side*f.tilt-f.ang,st=14*DT;f.ang+=d>st?st:d<-st?-st:d;const cx=Math.cos(f.ang)*f.half,sy=Math.sin(f.ang)*f.half;f.s[0]=f.x-cx;f.s[1]=f.y-sy;f.s[2]=f.x+cx;f.s[3]=f.y+sy}}
+function flipSpawn(w,F,i){w.balls.push({x:F.spout,y:74,px:F.spout,py:74,c:LET[F.queue[i]],live:true,roll:0})}
+/* the dotted guide: where the next marble ends up if nothing more is touched. A ghost run on a copy of the board; the real one is not changed. */
+function flipGuide(w,F,qi){
+  const g=JSON.parse(JSON.stringify(w));let low=0,b=null;for(const f of g.flips)if(f.y>low)low=f.y;
+  for(const q of g.balls)if(q.live&&q.k==null&&q.y<low+30)b=q;                    // the newest marble that has not passed the last plank yet
+  if(!b){if(qi>=F.queue.length)return null;flipSpawn(g,F,qi);b=g.balls[g.balls.length-1]}
+  const pts=[];for(let k=0;k<480&&b.k==null;k++){step(g);if(k%5===4&&b.k==null&&b.y<RIM)pts.push(b.x,b.y)}
+  if(b.k==null)return null;return{c:b.c,pts,k:b.k,ok:g.buckets[b.k].c===b.c};
+}
+/* the same level seen in a mirror and/or with the colours swapped round: a new picture, the same kind of thinking */
+function variant(L,mirror,shift){
+  const used=COLORS.filter(c=>L.buckets.some(b=>b.c===c)),map=c=>c==='black'?c:used[(used.indexOf(c)+shift)%used.length],fx=x=>mirror?W-x:x;
+  const N={balls:L.balls.map(b=>({x:fx(b.x),y:b.y,c:map(b.c)})),segs:L.segs.map(s=>[fx(s[0]),s[1],fx(s[2]),s[3]]),planks:L.planks.map(s=>[fx(s[0]),s[1],fx(s[2]),s[3]]),
+    buckets:L.buckets.map(b=>({x0:mirror?W-b.x1:b.x0,x1:mirror?W-b.x0:b.x1,c:map(b.c)}))};
+  if(mirror)N.buckets.reverse();return N;
+}
+/*CORE-END*/
+/* ---------- the levels. tools/solve.js tries every order of planks on each one: 1 and 2 cannot be lost, 3 to 7 have exactly one winning order ---------- */
+/*LEVELS-START*/
+const BASE={
+ /* just tap: each tube is over its own bucket */
+ two:()=>Level([['red',180],['blue',180]]).cup(90,230,2,['red','red','red','red'],150).cup(270,230,2,['blue','blue','blue','blue'],150),
+ /* a ramp carries the marbles sideways */
+ ramp:()=>Level([['blue',180],['red',180]]).cup(60,300,2,['blue','blue','blue','blue'],220).cup(150,130,2,['red','red','red','red'],50).seg(105,200,245,236),
+ /* a plank can be a bridge: reds first (they need it), then take it away for the blues */
+ bridge:()=>Level([['blue',200],['red',160]]).cup(100,112,1,['blue','blue','blue'],6).cup(100,226,1,['red','red','red'],118).plank(60,290,150,312).seg(150,312,250,336),
+ /* the long ramp is a plank too: blues need it, the reds must not find it */
+ cross:()=>Level([['blue',180],['red',180]]).cup(100,120,2,['red','red','red','red'],40).seg(60,185,200,216).cup(314,280,2,['blue','blue','blue','blue'],180).plank(345,330,120,385),
+ /* reds cross the bridge, then the bridge goes and the blues drop through the gap */
+ gap:()=>Level([['blue',215],['red',145]]).cup(55,190,2,['red','red','red','red'],110).seg(15,255,145,285).plank(145,285,205,299).seg(205,299,300,321).cup(175,205,1,['blue','blue','blue'],110),
+ /* two bridges on one ramp: the colour that goes furthest must go first */
+ series:()=>Level([['yellow',190],['blue',95],['red',75]]).cup(45,88,1,['yellow','yellow'],14).cup(45,168,1,['blue','blue'],94).cup(45,248,1,['red','red'],174)
+   .seg(10,290,120,312).plank(120,312,180,324).seg(180,324,215,331).plank(215,331,275,343).seg(275,343,320,352).seg(180,324,180,400).seg(275,343,275,420),
+ /* two slanted planks under one tube: right, then left, then straight down */
+ cross3:()=>Level([['yellow',120],['blue',120],['red',120]]).cup(180,84,1,['blue','blue'],10).cup(180,164,1,['yellow','yellow'],90).cup(180,244,1,['red','red'],170)
+   .plank(150,270,215,290).seg(215,290,290,312).plank(212,345,148,365).seg(148,365,70,388),
+ /* a black marble has no bucket: its plank must stay */
+ black:()=>Level([['blue',200],['red',160]]).cup(100,112,1,['blue','blue','blue'],6).cup(100,226,1,['red','red','red'],118).plank(60,290,150,312).seg(150,312,250,336).cup(300,230,1,['black'],170),
+ /* two tubes, one bucket in the middle for both */
+ twin:()=>Level([['red',110],['blue',140],['yellow',110]]).cup(58,110,1,['red','red'],36).cup(58,190,1,['blue','blue'],116).cup(302,110,1,['yellow','yellow'],36).cup(302,190,1,['blue','blue'],116)
+   .plank(20,250,104,274).plank(340,250,256,274),
+ twinBlack:()=>Level([['red',110],['blue',140],['yellow',110]]).cup(58,110,1,['red','red'],36).cup(58,190,1,['blue','blue'],116).cup(302,110,1,['yellow','yellow'],36).cup(302,190,1,['blue','blue'],116)
+   .plank(20,250,104,274).plank(340,250,256,274).cup(180,150,2,['black','black'],90),
+ gapBlack:()=>Level([['blue',215],['red',145]]).cup(55,190,2,['red','red','red','red'],110).seg(15,255,145,285).plank(145,285,205,299).seg(205,299,300,321).cup(175,205,1,['blue','blue','blue'],110).cup(300,150,1,['black','black'],70),
+};
+const V=(k,m,sh)=>()=>variant(BASE[k](),m,sh);
+/* the order the player meets them, each with the number of its tip (0 = no tip) */
+const LEVELS=[BASE.two,BASE.ramp,BASE.bridge,BASE.cross,BASE.gap,BASE.black,BASE.series,BASE.cross3,BASE.twin,V('gapBlack',true,1),V('series',true,1),BASE.twinBlack,V('cross3',true,2),V('cross',true,1),V('series',false,2),V('twinBlack',true,1)];
+const TIP=[1,2,3,4,5,8,6,7,9,0,0,0,0,0,0,0];
+/* the four test levels with turning planks. route = which way each seesaw must point for each colour (used by the checker's robot, not by the game) */
+/* ---------- the main game: planks that turn. Boards are built from a few shapes, mirrored and recoloured; marbles come one at a time ---------- */
+const LET={r:'red',b:'blue',y:'yellow',g:'green',p:'purple'};   // purple = the bonus marble: any jar takes it
+function rng(seed){let a=(seed>>>0)||1;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+/* shapes: basket widths, where the marbles come out, planks [pivot x, pivot y, half length, tilt], fixed walls; floor = the fastest pace that is still fair */
+const SHAPES={
+ one:{b:[180,180],spout:180,flips:[[180,300,72,.32]],segs:[],floor:1.7,base:2.1},
+ two:{b:[120,120,120],spout:200,flips:[[200,230,62,.32],[120,390,56,.32]],segs:[[99,245,99,350],[240,430,240,RIM]],floor:2.1,base:2.6},
+ three:{b:[90,90,90,90],spout:180,flips:[[180,200,60,.32],[90,380,48,.34],[270,380,48,.34]],segs:[[180,415,180,RIM],[69,215,69,340],[291,215,291,340]],floor:2.3,base:2.9},
+ stair:{b:[90,90,90,90],spout:250,flips:[[250,170,54,.32],[175,300,50,.32],[95,430,38,.34]],segs:[[154,185,154,255],[74,315,74,385],[270,340,270,RIM],[180,455,180,RIM]],floor:2.5,base:3.1}   // three planks going down like stairs
+};
+/* one marble dropped alone on a board with the planks held as given: which basket does it reach? (-1 = none) */
+function flipDrop(F,sides,c){
+  const w=flipWorld(F);w.flips.forEach((f,i)=>{f.side=sides[i];f.ang=f.side*f.tilt});flipSegs(w);
+  const b={x:F.spout,y:74,px:F.spout,py:74,c,live:true,roll:0};w.balls.push(b);for(let k=0;k<720&&b.k==null;k++)step(w);return b.k==null?-1:b.k;
+}
+/* for every colour: the planks on its way and the side each must be turned to. null = that colour cannot get home (a broken board) */
+function flipRoutes(F){
+  const n=F.flips.length,out={};
+  F.buckets.forEach(([c],k)=>{out[c[0]]=null;
+    for(let m=0;m<1<<n;m++){const sides=F.flips.map((f,i)=>m>>i&1?1:-1);if(flipDrop(F,sides,c)!==k)continue;
+      const r=[];F.flips.forEach((f,i)=>{const s2=sides.slice();s2[i]=-s2[i];if(flipDrop(F,s2,c)!==k)r.push([i,sides[i]])});r.sort((a,b)=>F.flips[a[0]][1]-F.flips[b[0]][1]);out[c[0]]=r;return}});
+  return out;
+}
+function flipMake(shape,mirror,cols,queue,every,guide){
+  const s=SHAPES[shape],mx=x=>mirror?W-x:x,b=mirror?s.b.slice().reverse():s.b;
+  const F={shape,buckets:b.map((wd,i)=>[cols[i],wd]),spout:mx(s.spout),flips:s.flips.map(f=>[mx(f[0]),f[1],f[2],f[3],1]),segs:s.segs.map(g=>[mx(g[0]),g[1],mx(g[2]),g[3]]),every,queue,guide:guide?1:0};
+  F.route=flipRoutes(F);
+  F.flips.forEach((f,i)=>{for(const q of queue){const r=F.route[q]&&F.route[q].find(x=>x[0]===i);if(r){f[4]=r[1];break}}});     // every plank starts turned the right way for the first marble that meets it
+  return F;
+}
+/* the order the marbles come in: never the same colour as the group before, colours used evenly; in pairs = two of a colour together */
+function flipQueue(cols,count,pairs,rnd){
+  const used=cols.map(()=>0);let q='',prev=-1;
+  while(q.length<count){let low=1e9;cols.forEach((c,i)=>{if(i!==prev&&used[i]<low)low=used[i]});const pick=cols.map((c,i)=>i).filter(i=>i!==prev&&used[i]===low),i=pick[Math.floor(rnd()*pick.length)];
+    used[i]++;prev=i;q+=cols[i][0];if(pairs&&q.length<count)q+=cols[i][0]}
+  return q;
+}
+function shuffled(a,rnd){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+/* the first levels, by hand: shape, mirrored, marbles, seconds between marbles, in pairs, dotted guide */
+const PLAN=[['one',0,8,2.6,1,1],['one',0,10,2.3,0,1],['two',0,9,2.8,1,1],['two',1,10,2.7,0,1],['two',0,12,2.5,0,0],['three',0,10,3,1,1],['three',0,12,3,0,1],['three',0,12,2.8,0,0],['one',0,14,1.9,0,0],['two',1,12,2.4,0,0],['three',0,14,2.6,0,0],['two',0,14,2.2,0,0],['stair',0,10,3.1,1,0],['stair',1,12,3,0,0]];
+const CYCLE=['three','two','stair','one','two','three','stair'];
+function flipLevel(n){
+  const rnd=rng(n*7919+13);let P=PLAN[n-1];
+  if(n%10===0)P=['one',n%20?0:1,16,1.6,0,0];                                   // every tenth level is a bonus level: a shower of marbles, mistakes do not end it
+  else if(!P){const sh=CYCLE[n%CYCLE.length],S=SHAPES[sh];P=[sh,n%2,Math.min(16,12+Math.floor((n-12)/6)),Math.max(S.floor,+(S.base-(n-12)*.012).toFixed(2)),0,0]}
+  const k=SHAPES[P[0]].b.length,cols=n===1?['red','blue']:shuffled(COLORS,rnd).slice(0,k);
+  let q=flipQueue(cols,P[2],P[4],rnd);const extra=n%10===0?3:n>=7?(n>=25&&n%3===1?2:n%3?1:0):0;
+  for(let e=0;e<extra;e++){const at=3+Math.floor(rnd()*(q.length-3));q=q.slice(0,at)+'p'+q.slice(at)}                // bonus marbles (purple): worth a star each
+  const F=flipMake(P[0],P[1],cols,q,P[3],P[5]);if(n%10===0)F.bonus=1;return F;
+}
+/* the challenge of the day: a new board every day, a little quicker the further the player has got */
+function flipDaily(day,lv){
+  const d=((day%100000)+100000)%100000,rnd=rng(d*104729+7),sh=['two','three','one','stair','three','two','stair'][d%7],S=SHAPES[sh],cols=shuffled(COLORS,rnd).slice(0,S.b.length);
+  let q=flipQueue(cols,14,d%5===0,rnd);const at=4+Math.floor(rnd()*(q.length-4));q=q.slice(0,at)+'p'+q.slice(at);
+  return flipMake(sh,d%3===0,cols,q,Math.max(S.floor,+(S.base+.3-Math.min(lv|0,25)*.02).toFixed(2)),0);
+}
+/* a perfect helper: turns every plank the right way for the next marble that will meet it (the moving picture on the first screen and the checks use it) */
+function flipBot(w,F,qi){
+  F.flips.forEach((f,i)=>{let best=null,by=-1;
+    for(const b of w.balls){if(!b.live||b.k!=null||b.y>f[1]+46||(b.y>f[1]-30&&Math.abs(b.x-f[0])>f[2]+26))continue;const rr=F.route[b.c[0]],r=rr&&rr.find(x=>x[0]===i);if(r&&b.y>by){by=b.y;best=r[1]}}
+    if(best==null)for(let q=qi;q<F.queue.length;q++){const rr=F.route[F.queue[q]],r=rr&&rr.find(x=>x[0]===i);if(r){best=r[1];break}}
+    if(best!=null)w.flips[i].side=best});
+}
+/* the challenge of the day: one of the harder ones, mirrored or recoloured differently each day */
+const DAILY=['series','cross3','twin','twinBlack','gapBlack'];
+function dailyLevel(day){const d=((day%1000)+1000)%1000;return variant(BASE[DAILY[d%DAILY.length]](),Math.floor(d/DAILY.length)%2===0,Math.floor(d/(DAILY.length*2))%3+((d%3)===0?1:0))}
+/*LEVELS-END*/
+
+/* ---------- text ---------- */
+const T={
+ pt:{title:'Queda Certa',sub:'Vire as tábuas e leve cada bolinha de gude ao pote da sua cor.',play:'Jogar',lv:'Fase',home:'Início',next:'Próxima fase',retry:'Tentar de novo',again:'Jogar de novo',
+   win:'Tudo no lugar!',wrong:'Cor no balde errado!',wrongSub:'Pense em quem precisa passar primeiro.',black:'A bolinha preta caiu!',blackSub:'Ela não tem balde. A tábua dela fica onde está.',stuck:'Sobrou bolinha!',stuckSub:'Alguma bolinha não chegou ao balde.',end:'Você terminou as fases!',endSub:'Este é só o começo: vêm mais fases por aí.',
+   stars:'estrelas',sndOn:'Som ligado',sndOff:'Som desligado',lang:'PT',back:'Voltar',restart:'Recomeçar',
+   tips:['Toque numa tábua para tirar. Cada cor no seu balde!','A rampa leva as bolinhas para o lado.','A tábua de baixo é uma ponte. Quem precisa dela vai primeiro!','A rampa comprida também é uma tábua. Quem precisa dela?','As vermelhas atravessam a ponte. As azuis caem no buraco.','Quem vai mais longe sai primeiro.','Direita, esquerda e, por último, reto para baixo.','A bolinha preta não tem balde: deixe a tábua dela quieta!','Dois tubos e um balde no meio para os dois.'],
+   classic:'Modo clássico: tirar as tábuas',flipTips:{1:'Toque para virar a tábua e leve cada cor ao seu pote.',2:'Agora as cores vêm misturadas. Olhe a fila lá em cima!',3:'Duas tábuas! Toque perto da que você quer virar.',6:'Quatro cores e três tábuas. Quer ajuda? Toque na lâmpada 💡.',9:'Uma tábua só, mas bem mais rápido!'},guideOn:'Ajuda ligada: os pontinhos mostram o caminho',guideOff:'Ajuda desligada',flipWin:'Muito bem!',flipLose:'Erros demais!',flipLoseSub:'Quatro bolinhas caíram no pote errado.',
+   daily:'Desafio do dia',dLock:'Abre quando você chegar à fase 4',dEnds:'Termina em ',dDone:'Feito! Outro em ',dWin:'Desafio vencido!',dBack:'Volte amanhã para um desafio novo.',dTip:'A fase especial de hoje. Vale estrelas a mais!',dRow:n=>n===1?'1 dia':n+' dias seguidos'},
+ en:{title:'Right Drop',sub:'Turn the planks and send every marble to the jar of its colour.',play:'Play',lv:'Level',home:'Home',next:'Next level',retry:'Try again',again:'Play again',
+   win:'All in place!',wrong:'Wrong bucket!',wrongSub:'Think about who has to go first.',black:'The black marble fell!',blackSub:'It has no bucket. Its plank stays where it is.',stuck:'A ball was left behind!',stuckSub:'Some ball never reached a bucket.',end:'You finished the levels!',endSub:'This is just the start: more levels are coming.',
+   stars:'stars',sndOn:'Sound on',sndOff:'Sound off',lang:'EN',back:'Back',restart:'Restart',
+   tips:['Tap a plank to pull it. Every colour in its bucket!','The ramp carries the balls sideways.','The lower plank is a bridge. Whoever needs it goes first!','The long ramp is a plank too. Who needs it?','Reds cross the bridge. Blues drop through the gap.','Whoever goes furthest leaves first.','Right, left and, last of all, straight down.','The black marble has no bucket: leave its plank alone!','Two tubes and one bucket in the middle for both.'],
+   classic:'Classic mode: pull the planks',flipTips:{1:'Tap to turn the plank and send every colour to its jar.',2:'Now the colours come mixed. Watch the queue at the top!',3:'Two planks! Tap near the one you want to turn.',6:'Four colours and three planks. Want help? Tap the lamp 💡.',9:'Just one plank, but much faster!'},guideOn:'Help on: the dots show the way',guideOff:'Help off',flipWin:'Well done!',flipLose:'Too many mistakes!',flipLoseSub:'Four marbles fell into the wrong jar.',
+   daily:'Daily challenge',dLock:'Opens when you reach level 4',dEnds:'Ends in ',dDone:'Done! Next one in ',dWin:'Challenge won!',dBack:'Come back tomorrow for a new one.',dTip:'Today\'s special level. Worth extra stars!',dRow:n=>n===1?'1 day':n+' days in a row'},
+ es:{title:'Caída Justa',sub:'Gira las tablas y lleva cada bolita al frasco de su color.',play:'Jugar',lv:'Nivel',home:'Inicio',next:'Siguiente nivel',retry:'Intentar de nuevo',again:'Jugar de nuevo',
+   win:'¡Todo en su lugar!',wrong:'¡Color en la cubeta equivocada!',wrongSub:'Piensa quién tiene que pasar primero.',black:'¡Cayó la bolita negra!',blackSub:'No tiene cubeta. Su tabla se queda donde está.',stuck:'¡Quedó una bolita!',stuckSub:'Alguna bolita no llegó a la cubeta.',end:'¡Terminaste los niveles!',endSub:'Esto es solo el comienzo: vienen más niveles.',
+   stars:'estrellas',sndOn:'Sonido activado',sndOff:'Sonido apagado',lang:'ES',back:'Volver',restart:'Reiniciar',
+   tips:['Toca una tabla para quitarla. ¡Cada color en su cubeta!','La rampa lleva las bolitas hacia un lado.','La tabla de abajo es un puente. ¡Quien la necesita va primero!','La rampa larga también es una tabla. ¿Quién la necesita?','Las rojas cruzan el puente. Las azules caen por el hueco.','Quien va más lejos sale primero.','Derecha, izquierda y, al final, recto hacia abajo.','La bolita negra no tiene cubeta: ¡deja quieta su tabla!','Dos tubos y una cubeta en medio para los dos.'],
+   classic:'Modo clásico: quitar las tablas',flipTips:{1:'Toca para girar la tabla y lleva cada color a su frasco.',2:'Ahora los colores vienen mezclados. ¡Mira la fila de arriba!',3:'¡Dos tablas! Toca cerca de la que quieres girar.',6:'Cuatro colores y tres tablas. ¿Quieres ayuda? Toca la lámpara 💡.',9:'¡Una sola tabla, pero mucho más rápido!'},guideOn:'Ayuda activada: los puntitos muestran el camino',guideOff:'Ayuda desactivada',flipWin:'¡Muy bien!',flipLose:'¡Demasiados errores!',flipLoseSub:'Cuatro bolitas cayeron en el frasco equivocado.',
+   daily:'Desafío del día',dLock:'Se abre al llegar al nivel 4',dEnds:'Termina en ',dDone:'¡Hecho! Otro en ',dWin:'¡Desafío superado!',dBack:'Vuelve mañana por un desafío nuevo.',dTip:'El nivel especial de hoy. ¡Vale estrellas extra!',dRow:n=>n===1?'1 día':n+' días seguidos'}
+};
+const T2={
+ pt:{menu:'Menu',how:'Como jogar',music:'Música',on:'Ligado',off:'Desligado',medals:'Conquistas',themes:'Cores do veludo',close:'Fechar',more:'Mais jogos',allGames:'Ver todos na Play Store',noAds:'Remover anúncios',noAdsOk:'Anúncios removidos',adPriv:'Privacidade dos anúncios',exit:'Sair',remind:'Lembrete diário',remindAsk:'Avise-me do próximo desafio',appOnly:'Lembrete, mais jogos, remover anúncios e sair funcionam no aplicativo.',
+   medalNew:'Nova conquista!',themeNew:'Nova cor de veludo!',thOn:'Em uso',thUse:'Toque para usar',thNeed:n=>'Abre com '+n+' estrelas',notifB:'O desafio de hoje chegou. Leve cada bolinha ao seu pote!',
+   how1:'Toque para virar a tábua mais próxima do dedo.',how2:'Leve cada bolinha ao pote da sua cor.',how3:'A bolinha roxa é bônus: vale uma estrela em qualquer pote.',how4:'Quatro bolinhas no pote errado e a fase acaba.',how5:'A lâmpada mostra o caminho. A cada 10 fases vem uma fase bônus.',
+   perfect:'Perfeito!',bonusLv:'Fase bônus',bonusTip:'Chuva de bolinhas! Aqui os erros não acabam com a fase.',bonusWin:'Bônus completo!',bonusX:'Estrelas em dobro',bonusGot:n=>'+'+n+' ⭐ de bolinhas roxas',second:'▶ Segunda chance',stairTip:'Tábuas em escada: cada uma decide um pote.',purpleTip:'A bolinha roxa é bônus: qualquer pote serve e vale uma estrela!'},
+ en:{menu:'Menu',how:'How to play',music:'Music',on:'On',off:'Off',medals:'Achievements',themes:'Velvet colours',close:'Close',more:'More games',allGames:'See all on Google Play',noAds:'Remove ads',noAdsOk:'Ads removed',adPriv:'Ad privacy',exit:'Exit',remind:'Daily reminder',remindAsk:'Tell me about the next challenge',appOnly:'Reminder, more games, remove ads and exit work in the app.',
+   medalNew:'New achievement!',themeNew:'New velvet colour!',thOn:'In use',thUse:'Tap to use',thNeed:n=>'Opens with '+n+' stars',notifB:'Today\'s challenge is here. Send every marble to its jar!',
+   how1:'Tap to turn the plank nearest to your finger.',how2:'Send every marble to the jar of its colour.',how3:'The purple marble is a bonus: worth a star in any jar.',how4:'Four marbles in the wrong jar and the level ends.',how5:'The lamp shows the way. Every 10 levels there is a bonus level.',
+   perfect:'Perfect!',bonusLv:'Bonus level',bonusTip:'Marble shower! Mistakes do not end this level.',bonusWin:'Bonus complete!',bonusX:'Double stars',bonusGot:n=>'+'+n+' ⭐ from purple marbles',second:'▶ Second chance',stairTip:'Planks like stairs: each one decides a jar.',purpleTip:'The purple marble is a bonus: any jar will do and it is worth a star!'},
+ es:{menu:'Menú',how:'Cómo jugar',music:'Música',on:'Activado',off:'Apagado',medals:'Logros',themes:'Colores del terciopelo',close:'Cerrar',more:'Más juegos',allGames:'Ver todos en Google Play',noAds:'Quitar anuncios',noAdsOk:'Anuncios quitados',adPriv:'Privacidad de anuncios',exit:'Salir',remind:'Recordatorio diario',remindAsk:'Avísame del próximo desafío',appOnly:'Recordatorio, más juegos, quitar anuncios y salir funcionan en la aplicación.',
+   medalNew:'¡Nuevo logro!',themeNew:'¡Nuevo color de terciopelo!',thOn:'En uso',thUse:'Toca para usar',thNeed:n=>'Se abre con '+n+' estrellas',notifB:'Llegó el desafío de hoy. ¡Lleva cada bolita a su frasco!',
+   how1:'Toca para girar la tabla más cercana a tu dedo.',how2:'Lleva cada bolita al frasco de su color.',how3:'La bolita morada es un bonus: vale una estrella en cualquier frasco.',how4:'Cuatro bolitas en el frasco equivocado y el nivel termina.',how5:'La lámpara muestra el camino. Cada 10 niveles hay un nivel bonus.',
+   perfect:'¡Perfecto!',bonusLv:'Nivel bonus',bonusTip:'¡Lluvia de bolitas! Aquí los errores no terminan el nivel.',bonusWin:'¡Bonus completo!',bonusX:'Estrellas dobles',bonusGot:n=>'+'+n+' ⭐ de bolitas moradas',second:'▶ Segunda oportunidad',stairTip:'Tablas en escalera: cada una decide un frasco.',purpleTip:'La bolita morada es un bonus: ¡cualquier frasco sirve y vale una estrella!'}
+};for(const l in T2)Object.assign(T[l],T2[l]);
+const $=id=>document.getElementById(id);
+let S={level:1,gold:0,lang:'pt',mute:false,dDay:0,dStreak:0,fl:0,guide:false,music:true,wins:0,balls:0,perfect:0,bestRun:0,bonus:0,bonusLv:0,dailies:0,dBest:0,ach:{},theme:'blue',thSeen:0,remind:{on:false,time:'18:30'},remindAsked:false,rev:0,adLv:0},G=null;
+const KEY='sidekin_queda_v1',t=k=>(T[S.lang]||T.pt)[k];
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- sound: short soft notes only ---------- */
+const ATT=.012;
+/* Every sound is built once, ahead of time, from the notes below, and then only played back. Nothing is calculated while
+   you play: dozens of live notes at once made the sound crackle on phones. */
+const SR=48000,MSR=24000,BANK={},RAW={},voices=[],lastSnd={};let AC=null,REC=null;
+function addNote(d,sr,[f1,f2,dur,vol,at,type,att],wrap){
+  const n=Math.floor(dur*sr),o=Math.round(at*sr),fr=Math.log(f2/f1)/dur,up=Math.log(vol/1e-4),L=d.length,fo=.004*sr,tri=type==='triangle';let ph=0;
+  for(let i=0;i<n;i++){const s=i/sr,e=s<att?1e-4*Math.exp(up*s/att):vol*Math.exp(-up*(s-att)/(dur-att)),v=(tri?2/Math.PI*Math.asin(Math.sin(ph)):Math.sin(ph))*e*Math.min(1,(n-i)/fo);
+    let p=o+i;if(p>=L){if(!wrap)break;p%=L}d[p]+=v;ph+=6.283185307*(f2===f1?f1:f1*Math.exp(fr*s))/sr}
+}
+function bake(key,fn){
+  if(BANK[key])return BANK[key];
+  const P=REC=[];try{fn()}finally{REC=null}
+  const d=new Float32Array(Math.ceil((Math.max(...P.map(p=>p[4]+p[2]))+.02)*SR));for(const p of P)addNote(d,SR,p);
+  const b=new AudioBuffer({length:d.length,numberOfChannels:1,sampleRate:SR});b.copyToChannel(d,0);return BANK[key]=b;
+}
+function audio(){
+  if(!AC){const K=window.AudioContext||window.webkitAudioContext;try{AC=new K({latencyHint:'balanced',sampleRate:SR})}catch(e){AC=new K()}}
+  if(AC.state!=='running'&&!document.hidden){const p=AC.resume();if(p&&p.catch)p.catch(()=>{})}
+  return AC;
+}
+function play(key,fn,vol,when){
+  if(S.mute)return;
+  try{const c=audio(),now=c.currentTime,at=now+(when||0);if(Math.abs(at-(lastSnd[key]??-9))<.03)return;lastSnd[key]=at;
+    const o=c.createBufferSource(),g=c.createGain();o.buffer=bake(key,fn);g.gain.value=vol==null?1:vol;o.connect(g);g.connect(c.destination);
+    while(voices.length>=10){const v=voices.shift();try{v.g.gain.setTargetAtTime(0,now,.012);v.o.stop(now+.06)}catch(e){}}
+    const v={o,g};voices.push(v);o.onended=()=>{const i=voices.indexOf(v);if(i>=0)voices.splice(i,1);g.disconnect()};o.start(at)}catch(e){}
+}
+function tone(f1,f2,dur,vol,when,type,att){if(REC)REC.push([f1,f2,dur,vol,when||0,type,att||ATT])}   // only writes the note down; bake() turns it into sound
+const snd={
+  pull(){tone(260,150,.1,.05,0,'triangle');tone(520,300,.06,.012)},
+  drop(n){const f=[523.25,587.33,659.25,783.99,880,1046.5][Math.min(n,5)];tone(f,f,.22,.045);tone(f*2,f*2,.1,.012)},
+  bad(){tone(233,165,.28,.05,0,'triangle')},
+  /* glass on glass: two very short high pings a little out of tune with each other, louder for a harder hit */
+  clack(k){const f=2150+Math.random()*520,v=.012+.04*k;tone(f,f*.97,.05,v);tone(f*1.52,f*1.5,.032,v*.55);tone(f*.42,f*.4,.03,v*.35)},
+  /* glass on wood: the hard little click of the glass, then the hollow "toc" of the board: three notes of wood that die away fast, the low one last.
+     Every knock is tuned a little differently, like boards of different sizes. */
+  knock(k){const f=360+Math.random()*110,v=.012+.04*k;tone(f,f*.93,.12,v,0,'sine',.003);tone(f*2.32,f*2.25,.065,v*.45,0,'sine',.003);tone(f*4.7,f*4.5,.03,v*.28,0,'sine',.002);tone(3000,2500,.02,v*.3,0,'sine',.002)},
+  /* into the bucket. The first one hits the bottom: a deeper, rounder "pum". The others land on marbles already there: glass on glass, with a second lighter tap as it settles. */
+  tink(k){const f=1180+Math.random()*260,v=.012+.036*k;tone(f,f*.985,.2,v,0,'sine',.003);tone(f*2.71,f*2.68,.12,v*.42,0,'sine',.003);tone(f*5.2,f*5.1,.05,v*.2,0,'sine',.002)},   // a marble on the glass of the jar: clear, rings a little
+  medal(){[784,988,1175,1568].forEach((f,i)=>tone(f,f,.5,.03,i*.09,'sine',.004))},
+  land(){const f=185+Math.random()*30;tone(f,f*.8,.17,.05,0,'sine',.004);tone(f*2.4,f*2.2,.075,.02,0,'sine',.003);tone(f*5.1,f*4.8,.03,.009,0,'sine',.002)},
+  pile(){RAW.clack(.55+Math.random()*.3);const f=2300+Math.random()*500;tone(f,f*.97,.04,.016,.085);tone(f*1.5,f*1.48,.025,.008,.085)},
+  /* a marble running along the wood: a very soft, low patter that follows its speed */
+  roll(k){const f=250+Math.random()*70;tone(f,f*.88,.04,.004+.007*k,0,'sine',.004)},
+  win(){[523,659,784,1047,1319].forEach((f,i)=>{tone(f,f,.4,.045,i*.1);tone(f*2,f*2,.2,.014,i*.1)})},
+  star(k){const f=[1318.5,1568,2093][k]||2093;tone(f,f,.4,.04)}
+};
+/* each sound above gets a stable name, is built once and is played from memory */
+const SNORM={drop:n=>Math.max(0,Math.min(n|0,5)),star:k=>Math.max(0,Math.min(k|0,2))},SHIT={clack:[.012,.04],knock:[.012,.04],tink:[.012,.036],roll:[.004,.007]},SVAR={clack:1,knock:1,tink:1,roll:1,land:1,pile:1},lastVar={};
+for(const n in snd){const raw=RAW[n]=snd[n];
+  if(SVAR[n]){const h=SHIT[n];snd[n]=k=>{let i=Math.random()*3|0;if(i>=(lastVar[n]??9))i++;i%=4;lastVar[n]=i;play(n+i,()=>raw(1),h?(h[0]+h[1]*(k||0))/(h[0]+h[1]):1)}}
+  else snd[n]=(k,when)=>{const a=SNORM[n]?SNORM[n](k):0;play(n+a,()=>raw(a),1,when)}}
+{const q=[];for(const n in RAW){if(SVAR[n])for(let i=0;i<4;i++)q.push([n+i,1,n]);else if(SNORM[n])for(let i=0;i<7;i++){const a=SNORM[n](i);q.push([n+a,a,n])}else q.push([n+0,0,n])}
+  const go=()=>{const e=q.shift();if(!e)return typeof musicBuild==='function'&&musicBuild();try{bake(e[0],()=>RAW[e[2]](e[1]))}catch(x){return}setTimeout(go,15)};setTimeout(go,120)}
+
+/* ---------- drawing ---------- */
+const INK={red:['#ff8f9a','#ff3b4e','#b3122a'],blue:['#8fd0ff','#2f8bff','#134fb8'],yellow:['#fff0a0','#ffc21a','#c47a00'],green:['#a8f5b8','#2fc46a','#0f7d3c'],black:['#7d84a8','#2a2f4d','#0c0e1f']};
+const MARK={red:'●',blue:'■',yellow:'▲',green:'◆'};
+/* the marbles are glass spheres made in SpriteCook (img/g0..g5). The picture turns as the marble rolls; the shine on top stays put, like real glass. */
+const IMG={};['red','blue','yellow','green','purple','black'].forEach((c,i)=>{const im=new Image();im.src='img/g'+i+'.webp';IMG[c]=im});
+/* wood, also from SpriteCook: plank = the ones that come out (light, with brass bolts), rail = the ramps and tubes that stay (dark, no bolts) */
+const BG=new Image();BG.src='img/bg.webp';   // blue quilted velvet, from SpriteCook
+const WOOD={};['plank','rail'].forEach(n=>{const im=new Image();im.src='img/'+n+'.webp';WOOD[n]=im});
+const GLOW={red:'#ff5a6a',blue:'#4aa3ff',yellow:'#ffc93a',green:'#4be08a',purple:'#b06bff',black:'#aab4e8'};
+/* the glow and the still light are drawn once and kept as pictures: each frame only copies them (much lighter on a phone) */
+const SPR={};
+function sprite(k,fn){let s=SPR[k];if(!s){s=document.createElement('canvas');s.width=s.height=192;const c=s.getContext('2d');c.translate(96,96);fn(c,64);SPR[k]=s}return s}
+const shine=()=>sprite('shine',(c,r)=>{
+  /* the light does not turn with the marble: a soft shade below, a crisp window-shaped shine above, a small glint opposite */
+  const d=c.createRadialGradient(-r*.2,-r*.3,r*.62,0,0,r);d.addColorStop(0,'rgba(0,0,40,0)');d.addColorStop(1,'rgba(0,0,40,.26)');c.fillStyle=d;c.beginPath();c.arc(0,0,r,0,7);c.fill();
+  const g=c.createRadialGradient(-r*.4,-r*.46,0,-r*.4,-r*.46,r*.5);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(.35,'rgba(255,255,255,.35)');g.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g;c.beginPath();c.arc(0,0,r,0,7);c.fill();
+  c.fillStyle='rgba(255,255,255,.9)';c.beginPath();c.ellipse(-r*.42,-r*.5,r*.2,r*.1,-.7,0,7);c.fill();
+  c.fillStyle='rgba(255,255,255,.6)';c.beginPath();c.arc(r*.45,r*.5,r*.085,0,7);c.fill();
+  c.strokeStyle='rgba(255,255,255,.35)';c.lineWidth=r*.07;c.beginPath();c.arc(0,0,r*.93,.35,1.25);c.stroke()});
+const glow=col=>sprite('g'+col,(c,r)=>{c.shadowColor=GLOW[col];c.shadowBlur=r*.2;c.fillStyle=GLOW[col];c.beginPath();c.arc(0,0,r*.95,0,7);c.fill()});   // the glass glows a little in its own colour
+function ballAt(c,x,y,r,col,roll){
+  const im=IMG[col],q=r*1.5;
+  if(im&&im.complete&&im.naturalWidth){c.drawImage(glow(col),x-q,y-q,2*q,2*q);c.save();c.translate(x,y);c.rotate(roll||0);c.drawImage(im,-r,-r,2*r,2*r);c.restore()}
+  else{const k=INK[col],g=c.createRadialGradient(x-r*.35,y-r*.4,r*.1,x,y,r);g.addColorStop(0,k[0]);g.addColorStop(.55,k[1]);g.addColorStop(1,k[2]);c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
+  c.drawImage(shine(),x-q,y-q,2*q,2*q);
+}
+/* a bar of wood along a segment: both ends keep their shape, the middle stretches. h = how thick it is drawn */
+function wood(c,name,s,h){
+  const im=WOOD[name];let x1=s[0],y1=s[1],x2=s[2],y2=s[3];if(x2<x1||(x2===x1&&y2<y1)){x1=s[2];y1=s[3];x2=s[0];y2=s[1]}
+  const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)+h*.85;
+  c.lineCap='round';c.strokeStyle='rgba(0,0,30,.4)';c.lineWidth=h*.9;c.beginPath();c.moveTo(x1+1,y1+3.5);c.lineTo(x2+1,y2+3.5);c.stroke();
+  if(!(im&&im.complete&&im.naturalWidth)){c.strokeStyle=name==='plank'?'#e08a2e':'#7a4a2c';c.lineWidth=h;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();return}
+  const sw=im.naturalWidth,sh=im.naturalHeight,cs=sw*.13,cd=Math.min(cs*h/sh,L/2);
+  c.save();c.translate((x1+x2)/2,(y1+y2)/2);c.rotate(Math.atan2(dy,dx));
+  c.drawImage(im,0,0,cs,sh,-L/2,-h/2,cd,h);if(L>2*cd)c.drawImage(im,cs,0,sw-2*cs,sh,-L/2+cd-.4,-h/2,L-2*cd+.8,h);c.drawImage(im,sw-cs,0,cs,sh,L/2-cd,-h/2,cd,h);c.restore();
+}
+/* a glass jar, in two coats: the back (tinted glass) goes under the marbles, the front (walls, shine, rim, label) over them */
+function jarBox(w,b,k){const x0=b.x0+(k?1:2),x1=b.x1-(k<w.buckets.length-1?1:2);return[x0,RIM+1,x1-x0,H-RIM-2]}
+function jarBack(c,w,b,k){
+  const col=INK[b.c],[x,y,wd,h]=jarBox(w,b,k);c.beginPath();c.roundRect(x,y,wd,h,[3,3,13,13]);
+  const g=c.createLinearGradient(0,y,0,y+h);g.addColorStop(0,col[1]+'30');g.addColorStop(1,col[2]+'8c');c.fillStyle=g;c.fill();
+  const e=c.createLinearGradient(x,0,x+wd,0);e.addColorStop(0,'rgba(255,255,255,.16)');e.addColorStop(.16,'rgba(255,255,255,0)');e.addColorStop(.8,'rgba(0,0,40,0)');e.addColorStop(1,'rgba(0,0,40,.3)');c.fillStyle=e;c.fill();
+  if(!w.jar){const rr=10,per=Math.max(1,Math.floor((wd-12)/(2*rr+2))),off=(wd-per*(2*rr+2))/2;for(let i=0;i<w.got[k];i++)ballAt(c,x+off+rr+1+(i%per)*(2*rr+2),H-JF-2-rr-Math.floor(i/per)*(2*rr-1),rr,b.c,i*1.9)}
+}
+function jarFront(c,w,b,k,now,o){
+  const col=INK[b.c],[x,y,wd,h]=jarBox(w,b,k);
+  if(o.flash&&o.flash.k===k&&now-o.flash.t<500){c.fillStyle='rgba(255,255,255,'+(.34*(1-(now-o.flash.t)/500))+')';c.beginPath();c.roundRect(x,y,wd,h,[3,3,13,13]);c.fill()}
+  c.fillStyle='rgba(255,255,255,.2)';c.beginPath();c.roundRect(x+2,H-JF-1,wd-4,JF-1,[2,2,11,11]);c.fill();                                          // the thick glass bottom
+  c.lineWidth=2.6;c.strokeStyle='rgba(255,255,255,.62)';c.beginPath();c.roundRect(x+1.3,y,wd-2.6,h-1.3,[3,3,12,12]);c.stroke();                      // the walls
+  c.lineWidth=1;c.strokeStyle=col[0]+'aa';c.beginPath();c.roundRect(x+3.2,y+2,wd-6.4,h-5,[2,2,10,10]);c.stroke();
+  c.fillStyle='rgba(255,255,255,.34)';c.beginPath();c.roundRect(x+6,y+16,4,h-34,2);c.fill();c.fillStyle='rgba(255,255,255,.2)';c.beginPath();c.roundRect(x+12.5,y+22,2,h-52,1);c.fill();   // light on the glass
+  c.fillStyle='rgba(255,255,255,.13)';c.beginPath();c.roundRect(x+wd-10,y+20,3,h-44,1.5);c.fill();
+  const lip=c.createLinearGradient(0,RIM-6,0,RIM+7);lip.addColorStop(0,'#ffffff');lip.addColorStop(.35,col[0]);lip.addColorStop(1,col[1]);c.fillStyle=lip;c.beginPath();c.roundRect(x-1,RIM-6,wd+2,12,6);c.fill();   // the rim, in the jar's colour
+  c.fillStyle='rgba(255,255,255,.8)';c.beginPath();c.roundRect(x+7,RIM-3.6,wd-14,2.2,1.1);c.fill();
+  const txt=MARK[b.c]+' '+w.got[k]+'/'+o.need[k];c.font='800 15px "Baloo 2",sans-serif';c.textAlign='center';c.textBaseline='middle';const tw=c.measureText(txt).width+14,cx=x+wd/2;
+  c.fillStyle='rgba(8,10,50,.5)';c.beginPath();c.roundRect(cx-tw/2,RIM+10,tw,19,9.5);c.fill();c.fillStyle='#fff';c.fillText(txt,cx,RIM+20.5);
+}
+function paint(c,w,now,o){
+  c.clearRect(0,0,W,H);c.imageSmoothingQuality='high';
+  const bgi=bgReady(c.canvas);if(bgi)c.drawImage(bgi,0,0,W,H);
+  else{const bg=c.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#2b3aa0');bg.addColorStop(1,'#151c5c');c.fillStyle=bg;c.fillRect(0,0,W,H)}
+  w.buckets.forEach((b,k)=>jarBack(c,w,b,k));
+  w.segs.forEach((s,i)=>{if(!(i<w.segs.length&&s[0]===s[2]&&s[1]===RIM-4&&s[3]===H))wood(c,'rail',s,2*TH+3)});   // the walls between jars are glass, drawn with the jars
+  /* planks: wood, with a soft glow when they can be tapped */
+  const ready=o.ready,pulse=.5+.5*Math.sin(now/260);
+  w.planks.forEach((p,i)=>{const gone=o.gone[i];if(!p.on&&(!gone||now-gone>220))return;const a=p.on?1:1-(now-gone)/220;c.globalAlpha=a;
+    if(p.on&&ready){c.strokeStyle='rgba(255,226,90,'+(.3+.45*pulse)+')';c.lineWidth=2*TH+15;c.lineCap='round';c.beginPath();c.moveTo(p.s[0],p.s[1]);c.lineTo(p.s[2],p.s[3]);c.stroke()}
+    wood(c,'plank',p.s,2*TH+7);c.globalAlpha=1});
+  if(w.flips){
+    for(const f of w.flips){wood(c,'plank',f.s,2*TH+8);c.fillStyle='#6b3a10';c.beginPath();c.arc(f.x,f.y,5.5,0,7);c.fill();c.fillStyle='#ffd76a';c.beginPath();c.arc(f.x,f.y,3.4,0,7);c.fill();c.fillStyle='rgba(255,255,255,.8)';c.beginPath();c.arc(f.x-1,f.y-1,1.2,0,7);c.fill()}
+    if(o.queue){const x=o.spout,hw=R+5;                                                // the glass tube the marbles wait in
+      c.fillStyle='rgba(190,215,255,.13)';c.fillRect(x-hw,-4,2*hw,64);
+      o.queue.slice(0,3).forEach((col,i)=>{c.globalAlpha=i?(i===1?.85:.6):1;ballAt(c,x,40-i*(2*R-6),R*(i?.82:1),col,0);c.globalAlpha=1});
+      c.strokeStyle='rgba(255,255,255,.75)';c.lineWidth=2.2;c.lineCap='round';c.beginPath();c.moveTo(x-hw,-4);c.lineTo(x-hw,58);c.moveTo(x+hw,-4);c.lineTo(x+hw,58);c.stroke();
+      c.strokeStyle='rgba(120,160,255,.5)';c.lineWidth=1;c.beginPath();c.moveTo(x-hw+2,-4);c.lineTo(x-hw+2,57);c.moveTo(x+hw-2,-4);c.lineTo(x+hw-2,57);c.stroke();
+      c.fillStyle='rgba(255,255,255,.3)';c.beginPath();c.roundRect(x-hw+4,2,3.5,46,2);c.fill();c.fillStyle='rgba(255,255,255,.14)';c.beginPath();c.roundRect(x+hw-8,8,2.5,36,1.5);c.fill();
+      const lip=c.createLinearGradient(0,56,0,64);lip.addColorStop(0,'rgba(255,255,255,.9)');lip.addColorStop(1,'rgba(170,200,255,.55)');c.fillStyle=lip;c.beginPath();c.roundRect(x-hw-3,56,2*hw+6,7,3.5);c.fill()}
+  }
+  if(o.guide){const g=o.guide,p=g.pts;c.fillStyle=GLOW[g.c];for(let i=0;i<p.length;i+=2){c.globalAlpha=.3+.5*(.5+.5*Math.sin(now/170-i*.45));c.beginPath();c.arc(p[i],p[i+1],2.7,0,7);c.fill()}
+    const q=w.buckets[g.k],x=(q.x0+q.x1)/2;c.globalAlpha=.9;c.beginPath();c.moveTo(x-9,RIM-22);c.lineTo(x+9,RIM-22);c.lineTo(x,RIM-9);c.closePath();c.fill();c.globalAlpha=1}
+  for(const b of w.balls)if(b.live)ballAt(c,b.x,b.y,R,b.c,b.roll);
+  w.buckets.forEach((b,k)=>jarFront(c,w,b,k,now,o));
+  if(o.note&&now-o.note.t<1100){const k=(now-o.note.t)/1100;c.globalAlpha=k<.15?k/.15:1-Math.max(0,(k-.6)/.4);c.font='800 30px "Baloo 2",sans-serif';c.textAlign='center';c.textBaseline='middle';c.lineWidth=5;c.strokeStyle='rgba(8,10,50,.7)';c.strokeText(o.note.txt,W/2,112-k*14);c.fillStyle='#ffd21f';c.fillText(o.note.txt,W/2,112-k*14);c.globalAlpha=1}
+  if(o.tapHere){c.font='32px "Noto Color Emoji","Apple Color Emoji",sans-serif';c.textAlign='center';c.textBaseline='top';c.fillText('👆',o.tapHere.x+4,o.tapHere.y+16+Math.sin(now/230)*5)}
+  /* little bursts where a marble went in */
+  for(const f of o.fx){const k=(now-f.t)/450;if(k>=1)continue;c.globalAlpha=1-k;c.fillStyle=f.gold?'#ffd21f':f.ok?'#fff':'#ff3b4e';if(f.gold){c.font='800 20px "Baloo 2",sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('+1 ⭐',Math.max(30,Math.min(W-30,f.x)),RIM-22-k*30)}for(let i=0;i<7;i++){const an=i*.9,d=10+k*34;c.beginPath();c.arc(f.x+Math.cos(an)*d,RIM+2-Math.abs(Math.sin(an))*d,3.2*(1-k)+1,0,7);c.fill()}c.globalAlpha=1}
+  if(o.finger!=null&&w.planks[o.finger].on){const s=w.planks[o.finger].s;c.font='30px "Noto Color Emoji","Apple Color Emoji",sans-serif';c.textAlign='center';c.textBaseline='top';c.fillText('👆',(s[0]+s[2])/2+4,(s[1]+s[3])/2+4+Math.sin(now/230)*5)}
+}
+function fit(cv,box){const k=Math.min(box.width/W,box.height/H),d=Math.min(3,devicePixelRatio||1);cv.style.width=W*k+'px';cv.style.height=H*k+'px';cv.width=Math.round(W*k*d);cv.height=Math.round(H*k*d);const c=cv.getContext('2d');c.setTransform(cv.width/W,0,0,cv.height/H,0,0);return{c,k}}
+
+/* ---------- screens ---------- */
+function show(id){for(const s of document.querySelectorAll('.screen'))s.classList.toggle('on',s.id===id);if(id==='home'){paintHome();startDemo()}}
+function paintText(){
+  document.documentElement.lang=S.lang==='pt'?'pt-BR':S.lang;for(const e of document.querySelectorAll('[data-t]'))e.textContent=t(e.dataset.t);document.title=t('title');
+  $('btnLang').textContent='🌐 '+t('lang');$('btnSnd').textContent=S.mute?'🔇':'🔊';$('btnSnd').setAttribute('aria-label',S.mute?t('sndOff'):t('sndOn'));$('btnBack').setAttribute('aria-label',t('back'));$('btnRetry').setAttribute('aria-label',t('restart'));
+}
+const today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+function untilMidnight(){const n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1),min=Math.max(1,Math.ceil((m-n)/6e4));return Math.floor(min/60)+'h '+String(min%60).padStart(2,'0')+'min'}
+const dailyOpen=()=>(S.fl|0)>=3,dailyDone=()=>S.dDay===today(),dailyRow=()=>S.dDay>=today()-1?(S.dStreak|0):0,dailyPrize=()=>3+Math.min(dailyRow()+(dailyDone()?0:1),4);
+function paintDaily(){
+  const open=dailyOpen(),done=dailyDone();$('btnDaily').className='daily'+(open?(done?' done':''):' lock');
+  $('dTitle').textContent=t('daily')+(open&&dailyRow()?'  ·  🔥 '+dailyRow():'');
+  $('dSub').textContent=!open?t('dLock'):(done?t('dDone'):t('dEnds'))+untilMidnight();$('dGo').textContent=done?'✓':'+'+dailyPrize()+' ⭐';
+}
+function paintHome(){paintText();paintDaily();$('btnMedals').textContent='🏅 '+achN()+'/'+ACH.length;$('btnMedals').setAttribute('aria-label',t('medals'));$('btnMenu').setAttribute('aria-label',t('menu'));$('playLv').textContent=t('lv')+' '+((S.fl|0)+1);$('classicLv').textContent=Math.min(S.level,LEVELS.length)+'/'+LEVELS.length;$('starChip').textContent='⭐ '+(S.gold|0);$('starChip').setAttribute('aria-label',(S.gold|0)+' '+t('stars'))}
+function mk(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+let ovKind='';
+function card(parts,kind){$('card').innerHTML='';$('card').className='card'+(kind==='menu'?' menu':'');$('card').append(...parts);$('ov').classList.add('on');ovKind=kind||'result'}
+function closeOv(){$('ov').classList.remove('on');$('card').innerHTML='';ovKind=''}
+
+/* ---------- Aplicativo (Capacitor) ----------
+   No navegador nada disto aparece: sem plugin nativo, as funções ficam desligadas. */
+const APP_VERSION='v1.0.1';
+const NP=n=>{try{const C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return null;return(C.Plugins&&C.Plugins[n])||(C.registerPlugin?C.registerPlugin(n):null)}catch(e){return null}};
+const NATIVE=(()=>{try{return !!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())}catch(e){return false}})();
+/* AdMob: por enquanto os blocos de TESTE do Google. tools/build_www.py troca pelos reais (tools/admob.json) na versão da loja. */
+const ADS={rewarded:"ca-app-pub-2430144300919107/5247694762",inter:"ca-app-pub-2430144300919107/3331977867"};
+const noAds=()=>!!(window.SidekinExtras&&window.SidekinExtras.noAds());
+const adWait=n=>Math.min(30000*2**Math.min(Math.max(n,1)-1,5),600000);   // sem anúncio: espera 30 s, 1, 2, 4, 8, 10 min
+const MON={priv:false,rOk:false,iOk:false,rF:0,iF:0,rAt:0,iAt:0,rBusy:false,iBusy:false,last:0,
+  async init(){const A=NP("AdMob");if(!A)return;
+    try{await A.initialize({});const c=await A.requestConsentInfo();if(c&&c.isConsentFormAvailable&&c.status==="REQUIRED")await A.showConsentForm();
+      this.priv=!!(c&&c.privacyOptionsRequirementStatus==="REQUIRED")}catch(e){}
+    this.loadR();this.loadI()},
+  loadR(){const A=NP("AdMob");if(!A||this.rOk||this.rBusy||Date.now()<this.rAt)return;this.rBusy=true;
+    A.prepareRewardVideoAd({adId:ADS.rewarded}).then(()=>{this.rOk=true;this.rF=0;this.rBusy=false}).catch(()=>{this.rOk=false;this.rBusy=false;const d=adWait(++this.rF);this.rAt=Date.now()+d;setTimeout(()=>this.loadR(),d)})},
+  loadI(){const A=NP("AdMob");if(!A||noAds()||this.iOk||this.iBusy||Date.now()<this.iAt)return;this.iBusy=true;
+    A.prepareInterstitial({adId:ADS.inter}).then(()=>{this.iOk=true;this.iF=0;this.iBusy=false}).catch(()=>{this.iOk=false;this.iBusy=false;const d=adWait(++this.iF);this.iAt=Date.now()+d;setTimeout(()=>this.loadI(),d)})},
+  show(kind){return new Promise(res=>{const A=NP("AdMob");let got=false,end=false;const hs=[];
+    /* safety net: if the "ad closed" notice never arrives, the game goes on by itself a moment after the player is back */
+    let seen=false;const back=()=>{if(document.hidden){seen=true;return}if(seen&&!end)setTimeout(()=>done(kind==="r"?got:true),2500)},gone=()=>{seen=true};document.addEventListener("visibilitychange",back);document.addEventListener("resume",back);document.addEventListener("pause",gone);
+    const done=v=>{if(end)return;end=true;document.removeEventListener("visibilitychange",back);document.removeEventListener("resume",back);document.removeEventListener("pause",gone);hs.forEach(p=>Promise.resolve(p).then(h=>h&&h.remove&&h.remove()).catch(()=>{}));try{if(kind==="r"){this.rOk=false;this.loadR()}else{this.iOk=false;this.loadI()}}catch(e){}res(v)};
+    if(kind==="r"){hs.push(A.addListener("onRewardedVideoAdReward",()=>{got=true}));hs.push(A.addListener("onRewardedVideoAdDismissed",()=>done(got)));hs.push(A.addListener("onRewardedVideoAdFailedToShow",()=>done(false)));A.showRewardVideoAd().then(()=>{got=true}).catch(()=>{if(!got)setTimeout(()=>done(got),800)})}
+    else{hs.push(A.addListener("interstitialAdDismissed",()=>done(true)));hs.push(A.addListener("interstitialAdFailedToShow",()=>done(false)));A.showInterstitial().catch(()=>done(false))}})},
+  /* vídeo premiado: null = não havia vídeo pronto, true = assistiu até o fim, false = fechou antes */
+  rewarded(){if(!NP("AdMob")||!this.rOk){this.loadR();return Promise.resolve(null)}return this.show("r")},
+  /* tela cheia: só entre fases, ao tocar em "Próxima fase"; nunca antes da fase 6, no máximo uma a cada 3 fases e a cada 2 min e meio,
+     nunca no desafio do dia e nunca com "Remover anúncios" */
+  between(go){
+    const lv=S.fl|0;if(!NP("AdMob")||noAds()||lv<5||lv-(S.adLv|0)<3||Date.now()-this.last<150000||!this.iOk){this.loadI();return go()}
+    S.adLv=lv;this.last=Date.now();persist();this.show("i").then(go)}
+};
+/* Lembrete diário: um aviso por dia, nos próximos 7 dias, na hora escolhida. Não avisa hoje se o desafio de hoje já foi vencido. */
+async function scheduleReminders(ask){
+  const LN=NP("LocalNotifications");if(!LN)return false;
+  try{await LN.cancel({notifications:[1,2,3,4,5,6,7].map(id=>({id}))})}catch(e){}
+  try{const rm=S.remind;if(!rm||!rm.on)return false;
+    const p=ask?await LN.requestPermissions():await LN.checkPermissions();
+    if(!p||p.display!=="granted"){if(ask){rm.on=false;persist()}return false}
+    const hm=String(rm.time||'18:30').split(":").map(Number),now=new Date(),list=[];
+    for(let k=0;k<7;k++){const at=new Date(now.getFullYear(),now.getMonth(),now.getDate()+k,hm[0],hm[1],0);
+      if(at<=now||(k===0&&dailyDone()))continue;
+      list.push({id:k+1,title:t('title'),body:t('notifB'),schedule:{at,allowWhileIdle:true}})}
+    if(list.length)await LN.schedule({notifications:list});return true}catch(e){return false}
+}
+/* Pedido de avaliação oficial da Play Store: depois de ganhar as fases 5, 12 e 25 com 3 estrelas. */
+function askReview(n,stars){if(stars<3||![5,12,25].includes(n)||S.rev===n)return false;
+  S.rev=n;persist();const Pr=NP("SidekinPromo");if(Pr)setTimeout(()=>{try{Pr.review()}catch(e){}},2600);return true}
+/* Mais jogos: todos os jogos da Sidekin Labs, na ordem dos ícones de jogos.webp (6 por linha). [pacote, inglês, espanhol, português] */
+const GAMES=[["com.sidekin.formigada","Formigada!","Formigada!","Formigada!"],["com.sidekinlabs.ultimomecanico","The Last Mechanic","El Último Mecánico","O Último Mecânico"],["com.sidekinlabs.maredesucos","Juice Tide","Marea de Jugos","Maré de Sucos"],["com.sidekinlabs.achadoseperdidos","Lost & Found","Objetos Perdidos","Achados & Perdidos"],["com.sidekin.docefuga","Sugar Rush Jump","Sugar Rush Jump","Sugar Rush Jump"],["com.sidekinlabs.mundoemminiatura","World in Miniature","Mundo en Miniatura","Mundo em Miniatura"],
+ ["com.sidekinlabs.farofino","Bone Sleuth","Buen Olfato","Faro Fino"],["com.sidekinlabs.osmortosescutam","The Dead Listen","Los Muertos Escuchan","Os Mortos Escutam"],["com.sidekinlabs.iradosmundos","Wrath of Worlds","Ira de los Mundos","Ira dos Mundos"],["com.sidekinlabs.asasderesgate","Rescue Wings","Alas de Rescate","Asas de Resgate"],["com.sidekinlabs.ploc","PLOC!","PLOC!","PLOC!"],["com.sidekinlabs.reimpossivel","Ré Impossível","Ré Impossível","Ré Impossível"],
+ ["com.sidekinlabs.resgate24h","Resgate 24H","Resgate 24H","Resgate 24H"],["com.sidekinlabs.abrecaminho","Abre Caminho!","Abre Caminho!","Abre Caminho!"],["com.sidekinlabs.faisca","Spark","Spark","Faísca"],["com.sidekin.slideout","Slide Out","Slide Out","Slide Out"],["com.sidekinlabs.paredes","Por Dentro das Paredes","Por Dentro das Paredes","Por Dentro das Paredes"],["com.sidekinlabs.mareimpossivel","Maré Impossível","Maré Impossível","Maré Impossível"],
+ ["com.sidekinlabs.pulasapo","Pula Sapo!","Pula Sapo!","Pula Sapo!"],["com.sidekinlabs.gelovivo","Gelo Vivo","Gelo Vivo","Gelo Vivo"],["com.sidekinlabs.sinucainvertida","Sinuca Invertida","Sinuca Invertida","Sinuca Invertida"],["com.sidekinlabs.realplay","Real Play","Real Play","Real Play"],["com.sidekin.seguraamudanca","Hold the Load!","Hold the Load!","Segura a Mudança"],["com.sidekinlabs.fenda","Fenda","Fenda","Fenda"],
+ ["com.sidekinlabs.pulso","Pulso: Echo Bat","Pulso: Echo Bat","Pulso"],["com.sidekin.porumfio","Por um Fio","Por um Fio","Por um Fio"],["com.sidekinlabs.faiscailhasdeferro","Faísca: Iron Islands","Faísca: Islas de Hierro","Faísca: Ilhas de Ferro"],["com.sidekinlabs.rupt17","Ruptura: Terra Zero","Ruptura: Terra Zero","Ruptura: Terra Zero"],["com.sidekinlabs.vagalume","Vaga-lume","Vaga-lume","Vaga-lume"],["com.sidekinlabs.ultimagota","Last Drop","Última Gota","Última Gota"],
+ ["com.sidekinlabs.regrasquemudam","Rules That Change","Reglas que Cambian","Regras que Mudam"],["com.sidekin.eucontraeu","Eu Contra Eu","Eu Contra Eu","Eu Contra Eu"],
+ ["com.sidekinlabs.fiodeluz","Harbor Beam","Harbor Beam","Fio de Luz"],
+ ["com.sidekinlabs.trilhamoto","Dirt Bike Trails","Ruta en Moto","Trilha de Moto"],
+ ["com.sidekinlabs.ceudodia","Glass Sky","Cielo del Día","Céu do Dia"],
+ ["com.sidekinlabs.luzdevidro","Glass Light","Luz de Vidrio","Luz de Vidro"],
+ ["com.sidekinlabs.cordevidro","Glass Blend","Color de Vidrio","Cor de Vidro"],
+ ["com.sidekinlabs.esteiradoce","Sweet Belt","Cinta Dulce","Esteira Doce"],
+ ["com.sidekinlabs.sarou","All Better!","¡Ya Sanó!","Sarou!"],
+ ["com.sidekinlabs.quedacerta","Right Drop","Caída Justa","Queda Certa"]];
+
+/* ---------- medals ---------- */
+const ACH=[
+ {id:'first',ic:'g0',goal:1,val:s=>s.wins|0,pt:['Primeira queda','Complete uma fase'],en:['First drop','Finish a level'],es:['Primera caída','Completa un nivel']},
+ {id:'lv10',ic:'plank',goal:10,val:s=>s.fl|0,pt:['Aprendiz','Passe da fase 10'],en:['Apprentice','Clear level 10'],es:['Aprendiz','Supera el nivel 10']},
+ {id:'lv25',ic:'plank',goal:25,val:s=>s.fl|0,pt:['Mão firme','Passe da fase 25'],en:['Steady hand','Clear level 25'],es:['Mano firme','Supera el nivel 25']},
+ {id:'lv50',ic:'plank',goal:50,val:s=>s.fl|0,pt:['Mestre das tábuas','Passe da fase 50'],en:['Plank master','Clear level 50'],es:['Maestro de las tablas','Supera el nivel 50']},
+ {id:'m100',ic:'g1',goal:100,val:s=>s.balls|0,pt:['Pote cheio','Guarde 100 bolinhas'],en:['Full jar','Put away 100 marbles'],es:['Frasco lleno','Guarda 100 bolitas']},
+ {id:'m500',ic:'g1',goal:500,val:s=>s.balls|0,pt:['Colecionador','Guarde 500 bolinhas'],en:['Collector','Put away 500 marbles'],es:['Coleccionista','Guarda 500 bolitas']},
+ {id:'m2000',ic:'g1',goal:2000,val:s=>s.balls|0,pt:['Rei das bolinhas','Guarde 2000 bolinhas'],en:['Marble royalty','Put away 2000 marbles'],es:['Realeza de bolitas','Guarda 2000 bolitas']},
+ {id:'p5',ic:'g2',goal:5,val:s=>s.perfect|0,pt:['Sem errar','Ganhe 5 fases sem nenhum erro'],en:['Flawless','Win 5 levels with no mistakes'],es:['Sin fallar','Gana 5 niveles sin errores']},
+ {id:'p20',ic:'g2',goal:20,val:s=>s.perfect|0,pt:['Olho de águia','Ganhe 20 fases sem nenhum erro'],en:['Eagle eye','Win 20 levels with no mistakes'],es:['Ojo de águila','Gana 20 niveles sin errores']},
+ {id:'r15',ic:'g3',goal:15,val:s=>s.bestRun|0,pt:['Em sequência','Acerte 15 bolinhas seguidas'],en:['On a roll','Get 15 marbles right in a row'],es:['En racha','Acierta 15 bolitas seguidas']},
+ {id:'r40',ic:'g3',goal:40,val:s=>s.bestRun|0,pt:['Imparável','Acerte 40 bolinhas seguidas'],en:['Unstoppable','Get 40 marbles right in a row'],es:['Imparable','Acierta 40 bolitas seguidas']},
+ {id:'b10',ic:'g4',goal:10,val:s=>s.bonus|0,pt:['Caça-bônus','Pegue 10 bolinhas roxas'],en:['Bonus hunter','Catch 10 purple marbles'],es:['Cazabonus','Atrapa 10 bolitas moradas']},
+ {id:'bl3',ic:'g4',goal:3,val:s=>s.bonusLv|0,pt:['Chuva de bolinhas','Complete 3 fases bônus'],en:['Marble shower','Finish 3 bonus levels'],es:['Lluvia de bolitas','Completa 3 niveles bonus']},
+ {id:'d1',ic:'g2',goal:1,val:s=>s.dailies|0,pt:['Desafiante','Vença um desafio do dia'],en:['Challenger','Win a daily challenge'],es:['Retador','Gana un desafío del día']},
+ {id:'d3',ic:'g0',goal:3,val:s=>s.dBest|0,pt:['Três dias','Vença o desafio 3 dias seguidos'],en:['Three days','Win the challenge 3 days in a row'],es:['Tres días','Gana el desafío 3 días seguidos']},
+ {id:'d7',ic:'g3',goal:7,val:s=>s.dBest|0,pt:['Semana cheia','Vença o desafio 7 dias seguidos'],en:['Full week','Win the challenge 7 days in a row'],es:['Semana completa','Gana el desafío 7 días seguidos']},
+ {id:'s100',ic:'g2',goal:100,val:s=>s.gold|0,pt:['Céu de estrelas','Junte 100 estrelas'],en:['Starry sky','Collect 100 stars'],es:['Cielo de estrellas','Junta 100 estrellas']},
+ {id:'cl',ic:'rail',goal:17,val:s=>s.clDone?17:s.level|0,pt:['Clássico','Termine as 16 fases do modo clássico'],en:['Classic','Finish the 16 classic levels'],es:['Clásico','Termina los 16 niveles clásicos']}
+];
+const achText=a=>a[S.lang]||a.pt,achN=()=>ACH.filter(a=>S.ach[a.id]).length;
+function badge(a){const b=mk('span','badge'),u=mk('u');u.style.backgroundImage='url("img/'+a.ic+'.webp")';b.appendChild(u);return b}
+const toasts=[];let toasting=false;
+function toastNext(){
+  const a=toasts.shift();if(!a){toasting=false;return}
+  toasting=true;const e=mk('div','toast'),d=mk('div');
+  if(a.theme){const b=mk('span','badge'),w=mk('u');w.style.cssText='border-radius:50%;background:'+a.theme.col;b.appendChild(w);d.append(mk('small','',t('themeNew')),mk('b','',thName(a.theme)));e.append(b,d)}
+  else{d.append(mk('small','',t('medalNew')),mk('b','',achText(a)[0]));e.append(badge(a),d)}
+  document.body.appendChild(e);snd.medal();
+  setTimeout(()=>{e.remove();toastNext()},calm?1800:3200);
+}
+/* gives every medal whose goal has been reached; called after anything that counts */
+function checkMedals(){
+  if(!S.ach||typeof S.ach!=='object')S.ach={};let got=false;
+  for(const a of ACH)if(!S.ach[a.id]&&a.val(S)>=a.goal){S.ach[a.id]=1;toasts.push(a);got=true}
+  if(got){persist();if(!toasting)toastNext();if($('home').classList.contains('on'))paintHome()}
+}
+function openMedals(){
+  const list=mk('div','mlist');
+  for(const a of ACH){const on=!!S.ach[a.id],r=mk('div','mrow'+(on?'':' off')),d=mk('div'),tx=achText(a);d.append(mk('b','',tx[0]),mk('small','',tx[1]));
+    r.append(badge(a),d,mk('em','',on?'✓':(a.goal>1?Math.min(a.val(S),a.goal)+'/'+a.goal:'')));list.appendChild(r)}
+  const c=mk('button','big alt',t('close'));c.type='button';c.onclick=closeOv;
+  card([mk('h2','',t('medals')+'  '+achN()+'/'+ACH.length),list,c],'menu');
+}
+/* ---------- velvets: colours for the board that open with the total of stars (stars are never spent) ---------- */
+const THEMES=[{id:'blue',need:0,f:'',col:'#1b3fb5',pt:'Azul real',en:'Royal blue',es:'Azul real'},{id:'green',need:15,f:'hue-rotate(-75deg)',col:'#12885a',pt:'Verde esmeralda',en:'Emerald green',es:'Verde esmeralda'},
+ {id:'wine',need:40,f:'hue-rotate(110deg) saturate(.85)',col:'#a31a4c',pt:'Vinho',en:'Wine red',es:'Vino'},{id:'purple',need:80,f:'hue-rotate(45deg)',col:'#6a2bc0',pt:'Roxo',en:'Purple',es:'Morado'},
+ {id:'teal',need:130,f:'hue-rotate(-40deg)',col:'#0e86a0',pt:'Azul-petróleo',en:'Teal',es:'Verde azulado'},{id:'night',need:200,f:'saturate(.18) brightness(.8)',col:'#3a3f55',pt:'Noite',en:'Night',es:'Noche'}];
+const thName=x=>x[S.lang]||x.pt,thOpen=x=>(S.gold|0)>=x.need;
+/* the velvet, already shaded and at the exact size of the board, so each frame is a plain copy */
+const BGR={};
+function bgReady(cv){const b=bgTinted();if(!b)return null;const w=Math.round(cv.width),k=BGK+w;if(BGR.k===k)return BGR.c;if(cv.id==='demo')return BGR.d&&BGR.dk===k?BGR.d:(BGR.dk=k,BGR.d=bgMake(b,w));BGR.k=k;return BGR.c=bgMake(b,w)}
+function bgMake(b,w){const o=document.createElement('canvas');o.width=w;o.height=Math.round(w*H/W);const x=o.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(b,0,0,o.width,o.height);const s=x.createLinearGradient(0,0,0,o.height);s.addColorStop(0,'rgba(6,8,46,.12)');s.addColorStop(1,'rgba(6,8,46,.42)');x.fillStyle=s;x.fillRect(0,0,o.width,o.height);return o}
+let BGC=null,BGK='';
+function bgTinted(){
+  const th=THEMES.find(x=>x.id===S.theme)||THEMES[0];if(BGC&&BGK===th.id)return BGC;if(!(BG.complete&&BG.naturalWidth))return null;
+  const cv=document.createElement('canvas');cv.width=720;cv.height=1200;const x=cv.getContext('2d');try{if(th.f)x.filter=th.f}catch(e){}x.drawImage(BG,0,0,720,1200);BGC=cv;BGK=th.id;return cv;
+}
+function checkThemes(){const n=THEMES.filter(thOpen).length;if(n>(S.thSeen|0)){if((S.thSeen|0)>0)THEMES.filter(thOpen).slice(S.thSeen).forEach(x=>toasts.push({theme:x}));S.thSeen=n;persist();if(toasts.length&&!toasting)toastNext()}}
+function openThemes(){
+  const list=mk('div','mlist');
+  for(const x of THEMES){const on=thOpen(x),r=mk('button','mrow th'+(on?'':' off')+(S.theme===x.id?' sel':'')),b=mk('span','badge'),u=mk('u'),d=mk('div');r.type='button';u.style.cssText='border-radius:50%;background:'+x.col;b.appendChild(u);
+    d.append(mk('b','',thName(x)),mk('small','',on?(S.theme===x.id?t('thOn'):t('thUse')):t('thNeed')(x.need)));r.append(b,d,mk('em','',on?(S.theme===x.id?'✓':''):'🔒'));
+    if(on)r.onclick=()=>{S.theme=x.id;persist();openThemes()};else r.disabled=true;list.appendChild(r)}
+  const c=mk('button','big alt',t('close'));c.type='button';c.onclick=closeOv;card([mk('h2','',t('themes')),list,c],'menu');
+}
+/* ---------- menu, how to play, more games ---------- */
+function mbtn(label,right,fn,off){const b=mk('button','mbtn');b.type='button';b.append(mk('span','',label));if(right!=null)b.append(typeof right==='string'?mk('small','',right):right);if(off)b.disabled=true;else b.onclick=fn;return b}
+function openMenu(){
+  const parts=[mk('h2','',t('menu'))];
+  parts.push(mbtn(t('how'),null,openHow));
+  parts.push(mbtn(t('music'),S.music!==false?t('on'):t('off'),()=>{S.music=S.music===false;persist();musicSync();openMenu()}));
+  parts.push(mbtn(t('medals'),achN()+'/'+ACH.length,openMedals));
+  parts.push(mbtn(t('themes'),THEMES.filter(thOpen).length+'/'+THEMES.length,openThemes));
+  const tm=document.createElement('input');tm.type='time';tm.value=S.remind.time;tm.setAttribute('aria-label',t('remind'));tm.onclick=e=>e.stopPropagation();
+  tm.onchange=()=>{if(tm.value){S.remind.time=tm.value;persist();scheduleReminders(false)}};
+  const rb=mbtn(t('remind'),S.remind.on?t('on'):t('off'),()=>{S.remind.on=!S.remind.on;S.remindAsked=true;persist();scheduleReminders(S.remind.on).then(()=>openMenu())},!NATIVE);
+  if(S.remind.on&&NATIVE)rb.append(tm);parts.push(rb);
+  parts.push(mbtn(t('more'),null,openMore,!NATIVE));
+  parts.push(mbtn(noAds()?t('noAdsOk'):t('noAds'),NATIVE?null:'US$2,99',()=>{closeOv();try{window.SidekinExtras.removeAds()}catch(e){}},!NATIVE||noAds()));
+  if(MON.priv)parts.push(mbtn(t('adPriv'),null,()=>{try{NP("AdMob").showPrivacyOptionsForm()}catch(e){}}));
+  parts.push(mbtn(t('exit'),null,()=>{closeOv();try{window.SidekinExtras.exit()}catch(e){}},!NATIVE));
+  if(!NATIVE)parts.push(mk('p','note',t('appOnly')));
+  const c=mk('button','big',t('close'));c.type='button';c.onclick=closeOv;parts.push(c,mk('p','note','Sidekin Labs · '+APP_VERSION));
+  card(parts,'menu');
+}
+function openHow(){
+  const h=mk('div','how');
+  [['img/plank.webp','how1'],['img/g1.webp','how2'],['img/g4.webp','how3'],['img/g0.webp','how4'],['img/g2.webp','how5']].forEach(r=>{const d=mk('div'),i=mk('i');i.style.backgroundImage='url("'+r[0]+'")';d.append(i,mk('span','',t(r[1])));h.appendChild(d)});
+  const c=mk('button','big',t('close'));c.type='button';c.onclick=closeOv;card([mk('h2','',t('how')),h,c],'menu');
+}
+function openMore(){
+  const box=mk('div','games'),col={en:1,es:2,pt:3}[S.lang]||1,Pr=NP("SidekinPromo");
+  GAMES.forEach((g,i)=>{if(g[0]==='com.sidekinlabs.quedacerta')return;const b=mk('button'),ic=mk('i');b.type='button';ic.style.backgroundPosition=(i%6)*20+'% '+Math.floor(i/6)*100/6+'%';b.append(ic,mk('span','',g[col]));
+    b.onclick=()=>{try{if(Pr)Pr.openGame({pkg:g[0]})}catch(e){}};box.appendChild(b)});
+  const all=mbtn(t('allGames'),null,()=>{try{if(Pr)Pr.moreGames()}catch(e){}}),c=mk('button','big',t('close'));c.type='button';c.onclick=closeOv;
+  card([mk('h2','',t('more')),box,all,c],'menu');
+}
+/* ---------- music: a slow music-box tune, 16 bars, soft sine and triangle notes only (nothing that can hiss) ---------- */
+const BEAT=60/84,HZ=m=>440*Math.pow(2,(m-69)/12);
+const CHORD={G:[43,47,50],Em:[40,43,47],C:[36,40,43],D:[38,42,45],Am:[45,48,52]};
+const SONG=[
+ ['G',[[0,79,1],[1,83,1],[2,86,2]]],['Em',[[0,83,1],[1,79,1],[2,76,2]]],['C',[[0,79,1],[1,76,1],[2,72,1],[3,76,1]]],['D',[[0,74,3]]],
+ ['G',[[0,79,1],[1,83,1],[2,86,2]]],['Em',[[0,88,1],[1,86,1],[2,83,2]]],['C',[[0,84,1],[1,79,1],[2,76,1],[3,79,1]]],['D',[[0,81,2],[2,78,2]]],
+ ['Am',[[0,81,1],[1,84,1],[2,88,2]]],['D',[[0,86,1],[1,81,1],[2,78,2]]],['G',[[0,83,1],[1,79,1],[2,74,1],[3,79,1]]],['Em',[[0,76,2],[2,79,2]]],
+ ['C',[[0,76,1],[1,79,1],[2,84,2]]],['D',[[0,81,1],[1,78,1],[2,74,2]]],['G',[[0,79,1],[1,83,1],[2,86,2]]],['G',[[0,79,3]]]
+];
+function musicBar(ctx,dest,bar,t0){
+  const [ch,tune]=SONG[bar%SONG.length],c=CHORD[ch];
+  note(ctx,dest,HZ(c[0]+12),HZ(c[0]+12),BEAT*1.7,.017,t0,'triangle');note(ctx,dest,HZ(c[2]+12),HZ(c[2]+12),BEAT*1.5,.011,t0+BEAT*2,'triangle');
+  [0,1,2,1,0,1,2,1].forEach((k,i)=>note(ctx,dest,HZ(c[k]+24),HZ(c[k]+24),BEAT*.45,.008,t0+i*BEAT/2));
+  for(const [b,m,d] of tune){const dur=Math.min(1.6,d*BEAT*.95+.25);note(ctx,dest,HZ(m),HZ(m),dur,.02,t0+b*BEAT);note(ctx,dest,HZ(m+12),HZ(m+12),dur*.45,.005,t0+b*BEAT)}
+}
+const musicWanted=()=>!S.mute&&S.music!==false&&!document.hidden;
+/* the whole tune is also built ahead of time, a bar at a time, into one loop */
+let MP=null,MBUF=null,MSRC=null;
+function note(ctx,dest,f1,f2,dur,vol,t0,type){MP.push([f1,f2,dur,vol,t0,type,.015])}
+function musicBuild(){
+  const N=SONG.length,d=new Float32Array(Math.round(N*4*BEAT*MSR));let bar=0;
+  const step=()=>{try{if(bar<N){MP=[];musicBar(0,0,bar,bar*4*BEAT);for(const p of MP)addNote(d,MSR,p,true);bar++;return setTimeout(step,12)}
+    MBUF=new AudioBuffer({length:d.length,numberOfChannels:1,sampleRate:MSR});MBUF.copyToChannel(d,0);if(AC)musicSync()}catch(e){}};step();
+}
+const MUSIC={level:1,pos:0};   // level: the music volume knob
+function musicSync(){
+  try{
+    if(musicWanted()){const c=audio();if(!MBUF||MSRC)return;const o=c.createBufferSource(),g=c.createGain(),t=c.currentTime;o.buffer=MBUF;o.loop=true;
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(MUSIC.level,t+1.2);o.connect(g);g.connect(c.destination);o.start(t,MUSIC.pos);MSRC={o,g,t,p:MUSIC.pos}}
+    else if(MSRC){const m=MSRC,t=AC.currentTime;MSRC=null;MUSIC.pos=(m.p+t-m.t)%MBUF.duration;m.g.gain.cancelScheduledValues(t);m.g.gain.setTargetAtTime(0,t,.08);m.o.stop(t+.5)}
+  }catch(e){}
+}
+
+/* ---------- home: the first level plays by itself, as a moving picture ---------- */
+let DEMO=null,DEMOF=null;
+function startDemo(){
+  const cv=$('demo'),r=cv.getBoundingClientRect();if(!r.width)return;const d=Math.min(2,devicePixelRatio||1);cv.width=r.width*d;cv.height=r.height*d;
+  const F=DEMOF||(DEMOF=flipLevel(4)),w=flipWorld(F);DEMO={F,w,qi:0,clock:0,nextAt:.5,wait:0,o:flipO(F),cv,k:Math.min(r.width/W,r.height/(H-20))*d};
+}
+const flipO=F=>({need:F.buckets.map(b=>[...F.queue].filter(q=>q===b[0][0]).length),gone:[],fx:[],ready:false,finger:null,spout:F.spout,queue:[...F.queue].map(q=>LET[q])});
+function need(L){return L.buckets.map(b=>L.balls.filter(x=>x.c===b.c).length)}
+
+/* ---------- game ---------- */
+function startLevel(keepFails,daily){
+  const n=daily?0:Math.min(S.level,LEVELS.length),L=daily?dailyLevel(today()):LEVELS[n-1](),w=settle(world(L));
+  G={n,daily:!!daily,L,w,o:{need:need(L),gone:[],fx:[],ready:true,finger:n===1?0:null},fails:keepFails&&G&&G.n===n?G.fails:0,over:false,acc:0,last:0,since:0,drops:0};
+  $('lvName').textContent=daily?t('daily'):t('lv')+' '+n;const tip=daily?t('dTip'):(TIP[n-1]?t('tips')[TIP[n-1]-1]:'');$('tip').textContent=tip||'';$('tip').classList.toggle('on',!!tip);
+  show('game');paintGuide();layout();
+}
+function startFlip(n,daily){
+  n=Math.max(1,n|0);const F=daily?flipDaily(today(),(S.fl|0)+1):flipLevel(n),w=flipWorld(F),o=flipO(F);
+  G={flip:true,fn:n,daily:!!daily,F,w,qi:0,clock:0,nextAt:!daily&&n===1?2.6:1.5,o,over:false,acc:0,last:0,drops:0,run:0,best:0,purple:0,revived:false};
+  flipName();const tip=daily?t('dTip'):F.bonus?t('bonusTip'):n===7?t('purpleTip'):n===13?t('stairTip'):t('flipTips')[n];$('tip').textContent=tip||'';$('tip').classList.toggle('on',!!tip);show('game');paintGuide();layout();musicSync();
+}
+function paintGuide(){const b=$('btnGuide');b.style.display=G&&G.flip?'':'none';b.classList.toggle('off',!S.guide);b.setAttribute('aria-pressed',S.guide?'true':'false');b.setAttribute('aria-label',S.guide?t('guideOn'):t('guideOff'))}
+function flipName(){$('lvName').textContent=(G.daily?t('daily'):G.F.bonus?t('bonusLv'):t('lv')+' '+G.fn)+(G.w.wrong&&!G.F.bonus?'   '+'✕'.repeat(Math.min(4,G.w.wrong)):'')}
+function goHome(){closeOv();G=null;show('home')}
+function finishFlip(won){
+  G.over=true;
+  setTimeout(()=>{if(!G||!G.over)return;const h=mk('button','big alt',t('home'));h.type='button';h.onclick=goHome;
+    if(won){S.wins=(S.wins|0)+1;S.balls=(S.balls|0)+G.drops;S.bonus=(S.bonus|0)+G.purple;S.gold=(S.gold|0)+G.purple;if(G.best>(S.bestRun|0))S.bestRun=G.best;if(!G.w.wrong&&!G.F.bonus)S.perfect=(S.perfect|0)+1}
+    const extra=won&&G.purple?mk('p','',t('bonusGot')(G.purple)):null;
+    if(won&&G.daily){const d=today(),row=S.dDay===d-1?(S.dStreak|0)+1:1,prize=3+Math.min(row,4);S.dDay=d;S.dStreak=row;S.dailies=(S.dailies|0)+1;if(row>(S.dBest|0))S.dBest=row;S.gold=(S.gold|0)+prize;persist();snd.win();
+      const pr=mk('p','','+'+prize+' ⭐');pr.style.cssText='font-size:26px;font-weight:800';h.className='big';const parts=[mk('h2','',t('dWin')),pr,mk('p','',t('dRow')(row))];if(extra)parts.push(extra);parts.push(mk('p','',t('dBack')));
+      if(NATIVE&&!S.remind.on&&!S.remindAsked){const rb=mk('button','big alt',t('remindAsk'));rb.type='button';rb.onclick=()=>{S.remind.on=true;S.remindAsked=true;persist();scheduleReminders(true).then(()=>rb.remove())};parts.push(rb)}
+      parts.push(h);card(parts);snd.star(2);scheduleReminders(false)}
+    else if(won){const base=G.w.wrong?G.w.wrong<3?2:1:3,bl=!!G.F.bonus,stars=base,nx=G.fn+1,n=G.fn;S.gold=(S.gold|0)+(bl?2*base:base);if(bl)S.bonusLv=(S.bonusLv|0)+1;if(G.fn>(S.fl|0))S.fl=G.fn;persist();snd.win();
+      const sr=mk('div','stars');for(let k=0;k<3;k++)sr.appendChild(mk('span','','⭐'));const b=mk('button','big',t('next'));b.type='button';b.onclick=()=>{closeOv();MON.between(()=>startFlip(nx))};
+      const parts=[mk('h2','',bl?t('bonusWin'):G.w.wrong?t('flipWin'):t('perfect')),sr];if(bl)parts.push(mk('p','',t('bonusX')+'  ×2'));if(extra)parts.push(extra);parts.push(b,h);card(parts);
+      for(let k=0;k<stars;k++)setTimeout(()=>{if(sr.isConnected){sr.children[k].classList.add('on');snd.star(k)}},300+k*280);askReview(n,stars)}
+    else{const n=G.fn,dl=G.daily,r=mk('button','big',t('retry'));r.type='button';r.onclick=()=>{closeOv();startFlip(n,dl)};const parts=[mk('h2','',t('flipLose')),mk('p','',t('flipLoseSub'))];
+      if(NATIVE&&MON.rOk&&!G.revived){const sc=mk('button','big',t('second'));sc.type='button';sc.onclick=()=>{sc.disabled=true;MON.rewarded().then(ok=>{if(ok&&G&&G.over){closeOv();G.revived=true;G.w.wrong=2;G.nextAt=G.clock+1.5;G.over=false;flipName()}else sc.disabled=false})};r.className='big alt';parts.push(sc)}
+      parts.push(r,h);card(parts)}
+    checkMedals();checkThemes()},won?500:700);
+}
+function layout(){if(!G)return;const f=fit($('cv'),$('stage').getBoundingClientRect());G.c=f.c;G.k=f.k}
+function tapAt(x,y){
+  if(G&&G.flip){if(G.over)return;let f=null,bd=1e9;for(const q of G.w.flips){const d=Math.hypot(x-q.x,y-q.y);if(d<bd){bd=d;f=q}}f.side=-f.side;G.gd=1;G.o.hint=false;snd.pull();return}   // the nearest seesaw tips over, wherever the finger lands
+  if(!G||G.over||!settled(G.w)||state(G.w)!=='play')return;
+  let best=-1,bd=30;G.w.planks.forEach((p,i)=>{if(!p.on)return;const s=p.s,dx=s[2]-s[0],dy=s[3]-s[1];let u=((x-s[0])*dx+(y-s[1])*dy)/(dx*dx+dy*dy);u=u<0?0:u>1?1:u;const d=Math.hypot(x-s[0]-u*dx,y-s[1]-u*dy);if(d<bd){bd=d;best=i}});
+  if(best<0)return;
+  pull(G.w,best);G.o.gone[best]=performance.now();G.since=0;G.o.finger=G.n===1?(G.w.planks.findIndex(p=>p.on)>=0?G.w.planks.findIndex(p=>p.on):null):null;snd.pull();
+}
+function advance(w,o,now){
+  const out=step(w);for(const d of out){const pu=d.c==='purple';o.fx.push({x:d.x,t:now,ok:d.ok,gold:pu});o.flash={k:d.k,t:now};
+    if(o===G?.o){if(pu){G.purple=(G.purple|0)+1;snd.star(1)}
+      else if(d.ok){G.drops++;if(w.jar){G.run=(G.run|0)+1;if(G.run>(G.best|0))G.best=G.run;if(G.run%5===0)o.note={txt:'×'+G.run,t:now}}else if(w.got[d.k]===1)snd.land();else snd.pile()}
+      else{G.run=0;snd.bad();if(d.c==='black')G.black=true}}}
+  if(o===G?.o){if(w.hit>.5&&now-(G.tClack||0)>45){G.tClack=now;snd.clack(Math.min(1,w.hit/6))}
+    if(w.tink>1.1&&now-(G.tTink||0)>70){G.tTink=now;snd.tink(Math.min(1,w.tink/7))}
+    if(w.tap>1.1&&now-(G.tKnock||0)>70){G.tKnock=now;G.rolled=0;snd.knock(Math.min(1,w.tap/7))}
+    else if(w.roll>.35){G.rolled=(G.rolled||0)+w.roll;if(G.rolled>=20){G.rolled=0;snd.roll(Math.min(1,w.roll/4))}}}
+  if(o.fx.length>24)o.fx.splice(0,o.fx.length-24);
+}
+function frame(now){
+  requestAnimationFrame(frame);
+  if(document.hidden)return;
+  if(G&&G.flip&&$('game').classList.contains('on')&&G.c){
+    const dt=Math.min(.05,(now-(G.last||now))/1000);G.last=now;
+    G.acc+=dt;while(G.acc>=DT){G.acc-=DT;G.clock+=DT;
+      if(!G.over&&G.qi<G.F.queue.length&&G.clock>=G.nextAt){flipSpawn(G.w,G.F,G.qi++);G.o.queue.shift();G.nextAt+=G.F.every}
+      const bad=G.w.wrong;advance(G.w,G.o,now);if(G.w.wrong!==bad)flipName()}
+    G.gt=(G.gt|0)+1;const first=G.fn===1&&!G.daily&&(S.fl|0)<1;
+    if(G.over){G.o.guide=null;G.o.tapHere=null}
+    else if((S.guide||first)&&(G.gd||G.gt%4===0)){const g=flipGuide(G.w,G.F,G.qi);G.gd=0;G.o.guide=S.guide?g:null;G.o.tapHere=first&&g&&!g.ok?G.w.flips[0]:null}
+    else if(!S.guide&&!first){G.o.guide=null;G.o.tapHere=null}
+    paint(G.c,G.w,now,G.o);
+    if(!G.over){if(G.w.wrong>=4&&!G.F.bonus)finishFlip(false);else if(G.w.left===0)finishFlip(true)}
+  }else
+  if(G&&$('game').classList.contains('on')&&G.c){
+    const dt=Math.min(.05,(now-(G.last||now))/1000);G.last=now;
+    if(!settled(G.w)){G.acc+=dt;while(G.acc>=DT&&!settled(G.w)){G.acc-=DT;advance(G.w,G.o,now);if(++G.since>=1440)G.w.calm=40}}else G.acc=0;
+    G.o.ready=!G.over&&settled(G.w)&&state(G.w)==='play';
+    paint(G.c,G.w,now,G.o);
+    if(!G.over&&settled(G.w)){const st=state(G.w);if(st!=='play')finish(st)}
+    else if(!G.over&&G.w.wrong)finish('wrong');
+  }
+  if(DEMO&&$('home').classList.contains('on')&&!calm){
+    const D=DEMO,w=D.w;
+    for(let k=0;k<3;k++){D.clock+=DT;if(D.qi<D.F.queue.length&&D.clock>=D.nextAt){flipSpawn(w,D.F,D.qi++);D.o.queue.shift();D.nextAt+=D.F.every}flipBot(w,D.F,D.qi);advance(w,D.o,now)}
+    if(w.left===0&&++D.wait>80)return startDemo();
+    const c=D.cv.getContext('2d');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,D.cv.width,D.cv.height);c.setTransform(D.k,0,0,D.k,(D.cv.width-W*D.k)/2,0);
+    c.save();c.beginPath();c.roundRect(0,0,W,H,22);c.clip();paint(c,w,now,D.o);c.restore();
+  }
+}
+function finish(st){
+  G.over=true;G.o.ready=false;
+  if(st==='win'){
+    if(G.daily){const d=today(),row=S.dDay===d-1?(S.dStreak|0)+1:1,prize=3+Math.min(row,4);S.dDay=d;S.dStreak=row;S.gold=(S.gold|0)+prize;persist();
+      return setTimeout(()=>{snd.win();const h=mk('button','big',t('home'));h.type='button';h.onclick=()=>{closeOv();G=null;show('home')};
+        const pr=mk('p','','+'+prize+' ⭐');pr.style.cssText='font-size:26px;font-weight:800';card([mk('h2','',t('dWin')),pr,mk('p','',t('dRow')(row)),mk('p','',t('dBack')),h]);snd.star(2)},500)}
+    const stars=G.fails===0?3:G.fails===1?2:1,last=G.n>=LEVELS.length;S.gold=(S.gold|0)+stars;if(!last)S.level=G.n+1;else{S.level=LEVELS.length+1;S.clDone=1}persist();checkMedals();checkThemes();
+    setTimeout(()=>{snd.win();const sr=mk('div','stars');for(let k=0;k<3;k++)sr.appendChild(mk('span','','⭐'));
+      const parts=[mk('h2','',last?t('end'):t('win')),sr];if(last)parts.push(mk('p','',t('endSub')));
+      const b=mk('button','big',last?t('again'):t('next'));b.type='button';b.onclick=()=>{closeOv();if(last)S.level=1;persist();startLevel()};
+      const h=mk('button','big alt',t('home'));h.type='button';h.onclick=()=>{closeOv();if(last){S.level=1;persist()}G=null;show('home')};parts.push(b,h);card(parts);
+      for(let k=0;k<stars;k++)setTimeout(()=>{if(sr.isConnected){sr.children[k].classList.add('on');snd.star(k)}},300+k*280)},500);
+  }else{
+    G.fails++;
+    setTimeout(()=>{const dl=G.daily,r=mk('button','big',t('retry'));r.type='button';r.onclick=()=>{closeOv();startLevel(true,dl)};
+      const h=mk('button','big alt',t('home'));h.type='button';h.onclick=()=>{closeOv();G=null;show('home')};
+      const k=st!=='wrong'?'stuck':G.black?'black':'wrong';card([mk('h2','',t(k)),mk('p','',t(k+'Sub')),r,h])},700);
+  }
+}
+/* ---------- wiring ---------- */
+$('cv').addEventListener('pointerdown',e=>{e.preventDefault();const r=$('cv').getBoundingClientRect();tapAt((e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H)});
+$('btnPlay').onclick=()=>startFlip((S.fl|0)+1);
+$('btnClassic').onclick=()=>{if(S.level>LEVELS.length)S.level=1;startLevel()};
+$('btnBack').onclick=()=>{G=null;show('home')};
+$('btnMenu').onclick=openMenu;$('btnMedals').onclick=openMedals;
+addEventListener('pointerdown',()=>musicSync(),{once:true});
+document.addEventListener('visibilitychange',()=>{try{if(document.hidden){musicSync();if(AC&&AC.state==='running')AC.suspend()}else{if(AC&&!S.mute)AC.resume();musicSync()}}catch(e){}});
+$('btnGuide').onclick=()=>{if(!G||!G.flip)return;S.guide=!S.guide;persist();paintGuide();G.gd=1;$('tip').textContent=S.guide?t('guideOn'):t('guideOff');$('tip').classList.add('on');layout()};
+$('btnRetry').onclick=()=>{if(G&&!G.over){if(G.flip)startFlip(G.fn,G.daily);else startLevel(true,G.daily)}};
+$('btnDaily').onclick=()=>{if(dailyOpen()&&!dailyDone())startFlip(0,true)};
+setInterval(()=>{if($('home').classList.contains('on')&&!document.hidden)paintDaily()},30000);
+$('btnSnd').onclick=()=>{S.mute=!S.mute;persist();paintText();musicSync();if(!S.mute)snd.star(0)};
+$('btnLang').onclick=()=>{S.lang=S.lang==='pt'?'en':S.lang==='en'?'es':'pt';persist();paintHome()};
+addEventListener('resize',()=>{layout();if($('home').classList.contains('on'))startDemo()});
+function start(d){
+  try{const raw=localStorage.getItem(KEY);if(raw)Object.assign(S,JSON.parse(raw))}catch(e){}
+  if(d&&d.S)Object.assign(S,d.S);if(!(S.level>=1))S.level=1;if(!S.ach||typeof S.ach!=='object')S.ach={};
+  if(!S.remind||typeof S.remind!=='object')S.remind={on:false,time:'18:30'};if(!THEMES.some(x=>x.id===S.theme&&thOpen(x)))S.theme='blue';
+  if(NATIVE){
+    MON.init();scheduleReminders(false);
+    try{const A=NP("App");if(A)A.addListener("backButton",()=>{      // botão voltar do Android: fecha o que estiver aberto, volta para o início, depois pergunta se quer sair
+        const X=window.SidekinExtras;if(X&&X.isOpen&&X.isOpen()){X.close();return}
+        if(ovKind==='menu'){closeOv();return}
+        if(ovKind)return;                                              // cartão de vitória ou derrota: o jogador escolhe pelos botões
+        if(!$('home').classList.contains('on')){G=null;show('home');return}
+        if(X)X.exit()});
+      const Sb=NP("StatusBar");if(Sb)Sb.hide()}catch(e){}
+  }
+  checkMedals();checkThemes();
+  paintHome();startDemo();requestAnimationFrame(frame);
+}
+window.claude?.hot?.snapshot?.(()=>({S}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+</script>
+</body>
+</html>

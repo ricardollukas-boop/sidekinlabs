@@ -260,6 +260,83 @@ G = [
                 'El juego completo tiene carreras por toda la casa, campeonato y autos para desbloquear y mejorar.')),
 ]
 
+# ---- jogos novos (31/12/2026): os três de vidro e os três de combinar ----
+NEW = [
+    dict(id='glass-sky', pkg='com.sidekinlabs.ceudodia', icon='../icons/glass-sky.jpg', src='ceu-do-dia-android/www',
+         cfg="""{pre:function(l){try{var k='ceu-do-dia-v1',s=JSON.parse(localStorage.getItem(k)||'{}')||{};s.lang=/^(pt|es)$/.test(l)?l:'en';s.tut=true;s.lessons=true;s.muted=false;s.off=0;s.days={};localStorage.setItem(k,JSON.stringify(s))}catch(e){}}, start:[],auto:['#bRetry','#bDayNew','#bFreeNew'],css:'[data-sk-extra],.proto,#bTest,#bTest2,#bTest3,#bToday,#bToday2,#bMore,#mMore,#btnMenu{display:none!important}'}""",
+         name=T('Glass Sky: Daily Puzzle', 'Céu do Dia', 'Cielo del Día'),
+         tag=T('One new sky a day. The same sky for everyone.', 'Um céu novo por dia. O mesmo céu para todo mundo.', 'Un cielo nuevo cada día. El mismo cielo para todos.'),
+         how=T('Slide your finger from star to star', 'Deslize o dedo de estrela em estrela', 'Desliza el dedo de estrella en estrella'),
+         caps=caps([0, 3.0, 7.1, 9.8],
+                   ['Slide the glass stars together', 'So close! Try again', 'Perfect sky! 3 stars', 'A new puzzle every day'],
+                   ['Deslize e some as estrelas de vidro', 'Quase! Tente de novo', 'Céu perfeito! 3 estrelas', 'Um desafio novo todo dia'],
+                   ['Desliza y suma las estrellas de vidrio', '¡Casi! Inténtalo otra vez', '¡Cielo perfecto! 3 estrellas', 'Un reto nuevo cada día']),
+         more=T('The full game has a new sky every day, your streak and a constellation to complete each week.',
+                'O jogo completo tem um céu novo por dia, a sua sequência e uma constelação para completar toda semana.',
+                'El juego completo tiene un cielo nuevo cada día, tu racha y una constelación para completar cada semana.')),
+    dict(id='glass-light', pkg='com.sidekinlabs.luzdevidro', icon='../icons/glass-light.jpg', src='luz-de-vidro-android/www',
+         cfg="""{pre:function(l){try{var k='prisma-v1',s=JSON.parse(localStorage.getItem(k)||'{}')||{};s.lang=/^(pt|es)$/.test(l)?l:'en';s.muted=false;localStorage.setItem(k,JSON.stringify(s))}catch(e){}}, start:[function(){var m=document.getElementById('menu');if(m)m.classList.remove('on')}],auto:['#nextB','#iOk','#hOk'],css:'[data-sk-extra],.proto,#bTest,#bTest2,#bTest3,#bToday,#bToday2,#bMore,#mMore,#btnMenu{display:none!important}'}""",
+         name=T('Glass Light: One Line Puzzle', 'Luz de Vidro', 'Luz de Vidrio'),
+         tag=T('Light every star in one stroke.', 'Acenda todas as estrelas num traço só.', 'Enciende todas las estrellas de un solo trazo.'),
+         how=T('Drag one single line through every star', 'Arraste uma linha só passando por todas as estrelas', 'Arrastra una sola línea por todas las estrellas'),
+         caps=caps([0, 6.5, 12.5],
+                   ['Light every star in one stroke', 'Pick up colors to unlock the way', 'No timer. Just you and the puzzle'],
+                   ['Acenda todas as estrelas num traço só', 'Pegue as cores para abrir o caminho', 'Sem relógio. Só você e o desafio'],
+                   ['Enciende todas las estrellas de un trazo', 'Toma los colores para abrir el camino', 'Sin reloj. Solo tú y el reto']),
+         more=T('The full game has hundreds of skies, color prisms and constellations to discover.',
+                'O jogo completo tem centenas de céus, prismas de cor e constelações para descobrir.',
+                'El juego completo tiene cientos de cielos, prismas de color y constelaciones por descubrir.')),
+    dict(id='glass-blend', pkg='com.sidekinlabs.cordevidro', icon='../icons/glass-blend.jpg', src='cor-de-vidro-android/www',
+         cfg="""{pre:function(l){try{var k='cor-de-vidro-v2',s=JSON.parse(localStorage.getItem(k)||'{}')||{};s.lang=/^(pt|es)$/.test(l)?l:'en';s.snd=true;s.seenHow=true;s.shake=false;localStorage.setItem(k,JSON.stringify(s))}catch(e){}}, start:[],auto:['#bNext','#bHowOk'],css:'[data-sk-extra],.proto,#bTest,#bTest2,#bTest3,#bToday,#bToday2,#bMore,#mMore,#btnMenu{display:none!important}'}""",
+         name=T('Glass Blend: Color Puzzle', 'Cor de Vidro', 'Color de Vidrio'),
+         tag=T('Slide glass blocks and mix their colors.', 'Deslize os blocos de vidro e misture as cores.', 'Desliza los bloques de vidrio y mezcla los colores.'),
+         how=T('Drag each glass block to the gate of its color', 'Arraste cada bloco de vidro até o portão da sua cor', 'Arrastra cada bloque de vidrio hasta la puerta de su color'),
+         caps=caps([0, 6.6, 10.4],
+                   ['Slide the glass blocks out', 'Mix colors to open the gates', 'A calm puzzle made of glass'],
+                   ['Deslize os blocos de vidro para fora', 'Misture as cores para abrir os portões', 'Um quebra-cabeça calmo, feito de vidro'],
+                   ['Desliza los bloques de vidrio hacia afuera', 'Mezcla colores para abrir las puertas', 'Un rompecabezas tranquilo, hecho de vidrio']),
+         more=T('The full game has dozens of levels, color mixing and a new challenge every day.',
+                'O jogo completo tem dezenas de fases, mistura de cores e um desafio novo por dia.',
+                'El juego completo tiene decenas de niveles, mezcla de colores y un reto nuevo cada día.')),
+    dict(id='right-drop', pkg='com.sidekinlabs.quedacerta', icon='../icons/right-drop.jpg', src='queda-certa-android/www', also=[('queda-certa-android/img', 'img')],
+         cfg="""{pre:function(l){try{var k='sidekin_queda_v1',s=JSON.parse(localStorage.getItem(k)||'{}')||{};s.lang=/^(pt|es)$/.test(l)?l:'en';localStorage.setItem(k,JSON.stringify(s))}catch(e){}}, start:['#btnPlay'],auto:['#ov.on #card button.big:not(.alt)','#btnPlay'],css:'[data-sk-extra],.proto,#bTest,#bTest2,#bTest3,#bToday,#bToday2,#bMore,#mMore,#btnMenu{display:none!important}'}""",
+         name=T('Right Drop: Marble Sort', 'Queda Certa', 'Caída Justa'),
+         tag=T('Guide every glass marble to the jar of its color.', 'Leve cada bolinha de vidro ao pote da sua cor.', 'Lleva cada canica de vidrio al frasco de su color.'),
+         how=T('Tap to tilt the wooden planks', 'Toque para virar as tábuas de madeira', 'Toca para inclinar las tablas de madera'),
+         caps=caps([0, 5, 11],
+                   ['Tap to tilt the planks', 'Every marble to the jar of its color', 'Can you get them all right?'],
+                   ['Toque para virar as tábuas', 'Cada bolinha no pote da sua cor', 'Consegue acertar todas?'],
+                   ['Toca para inclinar las tablas', 'Cada canica al frasco de su color', '¿Puedes acertarlas todas?']),
+         more=T('The full game has more planks, more colors, bonus rounds and a challenge every day.',
+                'O jogo completo tem mais tábuas, mais cores, rodadas bônus e um desafio por dia.',
+                'El juego completo tiene más tablas, más colores, rondas extra y un reto cada día.')),
+    dict(id='sweet-belt', pkg='com.sidekinlabs.esteiradoce', icon='../icons/sweet-belt.jpg', src='esteira-doce-android/www', also=[('esteira-doce-android/img', 'img')],
+         cfg="""{pre:function(l){try{var k='sidekin_esteira_v1',s=JSON.parse(localStorage.getItem(k)||'{}')||{};s.lang=/^(pt|es)$/.test(l)?l:'en';s.mute=false;localStorage.setItem(k,JSON.stringify(s))}catch(e){}}, start:['#btnPlay'],auto:['#ov.on #card button.big:not(.alt)','#btnPlay'],css:'[data-sk-extra],.proto,#bTest,#bTest2,#bTest3,#bToday,#bToday2,#bMore,#mMore,#btnMenu{display:none!important}'}""",
+         name=T('Sweet Belt: Candy Match', 'Esteira Doce', 'Cinta Dulce'),
+         tag=T('Grab sweets off the belt, match three and wrap gifts.', 'Pegue os doces da esteira, junte três e embrulhe presentes.', 'Toma los dulces de la cinta, junta tres y envuelve regalos.'),
+         how=T('Tap a sweet on the belt to grab it', 'Toque num doce da esteira para pegar', 'Toca un dulce de la cinta para tomarlo'),
+         caps=caps([0, 5, 11],
+                   ['Grab sweets off the belt', 'Match three to wrap a gift', "Don't let the belt jam!"],
+                   ['Pegue os doces da esteira', 'Junte três para embrulhar um presente', 'Não deixe a esteira travar!'],
+                   ['Toma los dulces de la cinta', 'Junta tres para envolver un regalo', '¡No dejes que la cinta se atasque!']),
+         more=T('The full game has new kitchens, wrapped surprises, a daily order and medals to win.',
+                'O jogo completo tem cozinhas novas, doces surpresa, um pedido por dia e medalhas para ganhar.',
+                'El juego completo tiene cocinas nuevas, dulces sorpresa, un pedido cada día y medallas por ganar.')),
+    dict(id='all-better', pkg='com.sidekinlabs.sarou', icon='../icons/all-better.jpg', src='sarou-android/www', also=[('sarou-android/img', 'img')],
+         cfg="""{pre:function(l){try{var k='sidekin_sarou_v1',s=JSON.parse(localStorage.getItem(k)||'{}')||{};s.lang=/^(pt|es)$/.test(l)?l:'en';s.mute=false;localStorage.setItem(k,JSON.stringify(s))}catch(e){}}, start:['#btnPlay'],auto:['#ov.on #card button.big:not(.alt)','#btnPlay'],css:'[data-sk-extra],.proto,#bTest,#bTest2,#bTest3,#bToday,#bToday2,#bMore,#mMore,#btnMenu{display:none!important}'}""",
+         name=T('All Better! Bandage Match', 'Sarou!', '¡Ya Sanó!'),
+         tag=T('Peel the bandages, match three and heal every pet.', 'Tire os curativos, junte três e cure cada bichinho.', 'Quita las curitas, junta tres y cura a cada mascota.'),
+         how=T('Tap a bandage to peel it off', 'Toque num curativo para tirar', 'Toca una curita para quitarla'),
+         caps=caps([0, 5, 11],
+                   ['Peel off the bandages', 'Match three of a kind', 'Make every pet all better!'],
+                   ['Tire os curativos', 'Junte três iguais', 'Deixe cada bichinho novinho em folha!'],
+                   ['Quita las curitas', 'Junta tres iguales', '¡Deja a cada mascota como nueva!']),
+         more=T('The full game has many pets to heal, an album, accessories and a patient of the day.',
+                'O jogo completo tem muitos bichinhos para curar, álbum, acessórios e o paciente do dia.',
+                'El juego completo tiene muchas mascotas por curar, álbum, accesorios y el paciente del día.')),
+]
+G += NEW
+
 # Jogos que ainda não têm comercial + demo aqui: aparecem na vitrine com link direto para a Google Play.
 MORE = [
     dict(id='formigada', pkg='com.sidekin.formigada', icon='../icons/formigada.jpg', name=T('Formigada! The Picnic Heist', 'Formigada!', 'Formigada!'),
@@ -285,6 +362,8 @@ def build(g):
     d = OUT / 'g' / g['id']
     shutil.rmtree(d, ignore_errors=True)
     shutil.copytree(SRC / g['src'], d, ignore=shutil.ignore_patterns(*g.get('skip', ['sidekin-luz.js', 'privacy.html', 'privacidade.html', '*.map'])))
+    for frm, to in g.get('also', []):  # pastas que o app Android junta na hora de montar (ex.: img/)
+        shutil.copytree(SRC / frm, d / to, dirs_exist_ok=True)
     entry = d / g.get('entry', 'index.html')
     t = entry.read_text('utf-8')
     t, n = LUZ.subn('', t)

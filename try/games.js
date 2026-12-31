@@ -1397,6 +1397,450 @@ window.SK_TRY_GAMES = [
    "pt": "Use as setas para virar. O carro acelera sozinho",
    "es": "Usa las flechas para girar. El auto acelera solo"
   }
+ },
+ {
+  "id": "glass-sky",
+  "pkg": "com.sidekinlabs.ceudodia",
+  "icon": "../icons/glass-sky.jpg",
+  "name": {
+   "en": "Glass Sky: Daily Puzzle",
+   "pt": "Céu do Dia",
+   "es": "Cielo del Día"
+  },
+  "tag": {
+   "en": "One new sky a day. The same sky for everyone.",
+   "pt": "Um céu novo por dia. O mesmo céu para todo mundo.",
+   "es": "Un cielo nuevo cada día. El mismo cielo para todos."
+  },
+  "caps": {
+   "en": [
+    [
+     0,
+     "Slide the glass stars together"
+    ],
+    [
+     3.0,
+     "So close! Try again"
+    ],
+    [
+     7.1,
+     "Perfect sky! 3 stars"
+    ],
+    [
+     9.8,
+     "A new puzzle every day"
+    ]
+   ],
+   "pt": [
+    [
+     0,
+     "Deslize e some as estrelas de vidro"
+    ],
+    [
+     3.0,
+     "Quase! Tente de novo"
+    ],
+    [
+     7.1,
+     "Céu perfeito! 3 estrelas"
+    ],
+    [
+     9.8,
+     "Um desafio novo todo dia"
+    ]
+   ],
+   "es": [
+    [
+     0,
+     "Desliza y suma las estrellas de vidrio"
+    ],
+    [
+     3.0,
+     "¡Casi! Inténtalo otra vez"
+    ],
+    [
+     7.1,
+     "¡Cielo perfecto! 3 estrellas"
+    ],
+    [
+     9.8,
+     "Un reto nuevo cada día"
+    ]
+   ]
+  },
+  "more": {
+   "en": "The full game has a new sky every day, your streak and a constellation to complete each week.",
+   "pt": "O jogo completo tem um céu novo por dia, a sua sequência e uma constelação para completar toda semana.",
+   "es": "El juego completo tiene un cielo nuevo cada día, tu racha y una constelación para completar cada semana."
+  },
+  "game": "g/glass-sky/index.html",
+  "video": "media/glass-sky-{lang}.mp4",
+  "poster": "media/glass-sky.jpg",
+  "how": {
+   "en": "Slide your finger from star to star",
+   "pt": "Deslize o dedo de estrela em estrela",
+   "es": "Desliza el dedo de estrella en estrella"
+  }
+ },
+ {
+  "id": "glass-light",
+  "pkg": "com.sidekinlabs.luzdevidro",
+  "icon": "../icons/glass-light.jpg",
+  "name": {
+   "en": "Glass Light: One Line Puzzle",
+   "pt": "Luz de Vidro",
+   "es": "Luz de Vidrio"
+  },
+  "tag": {
+   "en": "Light every star in one stroke.",
+   "pt": "Acenda todas as estrelas num traço só.",
+   "es": "Enciende todas las estrellas de un solo trazo."
+  },
+  "caps": {
+   "en": [
+    [
+     0,
+     "Light every star in one stroke"
+    ],
+    [
+     6.5,
+     "Pick up colors to unlock the way"
+    ],
+    [
+     12.5,
+     "No timer. Just you and the puzzle"
+    ]
+   ],
+   "pt": [
+    [
+     0,
+     "Acenda todas as estrelas num traço só"
+    ],
+    [
+     6.5,
+     "Pegue as cores para abrir o caminho"
+    ],
+    [
+     12.5,
+     "Sem relógio. Só você e o desafio"
+    ]
+   ],
+   "es": [
+    [
+     0,
+     "Enciende todas las estrellas de un trazo"
+    ],
+    [
+     6.5,
+     "Toma los colores para abrir el camino"
+    ],
+    [
+     12.5,
+     "Sin reloj. Solo tú y el reto"
+    ]
+   ]
+  },
+  "more": {
+   "en": "The full game has hundreds of skies, color prisms and constellations to discover.",
+   "pt": "O jogo completo tem centenas de céus, prismas de cor e constelações para descobrir.",
+   "es": "El juego completo tiene cientos de cielos, prismas de color y constelaciones por descubrir."
+  },
+  "game": "g/glass-light/index.html",
+  "video": "media/glass-light-{lang}.mp4",
+  "poster": "media/glass-light.jpg",
+  "how": {
+   "en": "Drag one single line through every star",
+   "pt": "Arraste uma linha só passando por todas as estrelas",
+   "es": "Arrastra una sola línea por todas las estrellas"
+  }
+ },
+ {
+  "id": "glass-blend",
+  "pkg": "com.sidekinlabs.cordevidro",
+  "icon": "../icons/glass-blend.jpg",
+  "name": {
+   "en": "Glass Blend: Color Puzzle",
+   "pt": "Cor de Vidro",
+   "es": "Color de Vidrio"
+  },
+  "tag": {
+   "en": "Slide glass blocks and mix their colors.",
+   "pt": "Deslize os blocos de vidro e misture as cores.",
+   "es": "Desliza los bloques de vidrio y mezcla los colores."
+  },
+  "caps": {
+   "en": [
+    [
+     0,
+     "Slide the glass blocks out"
+    ],
+    [
+     6.6,
+     "Mix colors to open the gates"
+    ],
+    [
+     10.4,
+     "A calm puzzle made of glass"
+    ]
+   ],
+   "pt": [
+    [
+     0,
+     "Deslize os blocos de vidro para fora"
+    ],
+    [
+     6.6,
+     "Misture as cores para abrir os portões"
+    ],
+    [
+     10.4,
+     "Um quebra-cabeça calmo, feito de vidro"
+    ]
+   ],
+   "es": [
+    [
+     0,
+     "Desliza los bloques de vidrio hacia afuera"
+    ],
+    [
+     6.6,
+     "Mezcla colores para abrir las puertas"
+    ],
+    [
+     10.4,
+     "Un rompecabezas tranquilo, hecho de vidrio"
+    ]
+   ]
+  },
+  "more": {
+   "en": "The full game has dozens of levels, color mixing and a new challenge every day.",
+   "pt": "O jogo completo tem dezenas de fases, mistura de cores e um desafio novo por dia.",
+   "es": "El juego completo tiene decenas de niveles, mezcla de colores y un reto nuevo cada día."
+  },
+  "game": "g/glass-blend/index.html",
+  "video": "media/glass-blend-{lang}.mp4",
+  "poster": "media/glass-blend.jpg",
+  "how": {
+   "en": "Drag each glass block to the gate of its color",
+   "pt": "Arraste cada bloco de vidro até o portão da sua cor",
+   "es": "Arrastra cada bloque de vidrio hasta la puerta de su color"
+  }
+ },
+ {
+  "id": "right-drop",
+  "pkg": "com.sidekinlabs.quedacerta",
+  "icon": "../icons/right-drop.jpg",
+  "name": {
+   "en": "Right Drop: Marble Sort",
+   "pt": "Queda Certa",
+   "es": "Caída Justa"
+  },
+  "tag": {
+   "en": "Guide every glass marble to the jar of its color.",
+   "pt": "Leve cada bolinha de vidro ao pote da sua cor.",
+   "es": "Lleva cada canica de vidrio al frasco de su color."
+  },
+  "caps": {
+   "en": [
+    [
+     0,
+     "Tap to tilt the planks"
+    ],
+    [
+     5,
+     "Every marble to the jar of its color"
+    ],
+    [
+     11,
+     "Can you get them all right?"
+    ]
+   ],
+   "pt": [
+    [
+     0,
+     "Toque para virar as tábuas"
+    ],
+    [
+     5,
+     "Cada bolinha no pote da sua cor"
+    ],
+    [
+     11,
+     "Consegue acertar todas?"
+    ]
+   ],
+   "es": [
+    [
+     0,
+     "Toca para inclinar las tablas"
+    ],
+    [
+     5,
+     "Cada canica al frasco de su color"
+    ],
+    [
+     11,
+     "¿Puedes acertarlas todas?"
+    ]
+   ]
+  },
+  "more": {
+   "en": "The full game has more planks, more colors, bonus rounds and a challenge every day.",
+   "pt": "O jogo completo tem mais tábuas, mais cores, rodadas bônus e um desafio por dia.",
+   "es": "El juego completo tiene más tablas, más colores, rondas extra y un reto cada día."
+  },
+  "game": "g/right-drop/index.html",
+  "video": "media/right-drop-{lang}.mp4",
+  "poster": "media/right-drop.jpg",
+  "how": {
+   "en": "Tap to tilt the wooden planks",
+   "pt": "Toque para virar as tábuas de madeira",
+   "es": "Toca para inclinar las tablas de madera"
+  }
+ },
+ {
+  "id": "sweet-belt",
+  "pkg": "com.sidekinlabs.esteiradoce",
+  "icon": "../icons/sweet-belt.jpg",
+  "name": {
+   "en": "Sweet Belt: Candy Match",
+   "pt": "Esteira Doce",
+   "es": "Cinta Dulce"
+  },
+  "tag": {
+   "en": "Grab sweets off the belt, match three and wrap gifts.",
+   "pt": "Pegue os doces da esteira, junte três e embrulhe presentes.",
+   "es": "Toma los dulces de la cinta, junta tres y envuelve regalos."
+  },
+  "caps": {
+   "en": [
+    [
+     0,
+     "Grab sweets off the belt"
+    ],
+    [
+     5,
+     "Match three to wrap a gift"
+    ],
+    [
+     11,
+     "Don't let the belt jam!"
+    ]
+   ],
+   "pt": [
+    [
+     0,
+     "Pegue os doces da esteira"
+    ],
+    [
+     5,
+     "Junte três para embrulhar um presente"
+    ],
+    [
+     11,
+     "Não deixe a esteira travar!"
+    ]
+   ],
+   "es": [
+    [
+     0,
+     "Toma los dulces de la cinta"
+    ],
+    [
+     5,
+     "Junta tres para envolver un regalo"
+    ],
+    [
+     11,
+     "¡No dejes que la cinta se atasque!"
+    ]
+   ]
+  },
+  "more": {
+   "en": "The full game has new kitchens, wrapped surprises, a daily order and medals to win.",
+   "pt": "O jogo completo tem cozinhas novas, doces surpresa, um pedido por dia e medalhas para ganhar.",
+   "es": "El juego completo tiene cocinas nuevas, dulces sorpresa, un pedido cada día y medallas por ganar."
+  },
+  "game": "g/sweet-belt/index.html",
+  "video": "media/sweet-belt-{lang}.mp4",
+  "poster": "media/sweet-belt.jpg",
+  "how": {
+   "en": "Tap a sweet on the belt to grab it",
+   "pt": "Toque num doce da esteira para pegar",
+   "es": "Toca un dulce de la cinta para tomarlo"
+  }
+ },
+ {
+  "id": "all-better",
+  "pkg": "com.sidekinlabs.sarou",
+  "icon": "../icons/all-better.jpg",
+  "name": {
+   "en": "All Better! Bandage Match",
+   "pt": "Sarou!",
+   "es": "¡Ya Sanó!"
+  },
+  "tag": {
+   "en": "Peel the bandages, match three and heal every pet.",
+   "pt": "Tire os curativos, junte três e cure cada bichinho.",
+   "es": "Quita las curitas, junta tres y cura a cada mascota."
+  },
+  "caps": {
+   "en": [
+    [
+     0,
+     "Peel off the bandages"
+    ],
+    [
+     5,
+     "Match three of a kind"
+    ],
+    [
+     11,
+     "Make every pet all better!"
+    ]
+   ],
+   "pt": [
+    [
+     0,
+     "Tire os curativos"
+    ],
+    [
+     5,
+     "Junte três iguais"
+    ],
+    [
+     11,
+     "Deixe cada bichinho novinho em folha!"
+    ]
+   ],
+   "es": [
+    [
+     0,
+     "Quita las curitas"
+    ],
+    [
+     5,
+     "Junta tres iguales"
+    ],
+    [
+     11,
+     "¡Deja a cada mascota como nueva!"
+    ]
+   ]
+  },
+  "more": {
+   "en": "The full game has many pets to heal, an album, accessories and a patient of the day.",
+   "pt": "O jogo completo tem muitos bichinhos para curar, álbum, acessórios e o paciente do dia.",
+   "es": "El juego completo tiene muchas mascotas por curar, álbum, accesorios y el paciente del día."
+  },
+  "game": "g/all-better/index.html",
+  "video": "media/all-better-{lang}.mp4",
+  "poster": "media/all-better.jpg",
+  "how": {
+   "en": "Tap a bandage to peel it off",
+   "pt": "Toque num curativo para tirar",
+   "es": "Toca una curita para quitarla"
+  }
  }
 ];
 /* ainda sem comercial + demo: vão direto para a Google Play */

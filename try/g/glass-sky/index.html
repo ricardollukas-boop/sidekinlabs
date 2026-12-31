@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head><script>window.SK_TRY_CFG={pre:function(l){try{var k='ceu-do-dia-v1',s=JSON.parse(localStorage.getItem(k)||'{}')||{};s.lang=/^(pt|es)$/.test(l)?l:'en';s.tut=true;s.lessons=true;s.muted=false;s.off=0;s.days={};localStorage.setItem(k,JSON.stringify(s))}catch(e){}}, start:[],auto:['#bRetry','#bDayNew','#bFreeNew'],css:'[data-sk-extra],.proto,#bTest,#bTest2,#bTest3,#bToday,#bToday2,#bMore,#mMore,#btnMenu{display:none!important}'}</script><script src="../../sk-try.js?v=3"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Céu do Dia</title>
+<style>
+@font-face{font-family:"Marcellus";font-weight:400;font-display:swap;src:url(fonts/marcellus-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Nunito Sans";font-weight:400;font-display:swap;src:url(fonts/nunito-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Nunito Sans";font-weight:700;font-display:swap;src:url(fonts/nunito-sans-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Nunito Sans";font-weight:800;font-display:swap;src:url(fonts/nunito-sans-latin-800-normal.woff2) format("woff2")}
+</style>
+<style>
+/* Plano: atlas celeste antigo. Um mundo só (noite), tabuleiro quadrado no centro, tudo ao alcance do polegar embaixo. */
+:root{
+  color-scheme:dark;
+  --ink:#0b0e22; --sky:#151b40; --chart:#f3ead6; --gold:#f2c15c; --comet:#74d8d0; --dim:#8a92bd;
+  --line:rgba(243,234,214,.14);
+  --display:"Marcellus","Palatino Linotype",Georgia,serif;
+  --body:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(120% 75% at 50% 0%,#1c2356 0%,var(--ink) 72%) var(--ink);color:var(--chart);font-family:var(--body);font-size:15px;line-height:1.4;overflow:hidden;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#app{height:100%;max-width:600px;margin:0 auto;padding:10px 16px 12px;display:flex;flex-direction:column;gap:8px}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand h1{font-family:var(--display);font-weight:400;font-size:24px;letter-spacing:.03em;margin:0;line-height:1.1;white-space:nowrap}
+.brand p{margin:2px 0 0;color:var(--dim);font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-variant-numeric:tabular-nums}
+.tools{display:flex;align-items:center;gap:6px}
+.chip{display:flex;align-items:center;gap:4px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;color:var(--gold);font-weight:800;font-variant-numeric:tabular-nums}
+.chip svg{width:14px;height:14px}
+.ibtn{width:42px;height:42px;flex:none;border-radius:50%;border:1px solid var(--line);background:rgba(243,234,214,.04);display:grid;place-items:center;font-weight:800;font-size:12px;letter-spacing:.04em}
+.ibtn svg{width:18px;height:18px}
+.ibtn.off{color:var(--dim)}
+</style>
+<div id="app">
+  <header>
+    <div class="brand">
+      <h1 id="tTitle">Céu do Dia</h1>
+      <p id="dayLabel">&nbsp;</p>
+    </div>
+    <div class="tools">
+      <span class="chip" id="streakChip" title="">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2c1 4-3 5-3 9a2 2 0 0 0 4 0c0-1 0-2-.5-3 3 1.500 5 4.500 5 8a6.500 6.500 0 0 1-13 0c0-6 6-8 7.500-14z"/></svg>
+        <span id="streakNum">0</span>
+      </span>
+      <button class="ibtn" id="bMenu" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg>
+      </button>
+    </div>
+  </header>
+
+<style>
+#top{text-align:center;display:flex;flex-direction:column}
+#goal{margin:0;color:var(--chart);font-size:15px;font-weight:700;min-height:21px;text-wrap:balance}
+#goal::first-letter{text-transform:uppercase}
+#goal.x2{color:var(--comet)}
+.sum{display:inline-flex;flex:none;white-space:nowrap;align-self:center;align-items:baseline;justify-content:center;gap:6px;line-height:1.05;margin:4px 0;padding:2px clamp(12px,4.5vw,22px) 4px;border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 8px 24px rgba(0,0,0,.25)}
+#sumNow{font-family:var(--display);font-weight:400;font-size:clamp(40px,13vw,56px);color:var(--gold);font-variant-numeric:tabular-nums;display:inline-block;text-shadow:0 0 18px rgba(242,193,92,.45);transition:transform .18s cubic-bezier(.3,1.6,.5,1)}
+#sumNow.bump{transform:scale(1.3)}
+#sumMax{color:var(--dim);font-size:19px;font-variant-numeric:tabular-nums}
+.live{font-size:clamp(17px,5.4vw,21px);letter-spacing:.03em;white-space:nowrap;color:rgba(243,234,214,.2);margin-left:4px}
+.live i{font-style:normal;display:inline-block;transition:transform .25s cubic-bezier(.3,1.8,.5,1),color .2s}
+.live i.lit{color:var(--gold);text-shadow:0 0 10px rgba(242,193,92,.8);transform:scale(1.25)}
+.pills{display:flex;justify-content:center;align-items:stretch;gap:8px;margin:4px 0}
+.pills .sum{margin:0}
+.moves{display:flex;flex:none;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px clamp(9px,3vw,14px) 5px;border-radius:22px;background:linear-gradient(180deg,rgba(150,190,255,.22),rgba(150,190,255,.07));border:1px solid rgba(170,205,255,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 8px 24px rgba(0,0,0,.25)}
+#movesNow{font-family:var(--display);font-weight:400;font-size:34px;line-height:1;color:#bcd6ff;font-variant-numeric:tabular-nums;display:inline-block;transition:transform .18s cubic-bezier(.3,1.6,.5,1)}
+#movesNow.bump{transform:scale(1.35)}
+#movesL{font-size:9px;letter-spacing:.05em;white-space:nowrap;text-transform:uppercase;color:#a9c4f0}
+.moves.low{animation:low 1s ease-in-out infinite}
+.moves.low #movesNow{color:#fff}
+@keyframes low{50%{border-color:#d6e6ff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 0 5px rgba(170,205,255,.22)}}
+#expr{margin:0;color:var(--dim);font-size:14px;height:20px;white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums}
+</style>
+  <section id="top">
+    <p id="goal">&nbsp;</p>
+    <div class="pills"><div class="sum"><b id="sumNow">0</b><span id="sumMax">/ 0</span><span class="live" id="live"><i>★</i><i>★</i><i>★</i></span></div>
+      <div class="moves" id="movesPill"><b id="movesNow">0</b><span id="movesL"></span></div></div>
+    <p id="expr">&nbsp;</p>
+  </section>
+
+<style>
+#stage{flex:1;min-height:0;display:grid;place-items:center;position:relative}
+#praise{position:absolute;left:0;right:0;top:7%;text-align:center;font-family:var(--display);font-size:36px;color:#fff;text-shadow:0 0 16px rgba(242,193,92,.95),0 2px 0 rgba(11,14,34,.6);pointer-events:none;opacity:0}
+#praise.go{animation:praise 1.15s ease-out forwards}
+@keyframes praise{0%{opacity:0;transform:scale(.5)}16%{opacity:1;transform:scale(1.18)}28%{transform:scale(1)}72%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-16px)}}
+#cv{display:block;touch-action:none;border-radius:20px;border:1px solid rgba(243,234,214,.18);box-shadow:0 14px 44px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 40px rgba(120,140,255,.07);background:radial-gradient(90% 90% at 50% 40%,#1a2150 0%,#0d1129 100%)}
+</style>
+  <main id="stage"><canvas id="cv" aria-label="Tabuleiro de estrelas"></canvas><div id="praise" aria-hidden="true"></div></main>
+
+<style>
+#hud,#result{display:flex;flex-direction:column;gap:10px;min-height:44px}
+.row{display:flex;align-items:center;gap:10px}
+.lab{color:var(--dim);font-size:11px;letter-spacing:.1em;text-transform:uppercase;min-width:78px}
+.pips{display:flex;gap:5px;flex-wrap:wrap;flex:1}
+.pip{width:13px;height:13px;border-radius:50%;border:1.500px solid var(--dim)}
+.pip.on{background:var(--gold);border-color:var(--gold);box-shadow:0 0 8px rgba(242,193,92,.6)}
+.pip.left{background:#9fc2ff;border-color:#9fc2ff;box-shadow:0 0 8px rgba(150,190,255,.55)}
+.pip.used{background:var(--dim);border-color:var(--dim);opacity:.55}
+.bar{position:relative;flex:1;height:12px;border-radius:999px;background:rgba(243,234,214,.09);margin:12px 6px 2px 0}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:linear-gradient(90deg,#c9963d,var(--gold));width:0;transition:width .25s ease}
+.bar b{position:absolute;top:-17px;transform:translateX(-50%);font-size:14px;color:var(--dim);font-weight:400;line-height:1}
+.bar b.lit{color:var(--gold);text-shadow:0 0 8px rgba(242,193,92,.7)}
+.bar b::after{content:"";position:absolute;left:50%;top:17px;width:1.500px;height:12px;background:rgba(11,14,34,.7)}
+#scoreNum{min-width:62px;text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+#scoreNum small{color:var(--dim);font-weight:400;font-size:12px}
+.btn{border:1px solid rgba(255,255,255,.16);background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03));box-shadow:inset 0 1px 0 rgba(255,255,255,.22);border-radius:999px;padding:11px 16px;font-weight:700;text-align:center}
+.btn.primary{background:linear-gradient(180deg,#ffd98a,#eeb548);border-color:#ffe2a6;color:#241a05;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 6px 18px rgba(242,193,92,.25)}
+.btn.ghost{border-style:dashed;color:var(--dim);font-weight:400;font-size:13px;padding:8px 12px}
+.btn:disabled{opacity:.35;cursor:default}
+input.btn{color:var(--chart);color-scheme:dark;min-width:0;font-variant-numeric:tabular-nums}
+#bEnd{padding:7px 14px;font-size:13px}
+</style>
+  <section id="hud">
+    <div class="row" hidden><span class="lab" id="lSteps">Passos</span><div class="pips" id="stepPips"></div></div>
+    <div class="row" hidden><span class="lab" id="lLight">Brilho</span>
+      <div class="bar" id="bar"><i id="barFill"></i><b id="m1">★</b><b id="m2">★</b><b id="m3">★</b></div>
+      <span id="scoreNum">0 <small>/ 0</small></span>
+    </div>
+    <div class="row" id="rowTries"><span class="lab" id="lTries">Tentativas</span><div class="pips" id="tryPips"></div>
+      <button class="btn" id="bEnd" disabled>Encerrar tentativa</button></div>
+    <div class="row" id="rowSkip" hidden style="justify-content:center"><button class="btn ghost" id="bSkip"></button></div>
+  </section>
+
+<style>
+#result{align-items:stretch;text-align:center}
+.stars{font-size:38px;letter-spacing:.14em;line-height:1;color:rgba(243,234,214,.18)}
+.stars span.lit{color:var(--gold);text-shadow:0 0 14px rgba(242,193,92,.75)}
+#rMsg{font-family:var(--display);font-size:21px;margin:0}
+#rScore,#rBest{margin:0;color:var(--dim);font-variant-numeric:tabular-nums}
+.pair{display:flex;gap:8px}.pair .btn{flex:1}
+.week{display:flex;align-items:center;gap:12px;text-align:left;margin-bottom:8px;padding:6px 12px;border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.15);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.week canvas{width:112px;height:60px;flex:none}
+@media (max-height:680px){#weekBox{display:none}#result{gap:5px}#rDone .btn,#rFree .btn{padding-top:8px;padding-bottom:8px}}
+@media (max-height:600px){#result:has(#rDone:not([hidden])) #rMsg{display:none}}
+#weekMsg{margin:2px 0 0;font-weight:700;color:var(--chart)}
+.meta{display:flex;justify-content:center;gap:18px;color:var(--chart);font-variant-numeric:tabular-nums}
+.meta b{color:var(--gold)}
+#shareBox{width:100%;height:64px;background:rgba(0,0,0,.25);color:var(--chart);border:1px solid var(--line);border-radius:10px;padding:8px;font:13px var(--body);resize:none;user-select:text;-webkit-user-select:text}
+</style>
+  <section id="result" hidden>
+    <div class="stars" id="rStars"><span>★</span><span>★</span><span>★</span></div>
+    <p id="rMsg"></p>
+    <p id="rScore"></p>
+    <div id="rBetween">
+      <p id="rBest"></p>
+      <div class="pair" style="margin-top:10px"><button class="btn" id="bKeep"></button><button class="btn primary" id="bRetry"></button></div>
+    </div>
+    <div id="rFree" hidden><div class="pair" style="margin-top:10px"><button class="btn" id="bFreeNew"></button><button class="btn primary" id="bFreeAgain"></button></div>
+      <button class="btn ghost" id="bFreeBack" style="margin-top:8px;width:100%"></button></div>
+    <div id="rLesson" hidden><div class="pair" style="margin-top:10px"><button class="btn primary" id="bLesson"></button></div></div>
+    <div id="rDone">
+      <div class="week" id="weekBox"><canvas id="weekCv" width="300" height="160" aria-hidden="true"></canvas><div><span class="lab" id="weekL"></span><p id="weekMsg"></p></div></div>
+      <div class="meta"><span><span id="lStreak2"></span> <b id="rStreak">0</b></span><span><span id="lNext"></span> <b id="rCount">--:--:--</b></span></div>
+      <button class="btn" id="bExtra" hidden style="margin-top:10px;width:100%"></button>
+      <div class="pair" style="margin-top:10px"><button class="btn" id="bDayAgain"></button><button class="btn" id="bDayNew"></button></div>
+      <div class="pair" style="margin-top:10px"><button class="btn" id="bSky2"></button><button class="btn primary" id="bCopy"></button></div>
+      <textarea id="shareBox" readonly hidden></textarea>
+      <div class="pair" style="margin-top:8px"><button class="btn ghost" id="bToday" hidden></button><button class="btn ghost" id="bTest"></button></div>
+    </div>
+  </section>
+</div>
+
+<style>
+.sheet{position:fixed;inset:0;background:rgba(6,8,20,.82);display:grid;place-items:center;padding:16px;z-index:5}
+.card{width:100%;max-width:460px;max-height:100%;overflow:auto;background:linear-gradient(180deg,#1a2050,#11152f);border:1px solid var(--line);border-radius:22px;padding:20px 18px;display:flex;flex-direction:column;gap:12px}
+.card h2{font-family:var(--display);font-weight:400;font-size:24px;margin:0;letter-spacing:.03em;text-wrap:balance}
+.how{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px}
+.how li{display:flex;gap:12px;align-items:flex-start}
+.how .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--chart);color:var(--ink);display:grid;place-items:center;font-weight:800;font-size:13px}
+.how li:nth-child(3) .n{background:none;border:1.500px solid var(--comet);color:var(--comet);font-size:10px}
+.how li:nth-child(4) .n{background:var(--gold)}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.ctile{border-radius:16px;padding:8px 8px 10px;text-align:center;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.ctile canvas{width:100%;height:auto;display:block}
+.ctile p{margin:4px 0 0;font-family:var(--display);font-size:17px;color:var(--chart)}
+.ctile small{color:var(--dim);font-variant-numeric:tabular-nums}
+.ctile.now{border-color:#bcd6ff}
+.ctile.found p{color:var(--gold)}
+.ctile.full{border-color:var(--gold);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 0 18px rgba(242,193,92,.3)}
+.tile{aspect-ratio:1;border-radius:9px;border:1px solid var(--line);background:rgba(0,0,0,.22);position:relative;overflow:hidden}
+.tile canvas{width:100%;height:100%;display:block}
+.tile em{position:absolute;left:4px;top:2px;font-style:normal;font-size:9px;color:var(--dim);font-variant-numeric:tabular-nums}
+.tile u{position:absolute;right:3px;bottom:1px;text-decoration:none;font-size:8px;color:var(--gold);letter-spacing:-.05em}
+.tile.now{border-color:var(--gold)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
+.stats b{display:block;font-family:var(--display);font-weight:400;font-size:24px;color:var(--gold);font-variant-numeric:tabular-nums}
+.stats span{display:block;font-size:9px;color:var(--dim);letter-spacing:.06em;text-transform:uppercase}
+.proto{margin:0;color:var(--dim);font-size:12px}
+.games{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 8px}
+.games button{border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;line-height:1.15;color:var(--chart);text-align:center}
+.games i{display:block;width:100%;aspect-ratio:1;border-radius:22%;background-image:url(jogos.webp);background-size:600% 700%;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.demo{display:flex;align-items:center;gap:14px}
+.demo canvas{width:132px;height:132px;flex:none;border-radius:14px;border:1px solid var(--line);background:#11163a}
+#demoSum{margin:4px 0 0;font-family:var(--display);font-size:22px;line-height:1.25;color:var(--gold);min-height:56px;font-variant-numeric:tabular-nums}
+</style>
+<div class="sheet" id="tut" hidden>
+  <div class="card">
+    <h2 id="tutH"></h2>
+    <div class="demo"><canvas id="demo" width="396" height="396" aria-hidden="true"></canvas><div><span class="lab" id="demoL"></span><p id="demoSum"></p></div></div>
+    <ul class="how">
+      <li><span class="n">1</span><span id="tut1"></span></li>
+      <li><span class="n">2</span><span id="tut2"></span></li>
+      <li><span class="n">×2</span><span id="tut3"></span></li>
+      <li><span class="n">★</span><span id="tut4"></span></li>
+    </ul>
+    <div class="pair"><button class="btn" id="bRedo"></button><button class="btn primary" id="bPlay"></button></div>
+    <p class="proto" id="protoNote"></p>
+    <button class="btn ghost" id="bTest2"></button>
+  </div>
+</div>
+<div class="sheet" id="menu" hidden>
+  <div class="card">
+    <h2 id="menuH"></h2>
+    <button class="btn primary" id="bResume"></button>
+    <button class="btn" id="bMenuFree" hidden></button>
+    <button class="btn" id="bHelp"></button>
+    <button class="btn" id="bSky"></button>
+    <div class="pair"><button class="btn" id="bSound"></button><button class="btn" id="bLang"></button></div>
+    <div class="pair"><button class="btn" id="bRemind"></button><input class="btn" type="time" id="remindTime" value="09:00"></div>
+    <p class="proto" id="remindNote"></p>
+    <p class="proto" id="appOnlyL"></p>
+    <div class="pair"><button class="btn" id="bMore" disabled></button><button class="btn" id="bNoAds" data-sk-extra="ads" disabled></button></div>
+    <button class="btn" id="bExit" data-sk-extra="exit" disabled></button>
+    <button class="btn" id="bAdPriv" hidden></button>
+    <p class="proto" id="protoL"></p>
+    <p class="proto">Sidekin Labs · v1.0.4</p>
+    <div class="pair"><button class="btn ghost" id="bToday2"></button><button class="btn ghost" id="bTest3"></button></div>
+  </div>
+</div>
+<div class="sheet" id="more" hidden>
+  <div class="card">
+    <h2 id="moreH"></h2>
+    <div class="games" id="games"></div>
+    <button class="btn primary" id="bAllGames"></button>
+    <button class="btn" id="bMoreClose"></button>
+  </div>
+</div>
+<div class="sheet" id="sky" hidden>
+  <div class="card">
+    <h2 id="skyH"></h2>
+    <div class="stats">
+      <div><b id="sStreak">0</b><span id="sStreakL"></span></div>
+      <div><b id="sBest">0</b><span id="sBestL"></span></div>
+      <div><b id="sStars">0</b><span id="sStarsL"></span></div>
+      <div><b id="sDays">0</b><span id="sDaysL"></span></div>
+    </div>
+    <div class="tiles" id="tiles"></div>
+    <button class="btn" id="bSkyClose"></button>
+  </div>
+</div>
+
+
+<script data-sk="extras" src="sidekin-extras.js"></script>
+<script>
+"use strict";
+/* ---------- Textos ---------- */
+const T={
+pt:{code:"PT",loc:"pt-BR",title:"Céu do Dia",num:"Nº",hintStart:"Encoste o dedo numa estrela e deslize para a vizinha",goal:(m,x)=>`Chegue em ${x} com ${m} movimentos`,left:k=>k===1?"falta 1 movimento":`faltam ${k} movimentos`,x2next:"a próxima vale em dobro",
+ hintTries:k=>`Nova tentativa. Restam ${k}.`,steps:"Passos",moves:"movimentos",light:"Pontos",tries:"Tentativas",end:"Encerrar tentativa",
+ r:["Céu fraco hoje","Bom céu","Quase perfeito","Céu perfeito!"],of:"de",best:"Melhor de hoje:",retry:k=>`Tentar de novo (${k})`,keep:"Ficar com este céu",
+ streak:"Sequência",next:"Próximo céu em",copy:"Copiar resultado",copied:"Copiado!",mySky:"Meu céu",
+ tutH:"Como jogar",tut1:"Encoste o dedo numa estrela e deslize para a estrela do lado. O número dela entra na soma.",
+ tut2:m=>`Você só tem ${m} movimentos por tentativa (o número azul) e não dá para voltar atrás. Procure o caminho que soma mais.`,
+ tut3:"O anel ×2 dobra os pontos da próxima estrela. De sexta a domingo aparece a bolha vermelha, que tira pontos.",negHint:"Cuidado: a bolha vermelha tira pontos",
+ tut4:"Bateu a meta do dia, ganhou 3 estrelas. São 3 tentativas e vale a melhor. Amanhã tem um céu novo. Cada dia jogado acende uma estrela da constelação da semana: com 5 você descobre qual é.",demo:"Exemplo",play:"Jogar",
+ proto:"Protótipo: no jogo final só existe um céu por dia. Para testar, você pode pular dias.",test:"Testar o próximo dia",today:"Voltar para hoje",
+ bestStreak:"Recorde",stars:"Estrelas",days:"Dias",close:"Fechar",tutLabel:"Tutorial",les1:"Siga o dedo: ligue as 4 estrelas",les1ok:x=>`Isso! Você somou ${x}.`,nextBtn:"Próximo",
+ les2:(m,x)=>`Agora você: ligue ${m} estrelas e some ${x}`,les2ok:"Perfeito! Você achou o melhor caminho.",les2no:k=>`Quase! Faltaram ${k}. Passe pelas estrelas maiores.`,
+ again:"Tentar de novo",go:"Jogar o céu de hoje",skip:"Pular tutorial",redo:"Refazer o tutorial",praise:["Boa!","Que brilho!","Céu perfeito!"],dbl:"Em dobro!",menu:"Menu",resume:"Continuar",sound:"Som",on:"ligado",off:"desligado",lang:"Idioma",langName:"Português",
+ appOnly:"No aplicativo (ainda não funciona no protótipo)",more:"Mais jogos",noAds:"Remover anúncios",exit:"Sair do jogo",protoL:"Protótipo: pular dias para testar",remind:"Lembrete diário",remindNote:"O lembrete fica salvo aqui, mas só avisa de verdade no aplicativo.",remindTime:"Hora do lembrete",
+ weekL:"Constelação da semana",weekGo:n=>`${n} de 5 estrelas para descobrir qual é`,weekFound:x=>`Você descobriu ${x}!`,weekHas:(x,n)=>`${x} · ${n} de 7 estrelas`,weekFull:x=>`${x}: 7 de 7!`,album:"Constelações",found:"Descobertas",extra:"▶ Tentativa extra (vídeo)",notifB:"Seu céu de hoje chegou. Vem acender mais uma estrela!",allGames:"Ver todos na Play Store",noAdsOk:"Sem anúncios ✓",adPriv:"Privacidade dos anúncios",unknown:"? ? ?",freeAgain:"Jogar de novo",freeNew:"Outro céu",freeBack:"Voltar ao céu de hoje",freeL:"Céu livre",freeHint:"Jogue à vontade: não muda o resultado de hoje",
+ names:["A Lanterna","O Barco","A Raposa","O Farol","A Pipa","O Violão","A Coruja","A Chave","O Colibri","A Âncora","O Moinho","A Baleia","A Coroa","O Sino","A Ponte","O Gato","A Árvore","O Balão","A Concha","O Cavalo","A Flecha","O Trem","A Borboleta","O Castelo","A Tartaruga","O Relógio","A Montanha","O Peixe","A Harpa","O Lobo","A Vela","O Cisne","A Escada","O Urso","A Bússola","O Pássaro"]},
+en:{code:"EN",loc:"en-US",title:"Glass Sky",num:"No.",hintStart:"Put your finger on a star and slide to the next one",goal:(m,x)=>`Reach ${x} in ${m} moves`,left:k=>k===1?"1 move left":`${k} moves left`,x2next:"the next one counts double",
+ hintTries:k=>`New try. ${k} left.`,steps:"Steps",moves:"moves",light:"Points",tries:"Tries",end:"End this try",
+ r:["Faint sky today","Good sky","Almost perfect","Perfect sky!"],of:"of",best:"Today's best:",retry:k=>`Try again (${k})`,keep:"Keep this sky",
+ streak:"Streak",next:"Next sky in",copy:"Copy result",copied:"Copied!",mySky:"My sky",
+ tutH:"How to play",tut1:"Put your finger on a star and slide to the star beside it. Its number is added to your total.",
+ tut2:m=>`You only get ${m} moves per try (the blue number) and you can't go back. Look for the path that adds up the most.`,
+ tut3:"The ×2 ring doubles the points of the next star. From Friday to Sunday a red bubble shows up, and it takes points away.",negHint:"Careful: the red bubble takes points away",
+ tut4:"Reach the day's goal to earn 3 stars. You get 3 tries and the best one counts. Tomorrow brings a new sky. Every day you play lights one star of the week's constellation: with 5 you discover what it is.",demo:"Example",play:"Play",
+ proto:"Prototype: the final game has one sky a day. To test it, you can skip days.",test:"Test the next day",today:"Back to today",
+ bestStreak:"Record",stars:"Stars",days:"Days",close:"Close",tutLabel:"Tutorial",les1:"Follow the finger: link the 4 stars",les1ok:x=>`That's it! You scored ${x}.`,nextBtn:"Next",
+ les2:(m,x)=>`Your turn: link ${m} stars and reach ${x}`,les2ok:"Perfect! You found the best path.",les2no:k=>`Close! ${k} short. Go through the bigger stars.`,
+ again:"Try again",go:"Play today's sky",skip:"Skip tutorial",redo:"Replay the tutorial",praise:["Nice!","So bright!","Perfect sky!"],dbl:"Double!",menu:"Menu",resume:"Resume",sound:"Sound",on:"on",off:"off",lang:"Language",langName:"English",
+ appOnly:"In the app (not working in the prototype yet)",more:"More games",noAds:"Remove ads",exit:"Exit game",protoL:"Prototype: skip days to test",remind:"Daily reminder",remindNote:"The reminder is saved here, but it only notifies you in the real app.",remindTime:"Reminder time",
+ weekL:"Constellation of the week",weekGo:n=>`${n} of 5 stars to discover what it is`,weekFound:x=>`You discovered ${x}!`,weekHas:(x,n)=>`${x} · ${n} of 7 stars`,weekFull:x=>`${x}: 7 of 7!`,album:"Constellations",found:"Discovered",extra:"▶ Extra try (video)",notifB:"Today's sky is here. Come light one more star!",allGames:"See all on Google Play",noAdsOk:"Ads removed ✓",adPriv:"Ad privacy options",unknown:"? ? ?",freeAgain:"Play again",freeNew:"Another sky",freeBack:"Back to today's sky",freeL:"Free sky",freeHint:"Play as much as you like: today's result stays",
+ names:["The Lantern","The Boat","The Fox","The Lighthouse","The Kite","The Guitar","The Owl","The Key","The Hummingbird","The Anchor","The Windmill","The Whale","The Crown","The Bell","The Bridge","The Cat","The Tree","The Balloon","The Shell","The Horse","The Arrow","The Train","The Butterfly","The Castle","The Turtle","The Clock","The Mountain","The Fish","The Harp","The Wolf","The Candle","The Swan","The Ladder","The Bear","The Compass","The Bird"]},
+es:{code:"ES",loc:"es-ES",title:"Cielo del Día",num:"N.º",hintStart:"Pon el dedo en una estrella y desliza a la vecina",goal:(m,x)=>`Llega a ${x} con ${m} movimientos`,left:k=>k===1?"falta 1 movimiento":`faltan ${k} movimientos`,x2next:"la próxima vale el doble",
+ hintTries:k=>`Nuevo intento. Quedan ${k}.`,steps:"Pasos",moves:"movimientos",light:"Puntos",tries:"Intentos",end:"Terminar intento",
+ r:["Cielo débil hoy","Buen cielo","Casi perfecto","¡Cielo perfecto!"],of:"de",best:"Mejor de hoy:",retry:k=>`Intentar de nuevo (${k})`,keep:"Quedarme con este cielo",
+ streak:"Racha",next:"Próximo cielo en",copy:"Copiar resultado",copied:"¡Copiado!",mySky:"Mi cielo",
+ tutH:"Cómo jugar",tut1:"Pon el dedo en una estrella y desliza a la estrella de al lado. Su número se suma.",
+ tut2:m=>`Solo tienes ${m} movimientos por intento (el número azul) y no se puede volver atrás. Busca el camino que suma más.`,
+ tut3:"El anillo ×2 duplica los puntos de la próxima estrella. De viernes a domingo aparece la burbuja roja, que quita puntos.",negHint:"Cuidado: la burbuja roja quita puntos",
+ tut4:"Si alcanzas la meta del día, ganas 3 estrellas. Tienes 3 intentos y cuenta el mejor. Mañana hay un cielo nuevo. Cada día jugado enciende una estrella de la constelación de la semana: con 5 descubres cuál es.",demo:"Ejemplo",play:"Jugar",
+ proto:"Prototipo: el juego final tiene un cielo por día. Para probarlo, puedes saltar días.",test:"Probar el día siguiente",today:"Volver a hoy",
+ bestStreak:"Récord",stars:"Estrellas",days:"Días",close:"Cerrar",tutLabel:"Tutorial",les1:"Sigue el dedo: une las 4 estrellas",les1ok:x=>`¡Eso! Sumaste ${x}.`,nextBtn:"Siguiente",
+ les2:(m,x)=>`Ahora tú: une ${m} estrellas y suma ${x}`,les2ok:"¡Perfecto! Encontraste el mejor camino.",les2no:k=>`¡Casi! Faltaron ${k}. Pasa por las estrellas más grandes.`,
+ again:"Intentar de nuevo",go:"Jugar el cielo de hoy",skip:"Saltar tutorial",redo:"Repetir el tutorial",praise:["¡Bien!","¡Qué brillo!","¡Cielo perfecto!"],dbl:"¡Doble!",menu:"Menú",resume:"Continuar",sound:"Sonido",on:"activado",off:"desactivado",lang:"Idioma",langName:"Español",
+ appOnly:"En la aplicación (aún no funciona en el prototipo)",more:"Más juegos",noAds:"Quitar anuncios",exit:"Salir del juego",protoL:"Prototipo: saltar días para probar",remind:"Recordatorio diario",remindNote:"El recordatorio queda guardado aquí, pero solo avisa de verdad en la aplicación.",remindTime:"Hora del recordatorio",
+ weekL:"Constelación de la semana",weekGo:n=>`${n} de 5 estrellas para descubrir cuál es`,weekFound:x=>`¡Descubriste ${x}!`,weekHas:(x,n)=>`${x} · ${n} de 7 estrellas`,weekFull:x=>`${x}: ¡7 de 7!`,album:"Constelaciones",found:"Descubiertas",extra:"▶ Intento extra (video)",notifB:"Tu cielo de hoy ya llegó. ¡Ven a encender otra estrella!",allGames:"Ver todos en Google Play",noAdsOk:"Sin anuncios ✓",adPriv:"Privacidad de los anuncios",unknown:"? ? ?",freeAgain:"Jugar de nuevo",freeNew:"Otro cielo",freeBack:"Volver al cielo de hoy",freeL:"Cielo libre",freeHint:"Juega cuanto quieras: no cambia el resultado de hoy",
+ names:["La Linterna","El Barco","El Zorro","El Faro","La Cometa","La Guitarra","El Búho","La Llave","El Colibrí","El Ancla","El Molino","La Ballena","La Corona","La Campana","El Puente","El Gato","El Árbol","El Globo","La Concha","El Caballo","La Flecha","El Tren","La Mariposa","El Castillo","La Tortuga","El Reloj","La Montaña","El Pez","El Arpa","El Lobo","La Vela","El Cisne","La Escalera","El Oso","La Brújula","El Pájaro"]}
+};
+
+//<logic>
+/* ---------- Regras do dia (iguais para todos: dependem só da data) ---------- */
+const EPOCH=new Date(2026,11,30); // céu nº 1
+const WEEK={1:{n:5,m:7,x2:0,v:2},2:{n:5,m:8,x2:1,v:2},3:{n:5,m:9,x2:1,v:3},4:{n:6,m:9,x2:1,v:3},5:{n:6,m:10,x2:2,v:4,ng:2},6:{n:6,m:11,x2:2,v:4,ng:2},0:{n:6,m:12,x2:2,v:5,ng:3}};
+function dateOf(num){const d=new Date(EPOCH);d.setDate(d.getDate()+num-1);return d}
+function numOf(date){const a=new Date(date.getFullYear(),date.getMonth(),date.getDate());return Math.round((a-EPOCH)/864e5)+1}
+function rng(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}}
+function makeBoard(num){
+  const cfg=WEEK[dateOf(num).getDay()],r=rng(Math.imul(num,2654435761)^0x9e3779b9),N=cfg.n*cfg.n;
+  const cells=[];
+  for(let i=0;i<N;i++){const x=r();cells.push({t:"s",v:x<.30?1:x<.58?2:x<.80?3:x<.93?4:5})}
+  const pick=()=>{let i;do{i=Math.floor(r()*N)}while(cells[i].t!=="s");return i};
+  for(let k=0;k<cfg.v;k++)cells[pick()]={t:"v",v:0};
+  for(let k=0;k<cfg.x2;k++)cells[pick()]={t:"x",v:0};
+  // bolha de menos (tira pontos): fica ao lado de uma estrela grande, para tentar o jogador
+  for(let k=0;k<(cfg.ng||0);k++){
+    const n=cfg.n,near=[];
+    for(let i=0;i<N;i++){if(cells[i].t!=="s"||cells[i].v>3)continue;const rr=Math.floor(i/n),cc=i%n;
+      const big=j=>cells[j].t==="s"&&cells[j].v>=4;
+      if((rr>0&&big(i-n))||(rr<n-1&&big(i+n))||(cc>0&&big(i-1))||(cc<n-1&&big(i+1)))near.push(i)}
+    const i=near.length?near[Math.floor(r()*near.length)]:pick();cells[i]={t:"m",v:r()<.5?2:3};
+  }
+  return{n:cfg.n,m:cfg.m,cells,atlas:{x:.2+r()*.6,y:-.25+r()*.5,rot:r()*Math.PI}};
+}
+function neighbors(n,cells){
+  const out=[];
+  for(let i=0;i<n*n;i++){const r=Math.floor(i/n),c=i%n,a=[];
+    if(cells[i].t!=="v"){
+      if(r>0&&cells[i-n].t!=="v")a.push(i-n);if(r<n-1&&cells[i+n].t!=="v")a.push(i+n);
+      if(c>0&&cells[i-1].t!=="v")a.push(i-1);if(c<n-1&&cells[i+1].t!=="v")a.push(i+1);}
+    out.push(a)}
+  return out;
+}
+/* Melhor pontuação possível: busca completa (tabuleiro pequeno). */
+function solve(b){
+  const N=b.n*b.n,nb=neighbors(b.n,b.cells),vis=new Uint8Array(N),cells=b.cells,stack=[];let best=-1,bestPath=[];
+  function dfs(p,left,score,mult){
+    if(score>best){best=score;bestPath=stack.slice()}
+    if(left===0)return;
+    const a=nb[p];
+    for(let k=0;k<a.length;k++){const q=a[k];if(vis[q])continue;vis[q]=1;stack.push(q);
+      if(cells[q].t==="x")dfs(q,left-1,score,mult*2);else dfs(q,left-1,score+(cells[q].t==="m"?-cells[q].v:cells[q].v)*mult,1);
+      stack.pop();vis[q]=0}
+  }
+  for(let s=0;s<N;s++){if(cells[s].t==="v")continue;vis[s]=1;stack.push(s);
+    if(cells[s].t==="x")dfs(s,b.m-1,0,2);else dfs(s,b.m-1,cells[s].t==="m"?-cells[s].v:cells[s].v,1);stack.pop();vis[s]=0}
+  return{max:best,path:bestPath};
+}
+function thresholds(max){const s3=max,s2=Math.min(max-1,Math.ceil(max*.9)),s1=Math.min(s2-1,Math.ceil(max*.75));return[s1,s2,s3]}
+function starsFor(score,max){const t=thresholds(max);return score>=t[2]?3:score>=t[1]?2:score>=t[0]?1:0}
+//</logic>
+
+/* ---------- Estado salvo (só neste aparelho) ---------- */
+const KEY="ceu-do-dia-v1";
+let state={lang:null,muted:false,tut:false,off:0,days:{}};
+function loadLocal(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.days)return s}catch(e){}return null}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+const $=id=>document.getElementById(id);
+const realToday=()=>numOf(new Date());
+const today=()=>realToday()+(state.off||0);
+function L(){return T[state.lang]||T.en}
+const fin=r=>!!(r&&(r.done||r.keep));                 // dia que conta para sequência e constelação
+const maxTries=()=>3+(rec&&rec.extra?1:0);            // a tentativa extra vem do vídeo premiado
+const playedDays=()=>Object.keys(state.days).filter(k=>+k>=1&&+k<=today()&&fin(state.days[k])).length;
+
+let board,nb,rec,sol,path=[],terms=[],score=0,mult=1,locked=false,stepAt=[],between=false;
+/* Constelação da semana: de segunda a domingo. Cada dia jogado acende uma das 7 estrelas;
+   com 5 a constelação é descoberta (ganha nome e entra no álbum), com 7 fica completa. */
+const weekOf=d=>Math.floor((d+1)/7),weekStart=w=>w*7-1;   // o céu nº 1 caiu numa quarta
+function weekInfo(w){const s0=weekStart(w),lit=[];let n=0;for(let k=0;k<7;k++){const r=state.days[s0+k],on=fin(r);lit.push(on);if(on)n++}return{w,lit,n,found:n>=5,full:n===7}}
+function constName(w){const a=L().names;return a[w%a.length]+(w>=a.length?" "+["II","III","IV","V","VI","VII","VIII","IX","X"][Math.min(8,Math.floor(w/a.length)-1)]:"")}
+const shapes={};
+function constShape(w){
+  if(shapes[w])return shapes[w];
+  const r=rng(w*7919+13),pts=[];let guard=0;
+  while(pts.length<7&&guard++<800){const p=[.08+r()*.84,.14+r()*.72];if(pts.every(q=>Math.hypot((q[0]-p[0])*1.7,q[1]-p[1])>.27))pts.push(p)}
+  while(pts.length<7)pts.push([.1+pts.length*.13,.5]);
+  const rest=pts.slice().sort((a,b)=>a[0]-b[0]),chain=[rest.shift()];   // corrente: da esquerda, sempre para a estrela mais próxima
+  while(rest.length){const c=chain[chain.length-1];let bi=0,bd=9;rest.forEach((q,i)=>{const d=Math.hypot((q[0]-c[0])*1.7,q[1]-c[1]);if(d<bd){bd=d;bi=i}});chain.push(rest.splice(bi,1)[0])}
+  return shapes[w]={chain,extra:r()<.65?Math.floor(r()*5):-1};
+}
+function drawConst(x,w,W,H,lit,todayIdx){
+  const sh=constShape(w),Pt=sh.chain.map(p=>[p[0]*W,p[1]*H]);x.clearRect(0,0,W,H);x.lineCap="round";
+  const seg=(a,b)=>{const on=lit[a]&&lit[b];x.beginPath();x.moveTo(Pt[a][0],Pt[a][1]);x.lineTo(Pt[b][0],Pt[b][1]);x.setLineDash(on?[]:[3,7]);
+    x.strokeStyle=on?"rgba(242,193,92,.9)":"rgba(243,234,214,.24)";x.lineWidth=on?W*.013:1.3;x.stroke()};
+  for(let i=0;i<6;i++)seg(i,i+1);if(sh.extra>=0)seg(sh.extra,sh.extra+2);x.setLineDash([]);
+  Pt.forEach((p,i)=>{const r=W*(lit[i]?.03:.019);
+    if(lit[i]){const g=x.createRadialGradient(p[0],p[1],0,p[0],p[1],r*3.2);g.addColorStop(0,"rgba(242,193,92,.6)");g.addColorStop(1,"rgba(242,193,92,0)");
+      x.fillStyle=g;x.beginPath();x.arc(p[0],p[1],r*3.2,0,6.283);x.fill();x.fillStyle="#ffe9b5";x.beginPath();x.arc(p[0],p[1],r,0,6.283);x.fill()}
+    else{x.strokeStyle="rgba(243,234,214,.5)";x.lineWidth=1.4;x.beginPath();x.arc(p[0],p[1],r,0,6.283);x.stroke()}
+    if(i===todayIdx){x.strokeStyle="#bcd6ff";x.lineWidth=1.7;x.beginPath();x.arc(p[0],p[1],r+W*.024,0,6.283);x.stroke()}});
+}
+let weekEvent=0;
+function weekCheck(){
+  const wi=weekInfo(weekOf(today()));weekEvent=(wi.n===5||wi.n===7)?wi.n:0;
+  if(weekEvent)setTimeout(()=>{praise(weekEvent===7?L().weekFull(constName(wi.w)):constName(wi.w)+"!");sndStar(3);spark(S/2,S/2,64,"242,193,92",S*.9)},1000);
+}
+let lesson=0,lessonOk=false,shown=0,fx=[],parts=[],prevStars=0,tick=0;
+/* Duas fases de tutorial: na 1ª o jogador segue o dedo; na 2ª escolhe o caminho sozinho. */
+const LESSONS={1:{v:[1,3,1,2,5,4,1,2,3],guide:[1,4,5,8]},2:{v:[3,1,4,1,2,5,2,1,3]}};
+function resetTry(){anim=null;path=[];terms=[];score=0;shown=0;mult=1;locked=false;between=false;stepAt=[];fx=[];parts=[];prevStars=0}
+function startLesson(k){
+  free=0;lesson=k;board={n:3,m:4,cells:LESSONS[k].v.map(v=>({t:"s",v})),atlas:{x:.5,y:-.1,rot:.3}};nb=neighbors(3,board.cells);sol=solve(board);
+  rec={n:3,m:4,max:sol.max,best:0,stars:0,path:[],tries:[],done:false};
+  resetTry();lessonOk=false;dust=null;$("tut").hidden=true;$("sky").hidden=true;$("menu").hidden=true;refresh();
+}
+function spark(x,y,n,col,sp,delay){if(reduce)return;const t=performance.now()+(delay||0);for(let k=0;k<n;k++){const a=Math.random()*6.283,v=sp*(.35+Math.random());parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t,col,life:450+Math.random()*550})}}
+
+/* Céu livre: depois do céu do dia, joga quantas vezes quiser. O rec fica só na memória: não mexe no resultado, na sequência nem na constelação. */
+let free=0;
+function startFree(num){
+  free=num;lesson=0;weekEvent=0;board=makeBoard(num);nb=neighbors(board.n,board.cells);sol=solve(board);
+  rec={n:board.n,m:board.m,max:sol.max,best:0,stars:0,path:[],tries:[],done:false};
+  resetTry();dust=null;$("menu").hidden=$("sky").hidden=$("tut").hidden=$("shareBox").hidden=true;refresh();
+}
+const newSky=()=>startFree(100001+Math.floor(Math.random()*9e5));
+function loadDay(){
+  free=0;lesson=0;anim=null;weekEvent=0;const t=today();board=makeBoard(t);nb=neighbors(board.n,board.cells);
+  rec=state.days[t];
+  sol=solve(board);
+  if(rec&&rec.max!==sol.max)rec=null;
+  if(!rec){rec={n:board.n,m:board.m,max:sol.max,best:0,stars:0,path:[],tries:[],done:false};state.days[t]=rec}
+  if(rec.open){rec.tries.push(0);rec.open=false;if(rec.tries.length>=maxTries())rec.done=true}
+  path=rec.done?rec.path.slice():[];score=rec.done?rec.best:0;mult=1;locked=rec.done;between=false;stepAt=[];terms=[];shown=score;fx=[];parts=[];prevStars=starsFor(score,rec.max);
+  save();dust=null;
+}
+function streakNow(){const t=today();let d=fin(state.days[t])?t:t-1,s=0;while(d>=1&&fin(state.days[d])){s++;d--}return s}
+function bestStreak(){let b=0,c=0;for(let d=1;d<=today();d++){if(fin(state.days[d])){c++;if(c>b)b=c}else c=0}return b}
+
+/* ---------- Aplicativo (Capacitor) ----------
+   No navegador nada disto aparece: sem plugin nativo, as funções ficam desligadas. */
+const NP=n=>{try{const C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return null;return(C.Plugins&&C.Plugins[n])||(C.registerPlugin?C.registerPlugin(n):null)}catch(e){return null}};
+const NATIVE=(()=>{try{return !!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())}catch(e){return false}})();
+/* AdMob: blocos reais do Glass Sky (app ca-app-pub-2430144300919107~2404773535). A versão de teste troca pelos IDs de teste do Google (tools/build_www.py ... teste). */
+const ADS={rewarded:"ca-app-pub-2430144300919107/5562876187",inter:"ca-app-pub-2430144300919107/1117198863"};
+const noAds=()=>!!(window.SidekinExtras&&window.SidekinExtras.noAds());
+const adWait=n=>Math.min(30000*2**Math.min(Math.max(n,1)-1,5),600000);   // sem anúncio: espera 30 s, 1, 2, 4, 8, 10 min
+const MON={priv:false,rOk:false,iOk:false,rF:0,iF:0,rAt:0,iAt:0,rBusy:false,iBusy:false,
+  async init(){const A=NP("AdMob");if(!A)return;
+    try{await A.initialize({});const c=await A.requestConsentInfo();if(c&&c.isConsentFormAvailable&&c.status==="REQUIRED")await A.showConsentForm();
+      this.priv=!!(c&&c.privacyOptionsRequirementStatus==="REQUIRED");refresh()}catch(e){}
+    this.loadR();this.loadI()},
+  loadR(){const A=NP("AdMob");if(!A||this.rOk||this.rBusy||Date.now()<this.rAt)return;this.rBusy=true;
+    A.prepareRewardVideoAd({adId:ADS.rewarded}).then(()=>{this.rOk=true;this.rF=0;this.rBusy=false;refresh()}).catch(()=>{this.rOk=false;this.rBusy=false;const d=adWait(++this.rF);this.rAt=Date.now()+d;setTimeout(()=>this.loadR(),d)})},
+  loadI(){const A=NP("AdMob");if(!A||noAds()||this.iOk||this.iBusy||Date.now()<this.iAt)return;this.iBusy=true;
+    A.prepareInterstitial({adId:ADS.inter}).then(()=>{this.iOk=true;this.iF=0;this.iBusy=false}).catch(()=>{this.iOk=false;this.iBusy=false;const d=adWait(++this.iF);this.iAt=Date.now()+d;setTimeout(()=>this.loadI(),d)})},
+  show(kind){return new Promise(res=>{const A=NP("AdMob");let got=false,end=false;const hs=[];let seen=false;const back=()=>{if(document.hidden){seen=true;return}if(seen&&!end)setTimeout(()=>done(kind==="r"?got:true),2500)};document.addEventListener("visibilitychange",back);document.addEventListener("resume",back);document.addEventListener("pause",()=>{seen=true},{once:true});
+    const done=v=>{if(end)return;end=true;document.removeEventListener("visibilitychange",back);document.removeEventListener("resume",back);hs.forEach(p=>{try{Promise.resolve(p).then(h=>{if(h&&h.remove)h.remove()}).catch(()=>{})}catch(e){}});try{if(kind==="r"){this.rOk=false;this.loadR()}else{this.iOk=false;this.loadI()}}catch(e){}res(v)};
+    if(kind==="r"){hs.push(A.addListener("onRewardedVideoAdReward",()=>{got=true}));hs.push(A.addListener("onRewardedVideoAdDismissed",()=>done(got)));hs.push(A.addListener("onRewardedVideoAdFailedToShow",()=>done(false)));A.showRewardVideoAd().then(()=>{got=true}).catch(()=>{if(!got)setTimeout(()=>done(got),800)})}
+    else{hs.push(A.addListener("interstitialAdDismissed",()=>done(true)));hs.push(A.addListener("interstitialAdFailedToShow",()=>done(false)));A.showInterstitial().catch(()=>done(false))}})},
+  rewarded(){if(!NP("AdMob")||!this.rOk){this.loadR();return Promise.resolve(null)}return this.show("r")},
+  /* tela cheia: no máximo 1 por dia, só depois do resultado, nunca no primeiro dia jogado, nunca com "Remover anúncios" */
+  daily(){if(!NP("AdMob")||noAds()||state.adDay===today()||playedDays()<2)return;if(!this.iOk){this.loadI();return}
+    state.adDay=today();save();setTimeout(()=>{if(!noAds())this.show("i")},3000)}
+};
+/* Lembrete diário: um aviso por dia, nos próximos 7 dias, na hora escolhida. Não avisa hoje se o céu de hoje já foi jogado. */
+async function scheduleReminders(ask){
+  const LN=NP("LocalNotifications");if(!LN)return;
+  try{await LN.cancel({notifications:[1,2,3,4,5,6,7].map(id=>({id}))})}catch(e){}
+  try{const rm=state.remind;if(!rm||!rm.on)return;
+    const p=ask?await LN.requestPermissions():await LN.checkPermissions();
+    if(!p||p.display!=="granted"){if(ask){rm.on=false;save();refresh()}return}
+    const hm=rm.time.split(":").map(Number),now=new Date(),list=[],l=L();
+    for(let k=0;k<7;k++){const at=new Date(now.getFullYear(),now.getMonth(),now.getDate()+k,hm[0],hm[1],0);
+      if(at<=now||(k===0&&fin(state.days[realToday()])))continue;
+      list.push({id:k+1,title:l.title,body:l.notifB,schedule:{at,allowWhileIdle:true}})}
+    if(list.length)await LN.schedule({notifications:list})}catch(e){}
+}
+/* Pedido de avaliação oficial da Play Store: no 3º, 10º e 30º dia jogado, se o dia foi bom. */
+function askReview(){const n=playedDays();if(rec.stars<2||![3,10,30].includes(n)||state.rev===n)return false;
+  state.rev=n;save();const Pr=NP("SidekinPromo");if(Pr)setTimeout(()=>{try{Pr.review()}catch(e){}},2600);return true}
+/* Tudo o que acontece quando o céu do dia termina. */
+function dayDone(){
+  if(!rec.keep)weekCheck();
+  if(NATIVE){if(!askReview())MON.daily();scheduleReminders(false)}
+}
+/* Mais jogos: todos os jogos da Sidekin Labs, na ordem dos ícones de jogos.webp (6 por linha). [pacote, inglês, espanhol, português] */
+const GAMES=[["com.sidekin.formigada","Formigada!","Formigada!","Formigada!"],["com.sidekinlabs.ultimomecanico","The Last Mechanic","El Último Mecánico","O Último Mecânico"],["com.sidekinlabs.maredesucos","Juice Tide","Marea de Jugos","Maré de Sucos"],["com.sidekinlabs.achadoseperdidos","Lost & Found","Objetos Perdidos","Achados & Perdidos"],["com.sidekin.docefuga","Sugar Rush Jump","Sugar Rush Jump","Sugar Rush Jump"],["com.sidekinlabs.mundoemminiatura","World in Miniature","Mundo en Miniatura","Mundo em Miniatura"],
+ ["com.sidekinlabs.farofino","Bone Sleuth","Buen Olfato","Faro Fino"],["com.sidekinlabs.osmortosescutam","The Dead Listen","Los Muertos Escuchan","Os Mortos Escutam"],["com.sidekinlabs.iradosmundos","Wrath of Worlds","Ira de los Mundos","Ira dos Mundos"],["com.sidekinlabs.asasderesgate","Rescue Wings","Alas de Rescate","Asas de Resgate"],["com.sidekinlabs.ploc","PLOC!","PLOC!","PLOC!"],["com.sidekinlabs.reimpossivel","Ré Impossível","Ré Impossível","Ré Impossível"],
+ ["com.sidekinlabs.resgate24h","Resgate 24H","Resgate 24H","Resgate 24H"],["com.sidekinlabs.abrecaminho","Abre Caminho!","Abre Caminho!","Abre Caminho!"],["com.sidekinlabs.faisca","Spark","Spark","Faísca"],["com.sidekin.slideout","Slide Out","Slide Out","Slide Out"],["com.sidekinlabs.paredes","Por Dentro das Paredes","Por Dentro das Paredes","Por Dentro das Paredes"],["com.sidekinlabs.mareimpossivel","Maré Impossível","Maré Impossível","Maré Impossível"],
+ ["com.sidekinlabs.pulasapo","Pula Sapo!","Pula Sapo!","Pula Sapo!"],["com.sidekinlabs.gelovivo","Gelo Vivo","Gelo Vivo","Gelo Vivo"],["com.sidekinlabs.sinucainvertida","Sinuca Invertida","Sinuca Invertida","Sinuca Invertida"],["com.sidekinlabs.realplay","Real Play","Real Play","Real Play"],["com.sidekin.seguraamudanca","Hold the Load!","Hold the Load!","Segura a Mudança"],["com.sidekinlabs.fenda","Fenda","Fenda","Fenda"],
+ ["com.sidekinlabs.pulso","Pulso: Echo Bat","Pulso: Echo Bat","Pulso"],["com.sidekin.porumfio","Por um Fio","Por um Fio","Por um Fio"],["com.sidekinlabs.faiscailhasdeferro","Faísca: Iron Islands","Faísca: Islas de Hierro","Faísca: Ilhas de Ferro"],["com.sidekinlabs.rupt17","Ruptura: Terra Zero","Ruptura: Terra Zero","Ruptura: Terra Zero"],["com.sidekinlabs.vagalume","Vaga-lume","Vaga-lume","Vaga-lume"],["com.sidekinlabs.ultimagota","Last Drop","Última Gota","Última Gota"],
+ ["com.sidekinlabs.regrasquemudam","Rules That Change","Reglas que Cambian","Regras que Mudam"],["com.sidekin.eucontraeu","Eu Contra Eu","Eu Contra Eu","Eu Contra Eu"],
+ ["com.sidekinlabs.fiodeluz","Harbor Beam","Harbor Beam","Fio de Luz"],
+ ["com.sidekinlabs.trilhamoto","Dirt Bike Trails","Ruta en Moto","Trilha de Moto"],
+ ["com.sidekinlabs.ceudodia","Glass Sky","Cielo del Día","Céu do Dia"],
+ ["com.sidekinlabs.luzdevidro","Glass Light","Luz de Vidrio","Luz de Vidro"],
+ ["com.sidekinlabs.cordevidro","Glass Blend","Color de Vidrio","Cor de Vidro"],
+ ["com.sidekinlabs.esteiradoce","Sweet Belt","Cinta Dulce","Esteira Doce"],
+ ["com.sidekinlabs.sarou","All Better!","¡Ya Sanó!","Sarou!"],
+ ["com.sidekinlabs.quedacerta","Right Drop","Caída Justa","Queda Certa"],
+ ["com.sidekinlabs.serra","Serra: Trilha 4x4","Serra: Trilha 4x4","Serra: Trilha 4x4"]];
+function openMore(){
+  const box=$("games"),col={en:1,es:2,pt:3}[state.lang]||1,Pr=NP("SidekinPromo");box.innerHTML="";
+  GAMES.forEach((g,i)=>{if(g[0]==="com.sidekinlabs.ceudodia")return;const b=document.createElement("button"),ic=document.createElement("i"),sp=document.createElement("span");
+    ic.style.backgroundPosition=`${(i%6)*20}% ${Math.floor(i/6)*100/6}%`;sp.textContent=g[col];b.appendChild(ic);b.appendChild(sp);
+    b.onclick=()=>{try{if(Pr)Pr.openGame({pkg:g[0]})}catch(e){}};box.appendChild(b)});
+  $("menu").hidden=true;$("more").hidden=false;
+}
+
+/* ---------- Som ----------
+   Princípios (os mesmos dos jogos de combinar doces): todo acerto ganha um som; o mesmo som sobe um degrau
+   a cada estrela seguida; momentos especiais têm som triunfante; nenhum som de bronca.
+   Tudo feito com senos (sem ruído). Cada som é montado uma vez, já com o eco dentro, e depois só tocado:
+   nada é calculado na hora de jogar (os osciladores, o eco e o limitador ao vivo faziam o som chiar no celular). */
+let ac=null,master=null,sndT=0,REC=null;const SR=48000,BANK={},voices=[],lastSnd={};
+function audio(){
+  if(state.muted)return null;
+  if(!ac){try{ac=new(window.AudioContext||window.webkitAudioContext)({latencyHint:"balanced",sampleRate:SR});master=ac.createGain();master.gain.value=1.7;master.connect(ac.destination)}catch(e){ac=null;return null}}
+  if(ac.state!=="running"&&ac.resume)try{const p=ac.resume();if(p&&p.catch)p.catch(()=>{})}catch(e){}
+  return ac;
+}
+function tone(f,t0,dur,vol,from,sweep){if(REC)REC.push([f,t0||0,dur,vol,from,sweep||.045])}   // só anota a nota; quem monta é o mix
+function mix(parts){
+  const end=Math.max(...parts.map(p=>p[1]+p[2])),dl=Math.round(.13*SR),n0=Math.ceil((end+.02)*SR),d=new Float32Array(n0+2*dl);
+  for(const[f,t0,dur,v,from,sw]of parts){const n=Math.floor(dur*SR),o=Math.floor(t0*SR),k=Math.log(1e-4)/dur;let ph=0;
+    for(let i=0;i<n;i++){const t=i/SR,fq=from&&t<sw?from*Math.pow(f/from,t/sw):f;ph+=6.283185307*fq/SR;
+      d[o+i]+=Math.sin(ph)*v*(t<.007?.5-.5*Math.cos(Math.PI*t/.007):1)*Math.min(1,(n-i)/(SR*.012))*Math.exp(k*t)}}
+  for(let i=d.length-1;i>=dl;i--)d[i]+=.2*d[i-dl]+(i>=2*dl?.05*d[i-2*dl]:0);                 // eco curto, já pronto
+  return d}
+function bake(key,fn){let b=BANK[key];if(!b){REC=[];try{fn()}finally{var parts=REC;REC=null}const d=mix(parts);b=BANK[key]=new AudioBuffer({length:d.length,numberOfChannels:1,sampleRate:SR});b.copyToChannel(d,0)}return b}
+function play(key,fn){const a=audio();if(!a)return;const now=performance.now();if(now-(lastSnd[key]||-1e9)<45)return;lastSnd[key]=now;
+  try{const o=a.createBufferSource(),g=a.createGain(),t=a.currentTime;o.buffer=bake(key,fn);o.connect(g);g.connect(master);
+    while(voices.length>=6){const v=voices.shift();try{v.g.gain.setValueAtTime(1,t);v.g.gain.linearRampToValueAtTime(0,t+.04);v.o.stop(t+.05)}catch(e){}}
+    const v={o,g};voices.push(v);o.onended=()=>{const i=voices.indexOf(v);if(i>=0)voices.splice(i,1);g.disconnect()};o.start(t+sndT)}catch(e){}}
+/* "Plim" doce: a nota entra com um estalinho de bolha (sobe meia oitava em 45 ms) e brilha com harmônicos de sininho. */
+function bell(f,t0,vol){tone(f,t0,.5,vol,f*.5);tone(f*2,t0,.26,vol*.26);tone(f*3.01,t0,.13,vol*.11);tone(f*4.2,t0,.08,vol*.05)}
+/* Vidro batendo: parciais agudas e desafinadas entre si (é isso que soa "vidro"), bem curtas, mais um "pum" grave do impacto. */
+function clink(k,vol){const f=2100*(1+.035*k);
+  tone(f,0,.22,vol);tone(f*1.52,0,.16,vol*.7);tone(f*2.31,0,.1,vol*.45);tone(f*3.07,0,.06,vol*.25);
+  tone(170,0,.1,vol*1.4,340,.05)}
+const MAJ=[0,2,4,5,7,9,11];
+const freq=k=>523.25*Math.pow(2,(MAJ[k%7]+12*Math.floor(k/7))/12);   // dó-ré-mi... um degrau por estrela
+function rStep(k,isX,v,dbl,first){
+  const f=freq(k),vol=.10*(1-.03*k);clink(k,first?.03:.055);
+  if(isX){tone(f*2,0,.34,vol*.6,f,.22);bell(f*2,.2,vol*.5)}                       // anel ×2: som de "carregando"
+  else if(dbl){[1,1.25,1.5,2].forEach((r,n)=>bell(f*r,n*.055,vol*(n===3?1:.75)))}  // estrela em dobro: escadinha
+  else{bell(f,0,vol);if(v>=4)bell(f*1.5,.07,vol*.5);if(v>=5)bell(f*2,.14,vol*.4)}  // estrela grande: mais notas
+}
+function rNeg(k){clink(k,.05);const f=freq(Math.max(0,k-1));bell(f,0,.07);bell(f*.75,.1,.06)}   // perdeu pontos: duas notas descendo, sem bronca
+function rStar(n){
+  if(n<3){const b=n===1?783.99:880;bell(b,.13,.07);bell(b*4/3,.22,.08)}
+  else{[523.25,659.25,783.99,1046.5].forEach((f,i)=>bell(f,.12+i*.09,.085));[1046.5,1318.5,1568].forEach(f=>tone(f,.56,1.1,.04))}  // meta: fanfarra
+}
+function rEnd(){bell(659.25,0,.06);bell(523.25,.13,.06)}        // fim sem meta: fecho suave, sem bronca
+function rTap(){tone(880,0,.07,.035,660,.03)}
+const vc=v=>v>=5?5:v>=4?4:3;
+function sndStep(k,isX,v,dbl,first){v=vc(v);play("s"+[k,isX?"x":dbl?"d":v,first?1:0],()=>rStep(k,isX,v,dbl,first))}
+function sndNeg(k){play("n"+k,()=>rNeg(k))}
+function sndStar(n){play("st"+n,()=>rStar(n))}
+function sndEnd(st){if(st<3)play("end",rEnd)}
+function sndTap(){play("tap",rTap)}
+{const q=[["tap",rTap],["end",rEnd]];for(let n=1;n<4;n++)q.push(["st"+n,()=>rStar(n)]);        // monta tudo aos poucos, logo na abertura
+  for(let k=0;k<12;k++){for(const v of[3,4,5])q.push(["s"+[k,v,k?0:1],()=>rStep(k,false,v,false,!k)]);q.push(["s"+[k,"x",k?0:1],()=>rStep(k,true,3,false,!k)]);if(k){q.push(["s"+[k,"d",0],()=>rStep(k,false,3,true,false)]);q.push(["n"+k,()=>rNeg(k)])}}
+  const go=()=>{const e=q.shift();if(!e)return;try{bake(e[0],e[1])}catch(x){return}setTimeout(go,25)};setTimeout(go,80)}
+function praise(txt){const p=$("praise");p.textContent=txt;p.classList.remove("go");void p.offsetWidth;p.classList.add("go")}
+
+/* ---------- Tabuleiro ---------- */
+const cv=$("cv");let ctx=cv.getContext("2d"),S=300,dpr=1,dust=null;
+const reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+function fit(){
+  const st=$("stage"),s=Math.max(160,Math.floor(Math.min(st.clientWidth,st.clientHeight)));
+  dpr=Math.min(window.devicePixelRatio||1,3,Math.max(1.5,1483/s));S=s;const px=Math.round(s*dpr);if(cv.style.width!==s+"px")cv.style.width=cv.style.height=s+"px";if(cv.width!==px){cv.width=cv.height=px;SPR={}}
+}
+function center(i){const cs=S/board.n;return[(i%board.n+.5)*cs,(Math.floor(i/board.n)+.5)*cs]}
+function reach(){if(!path.length)return[];return nb[path[path.length-1]].filter(q=>!path.includes(q))}
+let rings=[],trail=[],anim=null;
+/* Estrela como bolha de vidro: translúcida, com brilho em cima, reflexo embaixo e luz por dentro.
+   A cor vai do azul frio (1 ponto) ao dourado quente (5 pontos); quando é ligada, acende inteira. */
+/* Cada bola é desenhada uma vez e guardada; a cada quadro só copia a imagem (bem mais leve no celular). */
+let SPR={};
+function glass(x,y,r,v,vis,t,i,label,tint){
+  if(vis){glassNow(x,y,r,v,vis,t,i,label,tint);return}
+  const R0=Math.max(8,Math.round(S/board.n*(.17+.033*v))),key=[v,label,tint,R0,dpr].join("|");let c=SPR[key];
+  if(!c){c=document.createElement("canvas");const h=Math.ceil(R0*2.4);c.width=c.height=Math.ceil(h*2*dpr);c.h=h;const keep=ctx;ctx=c.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);ctx.textAlign="center";ctx.textBaseline="middle";
+    glassNow(h,h,R0,v,false,.6,0,label,tint);ctx=keep;SPR[key]=c}
+  const h=c.h*r/R0;ctx.drawImage(c,x-h,y-h,2*h,2*h)}
+function glassNow(x,y,r,v,vis,t,i,label,tint){
+  const k=(v-1)/4,c=vis?[255,200,96]:tint||[125+130*k|0,170+58*k|0,255-85*k|0],col=c.join(","),dk=c.map(z=>z*.35|0).join(",");
+  let g=ctx.createRadialGradient(x,y,r*.7,x,y,r*2.3);g.addColorStop(0,`rgba(${col},${vis?.42:.13+.05*v})`);g.addColorStop(1,`rgba(${col},0)`);
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r*2.3,0,6.283);ctx.fill();
+  if(v>=4){ctx.strokeStyle=`rgba(${col},.5)`;ctx.lineWidth=1.2;const q=r*1.7+(reduce?0:Math.sin(t*2+i)*1.5);
+    ctx.beginPath();ctx.moveTo(x-q,y);ctx.lineTo(x+q,y);ctx.moveTo(x,y-q);ctx.lineTo(x,y+q);ctx.stroke()}
+  ctx.fillStyle="rgba(4,6,18,.34)";ctx.beginPath();ctx.ellipse(x,y+r*1.0,r*.72,r*.15,0,0,6.283);ctx.fill();
+  // corpo: centro quase transparente, borda mais densa (refração) e aro claro
+  g=ctx.createRadialGradient(x,y,0,x,y,r);
+  if(vis){g.addColorStop(0,"rgba(255,232,160,.96)");g.addColorStop(.6,"rgba(250,194,88,.97)");g.addColorStop(.9,"rgba(188,118,32,.97)");g.addColorStop(1,"rgba(255,240,200,.96)")}
+  else{g.addColorStop(0,`rgba(${col},.14)`);g.addColorStop(.6,`rgba(${col},.30)`);g.addColorStop(.88,`rgba(${dk},.66)`);g.addColorStop(1,"rgba(255,255,255,.66)")}
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,6.283);ctx.fill();
+  // luz que atravessa o vidro e bate embaixo, e o brilho da "janela" em cima
+  const sh=reduce?.85:.72+.2*Math.sin(t*1.3+i*2.3);
+  ctx.save();ctx.beginPath();ctx.arc(x,y,r,0,6.283);ctx.clip();
+  g=ctx.createRadialGradient(x+r*.28,y+r*.48,0,x+r*.28,y+r*.48,r*.78);
+  g.addColorStop(0,vis?"rgba(255,250,220,.8)":`rgba(${c.map(z=>Math.min(255,z+75)).join(",")},.62)`);g.addColorStop(1,"rgba(255,255,255,0)");
+  ctx.fillStyle=g;ctx.fillRect(x-r,y-r,2*r,2*r);
+  g=ctx.createLinearGradient(x-r*.62,y-r*.82,x-r*.05,y-r*.1);g.addColorStop(0,`rgba(255,255,255,${sh})`);g.addColorStop(1,"rgba(255,255,255,0)");
+  ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(x-r*.3,y-r*.44,r*.44,r*.25,-.6,0,6.283);ctx.fill();
+  ctx.restore();
+  ctx.fillStyle=`rgba(255,255,255,${sh})`;ctx.beginPath();ctx.arc(x+r*.44,y-r*.52,r*.07,0,6.283);ctx.fill();
+  ctx.lineWidth=1.2;ctx.strokeStyle="rgba(255,255,255,.6)";ctx.beginPath();ctx.arc(x,y,r-.5,0,6.283);ctx.stroke();
+  const txt=label==null?v:label;
+  ctx.font=`800 ${Math.max(11,r*(String(txt).length>1?.88:1.12))}px "Nunito Sans",system-ui,sans-serif`;
+  if(vis){ctx.fillStyle="#4a3205";ctx.fillText(txt,x,y+1)}
+  else{ctx.save();ctx.shadowColor="rgba(6,8,24,.95)";ctx.shadowBlur=6;ctx.fillStyle="#fff";ctx.fillText(txt,x,y+1);ctx.fillText(txt,x,y+1);ctx.restore()}
+}
+/* Fundo pronto (linhas do atlas, placas apagadas e buracos): desenhado uma vez por tabuleiro e só copiado a cada quadro. */
+let BASE=null;
+function drawBase(n,cs){
+  if(!BASE||BASE.b!==board||BASE.width!==cv.width||BASE.l!==lesson){const keep=ctx;BASE=document.createElement("canvas");BASE.width=BASE.height=cv.width;BASE.b=board;BASE.l=lesson;ctx=BASE.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);
+  // linhas de atlas celeste
+  ctx.lineWidth=1;ctx.strokeStyle="rgba(243,234,214,.055)";
+  const ox=S*board.atlas.x,oy=S*board.atlas.y;
+  for(let k=1;k<=7;k++){ctx.beginPath();ctx.arc(ox,oy,k*S*.2,0,Math.PI*2);ctx.stroke()}
+  for(let k=0;k<12;k++){const a=board.atlas.rot+k*Math.PI/6;ctx.beginPath();ctx.moveTo(ox,oy);ctx.lineTo(ox+Math.cos(a)*S*2,oy+Math.sin(a)*S*2);ctx.stroke()}
+  for(let i=0;i<n*n;i++){const[x,y]=center(i);
+    if(board.cells[i].t==="v"){ctx.globalAlpha=1;ctx.fillStyle="rgba(4,5,14,.6)";ctx.beginPath();ctx.arc(x,y,cs*.3,0,6.283);ctx.fill();
+      ctx.setLineDash([3,5]);ctx.strokeStyle="rgba(138,146,189,.28)";ctx.lineWidth=1;ctx.beginPath();ctx.arc(x,y,cs*.3,0,6.283);ctx.stroke();ctx.setLineDash([]);continue}
+    const pw=cs*.9,x0=x-pw/2,y0=y-pw/2,rad=cs*.2,g=ctx.createLinearGradient(0,y0,0,y0+pw);ctx.globalAlpha=(lesson===1&&!LESSONS[1].guide.includes(i))?.45:1;
+    g.addColorStop(0,"rgba(255,255,255,.09)");g.addColorStop(1,"rgba(255,255,255,.02)");ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x0,y0,pw,pw,rad);else ctx.rect(x0,y0,pw,pw);
+    ctx.fillStyle=g;ctx.fill();ctx.lineWidth=1;ctx.strokeStyle="rgba(255,255,255,.13)";ctx.stroke();ctx.beginPath();ctx.moveTo(x0+rad,y0+1.5);ctx.lineTo(x0+pw-rad,y0+1.5);ctx.strokeStyle="rgba(255,255,255,.3)";ctx.stroke()}
+    ctx=keep}
+  ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(BASE,0,0);ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+let lastDraw=0;
+function draw(now){
+  requestAnimationFrame(draw);
+  if(!board||now-lastDraw<12)return;lastDraw=now;   // 60 quadros por segundo bastam
+  const n=board.n,cs=S/n,t=reduce?0:now/1000;
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,S,S);
+  drawBase(n,cs);
+  // poeira de estrelas
+  if(!dust){const r=rng(today()*77+5);dust=[];for(let k=0;k<70;k++)dust.push([r(),r(),r()*1.2+.3,r()*6.28])}
+  for(const d of dust){ctx.fillStyle=`rgba(243,234,214,${.14+.12*Math.sin(t*1.3+d[3])})`;ctx.fillRect(d[0]*S,d[1]*S,d[2],d[2])}
+  if(!reduce){const cyc=Math.floor(t/7),ph=t/7-cyc;if(ph<.11){const r=rng(cyc*31+7),sx=r()*S*.7,sy=r()*S*.4,e=ph/.11,Lt=S*.22,x1=sx+e*S*.45,y1=sy+e*S*.2;
+    const g=ctx.createLinearGradient(x1-Lt,y1-Lt*.45,x1,y1);g.addColorStop(0,"rgba(255,255,255,0)");g.addColorStop(1,`rgba(255,255,255,${.55*Math.sin(e*3.14)})`);
+    ctx.strokeStyle=g;ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(x1-Lt,y1-Lt*.45);ctx.lineTo(x1,y1);ctx.stroke()}}
+  const visited=new Set(path),tip=path.length?path[path.length-1]:-1,can=locked?[]:reach();
+  // placas de vidro: cada casa é uma plaquinha fosca; as do caminho acendem, como um vitral
+  for(let i=0;i<n*n;i++){if(board.cells[i].t==="v"||!visited.has(i))continue;   // as apagadas já estão no fundo pronto
+    const[x,y]=center(i),lit=true,pw=cs*.9,x0=x-pw/2,y0=y-pw/2,rad=cs*.2;
+    ctx.globalAlpha=(lesson===1&&!LESSONS[1].guide.includes(i))?.45:1;
+    const g=ctx.createLinearGradient(0,y0,0,y0+pw);
+    if(lit){g.addColorStop(0,"rgba(255,204,96,.44)");g.addColorStop(1,"rgba(255,170,50,.20)")}else{g.addColorStop(0,"rgba(255,255,255,.09)");g.addColorStop(1,"rgba(255,255,255,.02)")}
+    ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x0,y0,pw,pw,rad);else ctx.rect(x0,y0,pw,pw);
+    ctx.fillStyle=g;ctx.fill();ctx.lineWidth=1;ctx.strokeStyle=lit?"rgba(255,224,150,.8)":"rgba(255,255,255,.13)";ctx.stroke();
+    ctx.beginPath();ctx.moveTo(x0+rad,y0+1.5);ctx.lineTo(x0+pw-rad,y0+1.5);ctx.strokeStyle=`rgba(255,255,255,${lit?.55:.3})`;ctx.stroke()}
+  ctx.globalAlpha=1;
+  // traço da constelação
+  if(path.length>1){ctx.save();ctx.lineCap="round";ctx.lineJoin="round";ctx.strokeStyle="#f2c15c";
+    ctx.beginPath();path.forEach((p,k)=>{const[x,y]=center(p);k?ctx.lineTo(x,y):ctx.moveTo(x,y)});
+    for(const[w,al]of[[.13,.09],[.095,.18],[.055,1]]){ctx.globalAlpha=al;ctx.lineWidth=Math.max(3,cs*w);ctx.stroke()}ctx.globalAlpha=1;
+    if(!reduce){ctx.setLineDash([cs*.08,cs*.34]);ctx.lineDashOffset=-t*cs*.9;ctx.strokeStyle="rgba(255,255,255,.6)";ctx.lineWidth=Math.max(1.5,cs*.026);ctx.stroke()}
+    ctx.restore()}
+  for(let j=trail.length-1;j>=0;j--){const q=trail[j],e=(now-q.t)/380;if(e>=1){trail.splice(j,1);continue}
+    ctx.fillStyle=`rgba(255,236,190,${.45*(1-e)})`;ctx.beginPath();ctx.arc(q.x,q.y,cs*.075*(1-e)+1,0,6.283);ctx.fill()}
+  ctx.textAlign="center";ctx.textBaseline="middle";
+  const moving=!!anim&&tip>=0&&anim.from>=0&&now<anim.t0+anim.dur;   // a bolha ainda está viajando até a próxima estrela
+  for(let i=0;i<n*n;i++){
+    const c=board.cells[i],[x,y]=center(i),vis=visited.has(i)&&!(i===tip&&moving);
+    ctx.globalAlpha=(lesson===1&&!LESSONS[1].guide.includes(i))?.28:1;
+    if(c.t==="v")continue;
+    if(vis){if(i!==tip){const r=cs*.11,g=ctx.createRadialGradient(x-r*.3,y-r*.35,r*.1,x,y,r);g.addColorStop(0,"#fff6d8");g.addColorStop(.6,"#f2c15c");g.addColorStop(1,"#b9781f");   // conta acesa: marca o caminho
+        ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,6.283);ctx.fill();ctx.lineWidth=1;ctx.strokeStyle="rgba(255,255,255,.6)";ctx.stroke()}
+      continue}
+    if(c.t==="x"){const r=cs*.25*(reduce?1:1+.03*Math.sin(t*2.2+i));
+      const g=ctx.createRadialGradient(x-r*.3,y-r*.35,r*.1,x,y,r);g.addColorStop(0,"rgba(255,255,255,.45)");g.addColorStop(.4,"rgba(116,216,208,.3)");g.addColorStop(1,"rgba(40,120,130,.22)");
+      ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,6.283);ctx.fill();
+      ctx.lineWidth=2.5;ctx.strokeStyle="#74d8d0";ctx.beginPath();ctx.arc(x,y,r,0,6.283);ctx.stroke();
+      ctx.fillStyle="rgba(255,255,255,.4)";ctx.beginPath();ctx.ellipse(x-r*.3,y-r*.47,r*.32,r*.15,-.55,0,6.283);ctx.fill();
+      ctx.fillStyle="#eafffd";ctx.font=`800 ${cs*.2}px "Nunito Sans",system-ui,sans-serif`;ctx.fillText("×2",x,y+1);}
+    else if(c.t==="m"){glass(x,y,cs*(.18+.02*c.v)*(reduce?1:1+.03*Math.sin(t*2.6+i)),1,false,t,i,"−"+c.v,[255,92,108])}   // bolha de menos
+    else{let live=1;
+      if(!reduce){live+=.022*Math.sin(t*1.7+i*1.9);   // respira
+        if(down&&last&&!locked){const d=Math.hypot(last.x-x,last.y-y);live+=.13*Math.max(0,1-d/(cs*1.25))}}   // cresce quando o dedo chega perto
+      glass(x,y,cs*(.16+.033*c.v)*live,c.v,false,t,i)}
+    if(can.includes(i)){ctx.strokeStyle=`rgba(242,193,92,${.45+.3*Math.sin(t*4)})`;ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(x,y,cs*.4,0,6.283);ctx.stroke()}
+  }
+  ctx.globalAlpha=1;
+  // a bolha que você carrega: mostra a soma, viaja até a próxima estrela, bate e cresce
+  if(tip>=0){
+    const P1=center(tip);let bx=P1[0],by=P1[1],label=(""+score).replace("-","−");
+    if(moving){const P0=center(anim.from),e=(now-anim.t0)/anim.dur,q=e*e;bx=P0[0]+(P1[0]-P0[0])*q;by=P0[1]+(P1[1]-P0[1])*q;label=(""+anim.prev).replace("-","−")}
+    let pop=1;const st=stepAt[path.length-1];if(st&&!reduce&&now>=st){const e=(now-st)/320;if(e<1)pop=1+.34*(1-e)*Math.cos(e*9)}   // quica ao bater
+    const prog=Math.max(0,Math.min(1,(moving?anim.prev:score)/rec.max)),r=cs*(.25+.15*prog)*pop;
+    glass(bx,by,r,5,true,t,tip,label);
+    if(mult>1&&!moving&&!locked){ctx.strokeStyle="#74d8d0";ctx.lineWidth=3;ctx.beginPath();ctx.arc(bx,by,r+4,0,6.283);ctx.stroke();
+      ctx.fillStyle="#74d8d0";ctx.beginPath();ctx.arc(bx+r*.8,by-r*.8,cs*.13,0,6.283);ctx.fill();
+      ctx.fillStyle="#06323a";ctx.font=`800 ${cs*.13}px "Nunito Sans",system-ui,sans-serif`;ctx.fillText("×2",bx+r*.8,by-r*.8+1)}
+  }
+  // dedo fantasma da 1ª fase: mostra o caminho a seguir
+  if(lesson===1&&!locked){
+    const gp=LESSONS[1].guide.slice(Math.max(0,path.length-1)).map(center),sg=gp.length-1;
+    if(sg>0){const per=850*sg+800,u=reduce?1:(now%per)/per,k=Math.min(sg-.001,u*(sg+.9)),a=Math.floor(k),f=k-a,e=f*f*(3-2*f);
+      ctx.save();ctx.setLineDash([5,8]);ctx.strokeStyle="rgba(255,255,255,.55)";ctx.lineWidth=2.5;ctx.beginPath();gp.forEach((q,j)=>j?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.stroke();ctx.restore();
+      ctx.fillStyle="rgba(255,255,255,.3)";ctx.strokeStyle="rgba(255,255,255,.95)";ctx.lineWidth=2.5;ctx.beginPath();
+      ctx.arc(gp[a][0]+(gp[a+1][0]-gp[a][0])*e,gp[a][1]+(gp[a+1][1]-gp[a][1])*e,cs*.2,0,6.283);ctx.fill();ctx.stroke()}
+  }
+  // faíscas e "+N" subindo de cada estrela
+  for(let j=rings.length-1;j>=0;j--){const q=rings[j],e=(now-q.t)/520;if(e<0)continue;if(e>=1){rings.splice(j,1);continue}
+    ctx.strokeStyle=`rgba(${q.c},${.65*(1-e)})`;ctx.lineWidth=2.5*(1-e)+.5;ctx.beginPath();ctx.arc(q.x,q.y,cs*(.26+.62*e),0,6.283);ctx.stroke()}
+  for(let j=parts.length-1;j>=0;j--){const p=parts[j],e=(now-p.t)/p.life;if(e<0)continue;if(e>=1){parts.splice(j,1);continue}
+    const dt=(now-p.t)/1000,z=2+2.5*(1-e);ctx.fillStyle=`rgba(${p.col},${1-e})`;ctx.fillRect(p.x+p.vx*dt*(1-dt*.45)-z/2,p.y+p.vy*dt*(1-dt*.45)+dt*dt*50-z/2,z,z)}
+  for(let j=fx.length-1;j>=0;j--){const q=fx[j],e=(now-q.t)/1000;if(e<0)continue;if(e>=1){fx.splice(j,1);continue}
+    const al=e<.1?e/.1:1-(e-.1)/.9,fy=Math.max(cs*.22,q.y-cs*.52-e*cs*.42),fs=cs*(q.big?.46:.38)*(e<.1?.6+4*e:1);
+    ctx.font=`800 ${fs}px "Nunito Sans",system-ui,sans-serif`;ctx.lineWidth=5;ctx.lineJoin="round";ctx.strokeStyle=`rgba(11,14,34,${.85*al})`;ctx.strokeText(q.txt,q.x,fy);
+    ctx.fillStyle=`rgba(${q.col},${al})`;ctx.fillText(q.txt,q.x,fy)}
+  // o número grande conta até a soma
+  if(shown!==score&&(reduce||now-tick>42)){tick=now;shown=reduce?score:shown+Math.sign(score-shown);$("sumNow").textContent=shown}
+  if(!$("tut").hidden)drawDemo(now);
+}
+/* Exemplo animado do tutorial: um dedo liga 4 estrelas e a soma aparece. */
+const DEMO={v:[1,3,1,2,5,4,1,2,3],p:[1,4,5,8]};let demoTxt=null;
+function drawDemo(now){
+  const c=$("demo"),x=c.getContext("2d"),W=c.width,cs=W/3,ct=i=>[(i%3+.5)*cs,(Math.floor(i/3)+.5)*cs];
+  const T0=reduce?4:(now/1000)%5.2,k=Math.max(0,Math.min(3,(T0-.7)/.8)),a=Math.min(2,Math.floor(k)),f=k-a,e=f*f*(3-2*f),got=T0<.4?0:Math.floor(k)+1;
+  const A=ct(DEMO.p[a]),B=ct(DEMO.p[a+1]),fx=A[0]+(B[0]-A[0])*(k>=3?1:e),fy=A[1]+(B[1]-A[1])*(k>=3?1:e);
+  x.clearRect(0,0,W,W);x.textAlign="center";x.textBaseline="middle";
+  if(got){x.strokeStyle="#f2c15c";x.lineWidth=10;x.lineCap=x.lineJoin="round";x.beginPath();
+    for(let j=0;j<got;j++){const q=ct(DEMO.p[j]);j?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1])}x.lineTo(fx,fy);x.stroke()}
+  for(let i=0;i<9;i++){const q=ct(i),v=DEMO.v[i],on=DEMO.p.indexOf(i)>=0&&DEMO.p.indexOf(i)<got,r=cs*(.17+.035*v);
+    x.fillStyle=on?"#f2c15c":"#f3ead6";x.beginPath();x.arc(q[0],q[1],r,0,6.283);x.fill();
+    x.fillStyle=on?"#3a2a06":"#151b40";x.font=`800 ${r*1.15}px "Nunito Sans",system-ui,sans-serif`;x.fillText(v,q[0],q[1]+2)}
+  if(T0>=.15){x.fillStyle="rgba(255,255,255,.3)";x.strokeStyle="#fff";x.lineWidth=4;x.beginPath();x.arc(fx,fy,cs*.27,0,6.283);x.fill();x.stroke()}
+  const txt=got?DEMO.p.slice(0,got).map(i=>DEMO.v[i]).join(" + ")+(got===4?" = 15":""):"";
+  if(txt!==demoTxt){demoTxt=txt;$("demoSum").textContent=txt}
+}
+
+/* ---------- Jogada ---------- */
+function tryStep(i){
+  if(locked||between||rec.done)return;
+  const c=board.cells[i];if(c.t==="v"||path.includes(i))return;
+  if(path.length&&!nb[path[path.length-1]].includes(i))return;
+  if(lesson===1&&i!==LESSONS[1].guide[path.length])return;
+  if(!path.length&&!lesson&&!free){rec.open=true;save()}
+  const prevTotal=score,from=path.length?path[path.length-1]:-1;
+  path.push(i);
+  const[px,py]=center(i),cs=S/board.n,hit=(from>=0&&!reduce)?120:0,t0=performance.now()+hit,isX=c.t==="x",neg=c.t==="m",dbl=!isX&&mult>1;
+  anim={from,t0:t0-hit,dur:hit,prev:prevTotal};stepAt[path.length-1]=t0;
+  if(!reduce)rings.push({x:px,y:py,t:t0,c:isX?"116,216,208":neg?"255,110,120":"255,226,165"});
+  if(isX){mult*=2;fx.push({x:px,y:py,txt:"×2",col:"116,216,208",t:t0});spark(px,py,8,"116,216,208",cs*1.5,hit)}
+  else{const g=c.v*mult*(neg?-1:1);terms.push((neg?"−":"")+(dbl?c.v+"×"+mult:c.v));score+=g;
+    fx.push({x:px,y:py,txt:(""+score).replace("-","−"),col:neg?"255,130,140":dbl?"116,216,208":"255,226,165",t:t0,big:true});spark(px,py,6+c.v*2,neg?"255,110,120":"242,193,92",cs*1.6,hit);mult=1}
+  setTimeout(()=>{const sn=$("sumNow");sn.classList.add("bump");setTimeout(()=>sn.classList.remove("bump"),170)},hit);
+  {const mv=$("movesNow");mv.classList.add("bump");setTimeout(()=>mv.classList.remove("bump"),170)}
+  const ns=starsFor(score,rec.max);
+  sndT=hit/1000;if(neg)sndNeg(path.length-1);else sndStep(path.length-1,isX,c.v,dbl,from<0);
+  if(ns>prevStars){sndStar(ns);setTimeout(()=>praise(L().praise[ns-1]),hit);if(ns===3)spark(px,py,48,"242,193,92",S*.8,hit)}
+  else if(dbl&&!neg)setTimeout(()=>praise(L().dbl),hit);
+  sndT=0;
+  try{if(navigator.vibrate)navigator.vibrate(ns===3&&prevStars<3?[18,40,28]:neg?32:12)}catch(e){}
+  prevStars=ns;
+  if(path.length>=board.m||reach().length===0){locked=true;setTimeout(endTry,520)}
+  refresh();
+}
+function endTry(){
+  locked=true;
+  if(lesson){lessonOk=score>=rec.max;between=true;sndEnd(lessonOk?3:0);refresh();return}
+  if(free){rec.tries.push(score);if(score>rec.best)rec.best=score;between=true;sndEnd(starsFor(score,rec.max));refresh();return}
+  rec.open=false;rec.tries.push(score);state.played=true;
+  if(score>rec.best||!rec.path.length){rec.best=score;rec.path=path.slice();rec.stars=starsFor(score,rec.max)}
+  const st=starsFor(score,rec.max);
+  if(st===3||rec.tries.length>=maxTries()){finishDay();dayDone()}else{between=true}
+  save();sndEnd(st);refresh();
+}
+function finishDay(){rec.done=true;between=false;locked=true;path=rec.path.slice();score=rec.best;mult=1;stepAt=[];terms=[]}
+let down=false,last=null;
+function pos(e){const b=cv.getBoundingClientRect();return{x:e.clientX-b.left,y:e.clientY-b.top}}
+function hit(p){const cs=S/board.n,c=Math.floor(p.x/cs),r=Math.floor(p.y/cs);if(c<0||r<0||c>=board.n||r>=board.n)return;
+  if(Math.hypot(p.x-(c+.5)*cs,p.y-(r+.5)*cs)>cs*.41)return;tryStep(r*board.n+c)}
+cv.addEventListener("pointerdown",e=>{e.preventDefault();audio();down=true;last=pos(e);try{cv.setPointerCapture(e.pointerId)}catch(_){}hit(last)});
+cv.addEventListener("pointermove",e=>{if(!down)return;const p=pos(e),d=Math.hypot(p.x-last.x,p.y-last.y),k=Math.max(1,Math.ceil(d/(S/board.n/5)));
+  for(let j=1;j<=k;j++)hit({x:last.x+(p.x-last.x)*j/k,y:last.y+(p.y-last.y)*j/k});last=p;
+  if(!locked&&!reduce){trail.push({x:p.x,y:p.y,t:performance.now()});if(trail.length>48)trail.shift()}});
+["pointerup","pointercancel"].forEach(ev=>cv.addEventListener(ev,()=>{down=false}));
+document.addEventListener("click",e=>{audio();if(e.target.closest&&e.target.closest("button")&&e.target.id!=="bSound")sndTap()});
+
+/* ---------- Interface ---------- */
+function shareText(){
+  const l=L(),sq=rec.tries.map(s=>["⬛","🟦","🟪","🟨"][starsFor(s,rec.max)]).join("");
+  return `${l.title} ${l.num} ${today()}  ${"★".repeat(rec.stars)}${"☆".repeat(3-rec.stars)}  ${Math.round(rec.best/rec.max*100)}%\n${sq}  🔥 ${streakNow()}`;
+}
+function countdown(){const n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1),s=Math.max(0,Math.floor((m-n)/1000)),p=x=>String(x).padStart(2,"0");
+  $("rCount").textContent=`${p(Math.floor(s/3600))}:${p(Math.floor(s/60)%60)}:${p(s%60)}`}
+function refresh(){
+  const l=L(),t=today(),th=thresholds(rec.max);
+  document.documentElement.lang=state.lang;
+  $("tTitle").textContent=l.title;
+  $("menuH").textContent=l.menu;$("bResume").textContent=l.resume;$("bHelp").textContent=l.tutH;$("bSky").textContent=l.mySky;
+  $("bSound").textContent=`${l.sound}: ${state.muted?l.off:l.on}`;$("bLang").textContent=`${l.lang}: ${l.langName}`;
+  const rm=state.remind||(state.remind={on:false,time:"09:00"});
+  $("bRemind").textContent=`${l.remind}: ${rm.on?l.on:l.off}`;$("remindTime").value=rm.time;$("remindTime").disabled=!rm.on;$("remindTime").setAttribute("aria-label",l.remindTime);$("remindNote").textContent=l.remindNote;
+  $("appOnlyL").textContent=l.appOnly;$("bMore").textContent=l.more;$("bExit").textContent=l.exit;
+  $("protoL").textContent=l.protoL;$("bTest3").textContent=l.test;$("bToday2").textContent=l.today;$("bToday2").hidden=!state.off;
+  $("dayLabel").textContent=free?l.freeL:lesson?`${l.tutLabel} ${lesson}/2`:`${l.num} ${t} · ${dateOf(t).toLocaleDateString(l.loc,{weekday:"short",day:"numeric",month:"short"})}`;
+  $("streakNum").textContent=streakNow();$("streakChip").title=l.streak;
+  $("lSteps").textContent=l.moves;$("lLight").textContent=l.light;$("lTries").textContent=free?"":l.tries;$("bEnd").textContent=l.end;
+  // passos
+  let h="";const mleft=board.m-path.length;for(let k=0;k<board.m;k++)h+=`<span class="pip${k<mleft?" left":""}"></span>`;$("stepPips").innerHTML=h;
+  $("movesNow").textContent=mleft;$("movesL").textContent=l.moves;$("movesPill").classList.toggle("low",!locked&&path.length>0&&mleft>0&&mleft<=2);
+  h="";if(!free)for(let k=0;k<maxTries();k++)h+=`<span class="pip${k<rec.tries.length?" used":k===rec.tries.length&&!rec.done?" on":""}"></span>`;$("tryPips").innerHTML=h;
+  $("barFill").style.width=Math.max(0,Math.min(100,score/rec.max*100))+"%";
+  ["m1","m2","m3"].forEach((id,k)=>{const e=$(id);e.style.left=th[k]/rec.max*100+"%";e.classList.toggle("lit",score>=th[k])});
+  $("scoreNum").innerHTML=`${score} <small>/ ${rec.max}</small>`;
+  const g=$("goal"),ex=$("expr");g.classList.toggle("x2",mult>1&&!locked&&path.length>0&&!lesson);
+  let e=terms.join(" + ").replace(/\+ −/g,"− ");while(e.length>40)e="… + "+e.split(" + ").slice(2).join(" + ");
+  if(lesson){g.textContent=lesson===1?l.les1:l.les2(board.m,rec.max);ex.textContent="\u00a0"}
+  else if(rec.done){g.textContent=ex.textContent="\u00a0"}
+  else if(!path.length){g.textContent=l.goal(board.m,rec.max);ex.textContent=free?l.freeHint:rec.tries.length?l.hintTries(maxTries()-rec.tries.length):board.cells.some(c=>c.t==="m")?l.negHint:l.hintStart}
+  else{g.textContent=!locked&&mult>1?l.x2next:"\u00a0";ex.textContent="\u00a0"}
+  $("sumNow").textContent=shown;$("sumMax").textContent="/ "+rec.max;
+  [...$("live").children].forEach((el,k)=>el.classList.toggle("lit",score>=th[k]));
+  $("rowTries").hidden=!!lesson;$("rowSkip").hidden=!lesson;$("bSkip").textContent=l.skip;$("bRedo").textContent=l.redo;
+  $("bEnd").disabled=!path.length||locked;
+  // resultado
+  const showR=between||rec.done;$("hud").hidden=showR;$("result").hidden=!showR;
+  if(showR){
+    const sc=between?score:rec.best,st=starsFor(sc,rec.max);
+    [...$("rStars").children].forEach((e,k)=>e.classList.toggle("lit",k<st));
+    $("rMsg").textContent=l.r[st];$("rScore").textContent=`${sc} ${l.of} ${rec.max} · ${Math.round(sc/rec.max*100)}%`;
+    $("rBetween").hidden=!between||!!free;$("rFree").hidden=!free;$("rDone").hidden=between;
+    $("rStars").hidden=!!free||(rec.done&&!lesson);$("rScore").hidden=rec.done&&!lesson;
+    if(between){$("rBest").textContent=`${l.best} ${rec.best}`;$("bRetry").textContent=l.retry(maxTries()-rec.tries.length);$("bKeep").textContent=l.keep}
+    else{const wi=weekInfo(weekOf(t)),nm=constName(wi.w);drawConst($("weekCv").getContext("2d"),wi.w,300,160,wi.lit,t-weekStart(wi.w));
+      $("weekL").textContent=l.weekL;$("weekMsg").textContent=wi.full?l.weekFull(nm):wi.found?(weekEvent===5?l.weekFound(nm):l.weekHas(nm,wi.n)):l.weekGo(wi.n);
+      $("lStreak2").textContent=l.streak;$("rStreak").textContent=streakNow();$("lNext").textContent=l.next;countdown();
+      $("bCopy").textContent=l.copy;$("bSky2").textContent=l.mySky;$("bTest").textContent=l.test;$("bToday").textContent=l.today;$("bToday").hidden=!state.off}
+    $("bFreeAgain").textContent=$("bDayAgain").textContent=l.freeAgain;$("bFreeNew").textContent=$("bDayNew").textContent=l.freeNew;$("bFreeBack").textContent=l.freeBack;
+    $("rLesson").hidden=!lesson;
+    if(lesson){$("rBetween").hidden=$("rDone").hidden=true;[...$("rStars").children].forEach(el=>el.classList.toggle("lit",lessonOk));
+      $("rMsg").textContent=lesson===1?l.les1ok(score):lessonOk?l.les2ok:l.les2no(rec.max-score);
+      $("rScore").textContent=`${terms.join(" + ")} = ${score}`;$("bLesson").textContent=lesson===1?l.nextBtn:lessonOk?l.go:l.again}
+  }
+  $("bMenuFree").hidden=!free&&!rec.done;$("bMenuFree").textContent=free?l.freeBack:l.freeAgain;
+  // tutorial e céu
+  $("tutH").textContent=l.tutH;$("demoL").textContent=l.demo;$("tut1").textContent=l.tut1;$("tut2").textContent=l.tut2(board.m);$("tut3").textContent=l.tut3;$("tut4").textContent=l.tut4;
+  $("bPlay").textContent=l.play;$("protoNote").textContent=l.proto;$("bTest2").textContent=l.test;
+  $("skyH").textContent=l.mySky;$("sStreakL").textContent=l.streak;$("sBestL").textContent=l.bestStreak;$("sStarsL").textContent=l.found;$("sDaysL").textContent=l.days;$("bSkyClose").textContent=l.close;
+  // no aplicativo: liga loja, mais jogos e sair; esconde as ferramentas de teste do protótipo
+  const gone=noAds();window.SK_LANG=state.lang;
+  $("bMore").disabled=$("bNoAds").disabled=$("bExit").disabled=!NATIVE;$("appOnlyL").hidden=$("remindNote").hidden=NATIVE;
+  $("bNoAds").textContent=gone?l.noAdsOk:NATIVE?l.noAds:l.noAds+" · US$1,99";
+  $("protoL").hidden=$("bTest3").hidden=$("bTest").hidden=$("bTest2").hidden=$("protoNote").hidden=NATIVE;
+  if(NATIVE)$("bToday").hidden=$("bToday2").hidden=true;
+  $("bAdPriv").textContent=l.adPriv;$("bAdPriv").hidden=!(NATIVE&&MON.priv);
+  $("moreH").textContent=l.more;$("bAllGames").textContent=l.allGames;$("bMoreClose").textContent=l.close;
+  $("bExtra").textContent=l.extra;$("bExtra").hidden=!(NATIVE&&rec.done&&!lesson&&rec.stars<3&&!rec.extra&&MON.rOk);
+  requestAnimationFrame(fit);
+}
+function openSky(){
+  $("menu").hidden=true;
+  const t=today(),wNow=weekOf(t),box=$("tiles");box.innerHTML="";let found=0,days=0;
+  for(let w=wNow;w>=0;w--){
+    const wi=weekInfo(w);if(wi.found)found++;
+    const el=document.createElement("div");el.className="ctile"+(w===wNow?" now":"")+(wi.found?" found":"")+(wi.full?" full":"");
+    const c=document.createElement("canvas");c.width=280;c.height=160;el.appendChild(c);drawConst(c.getContext("2d"),w,280,160,wi.lit,w===wNow?t-weekStart(w):-1);
+    const p=document.createElement("p");p.textContent=wi.found?constName(w):L().unknown;el.appendChild(p);
+    const q=document.createElement("small");q.textContent=`${wi.n} / 7`;el.appendChild(q);box.appendChild(el);
+  }
+  for(let d=1;d<=t;d++){if(fin(state.days[d]))days++}
+  $("sStreak").textContent=streakNow();$("sBest").textContent=bestStreak();$("sStars").textContent=found;$("sDays").textContent=days;
+  $("sky").hidden=false;
+}
+function jump(off){
+  if(off===0){const rt=realToday();Object.keys(state.days).forEach(k=>{if(+k>rt)delete state.days[k]})}
+  state.off=off;loadDay();$("tut").hidden=true;$("menu").hidden=true;$("shareBox").hidden=true;refresh();
+}
+$("bLang").onclick=()=>{state.lang={pt:"en",en:"es",es:"pt"}[state.lang];save();refresh()};
+$("bSound").onclick=()=>{state.muted=!state.muted;save();refresh();if(!state.muted)sndTap()};
+$("bMenu").onclick=()=>{$("menu").hidden=false};
+$("bResume").onclick=()=>{$("menu").hidden=true};
+$("bMore").onclick=openMore;
+$("bAdPriv").onclick=()=>{try{const A=NP("AdMob");if(A)A.showPrivacyOptionsForm()}catch(e){}};
+$("bMoreClose").onclick=()=>{$("more").hidden=true};
+$("bAllGames").onclick=()=>{try{const Pr=NP("SidekinPromo");if(Pr)Pr.moreGames()}catch(e){}};
+$("bExtra").onclick=()=>{$("bExtra").disabled=true;MON.rewarded().then(ok=>{$("bExtra").disabled=false;
+  if(ok){rec.extra=1;rec.keep=1;rec.done=false;resetTry();save()}refresh()})};
+window.addEventListener("sidekin-noads",()=>refresh());
+$("bRemind").onclick=()=>{state.remind.on=!state.remind.on;save();refresh();scheduleReminders(state.remind.on)};
+$("remindTime").onchange=e=>{if(e.target.value){state.remind.time=e.target.value;save();scheduleReminders(false)}};
+$("bHelp").onclick=()=>{$("menu").hidden=true;$("tut").hidden=false};
+$("bTest3").onclick=()=>jump((state.off||0)+1);
+$("bToday2").onclick=()=>jump(0);
+$("bPlay").onclick=()=>{state.tut=true;save();$("tut").hidden=true};
+$("bSky").onclick=$("bSky2").onclick=openSky;
+$("bSkyClose").onclick=()=>{$("sky").hidden=true};
+const toDay=()=>{loadDay();$("menu").hidden=true;refresh()};
+$("bDayAgain").onclick=()=>startFree(today());
+$("bDayNew").onclick=$("bFreeNew").onclick=newSky;
+$("bFreeAgain").onclick=()=>{resetTry();refresh()};
+$("bFreeBack").onclick=toDay;
+$("bMenuFree").onclick=()=>free?toDay():startFree(today());
+$("bEnd").onclick=()=>{if(path.length&&!locked)endTry()};
+$("bRetry").onclick=()=>{resetTry();refresh()};
+const endLessons=()=>{state.lessons=true;state.tut=true;save();loadDay();refresh()};
+$("bLesson").onclick=()=>{if(lesson===1)startLesson(2);else if(lessonOk)endLessons();else{resetTry();refresh()}};
+$("bSkip").onclick=endLessons;
+$("bRedo").onclick=()=>startLesson(1);
+$("bKeep").onclick=()=>{finishDay();dayDone();save();refresh()};
+$("bTest").onclick=$("bTest2").onclick=()=>jump((state.off||0)+1);
+$("bToday").onclick=()=>jump(0);
+$("bCopy").onclick=()=>{
+  const txt=shareText(),ok=()=>{$("bCopy").textContent=L().copied;setTimeout(()=>{$("bCopy").textContent=L().copy},1600)},
+        fb=()=>{const b=$("shareBox");b.hidden=false;b.value=txt;b.focus();b.select();fit()};
+  try{navigator.clipboard.writeText(txt).then(ok,fb)}catch(e){fb()}
+};
+setInterval(()=>{if(rec&&rec.done){countdown();if(!state.off&&numOf(new Date())!==lastReal){lastReal=numOf(new Date());loadDay();refresh()}}},1000);
+let lastReal=realToday();
+
+function start(hot){
+  state=(hot&&hot.days)?hot:(loadLocal()||state);
+  if(!T[state.lang]){const nav=(navigator.language||"en").slice(0,2).toLowerCase();state.lang=T[nav]?nav:"en"}
+  loadDay();fit();refresh();
+  if(!state.lessons)startLesson(1);
+  if(NATIVE){MON.init();scheduleReminders(false);
+    try{const A=NP("App");if(A)A.addListener("backButton",()=>{      // botão voltar do Android: fecha o que estiver aberto, depois abre o menu, depois pergunta se quer sair
+        const X=window.SidekinExtras;if(X&&X.isOpen()){X.close();return}
+        for(const id of["more","sky","tut"])if(!$(id).hidden){$(id).hidden=true;return}
+        if($("menu").hidden)$("menu").hidden=false;else if(X)X.exit()});
+      const Sb=NP("StatusBar");if(Sb)Sb.hide()}catch(e){}}
+  if(window.ResizeObserver)new ResizeObserver(fit).observe($("stage"));window.addEventListener("resize",fit);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{SPR={}});
+  requestAnimationFrame(draw);
+}
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(()=>state);
+if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data||{});
+</script>
+</body>
+</html>

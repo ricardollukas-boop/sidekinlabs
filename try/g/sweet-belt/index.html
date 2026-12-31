@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><script>window.SK_TRY_CFG={pre:function(l){try{var k='sidekin_esteira_v1',s=JSON.parse(localStorage.getItem(k)||'{}')||{};s.lang=/^(pt|es)$/.test(l)?l:'en';s.mute=false;localStorage.setItem(k,JSON.stringify(s))}catch(e){}}, start:['#btnPlay'],auto:['#ov.on #card button.big:not(.alt)','#btnPlay'],css:'[data-sk-extra],.proto,#bTest,#bTest2,#bTest3,#bToday,#bToday2,#bMore,#mMore,#btnMenu{display:none!important}'}</script><script src="../../sk-try.js?v=3"></script>
+<meta charset="utf-8">
+<title>Esteira Doce</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<style>
+@font-face{font-family:"Baloo 2";font-weight:600;font-display:swap;src:url(fonts/baloo-2-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Baloo 2";font-weight:800;font-display:swap;src:url(fonts/baloo-2-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Nunito";font-weight:600;font-display:swap;src:url(fonts/nunito-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Nunito";font-weight:800;font-display:swap;src:url(fonts/nunito-latin-800-normal.woff2) format("woff2")}
+</style>
+<style>
+:root{
+  /* Layout: one-screen phone game. A candy-shop sky, a conveyor loop in the middle with the baker inside it, the pastry box at the bottom. */
+  /* the kitchen colours: these eight are what a theme changes (see THEMES in the script) */
+  --g1:#ffc46b;--g2:#ff7eb6;--g3:#a05cff;   /* backdrop, top to bottom */
+  --sh:120 20 90;                            /* tint of shadows and glass chips */
+  --belt:#3a2a78;--rim:#2a1d5e;--roll:#5442a8;--deep:#b0228f;
+  --bg:var(--g2);
+  --glass:rgb(var(--sh)/.38);
+  --paper:#ffffff;
+  --ink:#4a1246;         /* plum text on paper */
+  --pop:#ffd21f;         /* primary action */
+  --hot:#ff2d5f;         /* danger */
+  --font-display:"Baloo 2","Trebuchet MS",system-ui,sans-serif;
+  --font-body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-emoji:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:var(--bg) linear-gradient(165deg,var(--g1) 0%,var(--g2) 42%,var(--g3) 100%) fixed;color:#fff;font-family:var(--font-body);font-weight:600;
+  user-select:none;-webkit-user-select:none;touch-action:manipulation;overflow:hidden}
+#app{height:100%;max-width:520px;margin:0 auto;position:relative;z-index:1}
+#rays{position:fixed;left:50%;top:44%;width:240vmax;height:240vmax;margin:-120vmax 0 0 -120vmax;border-radius:50%;pointer-events:none;
+  background:repeating-conic-gradient(rgba(255,255,255,.1) 0 9deg,transparent 9deg 18deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 58%);mask:radial-gradient(circle,#000 0,transparent 58%);animation:spin 80s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pt{position:fixed;z-index:998;pointer-events:none;border-radius:50%}
+.pt.star{border-radius:0;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.say{position:fixed;z-index:999;pointer-events:none;font-family:var(--font-display);font-weight:800;font-size:34px;color:#fff;white-space:nowrap;text-shadow:0 3px 0 var(--deep),0 0 14px rgba(255,255,255,.6);transform:translate(-50%,-50%)}
+.screen{position:absolute;inset:0;display:none;flex-direction:column;padding:14px 16px 16px;gap:10px}
+.screen.on{display:flex}
+button{font-family:inherit;color:inherit}
+button:focus-visible{outline:3px solid var(--pop);outline-offset:2px}
+
+/* ---------- home ---------- */
+#home{justify-content:space-between}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.chip{background:var(--glass);border:0;border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px;cursor:pointer;min-height:40px}
+.star{display:inline-block;width:22px;height:22px;background:url("img/star.webp") center/contain no-repeat;vertical-align:-5px}
+.hero h1{font-family:var(--font-display);font-weight:800;font-size:clamp(48px,15vw,76px);line-height:.9;margin:4vh 0 0;color:var(--paper);text-shadow:0 4px 0 var(--deep),0 10px 0 rgb(var(--sh)/.28),0 0 26px rgba(255,255,255,.35);text-wrap:balance}
+.hero p{margin:10px 0 0;font-size:17px;max-width:24ch;text-shadow:0 1px 3px rgb(var(--sh)/.55)}
+.deco{position:relative;flex:1;min-height:120px}
+.deco i{position:absolute;background:center/contain no-repeat;filter:drop-shadow(0 8px 8px rgb(var(--sh)/.3));animation:float 3.4s ease-in-out infinite}
+@keyframes float{50%{translate:0 -12px;rotate:5deg}}
+.deco i.act{animation:none}   /* the hamster is busy beating the batter: it does not float */
+.menu{display:flex;flex-direction:column;gap:10px}
+.big{border:0;border-radius:18px;padding:14px 18px;font-family:var(--font-display);font-weight:800;font-size:24px;cursor:pointer;background:linear-gradient(#ffe45c,#ffc81a);color:var(--ink);
+  box-shadow:0 5px 0 #d98e00,0 12px 18px rgb(var(--sh)/.28);display:flex;justify-content:space-between;align-items:center;min-height:62px}
+.big:not(.alt){animation:pulse 1.7s ease-in-out infinite}
+@keyframes pulse{50%{scale:1.035}}
+.big:active{transform:translateY(3px);box-shadow:0 2px 0 #d98e00}
+.big small{font-family:var(--font-body);font-size:14px;font-weight:800;opacity:.8}
+.big.alt{background:#ffe6f3;box-shadow:0 5px 0 #f0a8cf;font-size:20px;min-height:54px;justify-content:center}
+
+/* ---------- game ---------- */
+#game header{display:flex;align-items:center;gap:8px}
+#game header .lv{flex:1;font-family:var(--font-display);font-weight:800;font-size:22px;line-height:1;min-width:0}
+.ico{background:var(--glass);border:0;border-radius:14px;min-width:46px;height:46px;padding:0 12px;font-weight:800;font-size:15px;cursor:pointer;display:grid;place-items:center}
+/* orders bar: every trio becomes a gift and fills it */
+.bar{position:relative;height:14px;margin:6px 0 0 12px;max-width:190px;border-radius:99px;background:rgb(var(--sh)/.45);box-shadow:inset 0 1px 2px rgba(0,0,0,.3)}
+.bar u{position:absolute;left:0;top:0;bottom:0;width:0;min-width:14px;border-radius:99px;background:linear-gradient(#fff3a0,#ffc81a);box-shadow:inset 0 2px 0 rgba(255,255,255,.5);transition:width .35s cubic-bezier(.3,1.4,.5,1)}
+.bar i{position:absolute;left:-13px;top:-9px;width:32px;height:32px;background:url("img/pack.webp") center/contain no-repeat}
+.bar.up i{animation:beat .42s}
+@keyframes beat{40%{transform:scale(1.5)}}
+#tip{background:var(--paper);color:var(--ink);border-radius:12px;padding:9px 12px;font-size:15px;font-weight:800;text-align:center;display:none}
+#tip.on{display:block}
+#stage{flex:1;min-height:0;position:relative}
+#trk{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 8px 0 rgb(var(--sh)/.25)) drop-shadow(0 14px 12px rgb(var(--sh)/.3))}
+#trk .rim{fill:none;stroke:var(--rim);stroke-linejoin:round}
+#trk .band{fill:none;stroke:var(--belt)}
+#trk .roll{fill:none;stroke:var(--roll);stroke-linecap:butt}
+#trk.warn .rim{stroke:var(--hot);animation:blink .5s steps(2) infinite}
+@keyframes blink{50%{stroke:#ffd21f}}
+#chef{position:absolute;background:url("img/ham.webp") center/100% 100% no-repeat;pointer-events:none;filter:drop-shadow(0 6px 6px rgb(var(--sh)/.25));animation:bobc 2.4s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes bobc{50%{transform:translateY(-2.5%) scale(1.02,.985)}}
+#chef.yay{animation:yay .7s cubic-bezier(.3,1.3,.5,1)}
+@keyframes yay{30%{transform:translateY(-14%) scale(1.08,1.04)}60%{transform:translateY(0) scale(1.05,.94)}}
+#chef.eek{animation:eek .28s linear infinite}
+@keyframes eek{25%{transform:translateX(-2.5%) rotate(-2deg)}75%{transform:translateX(2.5%) rotate(2deg)}}
+#machine{position:absolute;background:url("img/machine.webp") center/contain no-repeat;pointer-events:none;z-index:6;filter:drop-shadow(0 4px 4px rgb(var(--sh)/.3));transform-origin:50% 100%}
+#machine.drop{animation:mdrop .3s}
+@keyframes mdrop{40%{transform:scale(1.1,.9)}}
+#info{position:absolute;display:flex;gap:6px;align-items:center;z-index:6}
+#next{display:flex;align-items:center;background:var(--glass);border-radius:999px;padding:4px 11px;font-size:13px;font-weight:800;min-height:34px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#load{background:var(--glass);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:800;min-height:34px;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+#load.mid{background:#ff9d1f}
+#load.hot{background:var(--hot);animation:pulse .5s ease-in-out infinite}
+.itm{position:absolute;left:0;top:0;padding:0;border:0;background:none;cursor:pointer;z-index:4;will-change:transform;touch-action:none}
+.itm i{position:absolute;inset:-6%;background:center/contain no-repeat;filter:drop-shadow(0 4px 3px rgba(30,10,60,.35));animation:popin .3s cubic-bezier(.2,1.6,.4,1) backwards}
+@keyframes popin{from{transform:scale(0) translateY(-40%)}}
+.itm:active i{transform:scale(.88)}
+.itm.tapme::after{content:"👆";position:absolute;left:34%;top:56%;font-size:28px;line-height:1;font-family:var(--font-emoji);pointer-events:none;animation:tapf .9s ease-in-out infinite;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+@keyframes tapf{50%{transform:translateY(-22%) scale(.9)}}
+.itm.tapme i{filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 3px var(--pop))}
+/* the pastry box: one picture cut in three (two end caps and a stretchy middle) */
+#trayBox{position:relative;height:var(--th,84px);border-style:solid;border-width:0 calc(var(--th,84px)*.607);border-image:url("img/box.webp") 0 170 fill/0 calc(var(--th,84px)*.607) stretch;
+  display:flex;align-items:center;justify-content:center;flex:none;filter:drop-shadow(0 6px 0 rgb(var(--sh)/.25)) drop-shadow(0 12px 10px rgb(var(--sh)/.3))}
+#trayBox.hotx{animation:glow .7s ease-in-out infinite}
+#trayBox.hot2{animation:glow .7s ease-in-out infinite,shake .42s linear infinite}
+#trayBox.bump{animation:bump .32s}
+@keyframes bump{35%{transform:scale(1.05) translateY(-3px)}}
+@keyframes glow{50%{filter:drop-shadow(0 6px 0 rgb(var(--sh)/.25)) drop-shadow(0 0 13px #ff2d5f)}}
+@keyframes shake{25%{transform:translateX(-2px) rotate(-.5deg)}75%{transform:translateX(2px) rotate(.5deg)}}
+#tray{display:flex;gap:4px;justify-content:center;margin:calc(var(--th,84px)*.03) calc(var(--th,84px)*-.14) 0;flex:none}
+.slot{width:var(--s);height:var(--s);border-radius:30%;background:rgba(190,110,140,.16);box-shadow:inset 0 2px 4px rgba(140,50,90,.35),0 1px 0 rgba(255,255,255,.9);display:grid;place-items:center;flex:none}
+.hotx .slot:empty{background:rgba(255,45,95,.3)}
+.it{width:112%;height:112%;margin:-6%;flex:none;background:center/contain no-repeat}
+.it.arr{visibility:hidden}
+.it.land{animation:land .2s ease-out}
+@keyframes land{from{transform:scale(1.4)}}
+.it.pop{animation:pop .28s forwards}
+@keyframes pop{40%{transform:scale(1.4) rotate(-8deg)}100%{transform:scale(0) rotate(20deg);opacity:0}}
+.fly{position:fixed;z-index:999;pointer-events:none;left:0;top:0;background:center/contain no-repeat}
+
+/* a wrapped sweet: a little gift with a question mark until it opens */
+.itm.wr i{background-image:url("img/pack.webp")!important;inset:3%}
+.itm.wr::after{content:"?";position:absolute;right:0;top:-6%;width:44%;height:44%;border-radius:50%;background:#fff;color:var(--hot);font:800 15px/1 var(--font-display);display:grid;place-items:center;box-shadow:0 2px 3px rgba(30,10,60,.35);pointer-events:none}
+.itm.open i{animation:unwrap .34s cubic-bezier(.2,1.6,.4,1)}
+@keyframes unwrap{from{transform:scale(.3) rotate(-25deg)}}
+/* ---------- home: challenge of the day, medals ---------- */
+.daily{display:flex;align-items:center;gap:10px;text-align:left;border:0;border-radius:18px;padding:9px 12px;background:linear-gradient(#fff,#ffe9f5);color:var(--ink);cursor:pointer;box-shadow:0 5px 0 #f0a8cf,0 12px 18px rgb(var(--sh)/.22);min-height:62px}
+.daily:active{transform:translateY(3px);box-shadow:0 2px 0 #f0a8cf}
+.daily i{flex:none;width:46px;height:46px;background:url("img/machine.webp") center/contain no-repeat}
+.daily span{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.15}
+.daily b{font-family:var(--font-display);font-weight:800;font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.daily small{font-size:12.5px;font-weight:800;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.daily em{flex:none;font-style:normal;font-weight:800;font-size:14px;background:var(--pop);border-radius:999px;padding:6px 10px;display:flex;align-items:center;gap:3px}
+.daily em .star{width:18px;height:18px;vertical-align:-3px}
+.daily.done em{background:#c9f5d8}
+.daily.lock{opacity:.75}
+.daily.lock em{display:none}
+.mlist{display:flex;flex-direction:column;gap:8px;text-align:left;overflow-y:auto;min-height:0;margin:0 -6px;padding:2px 6px}
+.mrow{display:flex;gap:10px;align-items:center}
+.badge{flex:none;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7c2,#ffc81a 62%,#e89a00);box-shadow:inset 0 -3px 0 rgba(160,90,0,.35),0 2px 4px rgb(var(--sh)/.25);display:grid;place-items:center}
+.badge u{width:36px;height:36px;background:center/contain no-repeat;filter:drop-shadow(0 1px 1px rgba(90,40,0,.4))}
+.mrow.off .badge{background:#e6dbe3;box-shadow:inset 0 -3px 0 rgba(90,60,90,.2)}
+.mrow.off .badge u{filter:grayscale(1);opacity:.45}
+.mrow div{flex:1;min-width:0;line-height:1.2}
+.mrow b{display:block;font-size:15px}
+.mrow small{display:block;font-size:12.5px;opacity:.75}
+.mrow em{flex:none;font-style:normal;font-weight:800;font-size:12.5px;opacity:.7;font-variant-numeric:tabular-nums}
+.mrow:not(.off) em{color:#1a8f4a;opacity:1}
+.toast{position:fixed;left:50%;top:12px;z-index:1200;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:var(--paper);color:var(--ink);border-radius:999px;padding:6px 18px 6px 6px;box-shadow:0 8px 22px rgba(60,0,60,.4);max-width:calc(100vw - 24px);pointer-events:none;animation:toast 3.2s forwards}
+.toast .badge{width:42px;height:42px}.toast .badge u{width:28px;height:28px}
+.toast div{line-height:1.15;min-width:0}.toast small{display:block;font-size:12px;font-weight:800;opacity:.7}.toast b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@keyframes toast{0%{transform:translate(-50%,-140%)}8%,88%{transform:translate(-50%,0)}100%{transform:translate(-50%,-140%)}}
+.row2{display:flex;gap:8px}.row2 .big{flex:1;min-width:0;font-size:17px;min-height:48px;padding:8px 10px}
+/* ---------- kitchens (themes) ---------- */
+.two{display:flex;gap:8px}
+.two .big{flex:1;min-width:0;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;line-height:1.1;font-size:18px;min-height:54px;padding:7px 14px;position:relative}
+.two .big small{font-size:12.5px}
+.two .big.new::after{content:"";position:absolute;right:10px;top:10px;width:12px;height:12px;border-radius:50%;background:var(--hot);box-shadow:0 0 0 3px #fff}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tcell{border:3px solid transparent;border-radius:18px;padding:8px 6px 9px;background:#fff0f7;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;font-weight:800;min-width:0}
+.tcell.on{border-color:var(--pop);background:#fff8d6}
+.tcell.off{cursor:default}
+.tcell.off .sw{opacity:.7}   /* a locked kitchen still shows its colours, so the player knows what the stars are for */
+.tcell.off .sw::before{content:"🔒";position:absolute;right:-6px;top:-8px;font:18px/1 var(--font-emoji);z-index:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
+.sw{width:100%;max-width:120px;aspect-ratio:16/10;border-radius:12px;position:relative;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5),0 2px 4px rgba(60,20,60,.25)}
+.toast .sw::after{display:none}
+.sw::after{content:"";position:absolute;inset:22% 30%;border-radius:10px;border:7px solid var(--b);box-shadow:0 0 0 2px var(--r)}
+.tcell b{font-size:14px;line-height:1.1;text-align:center}
+.tcell small{font-size:12.5px;opacity:.8;display:flex;align-items:center;gap:2px}
+.tcell small .star,.card p .star{width:16px;height:16px;vertical-align:-3px}
+/* ---------- menu, how to play, more games ---------- */
+.mbtn{border:0;border-radius:14px;padding:11px 14px;font-family:var(--font-display);font-weight:800;font-size:18px;cursor:pointer;background:#ffe6f3;color:var(--ink);box-shadow:0 4px 0 #f0a8cf;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;flex:none}
+.mbtn:active{transform:translateY(2px);box-shadow:0 2px 0 #f0a8cf}
+.mbtn[disabled]{opacity:.45;cursor:default}
+.mbtn small{font-family:var(--font-body);font-size:13px;font-weight:800;opacity:.75}
+.mbtn input{font:inherit;font-family:var(--font-body);font-size:15px;border:1.5px solid #f0a8cf;border-radius:8px;padding:2px 4px;background:#fff;color:var(--ink)}
+.how{display:flex;flex-direction:column;gap:9px;text-align:left}
+.how div{display:flex;align-items:center;gap:12px;font-size:15px;line-height:1.25}
+.how i{width:46px;height:46px;flex:none;background:center/contain no-repeat}
+.games{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 8px}
+.games button{border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:4px;font-family:var(--font-body);font-size:10px;font-weight:800;line-height:1.15;color:var(--ink);text-align:center;cursor:pointer}
+.games i{display:block;width:100%;aspect-ratio:1;border-radius:22%;background-image:url(jogos.webp);background-size:600% 700%;box-shadow:0 3px 8px rgba(90,10,80,.3)}
+.topbar .chip{padding:8px 12px}
+/* ---------- overlay ---------- */
+#ov{position:absolute;inset:0;background:rgba(35,10,45,.64);display:none;place-items:center;padding:20px;z-index:1000}
+#ov.on{display:grid}
+.card{background:var(--paper);color:var(--ink);border-radius:24px;padding:20px;width:100%;max-width:360px;max-height:100%;overflow-y:auto;display:flex;flex-direction:column;gap:11px;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.4);animation:in .22s}
+.card h2{font-family:var(--font-display);font-weight:800;font-size:30px;margin:0;line-height:1}
+.card p{margin:0;font-size:16px}
+.card p.note{font-size:13px;opacity:.7}
+.card .big{justify-content:center}
+.pic{width:98px;height:140px;margin:-8px auto -2px;flex:none;background:url("img/ham.webp") center/100% 100% no-repeat}
+.stars{display:flex;justify-content:center;gap:6px;flex:none}
+.stars span{width:50px;height:50px;background:url("img/star0.webp") center/contain no-repeat;opacity:.5}
+.stars span:nth-child(2){width:62px;height:62px;margin-top:-8px}
+.stars span.on{background-image:url("img/star.webp");opacity:1;animation:starin .42s cubic-bezier(.2,1.6,.4,1)}
+@keyframes starin{from{transform:scale(0) rotate(-50deg)}}
+@keyframes in{from{transform:scale(.9);opacity:.4}}
+@media (max-height:730px){
+  .two .big{min-height:46px;padding:5px 14px}
+  .hero h1{font-size:44px;margin-top:0}.hero p{display:none}
+  .deco i:not(.act){width:62px!important;height:62px!important}
+  .deco i:nth-child(6),.deco i:nth-child(7){display:none}
+  .daily{min-height:54px;padding:6px 12px}.big{min-height:54px;padding:10px 18px}.big.alt{min-height:46px}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="rays"></div>
+<div id="app">
+  <section id="home" class="screen on">
+    <div class="topbar">
+      <span class="chip" id="starChip" style="cursor:default"></span>
+      <span style="display:flex;gap:8px">
+        <button class="chip" id="btnLang" type="button"></button>
+        <button class="chip" id="btnMus" type="button"></button>
+        <button class="chip" id="btnSnd" type="button"></button>
+        <button class="chip" id="btnMenu" type="button" aria-label="Menu">☰</button>
+      </span>
+    </div>
+    <div class="hero"><h1 data-t="title"></h1><p data-t="sub"></p></div>
+    <div class="deco" aria-hidden="true">
+      <i class="act" style="left:50%;top:0;height:100%;max-height:440px;aspect-ratio:7/10;transform:translateX(-50%);background-image:url(img/ham.webp);background-size:100% 100%;animation-duration:4s"></i>
+      <i style="left:0;top:4%;width:92px;height:92px;background-image:url(img/d0.webp);animation-delay:-.6s"></i>
+      <i style="right:0;top:0;width:88px;height:88px;background-image:url(img/d13.webp);animation-delay:-1.4s"></i>
+      <i style="left:2%;top:58%;width:84px;height:84px;background-image:url(img/d22.webp);animation-delay:-2.1s"></i>
+      <i style="right:2%;top:56%;width:86px;height:86px;background-image:url(img/d16.webp);animation-delay:-2.8s"></i>
+      <i style="left:-1%;top:31%;width:74px;height:74px;background-image:url(img/d6.webp);animation-delay:-1.9s"></i>
+      <i style="right:-1%;top:29%;width:74px;height:74px;background-image:url(img/d17.webp);animation-delay:-.9s"></i>
+    </div>
+    <div class="menu">
+      <button class="daily" id="btnDaily" type="button"><i></i><span><small id="dTop"></small><b id="dTitle"></b><small id="dSub"></small></span><em id="dGo"></em></button>
+      <button class="big" id="btnPlay" type="button"><span data-t="play"></span><small id="playLv"></small></button>
+      <div class="two">
+        <button class="big alt" id="btnMedals" type="button"><span data-t="medals"></span><small id="medN"></small></button>
+        <button class="big alt" id="btnThemes" type="button"><span data-t="themes"></span><small id="thN"></small></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="game" class="screen">
+    <header>
+      <button class="ico" id="btnPause" type="button" aria-label="Pausa">❚❚</button>
+      <div class="lv"><span id="lvName"></span><div class="bar" id="bar" role="img"><u id="barFill"></u><i></i></div></div>
+      <button class="ico" id="btnSnd2" type="button"></button>
+    </header>
+    <div id="tip"></div>
+    <div id="stage">
+      <svg id="trk" aria-hidden="true"><path class="rim" id="p0"/><path class="band" id="p1"/><path class="roll" id="p2"/></svg>
+      <div id="chef" class="act"></div>
+      <div id="machine"></div>
+      <div id="info"><div id="next"></div><div id="load"></div></div>
+    </div>
+    <div id="trayBox"><div id="tray"></div></div>
+  </section>
+
+  <div id="ov"><div class="card" id="card"></div></div>
+</div>
+
+
+<script data-sk="extras" src="sidekin-extras.js"></script>
+<script>
+/*CORE-START*/
+const TYPES=['donut','cupcake','macaron','cookie','pirulito','fatia de bolo','sorvete','bala','croissant','pudim','ursinho de goma','chocolate',
+  'bengala doce','algodão-doce','picolé','rolinho de canela','maçã do amor','panquecas','torta de limão','morango com chocolate','milk-shake','waffle','brigadeiro','gelatina'];
+/* sweets that look alike at a glance (same colour and outline) share a number; 0 = looks like nothing else */
+const FAM=[1,0,2,3,0,0,0,0,4,5,0,6,0,1,5,3,7,4,5,7,1,4,6,2];
+const CAP=7,GRACE=3.5;
+function rng32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffle(a,r){for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+/* how a level plays. Sweets arrive in waves: each wave is one trio of `wave` different kinds, mixed together, so the kinds you need
+   are never far apart. More kinds per wave than the box can pair up (three) means some must ride the belt for a lap.
+   cap = how many sweets the belt holds before it jams; speed = belt places per second; every = seconds between sweets */
+function params(n){
+  if(n<=1)return{wave:3,waves:1,cap:9,speed:.55,every:1.9};
+  if(n===2)return{wave:3,waves:2,cap:9,speed:.62,every:1.7};
+  if(n===3)return{wave:4,waves:2,cap:9,speed:.68,every:1.6};
+  if(n===4)return{wave:4,waves:2,cap:8,speed:.74,every:1.5};
+  const hard=n%5===0,easy=n%5===1;
+  let wave=n>=14?5:4,waves=Math.min(2+Math.floor(n/4),wave===5?4:5),cap=n>=20?7:8,speed=Math.min(.7+.03*n,1.5),every=Math.max(1,1.5-.02*n);
+  if(n>=14&&n<17)every+=.1;                         // the first levels with five kinds at once come a little slower
+  if(hard)every=Math.max(.9,every-.12);
+  if(easy)every+=.12;
+  return{wave,waves,cap,speed,every};
+}
+/* which kinds come in each wave. A kind is not repeated in a level while there are new ones left, never in two waves in a row,
+   and two look-alikes never share a wave or come in waves next to each other (those are the ones on the belt together). */
+function pickKinds(P,r){
+  const pool=shuffle(TYPES.map((_,i)=>i),r),used=new Set(),out=[];let prev=[];
+  for(let w=0;w<P.waves;w++){
+    const cur=[];
+    for(let pass=0;pass<3&&cur.length<P.wave;pass++)for(const ty of pool){
+      if(cur.length>=P.wave)break;
+      if(cur.includes(ty)||prev.includes(ty))continue;
+      if(pass===0&&used.has(ty))continue;
+      if(pass<2&&FAM[ty]&&cur.concat(prev).some(x=>FAM[x]===FAM[ty]))continue;
+      cur.push(ty);used.add(ty);
+    }
+    out.push(cur);prev=cur;
+  }
+  return out;
+}
+/* wrapped sweets: from level 8 on, some arrive inside a gift and open by themselves after HIDE seconds on the belt.
+   Until then you cannot see what they are (you may still grab one, blind). */
+const HIDE=3;
+function wrapShare(n){return n<8?0:n>=20?(n%5===0?0:.1):n%5===1?.12:n<12?.2:.28}   // few once the belt gets shorter (level 20), none on the hard ones: speed is the challenge there
+/* the challenge of the day: the player's own level (kept between 4 and 14) with one twist that changes every day */
+const TWISTS=['rush','small','wrap','big'];
+function dailyParams(day,level){
+  const tw=TWISTS[((day%4)+4)%4],b=Math.max(4,Math.min(tw==='small'?13:14,level|0)),P=params(b);   // with a small box, never five kinds at once
+  P.wrap=0;
+  if(tw==='rush'){P.every=Math.max(.9,P.every*.86);P.speed*=1.15}     // the machine in a hurry
+  if(tw==='small')P.box=6;                                            // one place less in the box
+  if(tw==='wrap')P.wrap=.55;                                          // most sweets arrive wrapped
+  if(tw==='big')P.waves+=2;                                           // a much longer order
+  return{P,tw};
+}
+function makeLevel(n,day){
+  const daily=day!=null,D=daily?dailyParams(day,n):null,P=daily?D.P:params(n),r=rng32(daily?day*104729+71:n*7919+13),kinds=pickKinds(P,r);let q=[];
+  if(!daily)P.wrap=wrapShare(n);
+  if(!daily&&n<=1){const [a,b,c]=kinds[0];q=[a,a,b,a,b,c,b,c,c]}                      // first level: trios arrive almost in order
+  else for(const ks of kinds){const part=[];for(const ty of ks)part.push(ty,ty,ty);q=q.concat(shuffle(part,r))}
+  const w=q.map(()=>r()<P.wrap);
+  return{n,P,q,w,kinds,daily,tw:daily?D.tw:''};
+}
+/* A careful player, simulated without drawing anything: works on at most three kinds at a time, takes `react` seconds per grab. Returns 'win', 'tray' or 'jam'. */
+function simLevel(L,react,seed){
+  const r=rng32(seed),P=L.P,box=P.box||CAP,most=Math.floor((box-1)/2),belt=[],tray=[];/* most = how many kinds can sit in the box as pairs without filling it */let qi=0,t=0,drop=0,act=0,warn=0,warns=0,inWarn=false;const dt=.05;
+  while(t<900){
+    t+=dt;drop+=dt;act+=dt;
+    if(drop>=P.every&&qi<L.q.length&&belt.length<P.cap){belt.push({ty:L.q[qi],open:L.w&&L.w[qi]?t+HIDE:0});qi++;drop=0}
+    if(qi<L.q.length&&belt.length>=P.cap){warn+=dt;if(!inWarn){inWarn=true;warns++}if(warn>=GRACE)return{res:'jam',warns}}else{warn=0;inWarn=false}
+    if(act>=react&&belt.length){
+      const cnt={};tray.forEach(x=>cnt[x]=(cnt[x]||0)+1);const kinds=Object.keys(cnt).length,on={};belt.forEach(e=>{if(e.open<=t)on[e.ty]=(on[e.ty]||0)+1});
+      let pick=-1,best=-1;
+      belt.forEach((e,i)=>{if(e.open>t)return;const ty=e.ty,c=cnt[ty]||0;if(c<2&&tray.length+1>=box)return;/* never the grab that fills the box */let sc=c===2?100:c===1?50+on[ty]:(kinds<most?10+on[ty]:(belt.length>=P.cap-1&&tray.length<box-2?1+on[ty]:-1));sc+=r()*.5;if(sc>best&&sc>0){best=sc;pick=i}});
+      if(pick>=0){const ty=belt.splice(pick,1)[0].ty;tray.push(ty);act=0;if(tray.filter(x=>x===ty).length===3){for(let k=0;k<3;k++)tray.splice(tray.indexOf(ty),1)}
+        if(tray.length>=box)return{res:'tray',warns}}
+    }
+    if(qi>=L.q.length&&!belt.length&&!tray.length)return{res:'win',warns,t};
+  }
+  return{res:'slow',warns};
+}
+/*CORE-END*/
+
+const ART=TYPES.map((_,i)=>'url("img/d'+i+'.webp")');
+TYPES.forEach((_,i)=>{new Image().src='img/d'+i+'.webp'});['box','pack','machine','ham','star','star0','heart','spark'].forEach(n=>{new Image().src='img/'+n+'.webp'});
+/* the hamster: three clips cut to the same window (4 frames across, 7 wide by 10 tall each).
+   mix = beating the batter (loops), yay = cheering with the spoon, eek = panicking (loops).
+   Every element with class "act" plays one: the one in the game follows what is happening on the belt, the others play data-clip.
+   Until a sheet has loaded, and for people who asked for less motion, the still picture stays. */
+const CLIPS={mix:{n:16,rows:4,fps:9},yay:{n:12,rows:3,fps:12},eek:{n:12,rows:3,fps:13}},SHEET={},ACT=new WeakMap();
+function chefClip(){if(!G||!$('game').classList.contains('on'))return'mix';if(G.inWarn||G.lost)return'eek';return G.yay?'yay':'mix'}
+function chefFps(c){if(G&&G.paused&&!G.over)return 0;if(c!=='mix')return CLIPS[c].fps;return G&&!G.over?Math.min(14,9+G.P.speed*2.2):9}
+function chefYay(){if(G&&!G.inWarn){G.yay=true;const a=ACT.get($('chef'));if(a&&a.clip==='yay'&&a.f>5)a.f=2}}
+function actDraw(e,a){const c=CLIPS[a.clip];
+  if(a.shown!==a.clip){a.shown=a.clip;e.style.backgroundImage='url("img/chef_'+a.clip+'.webp")';e.style.backgroundSize='400% '+c.rows*100+'%'}
+  e.style.backgroundPosition=(a.f%4)/3*100+'% '+Math.floor(a.f/4)/(c.rows-1)*100+'%'}
+function actTick(now){
+  requestAnimationFrame(actTick);
+  if(document.hidden||!SHEET.mix)return;
+  for(const e of document.querySelectorAll('.act')){
+    if(e.offsetParent===null)continue;
+    const mine=e.id==='chef';let want=mine?chefClip():(e.dataset.clip||'mix');if(!SHEET[want])want='mix';
+    let a=ACT.get(e);if(!a){a={clip:'',f:0,last:0,shown:''};ACT.set(e,a)}
+    if(a.clip!==want){a.clip=want;a.f=0;a.last=now;actDraw(e,a);continue}
+    const fps=mine?chefFps(want):CLIPS[want].fps;if(!fps||now-a.last<1000/fps)continue;
+    a.last=now;a.f++;
+    if(a.f>=CLIPS[want].n){a.f=0;if(mine&&want==='yay'){G.yay=false;a.clip='mix'}}
+    actDraw(e,a);
+  }
+}
+for(const c in CLIPS){const im=new Image();im.onload=()=>{SHEET[c]=true};im.src='img/chef_'+c+'.webp'}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(actTick);
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- juice ---------- */
+const PARTY=['#ffd21f','#ff2d5f','#3ee08a','#ffffff','#ff8a1f','#7fd6ff'];
+function burst(x,y,n,colors,spread,size,star){
+  if(calm)return;
+  for(let i=0;i<n;i++){
+    const p=document.createElement('div'),a=Math.random()*6.283,d=spread*(.45+Math.random()*.6),z=size*(.6+Math.random()*.8);
+    p.className='pt'+(star&&i%2===0?' star':'');p.style.cssText='width:'+z+'px;height:'+z+'px;background:'+colors[i%colors.length]+';left:'+(x-z/2)+'px;top:'+(y-z/2)+'px';
+    document.body.appendChild(p);
+    const an=p.animate([{transform:'translate(0,0) scale(1) rotate(0deg)',opacity:1},{transform:'translate('+Math.cos(a)*d+'px,'+(Math.sin(a)*d+20)+'px) scale(.25) rotate('+(Math.random()*400-200)+'deg)',opacity:0}],{duration:460+Math.random()*300,easing:'cubic-bezier(.1,.7,.3,1)'});
+    an.onfinish=()=>p.remove();setTimeout(()=>p.remove(),1000);
+  }
+}
+function say(x,y,text){
+  if(calm)return;
+  const e=document.createElement('div');e.className='say';e.textContent=text;e.style.left=x+'px';e.style.top=y+'px';document.body.appendChild(e);
+  const an=e.animate([{transform:'translate(-50%,-50%) scale(.4)',opacity:0},{transform:'translate(-50%,-110%) scale(1.15)',opacity:1,offset:.25},{transform:'translate(-50%,-190%) scale(1)',opacity:0}],{duration:900,easing:'ease-out'});
+  an.onfinish=()=>e.remove();setTimeout(()=>e.remove(),1100);
+}
+function confetti(){
+  if(calm)return;
+  const w=innerWidth,h=innerHeight;
+  for(let i=0;i<70;i++){
+    const p=document.createElement('div'),z=7+Math.random()*8,x=Math.random()*w;
+    p.className='pt';p.style.cssText='border-radius:2px;width:'+z+'px;height:'+z*.6+'px;background:'+PARTY[i%PARTY.length]+';left:'+x+'px;top:-20px';
+    document.body.appendChild(p);
+    const an=p.animate([{transform:'translate(0,0) rotate(0deg)'},{transform:'translate('+(Math.random()*120-60)+'px,'+(h+60)+'px) rotate('+(Math.random()*900-450)+'deg)'}],{duration:1500+Math.random()*1300,delay:Math.random()*500,easing:'cubic-bezier(.3,.2,.6,1)',fill:'backwards'});
+    an.onfinish=()=>p.remove();setTimeout(()=>p.remove(),3600);
+  }
+}
+
+/* ---------- text ---------- */
+const T={
+ pt:{title:'Esteira Doce',sub:'Pegue os doces da esteira, junte três iguais e monte os presentes.',play:'Jogar',lv:'Fase',home:'Início',next:'Próxima fase',retry:'Tentar de novo',resume:'Continuar',paused:'Pausa',
+   win:'Pedido pronto!',loseTray:'A caixa encheu!',loseTraySub:'Não coube mais nenhum doce.',loseJam:'A esteira lotou!',loseJamSub:'Os doces não tinham mais para onde ir.',
+   starHint:'Para 3 estrelas: não deixe a esteira lotar nenhuma vez.',gold:'estrelas',gold1:'estrela',left:'presentes',toGo:n=>n===1?'Falta 1':'Faltam '+n,
+   tip1:'Toque num doce da esteira. Junte 3 iguais na caixa!',tip2:'Os doces dão a volta. Deixe passar o que não serve agora.',tip3:'Não deixe a esteira lotar: o número perto da máquina mostra quanto cabe.',tip5:'A esteira vai acelerando. Escolha poucos tipos de cada vez.',
+   sndOn:'Som ligado',sndOff:'Som desligado',lang:'PT',
+   menu:'Menu',how:'Como jogar',remind:'Lembrete diário',on:'Ligado',off:'Desligado',more:'Mais jogos',allGames:'Ver todos na Play Store',noAds:'Remover anúncios',noAdsOk:'Anúncios removidos',adPriv:'Privacidade dos anúncios',exit:'Sair do jogo',appOnly:'Lembrete, mais jogos, remover anúncios e sair funcionam no aplicativo.',
+   how1:'Toque num doce da esteira para puxar para a caixa.',how2:'Três iguais na caixa viram um presente.',how3:'Não deixe a caixa encher nem a esteira lotar.',how4:'Doce embrulhado abre sozinho. Todo dia tem um desafio novo.',
+   remindAsk:'Avise-me do próximo desafio',remindOk:'Combinado! Eu aviso todo dia.',notifB:x=>'O desafio de hoje chegou: '+x+'!',
+   revive:'Segunda chance',reviveSub:'vídeo',reviveFree:'grátis',
+   themes:'Cozinhas',themeNew:'Nova cozinha!',use:'Usar',using:'Em uso',toNext:(n,x)=>(n===1?'Falta 1 ':'Faltam '+n+' ')+'<span class="star"></span> para a cozinha '+x,
+   tip20:'Atenção: de vez em quando a esteira muda de direção!',turn:'Virou!',
+   medals:'Conquistas',medalNew:'Nova conquista!',close:'Fechar',daily:'Desafio do dia',dLock:'Abre quando você chegar à fase 3',dEnds:'Termina em ',dDone:'Feito! Outro em ',dWin:'Desafio vencido!',dBack:'Volte amanhã para um desafio novo.',
+   dRow:n=>n===1?'1 dia':n+' dias seguidos',musOn:'Música ligada',musOff:'Música desligada',mus:'Música',snd:'Sons',wrapped:'doce embrulhado',
+   tw_rush:'Hora do rush',tw_small:'Caixa pequena',tw_wrap:'Doces surpresa',tw_big:'Pedido gigante',
+   tip_rush:'Hoje a máquina está com pressa!',tip_small:'Hoje a caixa só tem 6 lugares.',tip_wrap:'Hoje quase tudo vem embrulhado. Espere abrir ou arrisque!',tip_big:'Hoje o pedido é bem maior que o normal.',
+   tip8:'Doce embrulhado! Ele abre sozinho num instante. Se pegar antes, é no escuro.',cheer:['Boa!','Isso!','Uau!','Perfeito!','Incrível!']},
+ en:{title:'Sweet Belt',sub:'Grab sweets from the belt, match three and wrap the gifts.',play:'Play',lv:'Level',home:'Home',next:'Next level',retry:'Try again',resume:'Resume',paused:'Paused',
+   win:'Order up!',loseTray:'The box is full!',loseTraySub:'No room for another sweet.',loseJam:'The belt is jammed!',loseJamSub:'The sweets had nowhere left to go.',
+   starHint:'For 3 stars: never let the belt jam.',gold:'stars',gold1:'star',left:'gifts',toGo:n=>n+' left',
+   tip1:'Tap a sweet on the belt. Match 3 of a kind in the box!',tip2:'Sweets come back around. Let the ones you do not need go by.',tip3:'Do not let the belt fill up: the number by the machine shows how much fits.',tip5:'The belt keeps speeding up. Work on a few kinds at a time.',
+   sndOn:'Sound on',sndOff:'Sound off',lang:'EN',
+   menu:'Menu',how:'How to play',remind:'Daily reminder',on:'On',off:'Off',more:'More games',allGames:'See all on Google Play',noAds:'Remove ads',noAdsOk:'Ads removed',adPriv:'Ad privacy',exit:'Exit game',appOnly:'Reminder, more games, remove ads and exit work in the app.',
+   how1:'Tap a sweet on the belt to pull it into the box.',how2:'Three of a kind in the box become a gift.',how3:'Do not let the box fill up or the belt jam.',how4:'A wrapped sweet opens by itself. There is a new challenge every day.',
+   remindAsk:'Tell me about the next challenge',remindOk:'Deal! I will remind you every day.',notifB:x=>'Today\'s challenge is here: '+x+'!',
+   revive:'Second chance',reviveSub:'video',reviveFree:'free',
+   themes:'Kitchens',themeNew:'New kitchen!',use:'Use',using:'In use',toNext:(n,x)=>n+' <span class="star"></span> to go for the '+x+' kitchen',
+   tip20:'Heads up: every now and then the belt changes direction!',turn:'Switch!',
+   medals:'Achievements',medalNew:'New achievement!',close:'Close',daily:'Daily challenge',dLock:'Opens when you reach level 3',dEnds:'Ends in ',dDone:'Done! Next one in ',dWin:'Challenge won!',dBack:'Come back tomorrow for a new one.',
+   dRow:n=>n===1?'1 day':n+' days in a row',musOn:'Music on',musOff:'Music off',mus:'Music',snd:'Sounds',wrapped:'wrapped sweet',
+   tw_rush:'Rush hour',tw_small:'Small box',tw_wrap:'Surprise sweets',tw_big:'Giant order',
+   tip_rush:'The machine is in a hurry today!',tip_small:'Today the box only has 6 places.',tip_wrap:'Almost everything comes wrapped today. Wait for it to open, or take a chance!',tip_big:'Today the order is much bigger than usual.',
+   tip8:'A wrapped sweet! It opens by itself in a moment. Grab it sooner and you grab blind.',cheer:['Nice!','Yes!','Wow!','Perfect!','Amazing!']},
+ es:{title:'Cinta Dulce',sub:'Toma dulces de la cinta, junta tres iguales y arma los regalos.',play:'Jugar',lv:'Nivel',home:'Inicio',next:'Siguiente nivel',retry:'Intentar de nuevo',resume:'Continuar',paused:'Pausa',
+   win:'¡Pedido listo!',loseTray:'¡La caja se llenó!',loseTraySub:'No cabe ningún dulce más.',loseJam:'¡La cinta se llenó!',loseJamSub:'Los dulces no tenían adónde ir.',
+   starHint:'Para 3 estrellas: no dejes que la cinta se llene ni una vez.',gold:'estrellas',gold1:'estrella',left:'regalos',toGo:n=>n===1?'Falta 1':'Faltan '+n,
+   tip1:'Toca un dulce de la cinta. ¡Junta 3 iguales en la caja!',tip2:'Los dulces dan la vuelta. Deja pasar los que no sirven ahora.',tip3:'No dejes que la cinta se llene: el número junto a la máquina muestra cuánto cabe.',tip5:'La cinta va acelerando. Elige pocos tipos a la vez.',
+   sndOn:'Sonido activado',sndOff:'Sonido apagado',lang:'ES',
+   menu:'Menú',how:'Cómo jugar',remind:'Recordatorio diario',on:'Activado',off:'Apagado',more:'Más juegos',allGames:'Ver todos en Google Play',noAds:'Quitar anuncios',noAdsOk:'Anuncios quitados',adPriv:'Privacidad de anuncios',exit:'Salir del juego',appOnly:'Recordatorio, más juegos, quitar anuncios y salir funcionan en la aplicación.',
+   how1:'Toca un dulce de la cinta para llevarlo a la caja.',how2:'Tres iguales en la caja se vuelven un regalo.',how3:'No dejes que la caja se llene ni que la cinta se atasque.',how4:'El dulce envuelto se abre solo. Cada día hay un desafío nuevo.',
+   remindAsk:'Avísame del próximo desafío',remindOk:'¡Hecho! Te aviso todos los días.',notifB:x=>'¡Llegó el desafío de hoy: '+x+'!',
+   revive:'Segunda oportunidad',reviveSub:'video',reviveFree:'gratis',
+   themes:'Cocinas',themeNew:'¡Nueva cocina!',use:'Usar',using:'En uso',toNext:(n,x)=>(n===1?'Falta 1 ':'Faltan '+n+' ')+'<span class="star"></span> para la cocina '+x,
+   tip20:'Atención: ¡de vez en cuando la cinta cambia de dirección!',turn:'¡Giró!',
+   medals:'Logros',medalNew:'¡Nuevo logro!',close:'Cerrar',daily:'Desafío del día',dLock:'Se abre al llegar al nivel 3',dEnds:'Termina en ',dDone:'¡Hecho! Otro en ',dWin:'¡Desafío superado!',dBack:'Vuelve mañana por un desafío nuevo.',
+   dRow:n=>n===1?'1 día':n+' días seguidos',musOn:'Música activada',musOff:'Música apagada',mus:'Música',snd:'Sonidos',wrapped:'dulce envuelto',
+   tw_rush:'Hora punta',tw_small:'Caja pequeña',tw_wrap:'Dulces sorpresa',tw_big:'Pedido gigante',
+   tip_rush:'¡Hoy la máquina tiene prisa!',tip_small:'Hoy la caja solo tiene 6 lugares.',tip_wrap:'Hoy casi todo viene envuelto. ¡Espera a que se abra o arriésgate!',tip_big:'Hoy el pedido es mucho más grande de lo normal.',
+   tip8:'¡Un dulce envuelto! Se abre solo en un momento. Si lo tomas antes, es a ciegas.',cheer:['¡Bien!','¡Eso!','¡Guau!','¡Perfecto!','¡Increíble!']}
+};
+const $=id=>document.getElementById(id);
+let S={level:1,gold:0,lang:'pt',mute:false,music:true,wins:0,packs:0,kinds:0,bestCombo:0,perfect:0,saved:0,tidy:0,blind:0,dailies:0,dDay:0,dStreak:0,dBest:0,ach:{},theme:0,thSeen:0,remind:{on:false,time:'18:30'},remindAsked:false,rev:0,adLv:0};
+let G=null;
+const APP_VERSION='v1.0.1';
+/* ---------- Aplicativo (Capacitor) ----------
+   No navegador nada disto aparece: sem plugin nativo, as funções ficam desligadas. */
+const NP=n=>{try{const C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return null;return(C.Plugins&&C.Plugins[n])||(C.registerPlugin?C.registerPlugin(n):null)}catch(e){return null}};
+const NATIVE=(()=>{try{return !!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())}catch(e){return false}})();
+/* AdMob: por enquanto os blocos de TESTE do Google. tools/build_www.py troca pelos reais (tools/admob.json) na versão da loja. */
+const ADS={rewarded:"ca-app-pub-2430144300919107/7912698197",inter:"ca-app-pub-2430144300919107/6551515067"};
+const noAds=()=>!!(window.SidekinExtras&&window.SidekinExtras.noAds());
+const adWait=n=>Math.min(30000*2**Math.min(Math.max(n,1)-1,5),600000);   // sem anúncio: espera 30 s, 1, 2, 4, 8, 10 min
+const MON={priv:false,rOk:false,iOk:false,rF:0,iF:0,rAt:0,iAt:0,rBusy:false,iBusy:false,last:0,
+  async init(){const A=NP("AdMob");if(!A)return;
+    try{await A.initialize({});const c=await A.requestConsentInfo();if(c&&c.isConsentFormAvailable&&c.status==="REQUIRED")await A.showConsentForm();
+      this.priv=!!(c&&c.privacyOptionsRequirementStatus==="REQUIRED")}catch(e){}
+    this.loadR();this.loadI()},
+  loadR(){const A=NP("AdMob");if(!A||this.rOk||this.rBusy||Date.now()<this.rAt)return;this.rBusy=true;
+    A.prepareRewardVideoAd({adId:ADS.rewarded}).then(()=>{this.rOk=true;this.rF=0;this.rBusy=false}).catch(()=>{this.rOk=false;this.rBusy=false;const d=adWait(++this.rF);this.rAt=Date.now()+d;setTimeout(()=>this.loadR(),d)})},
+  loadI(){const A=NP("AdMob");if(!A||noAds()||this.iOk||this.iBusy||Date.now()<this.iAt)return;this.iBusy=true;
+    A.prepareInterstitial({adId:ADS.inter}).then(()=>{this.iOk=true;this.iF=0;this.iBusy=false}).catch(()=>{this.iOk=false;this.iBusy=false;const d=adWait(++this.iF);this.iAt=Date.now()+d;setTimeout(()=>this.loadI(),d)})},
+  show(kind){return new Promise(res=>{const A=NP("AdMob");let got=false,end=false;const hs=[];
+    /* safety net: if the "ad closed" notice never arrives, the game goes on by itself a moment after the player is back */
+    let seen=false;const back=()=>{if(document.hidden){seen=true;return}if(seen&&!end)setTimeout(()=>done(kind==="r"?got:true),2500)},gone=()=>{seen=true};document.addEventListener("visibilitychange",back);document.addEventListener("resume",back);document.addEventListener("pause",gone);
+    const done=v=>{if(end)return;end=true;document.removeEventListener("visibilitychange",back);document.removeEventListener("resume",back);document.removeEventListener("pause",gone);hs.forEach(p=>Promise.resolve(p).then(h=>h&&h.remove&&h.remove()).catch(()=>{}));try{if(kind==="r"){this.rOk=false;this.loadR()}else{this.iOk=false;this.loadI()}}catch(e){}res(v)};
+    if(kind==="r"){hs.push(A.addListener("onRewardedVideoAdReward",()=>{got=true}));hs.push(A.addListener("onRewardedVideoAdDismissed",()=>done(got)));hs.push(A.addListener("onRewardedVideoAdFailedToShow",()=>done(false)));A.showRewardVideoAd().then(()=>{got=true}).catch(()=>{if(!got)setTimeout(()=>done(got),800)})}
+    else{hs.push(A.addListener("interstitialAdDismissed",()=>done(true)));hs.push(A.addListener("interstitialAdFailedToShow",()=>done(false)));A.showInterstitial().catch(()=>done(false))}})},
+  /* vídeo premiado: null = não havia vídeo pronto, true = assistiu até o fim, false = fechou antes */
+  rewarded(){if(!NP("AdMob")||!this.rOk){this.loadR();return Promise.resolve(null)}return this.show("r")},
+  /* tela cheia: só entre fases, ao tocar em "Próxima fase"; nunca antes da fase 6, no máximo uma a cada 3 fases e a cada 2 min e meio,
+     nunca no desafio do dia e nunca com "Remover anúncios" */
+  between(go){
+    if(!NP("AdMob")||noAds()||S.level<6||S.level-(S.adLv|0)<3||Date.now()-this.last<150000||!this.iOk){this.loadI();return go()}
+    S.adLv=S.level;this.last=Date.now();persist();this.show("i").then(go)}
+};
+/* Lembrete diário: um aviso por dia, nos próximos 7 dias, na hora escolhida, já dizendo qual é o desafio. Não avisa hoje se o de hoje já foi vencido. */
+async function scheduleReminders(ask){
+  const LN=NP("LocalNotifications");if(!LN)return false;
+  try{await LN.cancel({notifications:[1,2,3,4,5,6,7].map(id=>({id}))})}catch(e){}
+  try{const rm=S.remind;if(!rm||!rm.on)return false;
+    const p=ask?await LN.requestPermissions():await LN.checkPermissions();
+    if(!p||p.display!=="granted"){if(ask){rm.on=false;persist()}return false}
+    const hm=String(rm.time||'18:30').split(":").map(Number),now=new Date(),list=[],dn=today();
+    for(let k=0;k<7;k++){const at=new Date(now.getFullYear(),now.getMonth(),now.getDate()+k,hm[0],hm[1],0);
+      if(at<=now||(k===0&&dailyDone()))continue;
+      list.push({id:k+1,title:t('title'),body:t('notifB')(t('tw_'+TWISTS[(((dn+k)%4)+4)%4])),schedule:{at,allowWhileIdle:true}})}
+    if(list.length)await LN.schedule({notifications:list});return true}catch(e){return false}
+}
+/* Pedido de avaliação oficial da Play Store: depois de ganhar as fases 5, 12 e 25 com 3 estrelas. */
+function askReview(stars){const n=S.level-1;if(stars<3||![5,12,25].includes(n)||S.rev===n)return false;
+  S.rev=n;persist();const Pr=NP("SidekinPromo");if(Pr)setTimeout(()=>{try{Pr.review()}catch(e){}},2600);return true}
+/* Mais jogos: todos os jogos da Sidekin Labs, na ordem dos ícones de jogos.webp (6 por linha). [pacote, inglês, espanhol, português] */
+const GAMES=[["com.sidekin.formigada","Formigada!","Formigada!","Formigada!"],["com.sidekinlabs.ultimomecanico","The Last Mechanic","El Último Mecánico","O Último Mecânico"],["com.sidekinlabs.maredesucos","Juice Tide","Marea de Jugos","Maré de Sucos"],["com.sidekinlabs.achadoseperdidos","Lost & Found","Objetos Perdidos","Achados & Perdidos"],["com.sidekin.docefuga","Sugar Rush Jump","Sugar Rush Jump","Sugar Rush Jump"],["com.sidekinlabs.mundoemminiatura","World in Miniature","Mundo en Miniatura","Mundo em Miniatura"],
+ ["com.sidekinlabs.farofino","Bone Sleuth","Buen Olfato","Faro Fino"],["com.sidekinlabs.osmortosescutam","The Dead Listen","Los Muertos Escuchan","Os Mortos Escutam"],["com.sidekinlabs.iradosmundos","Wrath of Worlds","Ira de los Mundos","Ira dos Mundos"],["com.sidekinlabs.asasderesgate","Rescue Wings","Alas de Rescate","Asas de Resgate"],["com.sidekinlabs.ploc","PLOC!","PLOC!","PLOC!"],["com.sidekinlabs.reimpossivel","Ré Impossível","Ré Impossível","Ré Impossível"],
+ ["com.sidekinlabs.resgate24h","Resgate 24H","Resgate 24H","Resgate 24H"],["com.sidekinlabs.abrecaminho","Abre Caminho!","Abre Caminho!","Abre Caminho!"],["com.sidekinlabs.faisca","Spark","Spark","Faísca"],["com.sidekin.slideout","Slide Out","Slide Out","Slide Out"],["com.sidekinlabs.paredes","Por Dentro das Paredes","Por Dentro das Paredes","Por Dentro das Paredes"],["com.sidekinlabs.mareimpossivel","Maré Impossível","Maré Impossível","Maré Impossível"],
+ ["com.sidekinlabs.pulasapo","Pula Sapo!","Pula Sapo!","Pula Sapo!"],["com.sidekinlabs.gelovivo","Gelo Vivo","Gelo Vivo","Gelo Vivo"],["com.sidekinlabs.sinucainvertida","Sinuca Invertida","Sinuca Invertida","Sinuca Invertida"],["com.sidekinlabs.realplay","Real Play","Real Play","Real Play"],["com.sidekin.seguraamudanca","Hold the Load!","Hold the Load!","Segura a Mudança"],["com.sidekinlabs.fenda","Fenda","Fenda","Fenda"],
+ ["com.sidekinlabs.pulso","Pulso: Echo Bat","Pulso: Echo Bat","Pulso"],["com.sidekin.porumfio","Por um Fio","Por um Fio","Por um Fio"],["com.sidekinlabs.faiscailhasdeferro","Faísca: Iron Islands","Faísca: Islas de Hierro","Faísca: Ilhas de Ferro"],["com.sidekinlabs.rupt17","Ruptura: Terra Zero","Ruptura: Terra Zero","Ruptura: Terra Zero"],["com.sidekinlabs.vagalume","Vaga-lume","Vaga-lume","Vaga-lume"],["com.sidekinlabs.ultimagota","Last Drop","Última Gota","Última Gota"],
+ ["com.sidekinlabs.regrasquemudam","Rules That Change","Reglas que Cambian","Regras que Mudam"],["com.sidekin.eucontraeu","Eu Contra Eu","Eu Contra Eu","Eu Contra Eu"],
+ ["com.sidekinlabs.fiodeluz","Harbor Beam","Harbor Beam","Fio de Luz"],
+ ["com.sidekinlabs.trilhamoto","Dirt Bike Trails","Ruta en Moto","Trilha de Moto"],
+ ["com.sidekinlabs.ceudodia","Glass Sky","Cielo del Día","Céu do Dia"],
+ ["com.sidekinlabs.luzdevidro","Glass Light","Luz de Vidrio","Luz de Vidro"],
+ ["com.sidekinlabs.cordevidro","Glass Blend","Color de Vidrio","Cor de Vidro"],
+ ["com.sidekinlabs.esteiradoce","Sweet Belt","Cinta Dulce","Esteira Doce"],
+ ["com.sidekinlabs.sarou","All Better!","¡Ya Sanó!","Sarou!"],
+ ["com.sidekinlabs.quedacerta","Right Drop","Caída Justa","Queda Certa"]];
+
+
+const KEY='sidekin_esteira_v1';
+const t=k=>(T[S.lang]||T.pt)[k];
+const pl=(n,k)=>n+' '+t(n===1?k+'1':k);
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const bits=n=>{let c=0;for(n=n>>>0;n;n&=n-1)c++;return c};
+/* medals: ic = picture inside the badge, goal = how much of val(S) earns it; texts are [name, how to earn it] */
+const ACH=[
+ {id:'first',ic:'pack',goal:1,val:s=>s.wins|0,pt:['Primeiro pedido','Complete uma fase'],en:['First order','Finish a level'],es:['Primer pedido','Completa un nivel']},
+ {id:'lv5',ic:'d1',goal:5,val:s=>s.level-1,pt:['Aprendiz','Passe da fase 5'],en:['Apprentice','Clear level 5'],es:['Aprendiz','Supera el nivel 5']},
+ {id:'lv10',ic:'d5',goal:10,val:s=>s.level-1,pt:['Confeiteiro','Passe da fase 10'],en:['Pastry cook','Clear level 10'],es:['Pastelero','Supera el nivel 10']},
+ {id:'lv20',ic:'ham',goal:20,val:s=>s.level-1,pt:['Mestre confeiteiro','Passe da fase 20'],en:['Master baker','Clear level 20'],es:['Maestro pastelero','Supera el nivel 20']},
+ {id:'g25',ic:'pack',goal:25,val:s=>s.packs|0,pt:['Mão na massa','Monte 25 presentes'],en:['Hands on','Wrap 25 gifts'],es:['Manos a la obra','Arma 25 regalos']},
+ {id:'g100',ic:'pack',goal:100,val:s=>s.packs|0,pt:['Fábrica de presentes','Monte 100 presentes'],en:['Gift factory','Wrap 100 gifts'],es:['Fábrica de regalos','Arma 100 regalos']},
+ {id:'g300',ic:'pack',goal:300,val:s=>s.packs|0,pt:['Rei dos presentes','Monte 300 presentes'],en:['Gift royalty','Wrap 300 gifts'],es:['Realeza de regalos','Arma 300 regalos']},
+ {id:'c3',ic:'d4',goal:3,val:s=>s.bestCombo|0,pt:['Combo x3','Feche 3 presentes em sequência rápida'],en:['Combo x3','Wrap 3 gifts in quick succession'],es:['Combo x3','Cierra 3 regalos seguidos y rápido']},
+ {id:'c5',ic:'d12',goal:5,val:s=>s.bestCombo|0,pt:['Combo x5','Feche 5 presentes em sequência rápida'],en:['Combo x5','Wrap 5 gifts in quick succession'],es:['Combo x5','Cierra 5 regalos seguidos y rápido']},
+ {id:'p5',ic:'star',goal:5,val:s=>s.perfect|0,pt:['Esteira limpa','Ganhe 5 fases com 3 estrelas'],en:['Clean belt','Win 5 levels with 3 stars'],es:['Cinta limpia','Gana 5 niveles con 3 estrellas']},
+ {id:'p15',ic:'star',goal:15,val:s=>s.perfect|0,pt:['Esteira brilhando','Ganhe 15 fases com 3 estrelas'],en:['Shining belt','Win 15 levels with 3 stars'],es:['Cinta reluciente','Gana 15 niveles con 3 estrellas']},
+ {id:'saved',ic:'d16',goal:1,val:s=>s.saved|0,pt:['Por um triz','Ganhe uma fase depois de o alarme tocar'],en:['Close call','Win a level after the alarm went off'],es:['Por los pelos','Gana un nivel después de sonar la alarma']},
+ {id:'tidy',ic:'d2',goal:1,val:s=>s.tidy|0,pt:['Caixa arrumada','Da fase 5 em diante, ganhe sem passar de 4 doces na caixa'],en:['Tidy box','From level 5 on, win with never more than 4 sweets in the box'],es:['Caja ordenada','Desde el nivel 5, gana sin pasar de 4 dulces en la caja']},
+ {id:'taste',ic:'d22',goal:24,val:s=>bits(s.kinds),pt:['Provou de tudo','Monte presentes dos 24 doces'],en:['Tasted it all','Wrap gifts of all 24 sweets'],es:['Probó de todo','Arma regalos de los 24 dulces']},
+ {id:'blind',ic:'d7',goal:10,val:s=>s.blind|0,pt:['No escuro','Pegue 10 doces ainda embrulhados'],en:['In the dark','Grab 10 sweets while still wrapped'],es:['A ciegas','Toma 10 dulces todavía envueltos']},
+ {id:'d1',ic:'machine',goal:1,val:s=>s.dailies|0,pt:['Desafiante','Vença um desafio do dia'],en:['Challenger','Win a daily challenge'],es:['Retador','Gana un desafío del día']},
+ {id:'d3',ic:'d13',goal:3,val:s=>s.dBest|0,pt:['Três dias doces','Vença o desafio 3 dias seguidos'],en:['Three sweet days','Win the challenge 3 days in a row'],es:['Tres días dulces','Gana el desafío 3 días seguidos']},
+ {id:'d7',ic:'d17',goal:7,val:s=>s.dBest|0,pt:['Semana doce','Vença o desafio 7 dias seguidos'],en:['Sweet week','Win the challenge 7 days in a row'],es:['Semana dulce','Gana el desafío 7 días seguidos']},
+ {id:'s50',ic:'star',goal:50,val:s=>s.gold|0,pt:['Céu de estrelas','Junte 50 estrelas'],en:['Starry sky','Collect 50 stars'],es:['Cielo de estrellas','Junta 50 estrellas']}
+];
+const achText=a=>a[S.lang]||a.pt,achN=()=>ACH.filter(a=>S.ach[a.id]).length;
+function badge(a){const b=mk('span','badge'),u=mk('u');u.style.backgroundImage='url("img/'+a.ic+'.webp")';b.appendChild(u);return b}
+const toasts=[];let toasting=false;
+function toastNext(){
+  const a=toasts.shift();if(!a){toasting=false;return}
+  toasting=true;const e=mk('div','toast'),d=mk('div');
+  if(a.theme){const b=mk('span','badge'),w=swatch(a.theme);w.style.cssText+=';width:30px;max-width:none;aspect-ratio:1;border-radius:50%';b.appendChild(w);d.append(mk('small','',t('themeNew')),mk('b','',thName(a.theme)));e.append(b,d)}
+  else{d.append(mk('small','',t('medalNew')),mk('b','',achText(a)[0]));e.append(badge(a),d)}
+  document.body.appendChild(e);snd.medal();
+  setTimeout(()=>{e.remove();toastNext()},calm?1800:3200);
+}
+/* gives every medal whose goal has been reached; called after anything that counts */
+function checkMedals(){
+  if(!S.ach||typeof S.ach!=='object')S.ach={};let got=false;
+  for(const a of ACH)if(!S.ach[a.id]&&a.val(S)>=a.goal){S.ach[a.id]=1;toasts.push(a);got=true}
+  if(got){persist();if(!toasting)toastNext();if($('home').classList.contains('on'))paintHome()}
+}
+function openMedals(){
+  const list=mk('div','mlist');
+  for(const a of ACH){const on=!!S.ach[a.id],r=mk('div','mrow'+(on?'':' off')),d=mk('div'),tx=achText(a);d.append(mk('b','',tx[0]),mk('small','',tx[1]));
+    r.append(badge(a),d,mk('em','',on?'✓':(a.goal>1?Math.min(a.val(S),a.goal)+'/'+a.goal:'')));list.appendChild(r)}
+  const c=mk('button','big alt',t('close'));c.type='button';c.onclick=closeOv;
+  card([mk('h2','',t('medals')+'  '+achN()+'/'+ACH.length),list,c],'menu');
+}
+/* ---------- kitchens: colour themes that open with the total of stars ever earned (stars are never spent) ----------
+   g = backdrop top/middle/bottom, sh = tint of shadows and chips, then belt, its rim, its rollers, and the title's shadow */
+const THEMES=[
+ {at:0,g:['#ffc46b','#ff7eb6','#a05cff'],sh:'120 20 90',belt:'#3a2a78',rim:'#2a1d5e',roll:'#5442a8',deep:'#b0228f',pt:'Morango',en:'Strawberry',es:'Fresa'},
+ {at:8,g:['#a6e86a','#2fc7a0','#1b86b0'],sh:'8 70 78',belt:'#134a66',rim:'#0b3044',roll:'#2a7896',deep:'#0c6f78',pt:'Menta',en:'Mint',es:'Menta'},
+ {at:20,g:['#ffc9a3','#6fb6ff','#5b5fe8'],sh:'30 40 130',belt:'#27307e',rim:'#181d55',roll:'#4450b4',deep:'#2f4fc0',pt:'Algodão-doce',en:'Cotton candy',es:'Algodón de azúcar'},
+ {at:40,g:['#ffbe73','#e07a3f','#7d3424'],sh:'90 35 10',belt:'#4a2413',rim:'#2e150a',roll:'#7a4424',deep:'#8a3a12',pt:'Chocolate',en:'Chocolate',es:'Chocolate'},
+ {at:65,g:['#8a55e0','#3b2a8f','#141a4a'],sh:'10 5 50',belt:'#0f1238',rim:'#ff5fa8',roll:'#3a3f9a',deep:'#ff3d94',pt:'Festa à noite',en:'Night party',es:'Fiesta de noche'},
+ {at:100,g:['#ffd45c','#ff9a1c','#dc4f1a'],sh:'120 50 0',belt:'#7a1f3d',rim:'#4d0f24',roll:'#b03a5e',deep:'#b24a00',pt:'Cozinha de ouro',en:'Golden kitchen',es:'Cocina de oro'}
+];
+const thName=h=>h[S.lang]||h.pt,thOpen=()=>THEMES.filter(h=>(S.gold|0)>=h.at).length,thNext=()=>THEMES.find(h=>(S.gold|0)<h.at);
+function applyTheme(){
+  if(!((S.theme|0)<thOpen()))S.theme=0;
+  const h=THEMES[S.theme|0],st=document.documentElement.style;
+  st.setProperty('--g1',h.g[0]);st.setProperty('--g2',h.g[1]);st.setProperty('--g3',h.g[2]);st.setProperty('--sh',h.sh);
+  st.setProperty('--belt',h.belt);st.setProperty('--rim',h.rim);st.setProperty('--roll',h.roll);st.setProperty('--deep',h.deep);
+}
+function swatch(h){const e=mk('span','sw');e.style.background='linear-gradient(165deg,'+h.g.join(',')+')';e.style.setProperty('--b',h.belt);e.style.setProperty('--r',h.rim);return e}
+/* a kitchen that has just opened: tell the player, and put it on so the prize is seen at once */
+function checkThemes(){
+  const n=thOpen();if(n-1<=(S.thSeen|0))return;
+  for(let i=(S.thSeen|0)+1;i<n;i++)toasts.push({theme:THEMES[i]});
+  S.thSeen=n-1;S.theme=n-1;S.thNew=1;persist();applyTheme();if(!toasting)toastNext();if($('home').classList.contains('on'))paintHome();
+}
+function openThemes(){
+  S.thNew=0;persist();paintHome();
+  const g=mk('div','tgrid');
+  THEMES.forEach((h,i)=>{const open=(S.gold|0)>=h.at,on=open&&(S.theme|0)===i,c=mk('button','tcell'+(on?' on':'')+(open?'':' off'));c.type='button';
+    const st=mk('small');if(open)st.textContent=on?'✓ '+t('using'):t('use');else st.innerHTML=(S.gold|0)+'/'+h.at+' <span class="star"></span>';
+    c.append(swatch(h),mk('b','',thName(h)),st);if(open)c.onclick=()=>{S.theme=i;persist();applyTheme();snd.grab(2);openThemes()};else c.disabled=true;
+    g.appendChild(c)});
+  const x=mk('button','big alt',t('close'));x.type='button';x.onclick=closeOv;
+  card([mk('h2','',t('themes')),g,x],'menu');
+}
+function nextThemeNote(){const h=thNext();if(!h)return null;const p=mk('p','note');p.innerHTML=t('toNext')(h.at-(S.gold|0),thName(h));return p}
+/* ---------- challenge of the day ---------- */
+const today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+function untilMidnight(){const n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1),min=Math.max(1,Math.ceil((m-n)/6e4));return Math.floor(min/60)+'h '+String(min%60).padStart(2,'0')+'min'}
+const dailyOpen=()=>S.level>=3,dailyDone=()=>S.dDay===today(),dailyRow=()=>S.dDay>=today()-1?(S.dStreak|0):0,dailyPrize=()=>2+Math.min(dailyRow()+(dailyDone()?0:1),5);
+function paintDaily(){
+  const b=$('btnDaily'),open=dailyOpen(),done=dailyDone(),tw=TWISTS[((today()%4)+4)%4];
+  b.className='daily'+(open?(done?' done':''):' lock');
+  $('dTop').textContent=open?t('daily')+(dailyRow()?'  ·  🔥 '+dailyRow():''):'';$('btnDaily').setAttribute('aria-label',t('daily')+(dailyRow()?', '+t('dRow')(dailyRow()):''));$('dTop').style.display=open?'':'none';
+  $('dTitle').textContent=open?t('tw_'+tw):t('daily');
+  $('dSub').textContent=!open?t('dLock'):(done?t('dDone'):t('dEnds'))+untilMidnight();
+  $('dGo').innerHTML=done?'✓':'+'+dailyPrize()+' <span class="star"></span>';
+}
+function openDaily(){
+  if(!dailyOpen())return;
+  if(dailyDone()){const c=mk('button','big alt',t('close'));c.type='button';c.onclick=closeOv;return card([mk('div','pic act'),mk('h2','',t('dWin')),mk('p','',t('dBack')),mk('p','note',t('dDone')+untilMidnight()),c],'menu')}
+  startLevel(true);
+}
+
+/* ---------- sound ----------
+   Everything is made here from soft sine and triangle notes: no noise, so nothing can hiss.
+   The music has its own quiet volume knob (MUSIC.level) so it stays under the effects. */
+const ATT=.015;
+/* Every sound is built once, ahead of time, from the notes below, and then only played back. Nothing is calculated while
+   you play: dozens of live notes at once made the sound crackle on phones. */
+const SR=48000,MSR=24000,BANK={},RAW={},voices=[],lastSnd={};let AC=null,REC=null;
+function addNote(d,sr,[f1,f2,dur,vol,at,type,att],wrap){
+  const n=Math.floor(dur*sr),o=Math.round(at*sr),fr=Math.log(f2/f1)/dur,up=Math.log(vol/1e-4),L=d.length,fo=.004*sr,tri=type==='triangle';let ph=0;
+  for(let i=0;i<n;i++){const s=i/sr,e=s<att?1e-4*Math.exp(up*s/att):vol*Math.exp(-up*(s-att)/(dur-att)),v=(tri?2/Math.PI*Math.asin(Math.sin(ph)):Math.sin(ph))*e*Math.min(1,(n-i)/fo);
+    let p=o+i;if(p>=L){if(!wrap)break;p%=L}d[p]+=v;ph+=6.283185307*(f2===f1?f1:f1*Math.exp(fr*s))/sr}
+}
+function bake(key,fn){
+  if(BANK[key])return BANK[key];
+  const P=REC=[];try{fn()}finally{REC=null}
+  const d=new Float32Array(Math.ceil((Math.max(...P.map(p=>p[4]+p[2]))+.02)*SR));for(const p of P)addNote(d,SR,p);
+  const b=new AudioBuffer({length:d.length,numberOfChannels:1,sampleRate:SR});b.copyToChannel(d,0);return BANK[key]=b;
+}
+function audio(){
+  if(!AC){const K=window.AudioContext||window.webkitAudioContext;try{AC=new K({latencyHint:'balanced',sampleRate:SR})}catch(e){AC=new K()}}
+  if(AC.state!=='running'&&!document.hidden){const p=AC.resume();if(p&&p.catch)p.catch(()=>{})}
+  return AC;
+}
+function play(key,fn,vol,when){
+  if(S.mute)return;
+  try{const c=audio(),now=c.currentTime,at=now+(when||0);if(Math.abs(at-(lastSnd[key]??-9))<.03)return;lastSnd[key]=at;
+    const o=c.createBufferSource(),g=c.createGain();o.buffer=bake(key,fn);g.gain.value=vol==null?1:vol;o.connect(g);g.connect(c.destination);
+    while(voices.length>=10){const v=voices.shift();try{v.g.gain.setTargetAtTime(0,now,.012);v.o.stop(now+.06)}catch(e){}}
+    const v={o,g};voices.push(v);o.onended=()=>{const i=voices.indexOf(v);if(i>=0)voices.splice(i,1);g.disconnect()};o.start(at)}catch(e){}
+}
+function tone(f1,f2,dur,vol,when,type,att){if(REC)REC.push([f1,f2,dur,vol,when||0,type,att||ATT])}   // only writes the note down; bake() turns it into sound
+function bell(f,when,vol){tone(f,f,.5,vol,when);tone(f*2,f*2,.3,vol*.4,when);tone(f*3,f*3,.16,vol*.16,when)}
+const snd={
+  grab(n){const f=[523.25,659.25,783.99][Math.max(1,Math.min(n||1,3))-1];tone(f,f,.24,.055);tone(f*2,f*2,.1,.016)},
+  pack(k){const n=[1046.5,1318.5,1568,2093];if(k>0)n.push(2637);if(k>1)n.push(3136);n.forEach((f,i)=>bell(f,i*.075,i===n.length-1?.055:.042))},
+  drop(){tone(330,640,.1,.03);tone(990,990,.05,.007,.03)},                 // a sweet pops out of the machine: a little "bloop"
+  belt(k){tone(k?233:262,k?175:196,.05,.011,0,'triangle')},                 // the rollers: a very quiet "tuc, tuc" that follows the belt speed
+  open(){tone(784,1175,.09,.022)},
+  turn(){tone(660,440,.16,.03);tone(440,660,.16,.03,.2)},                    // the belt changes direction: down, then up                                          // a wrapped sweet opens
+  warn(){tone(392,330,.16,.04);tone(392,330,.16,.04,.22)},
+  win(){[523,659,784,1047,1319,1568].forEach((f,i)=>bell(f,i*.1,.05));bell(2093,.66,.06)},
+  lose(){tone(330,220,.3,.045)},
+  star(k){bell([1318.5,1568,2093][k]||2093,0,.04)},
+  medal(){[784,988,1175,1568].forEach((f,i)=>bell(f,i*.09,.036))}
+};
+/* each sound above gets a stable name, is built once and is played from memory */
+const SNORM={grab:n=>Math.max(1,Math.min(n||1,3)),pack:k=>Math.max(0,Math.min(k|0,2)),belt:k=>k?1:0,star:k=>Math.max(0,Math.min(k|0,2))},SHIT={},SVAR={},lastVar={};
+for(const n in snd){const raw=RAW[n]=snd[n];
+  if(SVAR[n]){const h=SHIT[n];snd[n]=k=>{let i=Math.random()*3|0;if(i>=(lastVar[n]??9))i++;i%=4;lastVar[n]=i;play(n+i,()=>raw(1),h?(h[0]+h[1]*(k||0))/(h[0]+h[1]):1)}}
+  else snd[n]=(k,when)=>{const a=SNORM[n]?SNORM[n](k):0;play(n+a,()=>raw(a),1,when)}}
+{const q=[];for(const n in RAW){if(SVAR[n])for(let i=0;i<4;i++)q.push([n+i,1,n]);else if(SNORM[n])for(let i=0;i<7;i++){const a=SNORM[n](i);q.push([n+a,a,n])}else q.push([n+0,0,n])}
+  const go=()=>{const e=q.shift();if(!e)return typeof musicBuild==='function'&&musicBuild();try{bake(e[0],()=>RAW[e[2]](e[1]))}catch(x){return}setTimeout(go,15)};setTimeout(go,120)}
+/* ---------- music: a slow music-box tune, 16 bars, made of the same soft notes ----------
+   Each bar has a chord: a low note on beats 1 and 3, a gentle broken chord in eighths, and the tune on top. */
+const BEAT=60/92,HZ=m=>440*Math.pow(2,(m-69)/12);
+const CHORD={C:[48,52,55],Am:[45,48,52],F:[41,45,48],G:[43,47,50],Em:[40,43,47]};
+const SONG=[
+ ['C',[[0,76,1],[1,79,1],[2,84,2]]],['Am',[[0,81,1],[1,79,1],[2,76,2]]],['F',[[0,77,1],[1,81,1],[2,84,1],[3,81,1]]],['G',[[0,79,3]]],
+ ['C',[[0,76,1],[1,79,1],[2,84,2]]],['Em',[[0,83,1],[1,79,1],[2,76,2]]],['F',[[0,81,1],[1,77,1],[2,74,1],[3,77,1]]],['G',[[0,79,2],[2,74,1],[3,79,1]]],
+ ['Am',[[0,84,1],[1,81,1],[2,76,2]]],['F',[[0,81,1],[1,77,1],[2,72,2]]],['C',[[0,79,1],[1,76,1],[2,72,1],[3,76,1]]],['G',[[0,74,2],[2,79,2]]],
+ ['F',[[0,77,1],[1,81,1],[2,84,2]]],['G',[[0,83,1],[1,79,1],[2,74,2]]],['C',[[0,76,1],[1,79,1],[2,84,2]]],['C',[[0,84,3]]]
+];
+function musicBar(ctx,dest,bar,t0){
+  const [ch,tune]=SONG[bar%SONG.length],c=CHORD[ch];
+  note(ctx,dest,HZ(c[0]+12),HZ(c[0]+12),BEAT*1.7,.017,t0,'triangle');note(ctx,dest,HZ(c[2]+12),HZ(c[2]+12),BEAT*1.5,.011,t0+BEAT*2,'triangle');
+  [0,1,2,1,0,1,2,1].forEach((k,i)=>note(ctx,dest,HZ(c[k]+24),HZ(c[k]+24),BEAT*.45,.008,t0+i*BEAT/2));
+  for(const [b,m,d] of tune){const dur=Math.min(1.6,d*BEAT*.95+.25);note(ctx,dest,HZ(m),HZ(m),dur,.02,t0+b*BEAT);note(ctx,dest,HZ(m+12),HZ(m+12),dur*.45,.005,t0+b*BEAT)}
+}
+const musicWanted=()=>!S.mute&&S.music!==false;
+/* the whole tune is also built ahead of time, a bar at a time, into one loop */
+let MP=null,MBUF=null,MSRC=null;
+function note(ctx,dest,f1,f2,dur,vol,t0,type){MP.push([f1,f2,dur,vol,t0,type,.015])}
+function musicBuild(){
+  const N=SONG.length,d=new Float32Array(Math.round(N*4*BEAT*MSR));let bar=0;
+  const step=()=>{try{if(bar<N){MP=[];musicBar(0,0,bar,bar*4*BEAT);for(const p of MP)addNote(d,MSR,p,true);bar++;return setTimeout(step,12)}
+    MBUF=new AudioBuffer({length:d.length,numberOfChannels:1,sampleRate:MSR});MBUF.copyToChannel(d,0);if(AC)musicSync()}catch(e){}};step();
+}
+const MUSIC={level:1,pos:0};   // level: the music volume knob
+function musicSync(){
+  try{
+    if(musicWanted()){const c=audio();if(!MBUF||MSRC)return;const o=c.createBufferSource(),g=c.createGain(),t=c.currentTime;o.buffer=MBUF;o.loop=true;
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(MUSIC.level,t+1.2);o.connect(g);g.connect(c.destination);o.start(t,MUSIC.pos);MSRC={o,g,t,p:MUSIC.pos}}
+    else if(MSRC){const m=MSRC,t=AC.currentTime;MSRC=null;MUSIC.pos=(m.p+t-m.t)%MBUF.duration;m.g.gain.cancelScheduledValues(t);m.g.gain.setTargetAtTime(0,t,.08);m.o.stop(t+.5)}
+  }catch(e){}
+}
+
+/* ---------- screens ---------- */
+function show(id){for(const s of document.querySelectorAll('.screen'))s.classList.toggle('on',s.id===id);if(id==='home')paintHome()}
+function paintText(){
+  document.documentElement.lang=S.lang==='pt'?'pt-BR':S.lang;
+  for(const e of document.querySelectorAll('[data-t]'))e.textContent=t(e.dataset.t);
+  document.title=t('title');
+  $('btnLang').textContent='🌐 '+t('lang');
+  const sv=S.mute?'🔇':'🔊';$('btnSnd').textContent=sv;$('btnSnd2').textContent=sv;
+  const mu=$('btnMus');mu.textContent='🎵';mu.style.opacity=S.music===false?.45:1;mu.style.textDecoration=S.music===false?'line-through':'none';mu.setAttribute('aria-label',S.music===false?t('musOff'):t('musOn'));
+  $('btnSnd').setAttribute('aria-label',S.mute?t('sndOff'):t('sndOn'));$('btnSnd2').setAttribute('aria-label',S.mute?t('sndOff'):t('sndOn'));
+  $('btnPause').setAttribute('aria-label',t('paused'));
+}
+function paintHome(){paintText();paintDaily();$('medN').textContent='🏅 '+achN()+'/'+ACH.length;$('thN').textContent='🎨 '+thOpen()+'/'+THEMES.length;$('btnThemes').classList.toggle('new',!!S.thNew);$('playLv').textContent=t('lv')+' '+S.level;$('starChip').innerHTML='<span class="star"></span> '+(S.gold|0);$('starChip').setAttribute('aria-label',pl(S.gold|0,'gold'))}
+function mk(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+let ovKind='';
+function card(parts,kind){$('card').innerHTML='';$('card').append(...parts);$('ov').classList.add('on');ovKind=kind||'result'}
+function closeOv(){$('ov').classList.remove('on');$('card').innerHTML='';ovKind=''}
+function mbtn(label,right,fn,off){const b=mk('button','mbtn');b.type='button';b.append(mk('span','',label));if(right!=null)b.append(typeof right==='string'?mk('small','',right):right);if(off)b.disabled=true;else b.onclick=fn;return b}
+function openMenu(){
+  const parts=[mk('h2','',t('menu'))];
+  parts.push(mbtn(t('how'),null,openHow));
+  const tm=document.createElement('input');tm.type='time';tm.value=S.remind.time;tm.setAttribute('aria-label',t('remind'));tm.onclick=e=>e.stopPropagation();
+  tm.onchange=()=>{if(tm.value){S.remind.time=tm.value;persist();scheduleReminders(false)}};
+  const rb=mbtn(t('remind'),S.remind.on?t('on'):t('off'),()=>{S.remind.on=!S.remind.on;S.remindAsked=true;persist();scheduleReminders(S.remind.on).then(()=>openMenu())},!NATIVE);
+  if(S.remind.on&&NATIVE)rb.append(tm);parts.push(rb);
+  parts.push(mbtn(t('more'),null,openMore,!NATIVE));
+  parts.push(mbtn(noAds()?t('noAdsOk'):t('noAds'),NATIVE?null:'US$2,99',()=>{closeOv();try{window.SidekinExtras.removeAds()}catch(e){}},!NATIVE||noAds()));
+  if(MON.priv)parts.push(mbtn(t('adPriv'),null,()=>{try{NP("AdMob").showPrivacyOptionsForm()}catch(e){}}));
+  parts.push(mbtn(t('exit'),null,()=>{closeOv();try{window.SidekinExtras.exit()}catch(e){}},!NATIVE));
+  if(!NATIVE)parts.push(mk('p','note',t('appOnly')));
+  const c=mk('button','big',t('close'));c.type='button';c.onclick=closeOv;parts.push(c,mk('p','note','Sidekin Labs · '+APP_VERSION));
+  card(parts,'menu');
+}
+function openHow(){
+  const h=mk('div','how');
+  [['img/d0.webp','how1'],['img/pack.webp','how2'],['img/machine.webp','how3'],['img/d22.webp','how4']].forEach(r=>{const d=mk('div'),i=mk('i');i.style.backgroundImage='url("'+r[0]+'")';d.append(i,mk('span','',t(r[1])));h.appendChild(d)});
+  const c=mk('button','big',t('close'));c.type='button';c.onclick=closeOv;card([mk('h2','',t('how')),h,c],'menu');
+}
+function openMore(){
+  const box=mk('div','games'),col={en:1,es:2,pt:3}[S.lang]||1,Pr=NP("SidekinPromo");
+  GAMES.forEach((g,i)=>{if(g[0]==='com.sidekinlabs.esteiradoce')return;const b=mk('button'),ic=mk('i');b.type='button';ic.style.backgroundPosition=(i%6)*20+'% '+Math.floor(i/6)*100/6+'%';b.append(ic,mk('span','',g[col]));
+    b.onclick=()=>{try{if(Pr)Pr.openGame({pkg:g[0]})}catch(e){}};box.appendChild(b)});
+  const all=mbtn(t('allGames'),null,()=>{try{if(Pr)Pr.moreGames()}catch(e){}}),c=mk('button','big',t('close'));c.type='button';c.onclick=closeOv;
+  card([mk('h2','',t('more')),box,all,c],'menu');
+}
+
+/* ---------- the belt ----------
+   A closed track with K places that all move together. G.off is how far the belt has turned, in pixels.
+   Place i sits at (off + i*sp) along the track; the machine is at the start of the track and fills an empty place as it goes by. */
+const boxSize=()=>G.P.box||CAP;
+function startLevel(daily){
+  const L=daily?makeLevel(S.level,today()):makeLevel(S.level);
+  if(G)stopLoop();
+  G={daily:!!daily,time:0,roll:0,tk:0,maxTray:0,dir:1,vk:1,flipAt:!daily&&L.n>=20?9:1e9,L,P:L.P,qi:0,slots:[],tray:[],off:0,drop:L.P.every,warn:0,warns:0,inWarn:false,packed:0,total:L.q.length/3,over:false,paused:false,streak:0,lastPack:0,id:0,last:0,raf:0,els:new Map()};
+  $('lvName').textContent=daily?t('tw_'+L.tw):t('lv')+' '+L.n;
+  const tip=daily?t('tip_'+L.tw):t('tip'+L.n);$('tip').textContent=tip||'';$('tip').classList.toggle('on',!!tip);
+  show('game');for(const e of document.querySelectorAll('.itm'))e.remove();
+  layout();paintTray();paintBar();paintInfo();
+  G.last=performance.now();G.raf=requestAnimationFrame(tick);
+}
+function stopLoop(){if(G){cancelAnimationFrame(G.raf);G.raf=0}}
+function layout(){
+  if(!G)return;
+  const st=$('stage').getBoundingClientRect(),W=st.width,H=st.height,z=Math.round(Math.max(46,Math.min(68,Math.min(W,H)/5.4)));
+  const m=z/2+8,top=m+30,x0=m,x1=W-m,y0=top,y1=H-m,r=Math.min(x1-x0,y1-y0)*.22;
+  const d='M'+(x0+r)+' '+y0+'H'+(x1-r)+'A'+r+' '+r+' 0 0 1 '+x1+' '+(y0+r)+'V'+(y1-r)+'A'+r+' '+r+' 0 0 1 '+(x1-r)+' '+y1+'H'+(x0+r)+'A'+r+' '+r+' 0 0 1 '+x0+' '+(y1-r)+'V'+(y0+r)+'A'+r+' '+r+' 0 0 1 '+(x0+r)+' '+y0+'Z';
+  $('trk').setAttribute('viewBox','0 0 '+W+' '+H);
+  for(const [id,w] of [['p0',z+18],['p1',z+8],['p2',z-4]]){$(id).setAttribute('d',d);$(id).style.strokeWidth=w+'px'}
+  $('p2').style.strokeDasharray='5 15';
+  const len=$('p1').getTotalLength(),K=Math.max(G.P.cap,Math.floor(len/(z+8)));
+  const old=G.slots;G.z=z;G.len=len;G.K=K;G.sp=len/K;G.stage=st;
+  G.slots=Array.from({length:K},(_,i)=>old[i]||null);                       // a resize keeps what was on the belt
+  for(const e of document.querySelectorAll('.itm')){e.style.width=e.style.height=z+'px'}
+  const chH=Math.max(60,Math.min((y1-y0)-z-22,((x1-x0)-z-22)*16/9))   /* the body is 9/16 as wide as it is tall; the frame is wider (7/10) so the spoon and the sweat drops fit, and its clear edges may lie over the belt */,chW=chH*.7,ch=$('chef');ch.style.width=chW+'px';ch.style.height=chH+'px';ch.style.left=(W-chW)/2+'px';ch.style.top=((y0+y1)/2-chH/2)+'px';
+  const mz=z*1.5,mc=$('machine');mc.style.width=mc.style.height=mz+'px';mc.style.left=(x0+r-mz/2)+'px';mc.style.top=(y0-mz*.86)+'px';
+  const inf=$('info');inf.style.left=(x0+r+mz*.5+4)+'px';inf.style.top=(y0-z/2-44)+'px';
+  const tw=$('trayBox').getBoundingClientRect().width,th=Math.max(72,Math.min(96,Math.round(tw*.225)));
+  $('trayBox').style.setProperty('--th',th+'px');$('tray').style.setProperty('--s',Math.floor(Math.min(th*.5,(tw-th*.92-8-(CAP-1)*4)/CAP))+'px');   // slots keep their size even when the box is smaller
+  place();
+}
+function beltCount(){let c=0;for(const s of G.slots)if(s)c++;return c}
+function place(){
+  const z=G.z,path=$('p1');
+  G.slots.forEach((s,i)=>{if(!s)return;const d=((G.off+i*G.sp)%G.len+G.len)%G.len,p=path.getPointAtLength(d);s.x=p.x;s.y=p.y;s.el.style.transform='translate('+(p.x-z/2)+'px,'+(p.y-z/2)+'px)'});
+  $('p2').style.strokeDashoffset=-G.off;
+}
+function tick(now){
+  if(!G||G.over)return;
+  G.raf=requestAnimationFrame(tick);
+  const dt=Math.min(.05,(now-G.last)/1000);G.last=now;
+  if(G.paused||document.hidden)return;
+  /* the belt speeds up as the order gets done */
+  /* from level 20 it also turns round every 10 to 14 seconds: it slows, stops and goes the other way (never during the alarm) */
+  if(G.time>=G.flipAt&&!G.inWarn){G.dir=-G.dir;G.flipAt=G.time+10+Math.random()*4;snd.turn();const c=$('chef').getBoundingClientRect();say(c.left+c.width/2,c.top+c.height*.2,(G.dir>0?'↻ ':'↺ ')+t('turn'))}
+  G.vk+=(G.dir-G.vk)*Math.min(1,dt*2.5);
+  const v=G.P.speed*G.sp*(1+.3*G.packed/G.total)*G.vk;
+  G.off+=v*dt;G.drop+=dt;G.time+=dt;
+  G.roll+=Math.abs(v)*dt;if(G.roll>=G.sp/2){G.roll%=G.sp/2;snd.belt(G.tk^=1)}        // two soft ticks for every place that goes by
+  for(const s of G.slots)if(s&&s.hid&&G.time>=s.opens)unwrap(s);
+  /* the place that has just gone past the machine: fill it if the machine is ready and the belt has room */
+  if(G.drop>=G.P.every&&G.qi<G.L.q.length&&beltCount()<G.P.cap){const i=((-Math.floor(G.off/G.sp))%G.K+G.K)%G.K;if(!G.slots[i])drop(i)}
+  /* a full belt while the machine still has sweets: a few seconds of alarm, then the level is lost */
+  const full=G.qi<G.L.q.length&&beltCount()>=G.P.cap;
+  if(full){if(!G.inWarn){G.inWarn=true;G.warns++;G.warnBeep=0;$('trk').classList.add('warn');$('chef').classList.add('eek')}
+    G.warn+=dt;G.warnBeep-=dt;if(G.warnBeep<=0){snd.warn();G.warnBeep=1}
+    if(G.warn>=GRACE){place();return lose('jam')}}
+  else if(G.inWarn){G.inWarn=false;G.warn=0;$('trk').classList.remove('warn');$('chef').classList.remove('eek')}
+  place();
+  if(G.dirty){G.dirty=false;paintInfo();paintHint()}
+}
+function drop(i){
+  const ty=G.L.q[G.qi++],el=mk('button','itm'),ic=mk('i');el.type='button';el.style.width=el.style.height=G.z+'px';ic.style.backgroundImage=ART[ty];el.appendChild(ic);el.setAttribute('aria-label',TYPES[ty]);
+  const s={id:++G.id,type:ty,el,x:0,y:0,hid:!!G.L.w[G.qi-1],opens:G.time+HIDE};el.addEventListener('pointerdown',e=>{e.preventDefault();grab(s)});
+  if(s.hid){el.classList.add('wr');el.setAttribute('aria-label',t('wrapped'))}
+  G.slots[i]=s;G.drop=0;G.dirty=true;$('stage').appendChild(el);snd.drop();
+  const mc=$('machine');mc.classList.remove('drop');void mc.offsetWidth;mc.classList.add('drop');
+}
+function unwrap(s){
+  s.hid=false;s.el.classList.remove('wr');s.el.classList.add('open');s.el.setAttribute('aria-label',TYPES[s.type]);snd.open();G.dirty=true;
+  burst(G.stage.left+s.x,G.stage.top+s.y,5,['#ffffff','#ffd21f','#ff9ccf'],G.z*.7,7,true);
+}
+function paintInfo(){
+  const nx=$('next');nx.innerHTML='';const rest=G.L.q.length-G.qi;
+  nx.textContent=t('toGo')(rest);nx.style.visibility=rest?'visible':'hidden';   // how many are still to come, not which ones: seeing them made it too easy
+  const c=beltCount(),ld=$('load');ld.textContent=c+'/'+G.P.cap;ld.className=c>=G.P.cap?'hot':c>=G.P.cap-2?'mid':'';ld.style.visibility=rest?'visible':'hidden';
+}
+/* first level only: a finger on the sweet to go for (the kind already most collected, else the kind there is most of) */
+function paintHint(){
+  for(const s of G.slots)if(s)s.el.classList.remove('tapme');
+  if(G.L.n!==1||G.over)return;
+  const cnt={},on={};G.tray.forEach(x=>{if(!x.pop)cnt[x.type]=(cnt[x.type]||0)+1});G.slots.forEach(s=>{if(s)on[s.type]=(on[s.type]||0)+1});
+  let best=null,bs=-1;for(const s of G.slots){if(!s)continue;const sc=(cnt[s.type]||0)*10+on[s.type];if(sc>bs){bs=sc;best=s}}
+  if(best)best.el.classList.add('tapme');
+}
+function trayLive(){return G.tray.filter(x=>!x.pop)}
+function paintTray(arriving){
+  const tr=$('tray');tr.innerHTML='';
+  for(let k=0;k<boxSize();k++){
+    const sl=mk('div','slot'),it=G.tray[k];
+    if(it){const d=mk('div','it'+(arriving===it.id?' arr':'')+(it.pop?' pop':''));d.style.backgroundImage=ART[it.type];d.dataset.id=it.id;sl.appendChild(d)}
+    tr.appendChild(sl);
+  }
+  const n=trayLive().length,B=boxSize();$('trayBox').classList.toggle('hotx',n>=B-2);$('trayBox').classList.toggle('hot2',n>=B-1);
+}
+function paintBar(beat){
+  $('barFill').style.width=Math.round(G.packed/G.total*100)+'%';$('bar').setAttribute('aria-label',(G.total-G.packed)+' '+t('left'));
+  if(beat){const b=$('bar');b.classList.remove('up');void b.offsetWidth;b.classList.add('up')}
+}
+function grab(s){
+  if(!G||G.over||G.paused)return;
+  const i=G.slots.indexOf(s);if(i<0)return;
+  if(trayLive().length>=boxSize())return;
+  G.slots[i]=null;G.dirty=true;if(s.hid){S.blind=(S.blind|0)+1;checkMedals()}
+  const r=s.el.getBoundingClientRect();s.el.remove();
+  let at=-1;for(let k=0;k<G.tray.length;k++)if(G.tray[k].type===s.type&&!G.tray[k].pop)at=k;
+  const it={id:s.id,type:s.type};G.tray.splice(at<0?G.tray.length:at+1,0,it);
+  const same=trayLive().filter(x=>x.type===s.type);G.maxTray=Math.max(G.maxTray,trayLive().length);
+  snd.grab(same.length);paintTray(it.id);fly(r,it);
+  burst(r.left+r.width/2,r.top+r.height/2,6,['#ffffff','#fff3a0','#ffd6ec'],r.width*.7,7);
+  if(same.length>=3){
+    same.slice(0,3).forEach(x=>x.pop=true);
+    setTimeout(()=>{if(!G)return;pack(s.type)},300);
+  }else if(trayLive().length>=boxSize())setTimeout(()=>{if(G&&!G.over&&trayLive().length>=boxSize())lose('tray')},350);
+  paintHint();
+}
+function fly(from,it){
+  const target=document.querySelector('.it[data-id="'+it.id+'"]');if(!target)return;
+  const to=target.getBoundingClientRect(),f=mk('div','fly');f.style.backgroundImage=ART[it.type];f.style.width=from.width+'px';f.style.height=from.height+'px';document.body.appendChild(f);
+  let done=false;const fin=()=>{if(done)return;done=true;f.remove();const e=document.querySelector('.it[data-id="'+it.id+'"]');if(e){e.classList.remove('arr');e.classList.add('land')}it.landed=true};
+  const k=to.width/from.width,a='translate('+from.left+'px,'+from.top+'px) scale(1)',mid='translate('+(from.left+(to.left-from.left)*.35)+'px,'+(from.top-26)+'px) scale(1.25) rotate(-12deg)',
+    b='translate('+(to.left-(from.width-to.width)/2)+'px,'+(to.top-(from.height-to.height)/2)+'px) scale('+k+')';
+  f.style.transform=a;
+  if(f.animate&&!calm){const an=f.animate([{transform:a},{transform:mid,offset:.35},{transform:b}],{duration:260,easing:'cubic-bezier(.3,0,.5,1)',fill:'forwards'});an.onfinish=fin;an.oncancel=fin}else fin();
+  setTimeout(fin,420);
+}
+/* three of a kind: they pop, a gift flies to the orders bar, the baker cheers */
+function pack(type){
+  const now=Date.now();G.streak=now-G.lastPack<3500?G.streak+1:0;G.lastPack=now;
+  snd.pack(G.streak);paintTray();
+  S.packs=(S.packs|0)+1;S.kinds=(S.kinds|0)|(1<<type);S.bestCombo=Math.max(S.bestCombo|0,G.streak+1);persist();checkMedals();
+  const hits=[...document.querySelectorAll('.it.pop')].map(e=>e.getBoundingClientRect());
+  setTimeout(()=>{if(!G)return;G.tray=G.tray.filter(x=>!(x.pop&&x.type===type));G.packed++;paintTray();
+    if(hits.length){const mid=hits[Math.floor(hits.length/2)],cx=mid.left+mid.width/2,cy=mid.top+mid.height/2;giftTo(cx,cy)}else paintBar(true);
+    if(G.qi>=G.L.q.length&&!beltCount()&&!G.tray.length)win()},260);
+  if(hits.length){const mid=hits[Math.floor(hits.length/2)],cx=mid.left+mid.width/2,cy=mid.top+mid.height/2;
+    for(const r of hits)burst(r.left+r.width/2,r.top+r.height/2,7,PARTY,90,13,true);
+    say(cx,cy-18,t('cheer')[Math.min(G.streak,4)]+(G.streak?'  x'+(G.streak+1):''));
+    const tb=$('trayBox');tb.classList.remove('bump');void tb.offsetWidth;tb.classList.add('bump')}
+  const ch=$('chef');ch.classList.remove('yay');void ch.offsetWidth;ch.classList.add('yay');chefYay();
+}
+function giftTo(x,y){
+  const tgt=$('bar').querySelector('i').getBoundingClientRect(),tx=tgt.left+tgt.width/2,ty=tgt.top+tgt.height/2;
+  if(calm)return paintBar(true);
+  const z=44,f=mk('div','fly'),P=(px,py,k)=>'translate('+(px-z/2)+'px,'+(py-z/2)+'px) scale('+k+')';
+  f.style.cssText='width:'+z+'px;height:'+z+'px;background-image:url("img/pack.webp")';document.body.appendChild(f);
+  const an=f.animate([{transform:P(x,y,.3),opacity:0},{transform:P(x+(tx-x)*.3,y-90,1.4),opacity:1,offset:.35},{transform:P(tx,ty,.75),opacity:1}],{duration:560,easing:'cubic-bezier(.4,0,.6,1)',fill:'forwards'});
+  let done=false;const fin=()=>{if(done)return;done=true;f.remove();if(G)paintBar(true)};an.onfinish=fin;setTimeout(fin,700);
+}
+function win(){
+  G.over=true;stopLoop();$('trk').classList.remove('warn');$('chef').classList.remove('eek');
+  const daily=G.daily;let stars=G.warns===0?3:G.warns===1?2:1,row=0;
+  S.wins=(S.wins|0)+1;if(G.warns>0)S.saved=1;if(G.maxTray<=4&&(daily||G.L.n>=5))S.tidy=1;
+  if(daily){const d=today();row=S.dDay===d-1?(S.dStreak|0)+1:1;stars=2+Math.min(row,5);S.dDay=d;S.dStreak=row;S.dBest=Math.max(S.dBest|0,row);S.dailies=(S.dailies|0)+1}
+  else{if(stars===3)S.perfect=(S.perfect|0)+1;S.level++}
+  S.gold=(S.gold|0)+stars;persist();
+  if(NATIVE){if(daily)scheduleReminders(false);else askReview(stars)}
+  setTimeout(()=>{snd.win();confetti();const ch=$('chef');ch.classList.remove('yay');void ch.offsetWidth;ch.classList.add('yay');chefYay()},150);
+  setTimeout(()=>{
+    if(!G)return;
+    const joy=mk('div','pic act');joy.dataset.clip='yay';
+    const h=mk('button','big alt',t('home'));h.type='button';h.onclick=()=>{closeOv();leave()};
+    if(daily){
+      const pr=mk('p');pr.innerHTML='<b style="font-size:26px">+'+stars+'</b> <span class="star"></span>';pr.setAttribute('aria-label',pl(stars,'gold'));
+      const b=mk('button','big',t('home'));b.type='button';b.onclick=()=>{closeOv();leave()};
+      const nt=nextThemeNote(),ps=[joy,mk('h2','',t('dWin')),pr,mk('p','',t('dRow')(row)),mk('p','note',t('dBack'))];if(nt)ps.push(nt);
+      if(NATIVE&&!S.remind.on&&!S.remindAsked){const rb=mbtn('🔔 '+t('remindAsk'),null,()=>{S.remind.on=true;S.remindAsked=true;persist();scheduleReminders(true).then(ok=>{rb.disabled=true;rb.firstChild.textContent=ok?t('remindOk'):t('remindAsk')})});ps.push(rb)}
+      ps.push(b);card(ps);snd.star(2);
+    }else{
+      const sr=mk('div','stars');sr.setAttribute('aria-label',pl(stars,'gold'));for(let k=0;k<3;k++)sr.appendChild(mk('span'));
+      const parts=[joy,mk('h2','',t('win')),sr],nt=nextThemeNote();if(stars<3)parts.push(mk('p','note',t('starHint')));else if(nt)parts.push(nt);
+      const b=mk('button','big',t('next'));b.type='button';b.onclick=()=>{closeOv();MON.between(()=>startLevel())};parts.push(b,h);card(parts);
+      for(let k=0;k<stars;k++)setTimeout(()=>{if(!sr.isConnected)return;sr.children[k].classList.add('on');snd.star(k)},350+k*300);
+    }
+    checkMedals();checkThemes();
+  },1200);
+}
+function lose(why){
+  if(G.over)return;G.over=true;G.lost=why;G.yay=false;stopLoop();snd.lose();
+  setTimeout(()=>{
+    const sad=mk('div','pic act');sad.dataset.clip='eek';
+    const parts=[sad,mk('h2','',t(why==='jam'?'loseJam':'loseTray')),mk('p','',t(why==='jam'?'loseJamSub':'loseTraySub'))];
+    const again=G.daily,r=mk('button','big',t('retry'));r.type='button';r.onclick=()=>{closeOv();startLevel(again)};
+    if(!G.revived){const e=mbtn('▶ '+t('revive'),NATIVE?t('reviveSub'):t('reviveFree'),()=>{if(!NATIVE)return revive();e.disabled=true;MON.rewarded().then(ok=>{e.disabled=false;if(ok!==false)revive()})});parts.push(e)}
+    const h=mk('button','big alt',t('home'));h.type='button';h.onclick=()=>{closeOv();leave()};parts.push(r,h);card(parts);
+  },450);
+}
+/* second chance: the sweets that did not fit go back into the machine (so every trio can still be made) and the level goes on */
+function revive(){
+  if(!G||!G.over||!G.lost||G.revived)return;
+  const back=[];
+  if(G.lost==='tray'){for(const x of G.tray)back.push(x.type);G.tray=[]}
+  else{let n=0;for(let i=0;i<G.slots.length&&n<4;i++){const s=G.slots[i];if(s){back.push(s.type);s.el.remove();G.slots[i]=null;n++}}}
+  G.L.q.splice(G.qi,0,...back);G.L.w.splice(G.qi,0,...back.map(()=>false));
+  G.revived=true;G.over=false;G.lost='';G.warn=0;G.inWarn=false;G.drop=0;G.dirty=true;
+  $('trk').classList.remove('warn');$('chef').classList.remove('eek');closeOv();paintTray();paintInfo();snd.open();
+  G.last=performance.now();G.raf=requestAnimationFrame(tick);
+}
+function leave(){stopLoop();G=null;for(const e of document.querySelectorAll('.itm'))e.remove();$('trk').classList.remove('warn');$('chef').classList.remove('eek');show('home')}
+function pause(){
+  if(!G||G.over||G.paused)return;G.paused=true;
+  const c=mk('button','big',t('resume'));c.type='button';c.onclick=()=>{closeOv();if(G){G.paused=false;G.last=performance.now()}};
+  const h=mk('button','big alt',t('home'));h.type='button';h.onclick=()=>{closeOv();leave()};
+  const row=mk('div','row2'),m=mk('button','big alt'),e=mk('button','big alt');m.type=e.type='button';
+  const lab=()=>{m.textContent='🎵 '+t('mus')+(S.music===false?' ✕':' ✓');e.textContent=(S.mute?'🔇 ':'🔊 ')+t('snd')+(S.mute?' ✕':' ✓')};lab();
+  m.onclick=()=>{toggleMusic();lab()};e.onclick=()=>{toggleSound();lab()};row.append(m,e);
+  card([mk('h2','',t('paused')),c,row,h],'pause');
+}
+
+/* ---------- wiring ---------- */
+function toggleSound(){S.mute=!S.mute;persist();paintText();if(!S.mute)snd.grab(1);musicSync()}
+function toggleMusic(){S.music=S.music===false;persist();paintText();musicSync()}
+$('btnPlay').onclick=()=>startLevel();
+$('btnMenu').onclick=openMenu;window.addEventListener('sidekin-noads',()=>{if(ovKind==='menu')openMenu()});
+$('btnDaily').onclick=openDaily;$('btnMedals').onclick=openMedals;$('btnThemes').onclick=openThemes;$('btnMus').onclick=toggleMusic;
+/* browsers only let sound start after a touch: the first one anywhere starts the music */
+addEventListener('pointerdown',()=>musicSync(),{once:true,capture:true});
+setInterval(()=>{if($('home').classList.contains('on')&&!document.hidden)paintDaily()},30000);
+$('btnPause').onclick=pause;
+$('btnSnd').onclick=toggleSound;$('btnSnd2').onclick=toggleSound;
+$('btnLang').onclick=()=>{S.lang=S.lang==='pt'?'en':S.lang==='en'?'es':'pt';persist();paintHome()};
+addEventListener('resize',()=>{if(G&&!G.over){layout()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();if(AC&&AC.state==='running')AC.suspend()}else if(AC){AC.resume();if($('home').classList.contains('on'))paintDaily()}});
+function start(d){
+  try{const raw=localStorage.getItem(KEY);if(raw)Object.assign(S,JSON.parse(raw))}catch(e){}
+  if(d&&d.S)Object.assign(S,d.S);
+  if(!(S.level>=1))S.level=1;if(!S.ach||typeof S.ach!=='object')S.ach={};
+  if(!(S.thSeen>=0))S.thSeen=0;applyTheme();
+  if(!S.remind||typeof S.remind!=='object')S.remind={on:false,time:'18:30'};
+  if(NATIVE){
+    MON.init();scheduleReminders(false);
+    try{const A=NP("App");if(A)A.addListener("backButton",()=>{      // botão voltar do Android: fecha o que estiver aberto, pausa a fase, volta para o início, depois pergunta se quer sair
+        const X=window.SidekinExtras;if(X&&X.isOpen&&X.isOpen()){X.close();return}
+        if(ovKind==='menu'){closeOv();return}
+        if(ovKind==='pause'){closeOv();leave();return}
+        if(ovKind)return;                                              // cartão de vitória ou derrota: o jogador escolhe pelos botões
+        if(!$('home').classList.contains('on')){if(G&&!G.over)pause();else leave();return}
+        if(X)X.exit()});
+      const Sb=NP("StatusBar");if(Sb)Sb.hide()}catch(e){}
+  }
+  paintHome();checkMedals();checkThemes();
+}
+window.claude?.hot?.snapshot?.(()=>({S}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+</script>
+</body>
+</html>

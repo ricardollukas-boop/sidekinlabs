@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><script>window.SK_TRY_CFG={pre:function(l){try{var k='prisma-v1',s=JSON.parse(localStorage.getItem(k)||'{}')||{};s.lang=/^(pt|es)$/.test(l)?l:'en';s.muted=false;localStorage.setItem(k,JSON.stringify(s))}catch(e){}}, start:[function(){var m=document.getElementById('menu');if(m)m.classList.remove('on')}],auto:['#nextB','#iOk','#hOk'],css:'[data-sk-extra],.proto,#bTest,#bTest2,#bTest3,#bToday,#bToday2,#bMore,#mMore,#btnMenu{display:none!important}'}</script><script src="../../sk-try.js?v=3"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Luz de Vidro</title>
+<style>
+@font-face{font-family:"Marcellus";font-weight:400;font-display:swap;src:url(fonts/marcellus-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Nunito Sans";font-weight:400;font-display:swap;src:url(fonts/nunito-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Nunito Sans";font-weight:700;font-display:swap;src:url(fonts/nunito-sans-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Nunito Sans";font-weight:800;font-display:swap;src:url(fonts/nunito-sans-latin-800-normal.woff2) format("woff2")}
+</style>
+<style>
+/* Mesmo aspecto do Céu do Dia: atlas celeste, noite, vidro e dourado. */
+:root{--ink:#0b0e22;--chart:#f3ead6;--gold:#f2c15c;--comet:#74d8d0;--dim:#8a92bd;--line:rgba(243,234,214,.14)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;color:var(--chart);font-family:"Nunito Sans",system-ui,sans-serif;font-size:15px;user-select:none;-webkit-user-select:none;touch-action:none}
+body{background:radial-gradient(120% 75% at 50% 0%,#1c2356 0%,var(--ink) 72%) var(--ink)}
+button{font:inherit;color:inherit;cursor:pointer}
+#app{position:fixed;inset:0;display:flex;flex-direction:column;gap:6px;max-width:600px;margin:0 auto;padding:max(10px,env(safe-area-inset-top)) 16px max(12px,env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;gap:10px;min-height:46px}
+.ttl{flex:1;min-width:0;line-height:1.1}
+.ttl b{font-family:Marcellus,"Palatino Linotype",Georgia,serif;font-weight:400;font-size:clamp(17px,5.5vw,24px);letter-spacing:.03em;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttl span{display:block;margin-top:2px;color:var(--dim);font-size:12px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.ib{width:42px;height:42px;flex:none;border-radius:50%;border:1px solid var(--line);background:rgba(243,234,214,.04);font-size:18px;display:grid;place-items:center}
+.chip{display:flex;align-items:center;gap:5px;padding:6px 11px;border:1px solid var(--line);border-radius:999px;color:var(--gold);font-weight:800;white-space:nowrap;cursor:pointer;font-variant-numeric:tabular-nums}
+.chip i{font-style:normal}
+#tip{margin:2px 2px 0;min-height:42px;text-align:center;font-size:15px;font-weight:700;line-height:1.3;display:flex;align-items:center;justify-content:center;text-wrap:balance}
+#tip.warn{color:var(--comet)}
+canvas#cv{flex:1;width:100%;min-height:0;display:block}
+footer{display:flex;gap:10px;justify-content:center;padding-top:4px}
+.btn{font-weight:800;font-size:15px;padding:12px 18px;border-radius:999px;border:1px solid rgba(243,234,214,.22);background:rgba(243,234,214,.05);min-width:136px}
+.btn.pri{background:linear-gradient(180deg,#f7d27a,#e2a93f);color:#2a1c05;border-color:#ffe6a8;box-shadow:0 8px 24px rgba(242,193,92,.28)}
+.btn:active,.ib:active{transform:scale(.96)}
+.ov{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(7,9,24,.72);backdrop-filter:blur(4px);padding:18px;z-index:5}
+.ov.on{display:flex}
+.card{width:100%;max-width:380px;max-height:92vh;overflow:auto;border-radius:24px;padding:22px 20px 20px;background:linear-gradient(180deg,#1b2254,#10142f);border:1px solid rgba(243,234,214,.2);box-shadow:0 24px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.14);text-align:center}
+.card h2{font-family:Marcellus,serif;font-weight:400;font-size:28px;margin:0 0 6px;color:#fff;text-shadow:0 0 16px rgba(242,193,92,.5)}
+.card p{margin:6px 0;line-height:1.4}
+.card .btn{width:100%;margin-top:10px}
+#menu .card{padding:16px 18px 14px}#menu h2{font-size:24px;margin-bottom:2px}#menu .btn{padding:10px 14px;margin-top:7px;font-size:14.5px}#menu .mini{margin:6px 0 0}
+.cbox{margin:12px 0 4px;padding:10px;border-radius:18px;background:radial-gradient(90% 90% at 50% 40%,#1a2150 0%,#0d1129 100%);border:1px solid rgba(243,234,214,.18)}
+.cbox canvas{width:100%;height:150px;display:block}
+.cbox b{display:block;margin-top:4px;color:var(--gold)}
+.how{text-align:left}.how p{display:flex;gap:10px;align-items:flex-start}.how p i{font-style:normal;color:var(--gold);font-weight:800}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+.grid div{border-radius:14px;padding:6px 4px 8px;background:radial-gradient(90% 90% at 50% 40%,#1a2150 0%,#0d1129 100%);border:1px solid var(--line);font-size:11.5px;font-weight:700;line-height:1.15}
+.grid canvas{width:100%;height:62px;display:block}
+.grid .off{opacity:.5}
+.mini{font-size:12.5px!important;color:var(--dim)}
+.btn:disabled{opacity:.45}
+.games{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 8px;margin:12px 0 4px}
+.games button{border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;line-height:1.15;color:var(--chart);text-align:center}
+.games i{display:block;width:100%;aspect-ratio:1;border-radius:22%;background-image:url(jogos.webp);background-size:600% 700%;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.ill{display:flex;align-items:center;justify-content:center;gap:9px;margin:16px 0 12px;font-size:20px;color:var(--dim)}
+.ill .s{width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.75);background:radial-gradient(circle at 35% 30%,#fff,var(--c) 58%,var(--d));box-shadow:0 0 14px var(--c)}
+.ill .p{width:28px;height:28px;margin:0 4px;transform:rotate(45deg);border-radius:7px;border:2px solid rgba(255,255,255,.9);background:linear-gradient(135deg,#fff,var(--c) 45%,var(--d));box-shadow:0 0 14px var(--c)}
+.ill .o{width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.6);background:radial-gradient(circle at 35% 30%,rgba(160,180,255,.5),rgba(70,90,170,.6))}
+
+.ill .s.k{display:grid;place-items:center;box-shadow:none;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--c) 45%,transparent),color-mix(in srgb,var(--d) 80%,transparent))}
+.ill .o.r{box-shadow:0 0 0 4px rgba(242,193,92,.55)}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <button class="ib" id="menuB" aria-label="Menu">☰</button>
+    <div class="ttl"><b id="ttl"></b><span id="sub"></span></div>
+    <div class="chip" id="chip"><i>✦</i><span id="chipT"></span></div>
+  </header>
+  <p id="tip"></p>
+  <canvas id="cv"></canvas>
+  <footer>
+    <button class="btn" id="resetB"></button>
+    <button class="btn" id="hintB"></button>
+  </footer>
+</div>
+
+<div class="ov" id="win"><div class="card">
+  <h2 id="winT"></h2><p id="winP"></p>
+  <div class="cbox"><canvas id="winC"></canvas><b id="winB"></b></div>
+  <button class="btn pri" id="nextB"></button>
+</div></div>
+
+<div class="ov" id="menu"><div class="card">
+  <h2 id="mT"></h2>
+  <button class="btn pri" id="mGo"></button>
+  <button class="btn" id="mHow"></button>
+  <button class="btn" id="mAlb"></button>
+  <button class="btn" id="mSnd"></button>
+  <button class="btn" id="mLang"></button>
+  <div style="display:flex;gap:8px"><button class="btn" id="mMore" style="min-width:0"></button><button class="btn" id="mAds" data-sk-extra="ads" style="min-width:0"></button></div>
+  <button class="btn" id="mExit" data-sk-extra="exit"></button>
+  <button class="btn" id="mPriv" style="display:none"></button>
+  <p class="mini" id="mApp"></p>
+  <p class="mini">Sidekin Labs · v1.0.4</p>
+  <div id="protoBox"><p class="mini" id="mProto"></p>
+  <div style="display:flex;gap:8px"><button class="btn" id="mPrev" style="min-width:0"></button><button class="btn" id="mSkip" style="min-width:0"></button></div></div>
+</div></div>
+
+<div class="ov" id="more"><div class="card">
+  <h2 id="moreH"></h2><div class="games" id="games"></div>
+  <button class="btn pri" id="bAllGames"></button><button class="btn" id="bMoreClose"></button>
+</div></div>
+
+<div class="ov" id="how"><div class="card how">
+  <h2 id="hT" style="text-align:center"></h2>
+  <div id="hB"></div>
+  <button class="btn pri" id="hOk"></button>
+</div></div>
+
+<div class="ov" id="intro"><div class="card">
+  <p class="mini" id="iN" style="letter-spacing:.12em;text-transform:uppercase;color:var(--gold)"></p>
+  <h2 id="iT"></h2><div class="ill" id="iI"></div><div id="iB"></div>
+  <button class="btn pri" id="iOk"></button>
+</div></div>
+
+<div class="ov" id="album"><div class="card">
+  <h2 id="aT"></h2><p id="aP"></p>
+  <div class="grid" id="aG"></div>
+  <button class="btn pri" id="aOk"></button>
+</div></div>
+
+
+<script data-sk="extras" src="sidekin-extras.js"></script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const T={
+pt:{title:"Luz de Vidro",more:"Mais jogos",allGames:"Ver todos na Play Store",noAds:"Remover anúncios",noAdsOk:"Anúncios removidos",exit:"Sair do jogo",appOnly:"Mais jogos, remover anúncios e sair funcionam no aplicativo.",priv:"Privacidade dos anúncios",noVideo:"Sem vídeo agora. Tente de novo daqui a pouco.",hintV:"✧ Dica ▶",sub:"um traço só",lv:"Fase",reset:"↺ Recomeçar",hint:"✧ Dica",next:"Próxima fase",
+ t1:"Encoste na estrela que brilha e arraste o dedo até acender todas.",
+ t2:"Um traço só: cada estrela acende uma vez. Errou o caminho? É só voltar o dedo.",
+ nv:"Novidade",ok2:"Vamos lá",
+ intro:{c:["Pegue a cor","Estrela colorida começa trancada.","Passe pelo prisma para pegar a cor e liberar as estrelas dessa cor."],
+        d:["Uma cor de cada vez","Cada cor tem o seu prisma.","Pegue uma cor, acenda as estrelas dela e só depois pegue a outra."],
+        f:["Você escolhe o começo","Agora nenhuma estrela vem brilhando: toque em qualquer uma para começar.","Dica: estrela da ponta, com um vizinho só, é um bom começo."]},
+ tut:{c0:c=>"As estrelas coloridas estão trancadas. Pegue a luz "+c+" no prisma para liberar.",c1:c=>"Pegou a luz "+c+"! As estrelas dessa cor estão liberadas.",
+      d0:c=>"Cada cor tem o seu prisma. Pegue a luz "+c+" primeiro.",d1:c=>"Luz "+c+" liberada! Acenda essas estrelas e depois pegue a outra cor.",d2:c=>"Pegou a luz "+c+"! As estrelas dessa cor estão liberadas.",
+      f0:"Você escolhe o começo. Siga o dedo: comece pela estrela da ponta."},
+ tf:"Você escolhe por qual estrela começar.",
+ go:"Acenda todas as estrelas num traço só.",
+ stuck:"Sem saída. Volte o dedo para desfazer.",
+ need:c=>"Trancada! Pegue a luz "+c+" no prisma para liberar.",colors:["dourada","verde-água","rosa","lilás"],
+ wins:["Céu aceso!","Que traço!","Lindo!","Brilhou!","Perfeito!"],winP:"Todas as estrelas num traço só.",
+ cons:(a,b)=>"Constelação: "+a+" de "+b+" estrelas",found:n=>"Você descobriu "+n+"!",all:"Você acendeu todos os céus!",
+ menu:"Menu",mGo:"Continuar",mHow:"Como jogar",mAlb:"Constelações",snd:on=>"Som: "+(on?"ligado":"desligado"),lang:"Idioma: Português",
+ proto:"Só neste protótipo, para você testar:",prev:"← Fase anterior",skip:"Pular fase →",
+ how:"Como jogar",h:["Comece na estrela que brilha.","Arraste o dedo pelas vizinhas até acender todas, sem repetir nenhuma.","Volte o dedo para desfazer. Ficou preso? Use a Dica.","Estrela colorida começa trancada. Pegue a cor no prisma para liberar."],ok:"Entendi",
+ alb:"Constelações",albP:n=>n+" de 12 descobertas",close:"Fechar",
+ names:["O Farol","A Baleia","O Violino","A Coroa","O Veleiro","A Raposa","O Dragão","A Harpa","O Cisne","A Chave","O Leão","A Fênix"]},
+en:{title:"Glass Light",more:"More games",allGames:"See all on Google Play",noAds:"Remove ads",noAdsOk:"Ads removed",exit:"Exit game",appOnly:"More games, remove ads and exit work in the app.",priv:"Ad privacy options",noVideo:"No video right now. Try again in a moment.",hintV:"✧ Hint ▶",sub:"one single line",lv:"Level",reset:"↺ Restart",hint:"✧ Hint",next:"Next level",
+ t1:"Touch the glowing star and drag your finger to light them all.",
+ t2:"One single line: each star lights once. Wrong way? Just drag back.",
+ nv:"New",ok2:"Let's go",
+ intro:{c:["Pick up the color","A colored star starts locked.","Go through the prism to pick up the color and unlock the stars of that color."],
+        d:["One color at a time","Each color has its own prism.","Pick up one color, light its stars, and only then pick up the other."],
+        f:["You choose the start","Now no star is glowing: touch any star to begin.","Tip: an end star, with only one neighbor, is a good start."]},
+ tut:{c0:c=>"The colored stars are locked. Pick up the "+c+" light at the prism to unlock them.",c1:c=>"You got the "+c+" light! The stars of that color are unlocked.",
+      d0:c=>"Each color has its own prism. Pick up the "+c+" light first.",d1:c=>"The "+c+" light is unlocked! Light those stars, then pick up the other color.",d2:c=>"You got the "+c+" light! The stars of that color are unlocked.",
+      f0:"You choose the start. Follow the finger: begin at the end star."},
+ tf:"You choose which star to start from.",
+ go:"Light every star with one single line.",
+ stuck:"Dead end. Drag back to undo.",
+ need:c=>"Locked! Pick up the "+c+" light at the prism to unlock it.",colors:["golden","teal","pink","purple"],
+ wins:["Sky lit!","What a line!","Beautiful!","Shining!","Perfect!"],winP:"Every star in one single line.",
+ cons:(a,b)=>"Constellation: "+a+" of "+b+" stars",found:n=>"You discovered "+n+"!",all:"You lit every sky!",
+ menu:"Menu",mGo:"Continue",mHow:"How to play",mAlb:"Constellations",snd:on=>"Sound: "+(on?"on":"off"),lang:"Language: English",
+ proto:"Prototype only, for testing:",prev:"← Previous",skip:"Skip level →",
+ how:"How to play",h:["Start at the glowing star.","Drag through neighbors until all are lit, never repeating one.","Drag back to undo. Stuck? Use a Hint.","A colored star starts locked. Pick up its color at the prism to unlock it."],ok:"Got it",
+ alb:"Constellations",albP:n=>n+" of 12 discovered",close:"Close",
+ names:["The Lighthouse","The Whale","The Violin","The Crown","The Sailboat","The Fox","The Dragon","The Harp","The Swan","The Key","The Lion","The Phoenix"]},
+es:{title:"Luz de Vidrio",more:"Más juegos",allGames:"Ver todos en Google Play",noAds:"Quitar anuncios",noAdsOk:"Anuncios quitados",exit:"Salir del juego",appOnly:"Más juegos, quitar anuncios y salir funcionan en la aplicación.",priv:"Privacidad de los anuncios",noVideo:"No hay video ahora. Inténtalo de nuevo en un momento.",hintV:"✧ Pista ▶",sub:"un solo trazo",lv:"Nivel",reset:"↺ Reiniciar",hint:"✧ Pista",next:"Siguiente nivel",
+ t1:"Toca la estrella que brilla y arrastra el dedo hasta encender todas.",
+ t2:"Un solo trazo: cada estrella se enciende una vez. ¿Te equivocaste? Vuelve con el dedo.",
+ nv:"Novedad",ok2:"Vamos",
+ intro:{c:["Toma el color","Una estrella de color empieza bloqueada.","Pasa por el prisma para tomar el color y liberar las estrellas de ese color."],
+        d:["Un color a la vez","Cada color tiene su prisma.","Toma un color, enciende sus estrellas y solo después toma el otro."],
+        f:["Tú eliges el comienzo","Ahora ninguna estrella brilla: toca cualquiera para empezar.","Pista: una estrella de la punta, con una sola vecina, es un buen comienzo."]},
+ tut:{c0:c=>"Las estrellas de color están bloqueadas. Toma la luz "+c+" en el prisma para liberarlas.",c1:c=>"¡Tomaste la luz "+c+"! Las estrellas de ese color están liberadas.",
+      d0:c=>"Cada color tiene su prisma. Toma primero la luz "+c+".",d1:c=>"¡Luz "+c+" liberada! Enciende esas estrellas y después toma el otro color.",d2:c=>"¡Tomaste la luz "+c+"! Las estrellas de ese color están liberadas.",
+      f0:"Tú eliges el comienzo. Sigue el dedo: empieza por la estrella de la punta."},
+ tf:"Tú eliges en qué estrella empezar.",
+ go:"Enciende todas las estrellas con un solo trazo.",
+ stuck:"Sin salida. Vuelve con el dedo para deshacer.",
+ need:c=>"¡Bloqueada! Toma la luz "+c+" en el prisma para liberarla.",colors:["dorada","turquesa","rosa","lila"],
+ wins:["¡Cielo encendido!","¡Qué trazo!","¡Precioso!","¡Brilló!","¡Perfecto!"],winP:"Todas las estrellas con un solo trazo.",
+ cons:(a,b)=>"Constelación: "+a+" de "+b+" estrellas",found:n=>"¡Descubriste "+n+"!",all:"¡Encendiste todos los cielos!",
+ menu:"Menú",mGo:"Continuar",mHow:"Cómo jugar",mAlb:"Constelaciones",snd:on=>"Sonido: "+(on?"activado":"desactivado"),lang:"Idioma: Español",
+ proto:"Solo en este prototipo, para probar:",prev:"← Anterior",skip:"Saltar nivel →",
+ how:"Cómo jugar",h:["Empieza en la estrella que brilla.","Arrastra el dedo por las vecinas hasta encender todas, sin repetir ninguna.","Vuelve con el dedo para deshacer. ¿Atascado? Usa una Pista.","Una estrella de color empieza bloqueada. Toma su color en el prisma para liberarla."],ok:"Entendido",
+ alb:"Constelaciones",albP:n=>n+" de 12 descubiertas",close:"Cerrar",
+ names:["El Faro","La Ballena","El Violín","La Corona","El Velero","El Zorro","El Dragón","El Arpa","El Cisne","La Llave","El León","El Fénix"]}};
+const LANGS=["pt","en","es"],TOTAL=72,PER=6;
+const COL=["#f2c15c","#74d8d0","#f58fb0","#bb8cff"],DARK=["#b9781f","#23808a","#a83a66","#5a2fb3"],PALE=["#fff6d8","#d9fbf6","#ffe1ec","#f0e4ff"];
+/* ---------- estado ---------- */
+let S={lang:"pt",muted:false,lv:1,max:1,hints:3,rev:0,adN:0,adT:0};
+try{const s=JSON.parse(localStorage.getItem("prisma-v1")||"null");if(s)S=Object.assign(S,s)}catch(e){}
+function save(){try{localStorage.setItem("prisma-v1",JSON.stringify(S))}catch(e){}}
+const L=()=>T[S.lang];
+//<logic>
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function nb(c,w,h){const x=c%w,y=(c/w)|0,o=[];if(x>0)o.push(c-1);if(x<w-1)o.push(c+1);if(y>0)o.push(c-w);if(y<h-1)o.push(c+w);return o}
+function genPath(w,h,len,R){
+  for(;len>3;len--)for(let t=0;t<300;t++){
+    const used=new Uint8Array(w*h);let c=(R()*w*h)|0;const p=[c];used[c]=1;
+    while(p.length<len){let best=-1,bs=99;for(const x of nb(c,w,h)){if(used[x])continue;let d=R()*1.6;for(const y of nb(x,w,h))if(!used[y])d++;if(d<bs){bs=d;best=x}}
+      if(best<0)break;c=best;used[c]=1;p.push(c)}
+    if(p.length>=len)return p}
+  return null}
+const FC=5,F2=12,FF=19;/* primeira fase com cor; primeira com início livre */
+function dims(n){return n<=4?[4,4]:n<=7?[4,5]:n<=14?[5,5]:n<=26?[5,6]:n<=44?[6,6]:[6,7]}
+function makeLevel(n){
+  if(n===1)return fin({n,w:3,h:2,sol:[0,1,2,5,4,3],pr:{},cc:{},free:false,guide:true});
+  if(n===2)return fin({n,w:3,h:3,sol:[0,1,2,5,4,3,6,7,8],pr:{},cc:{},free:false});
+  /* toda regra nova começa com uma fase-tutorial pequena e guiada */
+  if(n===FC)return fin({n,w:3,h:2,sol:[0,3,4,5,2,1],pr:{3:1},cc:{4:1,5:1,2:1,1:1},free:false,tut:"c",intro:true});
+  if(n===FC+1)return fin({n,w:3,h:3,sol:[0,1,2,5,4,3,6,7,8],pr:{2:2},cc:{5:2,4:2,3:2,7:2},free:false,tut:"c"});
+  if(n===F2)return fin({n,w:4,h:2,sol:[0,1,2,3,7,6,5,4],pr:{1:1,6:2},cc:{2:1,3:1,5:2,4:2},free:false,tut:"d",intro:true});
+  if(n===F2+1)return fin({n,w:3,h:3,sol:[0,1,2,5,4,3,6,7,8],pr:{1:3,4:1},cc:{2:3,5:3,3:1,6:1,8:1},free:false,tut:"d"});
+  if(n===FF)return fin({n,w:4,h:2,sol:[3,2,1,0,4,5,6],pr:{},cc:{},free:true,guide:true,tut:"f",intro:true});
+  if(n===FF+1)return fin({n,w:3,h:3,sol:[5,2,1,0,3,6,7],pr:{},cc:{},free:true,tut:"f"});
+  /* gera vários céus e fica com o que tem menos caminhos possíveis (o mais difícil) */
+  let best=null,bs=1e9;const K=n<=26?10:6;
+  for(let j=0;j<K;j++){const l=build(n,n*7919+13+j*101),s=countSol(l,400,120000);if(s<bs){bs=s;best=l}}
+  best.ways=bs;return best}
+function build(n,seed){
+  const R=rng(seed),[w0,h0]=dims(n),len=Math.round(w0*h0*(0.8+0.2*R()));
+  let p=genPath(w0,h0,len,R);
+  let x0=9,x1=0,y0=9,y1=0;for(const c of p){const x=c%w0,y=(c/w0)|0;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
+  const w=x1-x0+1,h=y1-y0+1;p=p.map(c=>((c/w0|0)-y0)*w+(c%w0-x0));
+  const nP=n<FC?0:n<F2?1:n<30?(R()<.55?2:1):2,pr={},cc={},N=p.length;
+  if(nP){const cs=[1,2,3].sort(()=>R()-.5);let ks=[];
+    if(nP===1)ks=[2+((R()*(N-6))|0)];else{const k1=2+((R()*(N/2-4))|0);ks=[k1,k1+3+((R()*(N-k1-7))|0)]}
+    ks.forEach((k,j)=>{pr[p[k]]=cs[j];const end=j+1<ks.length?ks[j+1]:N;let any=false;
+      for(let i=k+1;i<end;i++)if(R()<(n<FC+3?.35:.55)){cc[p[i]]=cs[j];any=true}
+      if(!any)cc[p[k+1]]=cs[j]})}
+  return fin({n,w,h,sol:p,pr,cc,free:n>=FF})}
+function countSol(l,cap,nodeCap){const N=l.w*l.h,vis=new Uint8Array(N),adj=[];for(let c=0;c<N;c++)adj.push(nb(c,l.w,l.h).filter(x=>l.type[x]));let cnt=0,nodes=0;
+  function go(c,color,left){if(++nodes>nodeCap)return;if(l.type[c]===2)color=l.col[c];if(!left){cnt++;return}vis[c]=1;
+    for(const x of adj[c]){if(vis[x])continue;if(l.type[x]===1&&l.col[x]&&l.col[x]!==color)continue;go(x,color,left-1);if(cnt>=cap||nodes>nodeCap)break}vis[c]=0}
+  const st=[];if(l.free){for(let c=0;c<N;c++)if(l.type[c]===2||(l.type[c]===1&&!l.col[c]))st.push(c)}else st.push(l.start);
+  for(const s of st){go(s,0,l.count-1);if(cnt>=cap||nodes>nodeCap)break}
+  return nodes>nodeCap&&cnt<cap?cap:cnt}
+function fin(l){l.type=new Int8Array(l.w*l.h);l.col=new Int8Array(l.w*l.h);
+  for(const c of l.sol)l.type[c]=1;for(const c in l.pr){l.type[c]=2;l.col[c]=l.pr[c]}for(const c in l.cc)l.col[c]=l.cc[c];
+  l.start=l.sol[0];l.count=l.sol.length;return l}
+/* regras */
+function colorAfter(l,path){let c=0;for(const x of path)if(l.type[x]===2)c=l.col[x];return c}
+function canEnter(l,path,c){
+  if(c<0||!l.type[c]||path.includes(c))return false;
+  if(!path.length)return l.free?(l.type[c]===2||!l.col[c]):c===l.start;
+  if(!nb(path[path.length-1],l.w,l.h).includes(c))return false;
+  return l.type[c]===2||!l.col[c]||l.col[c]===colorAfter(l,path)}
+function checkSol(l){const p=[];for(const c of l.sol){if(!canEnter(l,p,c))return false;p.push(c)}return p.length===l.count}
+//</logic>
+/* ---------- som ---------- */
+/* Todos os sons são montados uma vez, antes de jogar, e depois só tocados: nada é calculado na hora, sem compressor nem filtro ao vivo.
+   Cada nota é a mesma receita do Céu do Dia: sininho doce + toque leve de vidro. No máximo 6 sons juntos; o mais antigo sai suave. */
+let AC=null,master=null;const SR=48000,BANK={},voices=[];
+function mix(parts){                       // parts: [freq, início, duração, volume, freqInicial, tempoDaSubida]
+  const end=Math.max(...parts.map(p=>p[1]+p[2]))+.03,d=new Float32Array(Math.ceil(end*SR));
+  for(const[f,t0,dur,v,from,sw]of parts){const n=Math.floor(dur*SR),o=Math.floor(t0*SR),k=Math.log(1e-4)/dur;let ph=0;
+    for(let i=0;i<n;i++){const t=i/SR,fq=from&&t<sw?from*Math.pow(f/from,t/sw):f;ph+=6.283185307*fq/SR;
+      const at=t<.008?.5-.5*Math.cos(Math.PI*t/.008):1,rl=Math.min(1,(n-i)/(SR*.012));d[o+i]+=Math.sin(ph)*v*at*rl*Math.exp(k*t)}}
+  return d}
+const bell=(f,t,v)=>[[f,t,.5,v,f*.5,.045],[f*2,t,.26,v*.24],[f*3.01,t,.13,v*.08]];
+const clink=(f,v)=>[[f,0,.2,v],[f*1.52,0,.14,v*.55]];
+const SC=[0,2,4,7,9];function fr(k){k=k<10?k:5+(k%5);return 440*Math.pow(2,(SC[k%5]+12*((k/5)|0))/12)}
+const RECIPE={undo:()=>[[330,0,.12,.09,440,.05]],no:()=>[[220,0,.16,.12],[165,.03,.18,.09]],tap:()=>[[880,0,.07,.07,660,.03]],
+  prism:()=>[1318.5,1760,2093].flatMap((f,i)=>[[f,i*.055,.42,.1],[f*2,i*.055,.16,.018]]),
+  win:()=>[523.25,659.25,784,1046.5,1318.5].flatMap((f,i)=>bell(f,i*.09,.13)).concat([[1046.5,.5,1.1,.05],[1318.5,.5,1.1,.04]])};
+for(let k=0;k<10;k++)RECIPE["s"+k]=()=>bell(fr(k),0,.2).concat(clink(2100*(1+.03*k),.035));
+function buf(n){let b=BANK[n];if(!b){const d=mix(RECIPE[n]());b=BANK[n]=new AudioBuffer({length:d.length,numberOfChannels:1,sampleRate:SR});b.copyToChannel(d,0)}return b}
+{const q=Object.keys(RECIPE),go=()=>{if(!q.length)return;try{buf(q.shift())}catch(e){return}setTimeout(go,30)};setTimeout(go,60)}
+function au(){if(S.muted)return null;if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)({latencyHint:"balanced",sampleRate:SR});master=AC.createGain();master.gain.value=1.2;master.connect(AC.destination)}catch(e){AC=null;return null}}
+  if(AC.state!=="running"&&AC.resume)try{const p=AC.resume();if(p&&p.catch)p.catch(()=>{})}catch(e){}return AC}
+const lastAt={};
+function play(n,delay){const a=au();if(!a)return;const now=performance.now(),wait=n==="undo"||n==="no"?110:n[0]==="s"?35:60;
+  if(now-(lastAt[n[0]]||-1e9)<wait)return;lastAt[n[0]]=now;                 // nunca metralha o mesmo som
+  try{const t=a.currentTime,o=a.createBufferSource(),g=a.createGain();o.buffer=buf(n);o.connect(g);g.connect(master);
+    while(voices.length>=6){const v=voices.shift();try{v.g.gain.setValueAtTime(1,t);v.g.gain.linearRampToValueAtTime(0,t+.04);v.o.stop(t+.05)}catch(e){}}
+    const v={o,g};voices.push(v);o.onended=()=>{const i=voices.indexOf(v);if(i>=0)voices.splice(i,1);g.disconnect()};o.start(t+(delay||0))}catch(e){}}
+function sStep(k){play("s"+(k<10?k:5+(k%5)))}
+function sUndo(){play("undo")}
+function sNo(){play("no")}
+function sPrism(){play("prism",.06)}
+function sWin(){play("win",.08)}
+function sTap(){play("tap")}
+/* ---------- aplicativo (no navegador tudo isto fica parado) ---------- */
+const NP=n=>{try{const C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return null;return(C.Plugins&&C.Plugins[n])||(C.registerPlugin?C.registerPlugin(n):null)}catch(e){return null}};
+const NATIVE=(()=>{try{return !!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())}catch(e){return false}})();
+/* AdMob: blocos reais do Glass Light (app ca-app-pub-2430144300919107~8045036468). A versão de teste troca pelos IDs de teste do Google (tools/build_www.py ... teste). */
+const ADS={rewarded:"ca-app-pub-2430144300919107/6941417369",inter:"ca-app-pub-2430144300919107/2834651396"};
+const noAds=()=>!!(window.SidekinExtras&&window.SidekinExtras.noAds());
+const adWait=n=>Math.min(30000*2**Math.min(Math.max(n,1)-1,5),600000);
+const MON={priv:false,rOk:false,iOk:false,rF:0,iF:0,rAt:0,iAt:0,rBusy:false,iBusy:false,
+  async init(){const A=NP("AdMob");if(!A)return;
+    try{await A.initialize({});const c=await A.requestConsentInfo();if(c&&c.isConsentFormAvailable&&c.status==="REQUIRED")await A.showConsentForm();
+      this.priv=!!(c&&c.privacyOptionsRequirementStatus==="REQUIRED");ui()}catch(e){}
+    this.loadR();this.loadI()},
+  loadR(){const A=NP("AdMob");if(!A||this.rOk||this.rBusy||Date.now()<this.rAt)return;this.rBusy=true;
+    A.prepareRewardVideoAd({adId:ADS.rewarded}).then(()=>{this.rOk=true;this.rF=0;this.rBusy=false;ui()}).catch(()=>{this.rOk=false;this.rBusy=false;const d=adWait(++this.rF);this.rAt=Date.now()+d;setTimeout(()=>this.loadR(),d)})},
+  loadI(){const A=NP("AdMob");if(!A||noAds()||this.iOk||this.iBusy||Date.now()<this.iAt)return;this.iBusy=true;
+    A.prepareInterstitial({adId:ADS.inter}).then(()=>{this.iOk=true;this.iF=0;this.iBusy=false}).catch(()=>{this.iOk=false;this.iBusy=false;const d=adWait(++this.iF);this.iAt=Date.now()+d;setTimeout(()=>this.loadI(),d)})},
+  show(kind){return new Promise(res=>{const A=NP("AdMob");let got=false,end=false;const hs=[];let seen=false;const back=()=>{if(document.hidden){seen=true;return}if(seen&&!end)setTimeout(()=>done(kind==="r"?got:true),2500)};document.addEventListener("visibilitychange",back);document.addEventListener("resume",back);document.addEventListener("pause",()=>{seen=true},{once:true});
+    const done=v=>{if(end)return;end=true;document.removeEventListener("visibilitychange",back);document.removeEventListener("resume",back);hs.forEach(p=>{try{Promise.resolve(p).then(h=>{if(h&&h.remove)h.remove()}).catch(()=>{})}catch(e){}});try{if(kind==="r"){this.rOk=false;this.loadR()}else{this.iOk=false;this.loadI()}}catch(e){}res(v)};
+    if(kind==="r"){hs.push(A.addListener("onRewardedVideoAdReward",()=>{got=true}));hs.push(A.addListener("onRewardedVideoAdDismissed",()=>done(got)));hs.push(A.addListener("onRewardedVideoAdFailedToShow",()=>done(false)));A.showRewardVideoAd().then(()=>{got=true}).catch(()=>{if(!got)setTimeout(()=>done(got),800)})}
+    else{hs.push(A.addListener("interstitialAdDismissed",()=>done(true)));hs.push(A.addListener("interstitialAdFailedToShow",()=>done(false)));A.showInterstitial().catch(()=>done(false))}})},
+  rewarded(){if(!NP("AdMob")||!this.rOk){this.loadR();return Promise.resolve(null)}return this.show("r")},
+  /* tela cheia: só entre fases, nunca antes da fase 8, nunca ao entrar num tutorial, no máximo 1 a cada 3 fases e a cada 2 minutos, nunca com "Remover anúncios" */
+  between(next){if(!NP("AdMob")||noAds()||next<8||[FC,FC+1,F2,F2+1,FF,FF+1].includes(next))return Promise.resolve(false);
+    S.adN=(S.adN||0)+1;if(S.adN<3||Date.now()-(S.adT||0)<120000){save();return Promise.resolve(false)}
+    if(!this.iOk){this.loadI();save();return Promise.resolve(false)}
+    S.adN=0;S.adT=Date.now();save();return this.show("i")}
+};
+/* Pedido de avaliação oficial da Play Store: ao descobrir a 1ª, a 3ª e a 6ª constelação. */
+function askReview(n){if(![6,18,36].includes(n)||S.rev>=n)return false;S.rev=n;save();const Pr=NP("SidekinPromo");if(Pr)setTimeout(()=>{try{Pr.review()}catch(e){}},2600);return true}
+/* Mais jogos: todos os jogos da Sidekin Labs, na ordem dos ícones de jogos.webp (6 por linha). [pacote, inglês, espanhol, português] */
+const GAMES=[["com.sidekin.formigada","Formigada!","Formigada!","Formigada!"],["com.sidekinlabs.ultimomecanico","The Last Mechanic","El Último Mecánico","O Último Mecânico"],["com.sidekinlabs.maredesucos","Juice Tide","Marea de Jugos","Maré de Sucos"],["com.sidekinlabs.achadoseperdidos","Lost & Found","Objetos Perdidos","Achados & Perdidos"],["com.sidekin.docefuga","Sugar Rush Jump","Sugar Rush Jump","Sugar Rush Jump"],["com.sidekinlabs.mundoemminiatura","World in Miniature","Mundo en Miniatura","Mundo em Miniatura"],
+ ["com.sidekinlabs.farofino","Bone Sleuth","Buen Olfato","Faro Fino"],["com.sidekinlabs.osmortosescutam","The Dead Listen","Los Muertos Escuchan","Os Mortos Escutam"],["com.sidekinlabs.iradosmundos","Wrath of Worlds","Ira de los Mundos","Ira dos Mundos"],["com.sidekinlabs.asasderesgate","Rescue Wings","Alas de Rescate","Asas de Resgate"],["com.sidekinlabs.ploc","PLOC!","PLOC!","PLOC!"],["com.sidekinlabs.reimpossivel","Ré Impossível","Ré Impossível","Ré Impossível"],
+ ["com.sidekinlabs.resgate24h","Resgate 24H","Resgate 24H","Resgate 24H"],["com.sidekinlabs.abrecaminho","Abre Caminho!","Abre Caminho!","Abre Caminho!"],["com.sidekinlabs.faisca","Spark","Spark","Faísca"],["com.sidekin.slideout","Slide Out","Slide Out","Slide Out"],["com.sidekinlabs.paredes","Por Dentro das Paredes","Por Dentro das Paredes","Por Dentro das Paredes"],["com.sidekinlabs.mareimpossivel","Maré Impossível","Maré Impossível","Maré Impossível"],
+ ["com.sidekinlabs.pulasapo","Pula Sapo!","Pula Sapo!","Pula Sapo!"],["com.sidekinlabs.gelovivo","Gelo Vivo","Gelo Vivo","Gelo Vivo"],["com.sidekinlabs.sinucainvertida","Sinuca Invertida","Sinuca Invertida","Sinuca Invertida"],["com.sidekinlabs.realplay","Real Play","Real Play","Real Play"],["com.sidekin.seguraamudanca","Hold the Load!","Hold the Load!","Segura a Mudança"],["com.sidekinlabs.fenda","Fenda","Fenda","Fenda"],
+ ["com.sidekinlabs.pulso","Pulso: Echo Bat","Pulso: Echo Bat","Pulso"],["com.sidekin.porumfio","Por um Fio","Por um Fio","Por um Fio"],["com.sidekinlabs.faiscailhasdeferro","Faísca: Iron Islands","Faísca: Islas de Hierro","Faísca: Ilhas de Ferro"],["com.sidekinlabs.rupt17","Ruptura: Terra Zero","Ruptura: Terra Zero","Ruptura: Terra Zero"],["com.sidekinlabs.vagalume","Vaga-lume","Vaga-lume","Vaga-lume"],["com.sidekinlabs.ultimagota","Last Drop","Última Gota","Última Gota"],
+ ["com.sidekinlabs.regrasquemudam","Rules That Change","Reglas que Cambian","Regras que Mudam"],["com.sidekin.eucontraeu","Eu Contra Eu","Eu Contra Eu","Eu Contra Eu"],
+ ["com.sidekinlabs.fiodeluz","Harbor Beam","Harbor Beam","Fio de Luz"],
+ ["com.sidekinlabs.trilhamoto","Dirt Bike Trails","Ruta en Moto","Trilha de Moto"],
+ ["com.sidekinlabs.ceudodia","Glass Sky","Cielo del Día","Céu do Dia"],
+ ["com.sidekinlabs.luzdevidro","Glass Light","Luz de Vidrio","Luz de Vidro"],
+ ["com.sidekinlabs.cordevidro","Glass Blend","Color de Vidrio","Cor de Vidro"],
+ ["com.sidekinlabs.esteiradoce","Sweet Belt","Cinta Dulce","Esteira Doce"],
+ ["com.sidekinlabs.sarou","All Better!","¡Ya Sanó!","Sarou!"],
+ ["com.sidekinlabs.quedacerta","Right Drop","Caída Justa","Queda Certa"],
+ ["com.sidekinlabs.serra","Serra: Trilha 4x4","Serra: Trilha 4x4","Serra: Trilha 4x4"]];
+function openMore(){const box=$("games"),col={en:1,es:2,pt:3}[S.lang]||1,Pr=NP("SidekinPromo");box.innerHTML="";
+  GAMES.forEach((g,i)=>{if(g[0]==="com.sidekinlabs.luzdevidro")return;const b=document.createElement("button"),ic=document.createElement("i"),sp=document.createElement("span");
+    ic.style.backgroundPosition=`${(i%6)*20}% ${Math.floor(i/6)*100/6}%`;sp.textContent=g[col];b.appendChild(ic);b.appendChild(sp);
+    b.onclick=()=>{try{if(Pr)Pr.openGame({pkg:g[0]})}catch(e){}};box.appendChild(b)});
+  hide("menu");$("more").classList.add("on")}
+/* ---------- jogo ---------- */
+const cv=$("cv");let ctx=cv.getContext("2d");
+let unlock={c:0,t:0},call={c:0,t:0},lv,path=[],litAt={},W=0,H=0,cs=0,ox=0,oy=0,dpr=1,parts=[],hint=[],shake={c:-1,t:0},won=false,winAt=0,down=false,tipLock=0,bg=[];
+function load(n){S.lv=n;save();lv=makeLevel(n);path=[];litAt={};hint=[];won=false;parts=[];layout();ui();setTip();if(lv.intro)showIntro();else $("intro").classList.remove("on")}
+function setTip(msg,warn){const t=$("tip");if(msg){t.textContent=msg;t.className=warn?"warn":"";tipLock=performance.now()+2600;return}
+  t.className="";const l=L(),n=lv.n;
+  if(lv.tut){const pz=path.filter(x=>lv.type[x]===2),cn=l.colors[colorAfter(lv,path)],c1=l.colors[lv.col[lv.sol.find(x=>lv.type[x]===2)]||0];
+    t.textContent=lv.tut==="c"?(pz.length?l.tut.c1(cn):l.tut.c0(c1)):lv.tut==="d"?(pz.length>1?l.tut.d2(cn):pz.length?l.tut.d1(cn):l.tut.d0(c1)):(path.length?l.go:lv.guide?l.tut.f0:l.tf);return}
+  t.textContent=n===1?l.t1:n===2?l.t2:(lv.free&&!path.length)?l.tf:l.go}
+function ui(){const l=L();document.documentElement.lang=S.lang==="pt"?"pt-BR":S.lang;
+  $("sub").textContent=l.lv+" "+lv.n+" · "+l.sub;$("resetB").textContent=l.reset;$("hintB").textContent=l.hint;$("nextB").textContent=l.next;
+  const k=((lv.n-1)/PER)|0,d=Math.min(PER,Math.max(0,S.max-1-k*PER));$("chipT").textContent=d+"/"+PER;
+  $("mT").textContent=l.menu;$("mGo").textContent=l.mGo;$("mHow").textContent=l.mHow;$("mAlb").textContent=l.mAlb;$("mSnd").textContent=l.snd(!S.muted);$("mLang").textContent=l.lang;
+  $("mProto").textContent=l.proto;$("mPrev").textContent=l.prev;$("mSkip").textContent=l.skip;
+  $("ttl").textContent=l.title;document.title=l.title;window.SK_LANG=S.lang;const gone=noAds();
+  $("mMore").textContent=l.more;$("mExit").textContent=l.exit;$("mAds").textContent=gone?l.noAdsOk:NATIVE?l.noAds:l.noAds+" · US$1,99";
+  $("mMore").disabled=$("mAds").disabled=$("mExit").disabled=!NATIVE;$("mApp").textContent=NATIVE?"":l.appOnly;$("mApp").style.display=NATIVE?"none":"";
+  $("protoBox").style.display=NATIVE?"none":"";$("mPriv").textContent=l.priv;$("mPriv").style.display=NATIVE&&MON.priv?"":"none";
+  $("moreH").textContent=l.more;$("bAllGames").textContent=l.allGames;$("bMoreClose").textContent=l.close;
+  if(NATIVE&&lv&&!lv.tut&&lv.n>2)$("hintB").textContent=S.hints>0?l.hint+" ("+S.hints+")":l.hintV}
+function layout(){const r=cv.getBoundingClientRect();dpr=Math.min(window.devicePixelRatio||1,3,Math.max(1.5,Math.sqrt(22e5/Math.max(1,r.width*r.height))));   /* nitidez total no celular, com limite de pontos nas telas grandes */for(const k in SPR)delete SPR[k];PAN=LAY=null;W=r.width;H=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+  if(!lv)return;cs=Math.min((W-8)/lv.w,(H-12)/lv.h,104);ox=(W-cs*lv.w)/2;oy=(H-cs*lv.h)/2;
+  if(!bg.length){const R=rng(77);for(let i=0;i<46;i++)bg.push([R(),R(),.5+R()*1.3,R()*6])}}
+const cx=c=>ox+(c%lv.w+.5)*cs,cy=c=>oy+((c/lv.w|0)+.5)*cs;
+function cellAt(x,y){const gx=Math.floor((x-ox)/cs),gy=Math.floor((y-oy)/cs);if(gx<0||gy<0||gx>=lv.w||gy>=lv.h)return-1;const c=gy*lv.w+gx;
+  return Math.hypot(x-cx(c),y-cy(c))<cs*.47?c:-1}
+function burst(c,color,n){for(let i=0;i<n;i++){const a=Math.random()*6.28,s=40+Math.random()*120;parts.push({x:cx(c),y:cy(c),vx:Math.cos(a)*s,vy:Math.sin(a)*s,t:0,d:.5+Math.random()*.5,c:color,r:1.5+Math.random()*2.5})}}
+let vibAt=0;
+function push(c){const before=colorAfter(lv,path);path.push(c);litAt[c]=performance.now();hint=hint.filter(h=>h!==c);
+  const col=COL[lv.type[c]===2?lv.col[c]:before];burst(c,col,lv.type[c]===2?16:8);
+  if(lv.type[c]===2){sPrism();unlock={c:lv.col[c],t:performance.now()};for(let x=0;x<lv.type.length;x++)if(lv.type[x]===1&&lv.col[x]===lv.col[c]&&!path.includes(x))burst(x,COL[lv.col[c]],6)}sStep(path.length-1);
+  if(navigator.vibrate&&performance.now()-vibAt>90){vibAt=performance.now();try{navigator.vibrate(8)}catch(e){}}
+  if(path.length===lv.count)win();else if(!moves().length)setTip(L().stuck,true);else if(lv.tut||performance.now()>tipLock)setTip()}
+function moves(){const o=[];if(!path.length)return[1];for(const x of nb(path[path.length-1],lv.w,lv.h))if(canEnter(lv,path,x))o.push(x);return o}
+function pop(){const c=path.pop();delete litAt[c];sUndo();setTip()}
+function tryCell(c){if(won||c<0)return;const n=path.length;
+  if(n>1&&c===path[n-2]){pop();return}
+  if(n&&c===path[n-1])return;
+  if(canEnter(lv,path,c)){push(c);return}
+  if(!lv.type[c]||path.includes(c))return;
+  if(n&&!nb(path[n-1],lv.w,lv.h).includes(c))return;
+  if(shake.c!==c||performance.now()-shake.t>500){shake={c,t:performance.now()};sNo();
+    if(lv.col[c]&&lv.type[c]===1&&(n||lv.free)){setTip(L().need(L().colors[lv.col[c]]),true);call={c:lv.col[c],t:performance.now()}}}}
+function pos(e){const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
+cv.addEventListener("pointerdown",e=>{e.preventDefault();au();if(won)return;down=true;try{cv.setPointerCapture(e.pointerId)}catch(_){}
+  const[x,y]=pos(e),c=cellAt(x,y);if(c<0)return;const i=path.indexOf(c);
+  if(i>=0&&i<path.length-1){while(path.length>i+1){delete litAt[path.pop()]}sUndo();setTip();return}
+  tryCell(c)});
+cv.addEventListener("pointermove",e=>{if(!down)return;const[x,y]=pos(e),c=cellAt(x,y),n=path.length;
+  if(n>1&&c===path[n-2]&&Math.hypot(x-cx(c),y-cy(c))>cs*.27)return;   // voltar só vale quando o dedo entra de verdade na bola anterior
+  tryCell(c)});
+["pointerup","pointercancel"].forEach(t=>cv.addEventListener(t,()=>{down=false}));
+function reset(){if(won)return;path=[];litAt={};hint=[];sUndo();setTip()}
+function doHint(){if(won)return;sTap();
+  if(NATIVE&&!lv.tut&&lv.n>2){if(S.hints>0){S.hints--;save();ui()}else{$("hintB").disabled=true;MON.rewarded().then(ok=>{$("hintB").disabled=false;if(ok)giveHint();else if(ok===null)setTip(L().noVideo,true)});return}}
+  giveHint()}
+function giveHint(){let k=0;while(k<path.length&&path[k]===lv.sol[k])k++;
+  while(path.length>k)delete litAt[path.pop()];hint=lv.sol.slice(k,k+3);setTip()}
+function win(){won=true;winAt=performance.now();down=false;sWin();const first=lv.n>=S.max;if(first)S.max=Math.min(TOTAL+1,lv.n+1);save();
+  path.forEach((c,i)=>setTimeout(()=>burst(c,COL[colorAfter(lv,path.slice(0,i+1))],5),i*28));
+  if(first&&NATIVE)askReview(lv.n);
+  setTimeout(showWin,900+path.length*28)}
+function showWin(){const l=L(),k=((lv.n-1)/PER)|0,d=Math.min(PER,S.max-1-k*PER),full=d>=PER;
+  $("winT").textContent=l.wins[lv.n%l.wins.length];$("winP").textContent=lv.n>=TOTAL?l.all:l.winP;
+  $("winB").textContent=full?l.found(l.names[k]):l.cons(d,PER);$("nextB").style.display=lv.n>=TOTAL?"none":"";
+  $("win").classList.add("on");drawCons($("winC"),k,d,true);ui()}
+/* constelações */
+function consPts(k){const R=rng(k*131+7),p=[];let a=R()*6.28;let x=.5,y=.5;
+  for(let i=0;i<=PER;i++){p.push([x,y]);for(let t=0;t<30;t++){a+=(R()-.5)*2.4;const nx=x+Math.cos(a)*.24,ny=y+Math.sin(a)*.28;
+    if(nx>.1&&nx<.9&&ny>.14&&ny<.86&&p.every(q=>Math.hypot(q[0]-nx,q[1]-ny)>.15)){x=nx;y=ny;break}}}
+  return p}
+function drawCons(c,k,d,big){const r=c.getBoundingClientRect(),g=c.getContext("2d"),q=Math.min(window.devicePixelRatio||1,2.5);c.width=r.width*q;c.height=r.height*q;g.setTransform(q,0,0,q,0,0);
+  const p=consPts(k).map(a=>[a[0]*r.width,a[1]*r.height]),col=COL[0];g.lineCap="round";
+  for(let i=1;i<p.length;i++){const on=i<=d;g.strokeStyle=on?col:"rgba(255,255,255,.16)";g.lineWidth=on?(big?3:2):1;g.shadowColor=col;g.shadowBlur=on?10:0;
+    if(!on)g.setLineDash([3,5]);else g.setLineDash([]);g.beginPath();g.moveTo(p[i-1][0],p[i-1][1]);g.lineTo(p[i][0],p[i][1]);g.stroke()}
+  g.setLineDash([]);p.forEach((a,i)=>{const on=i<=d&&d>0;g.shadowBlur=on?12:0;g.shadowColor="#fff";g.fillStyle=on?"#fff6d8":"rgba(243,234,214,.3)";g.beginPath();g.arc(a[0],a[1],on?(big?4.5:3):2,0,7);g.fill()});g.shadowBlur=0}
+function showAlbum(){const l=L(),G=$("aG");G.innerHTML="";let n=0;
+  for(let k=0;k<12;k++){const d=Math.min(PER,Math.max(0,S.max-1-k*PER)),full=d>=PER;if(full)n++;
+    const el=document.createElement("div");if(!d)el.className="off";const c=document.createElement("canvas");el.appendChild(c);el.appendChild(document.createTextNode(full?l.names[k]:d+"/"+PER));G.appendChild(el)}
+  $("aT").textContent=l.alb;$("aP").textContent=l.albP(n);$("aOk").textContent=l.close;$("album").classList.add("on");
+  [...G.querySelectorAll("canvas")].forEach((c,k)=>drawCons(c,k,Math.min(PER,Math.max(0,S.max-1-k*PER)),false))}
+function showIntro(){const l=L(),d=l.intro[lv.tut],S2=(k,i)=>'<span class="'+k+'" style="--c:'+COL[i]+';--d:'+DARK[i]+'"></span>',A="<span>→</span>";
+  $("iN").textContent=l.nv;$("iT").textContent=d[0];$("iOk").textContent=l.ok2;$("iB").innerHTML="<p>"+d[1]+"</p><p>"+d[2]+"</p>";
+  const K=i=>'<span class="s k" style="--c:'+COL[i]+';--d:'+DARK[i]+'"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#fff" stroke-width="2.4"/><rect x="6" y="11" width="12" height="9" rx="2" fill="#fff"/></svg></span>';
+  $("iI").innerHTML=lv.tut==="c"?K(1)+A+S2("p",1)+A+S2("s",1):lv.tut==="d"?S2("p",1)+A+S2("s",1)+A+S2("p",2)+A+S2("s",2):'<span class="o r"></span><span class="o"></span><span class="o"></span><span class="o"></span>';
+  $("intro").classList.add("on")}
+function showHow(){const l=L();$("hT").textContent=l.how;$("hB").innerHTML=l.h.map((t,i)=>"<p><i>"+(i+1)+"</i><span>"+t+"</span></p>").join("");$("hOk").textContent=l.ok;$("how").classList.add("on")}
+/* ---------- desenho ---------- */
+function rgba(h,a){const n=parseInt(h.slice(1),16);return"rgba("+(n>>16)+","+(n>>8&255)+","+(n&255)+","+a+")"}
+const SPR={};let PAN=null;
+function glow(k,R){R=Math.max(4,Math.round(R));const id="g"+k+"|"+R;let c=SPR[id];if(!c){c=document.createElement("canvas");const n=Math.ceil(R*2*dpr);c.width=c.height=n;const g=c.getContext("2d"),q=g.createRadialGradient(n/2,n/2,0,n/2,n/2,n/2);q.addColorStop(0,rgba(k,.6));q.addColorStop(.4,rgba(k,.3));q.addColorStop(.7,rgba(k,.1));q.addColorStop(1,rgba(k,0));g.fillStyle=q;g.fillRect(0,0,n,n);c.R=R;SPR[id]=c}return c}
+function body(id,R,paint){id="b"+id+"|"+R;let c=SPR[id];if(!c){c=document.createElement("canvas");const n=Math.ceil((R*2+8)*dpr);c.width=c.height=n;c.S=n/dpr;const g=c.getContext("2d");g.setTransform(dpr,0,0,dpr,0,0);paint(g,R+4,R+4,R);SPR[id]=c}return c}
+function putGlow(k,x,y,R){const c=glow(k,R);ctx.drawImage(c,x-c.R,y-c.R,c.R*2,c.R*2)}
+function tile(ci,s,rad){const id="t"+ci+"|"+Math.round(s*50);let c=SPR[id];if(!c){c=document.createElement("canvas");const n=Math.ceil((s+4)*dpr);c.width=c.height=n;c.S=n/dpr;const keep=ctx;ctx=c.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);const x=2,y=2;
+    rr(x,y,s,s,rad);const g=ctx.createLinearGradient(x,y,x+s,y+s);
+    if(ci>=0){const k=COL[ci];g.addColorStop(0,rgba(k,.44));g.addColorStop(1,rgba(k,.18))}else{g.addColorStop(0,"rgba(255,255,255,.09)");g.addColorStop(1,"rgba(255,255,255,.02)")}
+    ctx.fillStyle=g;ctx.fill();ctx.strokeStyle=ci>=0?rgba(COL[ci],.55):"rgba(243,234,214,.16)";ctx.lineWidth=1.2;ctx.stroke();
+    ctx.save();rr(x,y,s,s,rad);ctx.clip();ctx.fillStyle="rgba(255,255,255,.07)";ctx.beginPath();ctx.ellipse(x+s*.3,y+s*.05,s*.6,s*.26,-.35,0,7);ctx.fill();ctx.restore();ctx=keep;SPR[id]=c}return c}
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function spark(x,y,r,rot){ctx.beginPath();for(let i=0;i<8;i++){const a=rot+i*Math.PI/4,q=i%2?r*.38:r;ctx.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}ctx.closePath()}
+let lastDraw=0,LAY=null;
+function paintLayer(vis,cAt){
+  const pad=cs*.07;
+  {const m=Math.min(10,ox-1,oy-1),x=ox-m,y=oy-m,w=cs*lv.w+m*2,hh=cs*lv.h+m*2,g=ctx.createRadialGradient(W/2,oy+cs*lv.h*.4,0,W/2,oy+cs*lv.h*.4,Math.max(w,hh)*.75);
+   g.addColorStop(0,"#1a2150");g.addColorStop(1,"#0d1129");const key=[W,H,x,y,w,hh,dpr].join();
+   if(!PAN||PAN.key!==key){PAN=document.createElement("canvas");PAN.width=cv.width;PAN.height=cv.height;PAN.key=key;const keep=ctx;ctx=PAN.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);
+     ctx.shadowColor="rgba(0,0,0,.4)";ctx.shadowBlur=30;ctx.shadowOffsetY=10;rr(x,y,w,hh,20);ctx.fillStyle=g;ctx.fill();ctx.shadowBlur=0;ctx.shadowOffsetY=0;ctx.strokeStyle="rgba(243,234,214,.18)";ctx.lineWidth=1;ctx.stroke();ctx=keep}
+   ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(PAN,0,0);ctx.setTransform(dpr,0,0,dpr,0,0)}
+  /* placas de vidro */
+  for(let c=0;c<lv.type.length;c++){if(!lv.type[c])continue;const x=ox+(c%lv.w)*cs+pad,y=oy+((c/lv.w)|0)*cs+pad,s=cs-pad*2,on=vis[c];
+    const tl=tile(on?cAt[c]:-1,s,cs*.24);ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(tl,Math.round((x-2)*dpr),Math.round((y-2)*dpr));ctx.setTransform(dpr,0,0,dpr,0,0)}
+  /* brilho atrás das estrelas */
+  {const cur=colorAfter(lv,path);for(let c=0;c<lv.type.length;c++){if(!lv.type[c])continue;const on=vis[c],prism=lv.type[c]===2,own=lv.col[c],sm=!path.length&&!lv.free&&c===lv.start,locked=!on&&!prism&&own&&cur!==own,
+    gl=on?cs*.38:locked?0:(own||sm?cs*.2:0);if(gl)putGlow(on?COL[prism?own:cAt[c]]:COL[own],cx(c),cy(c),cs*(prism?.25:.21)+gl)}}
+  /* traço de luz */
+  if(path.length>1){ctx.lineCap="round";ctx.lineJoin="round";
+    const runs=[];for(let i=1;i<path.length;i++){const k=cAt[path[i-1]],Lr=runs[runs.length-1];if(Lr&&Lr.k===k)Lr.p.push(path[i]);else runs.push({k,p:[path[i-1],path[i]]})}
+    const st=(R,w,al,col)=>{ctx.strokeStyle=col;ctx.lineWidth=w;ctx.globalAlpha=al;ctx.beginPath();R.p.forEach((c,i)=>i?ctx.lineTo(cx(c),cy(c)):ctx.moveTo(cx(c),cy(c)));ctx.stroke()};
+    /* fio de luz: miolo claro e fino, cor viva em volta e só um brilho leve */
+    for(const R of runs){st(R,cs*.13,.10,COL[R.k]);st(R,cs*.08,.22,COL[R.k])}for(const R of runs)st(R,Math.max(2.4,cs*.038),1,COL[R.k]);for(const R of runs)st(R,Math.max(1,cs*.015),1,"#fff");
+    ctx.globalAlpha=1;}}
+function draw(now){requestAnimationFrame(draw);if(!lv||!W||now-lastDraw<12)return;lastDraw=now;const t=now/1000;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+  const vis=new Uint8Array(lv.w*lv.h),cAt={};{let c=0;path.forEach(x=>{vis[x]=1;if(lv.type[x]===2)c=lv.col[x];cAt[x]=c})}
+  /* camada pronta (painel, placas, brilhos e fio de luz): só é refeita quando o traço muda; nos outros quadros é uma cópia */
+  {const key=[lv.n,W,H,dpr,path.join()].join("|");
+   if(!LAY||LAY.key!==key||LAY.lv!==lv){if(!LAY||LAY.width!==cv.width||LAY.height!==cv.height){LAY=document.createElement("canvas");LAY.width=cv.width;LAY.height=cv.height}
+     LAY.key=key;LAY.lv=lv;const keep=ctx;ctx=LAY.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);paintLayer(vis,cAt);ctx=keep}
+   ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(LAY,0,0);ctx.setTransform(dpr,0,0,dpr,0,0)}
+  {const m=Math.min(10,ox-1,oy-1),x=ox-m,y=oy-m,w=cs*lv.w+m*2,hh=cs*lv.h+m*2;
+   ctx.save();rr(x,y,w,hh,20);ctx.clip();for(const s of bg){ctx.globalAlpha=.2+.25*Math.sin(t*1.3+s[3]);ctx.fillStyle="#f3ead6";ctx.beginPath();ctx.arc(x+s[0]*w,y+s[1]*hh,s[2]*.8,0,7);ctx.fill()}ctx.restore();ctx.globalAlpha=1}
+  if(path.length>1){
+    /* luz correndo pelo traço */
+    const m=(t*3.2)%path.length,i=m|0,f=m-i;if(i<path.length-1){const a=path[i],b=path[i+1];const lx=cx(a)+(cx(b)-cx(a))*f,ly=cy(a)+(cy(b)-cy(a))*f;putGlow("#ffffff",lx,ly,cs*.12);ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(lx,ly,cs*.035,0,7);ctx.fill()}}
+  /* estrelas */
+  const head=path[path.length-1],cur=colorAfter(lv,path);
+  for(let c=0;c<lv.type.length;c++){if(!lv.type[c])continue;let x=cx(c),y=cy(c);const on=vis[c],prism=lv.type[c]===2,own=lv.col[c];
+    if(shake.c===c){const d=(now-shake.t)/320;if(d<1)x+=Math.sin(d*25)*cs*.06*(1-d)}
+    let r=cs*(prism?.25:.21);const age=on?(now-litAt[c])/260:9;if(age<1)r*=1+.55*Math.sin(age*Math.PI);
+    const breathe=1+.045*Math.sin(t*2.2+c);if(!on)r*=breathe;
+    const startMark=!path.length&&(lv.free?false:c===lv.start);
+    if(startMark||(!path.length&&lv.free&&(prism||!own))){const pu=.5+.5*Math.sin(t*4);if(startMark){ctx.strokeStyle=rgba("#f2c15c",.85-.45*pu);ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(x,y,r*(1.5+.5*pu),0,7);ctx.stroke()}}
+    if(hint.includes(c)){const pu=.5+.5*Math.sin(t*5-hint.indexOf(c));ctx.strokeStyle=rgba("#ffd76a",.9-.4*pu);ctx.lineWidth=3;ctx.setLineDash([5,5]);ctx.beginPath();ctx.arc(x,y,r*(1.45+.25*pu),0,7);ctx.stroke();ctx.setLineDash([])}
+    const k=on?COL[prism?own:cAt[c]]:COL[own],dk=DARK[on?(prism?own:cAt[c]):own],locked=!on&&!prism&&own&&cur!==own;
+    if(prism&&!on){const want=(lv.tut&&lv.tut!=="f"&&c===lv.sol.find(q=>lv.type[q]===2&&!vis[q]))||(call.c===own&&now-call.t<2200);if(want){const pu=(t*1.6)%1;ctx.strokeStyle=rgba(k,1-pu);ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y,r*(1.3+1.1*pu),0,7);ctx.stroke()}}
+    if(!on&&!prism&&own&&unlock.c===own&&now-unlock.t<800){const u=(now-unlock.t)/800;ctx.strokeStyle=rgba(k,1-u);ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y,r*(1+1.3*u),0,7);ctx.stroke()}
+    if(prism){ctx.save();ctx.translate(x,y);ctx.rotate(Math.PI/4+(on?0:Math.sin(t*1.4+c)*.06));const g=ctx.createLinearGradient(-r,-r,r,r);g.addColorStop(0,"#fff");g.addColorStop(.45,k);g.addColorStop(1,dk);
+      ctx.fillStyle=g;rrL(-r*.8,-r*.8,r*1.6,r*1.6,r*.28);ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle="rgba(255,255,255,.85)";ctx.lineWidth=1.6;ctx.stroke();
+      ctx.strokeStyle="rgba(255,255,255,.5)";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-r*.8,-r*.8);ctx.lineTo(r*.8,r*.8);ctx.moveTo(-r*.8,r*.8);ctx.lineTo(r*.8,-r*.8);ctx.stroke();ctx.restore()}
+    else{const R0=Math.max(6,Math.round(cs*.3)),kind=on?"a"+cAt[c]:startMark?"s"+own:own?"o"+own:"n";
+      const sp=body(kind,R0,(g2,x0,y0,R)=>{const g=g2.createRadialGradient(x0-R*.32,y0-R*.38,R*.08,x0,y0,R);
+        if(on||startMark){g.addColorStop(0,PALE[on?cAt[c]:0]);g.addColorStop(.6,k);g.addColorStop(.92,dk);g.addColorStop(1,PALE[on?cAt[c]:0])}
+        else if(own){g.addColorStop(0,rgba(k,.3));g.addColorStop(.6,rgba(k,.5));g.addColorStop(.88,rgba(dk,.8));g.addColorStop(1,"rgba(255,255,255,.7)")}
+        else{g.addColorStop(0,"rgba(160,180,255,.14)");g.addColorStop(.6,"rgba(160,180,255,.3)");g.addColorStop(.88,"rgba(70,90,170,.66)");g.addColorStop(1,"rgba(255,255,255,.66)")}
+        g2.fillStyle=g;g2.beginPath();g2.arc(x0,y0,R,0,7);g2.fill();g2.strokeStyle=own&&!on?rgba(k,.95):"rgba(255,255,255,.6)";g2.lineWidth=(own&&!on?2.2:1.3)*R/(cs*.21);g2.stroke()});
+      {const sc=r/R0;ctx.drawImage(sp,x-sp.S/2*sc,y-sp.S/2*sc,sp.S*sc,sp.S*sc)}
+      if(locked){ctx.fillStyle="rgba(255,255,255,.92)";ctx.strokeStyle="rgba(255,255,255,.92)";ctx.lineWidth=r*.13;ctx.beginPath();ctx.arc(x,y-r*.1,r*.2,Math.PI,0);ctx.stroke();rr(x-r*.33,y-r*.1,r*.66,r*.5,r*.1);ctx.fill();ctx.fillStyle=dk;ctx.beginPath();ctx.arc(x,y+r*.14,r*.08,0,7);ctx.fill()}
+      else{ctx.fillStyle=on||startMark?"rgba(255,255,255,.95)":own?"rgba(255,255,255,.9)":"rgba(255,255,255,.5)";spark(x,y,r*.5,t*(on?.8:.25)+c);ctx.fill()}
+      ctx.fillStyle="rgba(255,255,255,.55)";ctx.beginPath();ctx.ellipse(x-r*.34,y-r*.42,r*.26,r*.14,-.6,0,7);ctx.fill()}
+    if(c===head&&!won){const pu=.5+.5*Math.sin(t*6);ctx.strokeStyle=rgba(COL[cAt[c]],.9-.5*pu);ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y,r*(1.35+.35*pu),0,7);ctx.stroke()}}
+  ctx.shadowBlur=0;
+  /* dedo-guia do tutorial */
+  if(lv.guide&&!won&&!down){const seg=lv.sol.length-1,m=(t*1.5)%(seg+1.2),i=Math.min(seg-1,m|0),f=Math.min(1,m-i),a=lv.sol[i],b=lv.sol[i+1],x=cx(a)+(cx(b)-cx(a))*f,y=cy(a)+(cy(b)-cy(a))*f;
+    ctx.globalAlpha=m>seg?.0:.85;ctx.fillStyle="rgba(255,255,255,.28)";ctx.strokeStyle="#fff";ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(x,y+cs*.06,cs*.2,0,7);ctx.fill();ctx.stroke();ctx.globalAlpha=1}
+  /* partículas */
+  const dt=1/60;for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.t+=dt;if(p.t>p.d){parts.splice(i,1);continue}p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.95;p.vy*=.95;
+    ctx.globalAlpha=1-p.t/p.d;ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill()}ctx.globalAlpha=1}
+function rrL(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+/* ---------- botões ---------- */
+const hide=id=>$(id).classList.remove("on");
+$("resetB").onclick=reset;$("hintB").onclick=doHint;
+$("nextB").onclick=()=>{sTap();const nx=Math.min(TOTAL,lv.n+1);$("nextB").disabled=true;const go=()=>{$("nextB").disabled=false;hide("win");load(nx)};if(NATIVE&&S.rev!==lv.n)MON.between(nx).then(go,go);else go()};
+$("menuB").onclick=()=>{sTap();ui();$("menu").classList.add("on")};
+$("chip").onclick=()=>{sTap();showAlbum()};
+$("mGo").onclick=()=>{sTap();hide("menu")};
+$("mHow").onclick=()=>{sTap();hide("menu");showHow()};$("hOk").onclick=()=>{sTap();hide("how")};
+$("iOk").onclick=()=>{sTap();hide("intro")};
+$("mAlb").onclick=()=>{sTap();hide("menu");showAlbum()};$("aOk").onclick=()=>{sTap();hide("album")};
+$("mSnd").onclick=()=>{S.muted=!S.muted;save();ui();sTap()};
+$("mLang").onclick=()=>{S.lang=LANGS[(LANGS.indexOf(S.lang)+1)%3];save();ui();setTip();sTap()};
+$("mPrev").onclick=()=>{sTap();hide("menu");load(Math.max(1,lv.n-1))};
+$("mSkip").onclick=()=>{sTap();hide("menu");if(lv.n>=S.max)S.max=Math.min(TOTAL+1,lv.n+1);load(Math.min(TOTAL,lv.n+1))};
+$("mMore").onclick=()=>{sTap();openMore()};$("bMoreClose").onclick=()=>{sTap();hide("more")};
+$("bAllGames").onclick=()=>{try{const Pr=NP("SidekinPromo");if(Pr)Pr.moreGames()}catch(e){}};
+$("mPriv").onclick=()=>{try{const A=NP("AdMob");if(A)A.showPrivacyOptionsForm()}catch(e){}};
+window.addEventListener("sidekin-noads",()=>ui());
+if(NATIVE){MON.init();
+  try{const A=NP("App");if(A)A.addListener("backButton",()=>{const X=window.SidekinExtras;if(X&&X.isOpen()){X.close();return}
+      for(const id of["more","album","how","intro"])if($(id).classList.contains("on")){hide(id);return}
+      if($("win").classList.contains("on"))return;
+      if(!$("menu").classList.contains("on")){ui();$("menu").classList.add("on")}else if(X)X.exit()});
+    const Sb=NP("StatusBar");if(Sb)Sb.hide()}catch(e){}}
+window.addEventListener("resize",layout);
+window.__t={MON,get lv(){return lv},get path(){return path},get S(){return S},makeLevel,checkSol,tryCell,cx,cy,load};
+load(Math.min(TOTAL,Math.max(1,S.lv|0)));if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);requestAnimationFrame(draw);
+</script>
+</body>
+</html>
